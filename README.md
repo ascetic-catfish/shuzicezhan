@@ -52,6 +52,34 @@ powershell -ExecutionPolicy Bypass -File scripts\build_godot_windows.ps1 -Import
 
 产物为 `godot/build/windows/MuseumWalk.exe`（不入仓库）。
 
+## 团队协作
+
+1. **邀请队友**（仓库所有者操作）：GitHub 仓库页 → `Settings` → `Collaborators` → `Add people`，输入队友的 GitHub 用户名发送邀请。队友接受邀请后即获得读写权限（私有仓库协作者数量不限）。
+
+2. **队友接入**：注册/登录 GitHub，接受邀请，然后克隆仓库并按上方「快速开始」配置 `.env`：
+
+   ```
+   git clone https://github.com/ascetic-catfish/shuzicezhan.git
+   cd shuzicezhan
+   ```
+
+   `.env` 里的 API key 各自填写，**不要**把 key 写进任何被提交的文件。
+
+3. **日常提交**：先开分支再改代码，不要直接往 `main` 推：
+
+   ```
+   git switch -c feat/功能名
+   git add -A
+   git commit -m "说清楚这次改了什么"
+   git push -u origin feat/功能名
+   ```
+
+   然后在 GitHub 仓库页发起 Pull Request，经确认后合并进 `main`。
+
+4. **同步主线**：每次开工前先 `git pull --rebase origin main`，减少合并冲突。
+
+5. **大文件推送**：单次推送超过 100 MB 时若卡在 "Writing objects 100%" 之后，通常是本机代理扛不住长上传——绕过代理直连或换节点后重试即可。
+
 ## 注意事项
 
 - `.env` 含 API 密钥，**永不提交**（已被 .gitignore 排除，只提交 `.env.example`）
