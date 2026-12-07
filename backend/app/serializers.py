@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .core.config import settings
-from .models import Asset, Exhibition, Exhibit, ExhibitionSection, Source, Task
+from .models import Asset, Exhibition, Exhibit, ExhibitionSection, Source, Task, User
 from .services.media_rules import displayable_summary
 
 
@@ -142,6 +142,8 @@ def exhibition_summary(ex: Exhibition) -> dict:
         "target_exhibit_count": ex.target_exhibit_count,
         "status": ex.status,
         "ai_mode": ex.ai_mode,
+        "is_public": bool(getattr(ex, "is_public", False)),
+        "owner_id": getattr(ex, "owner_id", None),
         "flow_version": str(notes.get("flow_version") or "staged_v2"),
         "flow_stage": str(notes.get("flow_stage") or ("published" if ex.status == "published" else "draft")),
         "summary": ex.summary,
@@ -151,6 +153,20 @@ def exhibition_summary(ex: Exhibition) -> dict:
         "created_at": iso(ex.created_at),
         "updated_at": iso(ex.updated_at),
     }
+
+
+def user_dict(user: User) -> dict:
+    return {
+        "id": user.id,
+        "nickname": user.nickname,
+        "created_at": iso(user.created_at),
+    }
+
+
+def plaza_item(ex: Exhibition, owner_nickname: str | None) -> dict:
+    data = exhibition_summary(ex)
+    data["owner"] = owner_nickname
+    return data
 
 
 def exhibition_detail(ex: Exhibition) -> dict:

@@ -45,6 +45,10 @@ class Settings(BaseSettings):
 
     allow_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
+    # 用户账号 JWT 签名密钥：留空时自动生成一次并保存到 data/secret_key.txt。
+    secret_key: str = ""
+    jwt_expire_days: int = 30
+
     deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_text_model: str = "deepseek-flash"

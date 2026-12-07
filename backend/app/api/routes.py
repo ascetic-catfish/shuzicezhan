@@ -9,11 +9,19 @@ from datetime import datetime
 from pathlib import Path
 
 from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, UploadFile
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 from sqlalchemy.orm.attributes import flag_modified
 
 from ..core.config import BACKUP_DIR, settings
+from ..core.security import (
+    create_access_token,
+    decode_access_token,
+    hash_password,
+    password_ok,
+    verify_password,
+)
 from ..database import get_db, utcnow
 from ..models import (
     Asset,
@@ -24,6 +32,7 @@ from ..models import (
     RoomTemplate,
     Source,
     Task,
+    User,
 )
 from ..schemas import (
     ExhibitCreate,
@@ -33,12 +42,16 @@ from ..schemas import (
     ImageAttachRequest,
     ImageSearchRequest,
     ImportPayload,
+    LoginIn,
     ModelGenerateRequest,
     NarratorChatRequest,
     PublishRequest,
     RegenerateRequest,
+    RegisterIn,
     ReorderPayload,
     StyleUpdate,
+    TokenOut,
+    VisibilityRequest,
 )
 from ..serializers import (
     asset_dict,
@@ -46,8 +59,10 @@ from ..serializers import (
     exhibition_summary,
     exhibit_dict,
     iso,
+    plaza_item,
     room_template_dict,
     task_dict,
+    user_dict,
 )
 from ..services.ai.registry import provider_status
 from ..services.ai.tripo import TripoClient, TripoUnavailableError
@@ -103,6 +118,130 @@ def _get_exhibit(db: Session, exhibit_id: str) -> Exhibit:
     if not exhibit:
         raise HTTPException(status_code=404, detail="展品不存在")
     return exhibit
+
+
+# ---------------------------------------------------------------------------
+# 用户账号与广场
+# ---------------------------------------------------------------------------
+
+_bearer = HTTPBearer(auto_error=False)
+
+
+def _user_from_credentials(
+    credentials: HTTPAuthorizationCredentials | None, db: Session
+) -> User | None:
+    if credentials is None or not credentials.credentials:
+        return None
+    try:
+        payload = decode_access_token(credentials.credentials)
+    except ValueError:
+        return None
+    user = db.get(User, payload.get("sub") or "")
+    return user
+
+
+def current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    db: Session = Depends(get_db),
+) -> User:
+    user = _user_from_credentials(credentials, db)
+    if user is None:
+        raise HTTPException(status_code=401, detail="请先登录")
+    return user
+
+
+def optional_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    db: Session = Depends(get_db),
+) -> User | None:
+    """登录了就拿到用户，没登录或 token 失效就返回 None（兼容旧前端）。"""
+    return _user_from_credentials(credentials, db)
+
+
+@router.post("/auth/register", status_code=201, response_model=TokenOut)
+def register(payload: RegisterIn, db: Session = Depends(get_db)):
+    nickname = payload.nickname.strip()
+    if not nickname:
+        raise HTTPException(status_code=400, detail="昵称不能为空")
+    if not password_ok(payload.password):
+        raise HTTPException(status_code=400, detail="密码至少需要 6 位")
+    taken = (
+        db.query(User)
+        .filter(func.lower(User.nickname) == nickname.lower())
+        .first()
+    )
+    if taken:
+        raise HTTPException(status_code=409, detail="这个昵称已经被注册了")
+    user = User(nickname=nickname, password_hash=hash_password(payload.password))
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return TokenOut(
+        access_token=create_access_token(user.id, user.nickname),
+        user=user_dict(user),
+    )
+
+
+@router.post("/auth/login", response_model=TokenOut)
+def login(payload: LoginIn, db: Session = Depends(get_db)):
+    user = (
+        db.query(User)
+        .filter(func.lower(User.nickname) == payload.nickname.strip().lower())
+        .first()
+    )
+    if not user or not verify_password(payload.password, user.password_hash):
+        raise HTTPException(status_code=401, detail="昵称或密码不正确")
+    return TokenOut(
+        access_token=create_access_token(user.id, user.nickname),
+        user=user_dict(user),
+    )
+
+
+@router.get("/auth/me")
+def who_am_i(user: User = Depends(current_user)):
+    return user_dict(user)
+
+
+@router.get("/plaza")
+def plaza(limit: int = 50, offset: int = 0, db: Session = Depends(get_db)):
+    """广场：列出所有公开展览（任何人可看，无需登录）。"""
+    limit = max(1, min(100, limit))
+    offset = max(0, offset)
+    query = (
+        db.query(Exhibition)
+        .filter(Exhibition.is_public.is_(True))
+        .order_by(Exhibition.updated_at.desc())
+    )
+    total = query.count()
+    items = query.offset(offset).limit(limit).all()
+    owner_ids = {item.owner_id for item in items if item.owner_id}
+    owners: dict[str, str] = {}
+    if owner_ids:
+        owners = {
+            user.id: user.nickname
+            for user in db.query(User).filter(User.id.in_(owner_ids)).all()
+        }
+    return {
+        "total": total,
+        "items": [plaza_item(item, owners.get(item.owner_id)) for item in items],
+    }
+
+
+@router.post("/exhibitions/{exhibition_id}/visibility")
+def set_visibility(
+    exhibition_id: str,
+    payload: VisibilityRequest,
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    """公开 / 取消公开一个展览（只有所有者可以操作）。"""
+    exhibition = _get_exhibition(db, exhibition_id)
+    if exhibition.owner_id != user.id:
+        raise HTTPException(status_code=403, detail="只有展览的主人才能修改公开状态")
+    exhibition.is_public = payload.is_public
+    exhibition.updated_at = utcnow()
+    db.commit()
+    return {"id": exhibition.id, "is_public": exhibition.is_public}
 
 
 @router.get("/health")
@@ -191,7 +330,11 @@ def list_exhibitions(status: str | None = None, db: Session = Depends(get_db)):
 
 
 @router.post("/exhibitions", status_code=201)
-def create_exhibition(payload: ExhibitionCreate, db: Session = Depends(get_db)):
+def create_exhibition(
+    payload: ExhibitionCreate,
+    db: Session = Depends(get_db),
+    user: User | None = Depends(optional_user),
+):
     if payload.flow == "classic" or payload.mode == "professional":
         raise HTTPException(
             status_code=410,
@@ -209,6 +352,7 @@ def create_exhibition(payload: ExhibitionCreate, db: Session = Depends(get_db)):
         description=payload.description,
         status="draft",
         ai_mode="mock",
+        owner_id=user.id if user else None,
         generation_notes={
             "target_mode": "manual" if payload.target_exhibit_count is not None else "auto",
             "flow_version": "staged_v2",

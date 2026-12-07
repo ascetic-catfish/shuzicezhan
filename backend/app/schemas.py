@@ -87,3 +87,29 @@ class NarratorMessage(BaseModel):
 class NarratorChatRequest(BaseModel):
     exhibit_id: str | None = None
     messages: list[NarratorMessage] = Field(default_factory=list, max_length=24)
+
+
+class RegisterIn(BaseModel):
+    nickname: str = Field(min_length=1, max_length=40)
+    password: str = Field(min_length=6, max_length=128)
+
+
+class LoginIn(BaseModel):
+    nickname: str = Field(min_length=1, max_length=40)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class UserPublic(BaseModel):
+    id: str
+    nickname: str
+    created_at: str | None = None
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserPublic
+
+
+class VisibilityRequest(BaseModel):
+    is_public: bool
