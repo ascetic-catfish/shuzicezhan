@@ -1,6 +1,7 @@
 import type {
   AppConfig,
   Asset,
+  AuthUser,
   CurationPlanResponse,
   Exhibition,
   ExhibitionSummary,
@@ -10,12 +11,15 @@ import type {
   GodotStatus,
   ImageSearchBatch,
   Mode,
+  PlazaResponse,
   ProviderStatus,
   RoomStyle,
   RoomTemplate,
   Stats,
   Task,
+  TokenResponse,
 } from "./types";
+import { getToken } from "./auth";
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
@@ -69,12 +73,14 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 300_000);
+  const token = getToken();
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       ...init,
       signal: controller.signal,
       headers: {
         ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(init?.headers || {}),
       },
       cache: "no-store",
@@ -122,6 +128,24 @@ export const api = {
   stats: () => request<Stats>("/api/stats"),
   providers: () => request<ProviderStatus>("/api/providers/status"),
   templates: () => request<RoomTemplate[]>("/api/room-templates"),
+  authRegister: (nickname: string, password: string) =>
+    request<TokenResponse>("/api/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ nickname, password }),
+    }),
+  authLogin: (nickname: string, password: string) =>
+    request<TokenResponse>("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ nickname, password }),
+    }),
+  authMe: () => request<AuthUser>("/api/auth/me"),
+  plaza: (limit = 60, offset = 0) =>
+    request<PlazaResponse>(`/api/plaza?limit=${limit}&offset=${offset}`),
+  setVisibility: (id: string, isPublic: boolean) =>
+    request<{ id: string; is_public: boolean }>(`/api/exhibitions/${id}/visibility`, {
+      method: "POST",
+      body: JSON.stringify({ is_public: isPublic }),
+    }),
   listExhibitions: (params?: { status?: string }) => {
     const search = new URLSearchParams();
     if (params?.status) search.set("status", params.status);
@@ -230,6 +254,8 @@ export function uploadWithProgress(
     if (modelPool) form.append("model_pool", "true");
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${API_BASE}/api/exhibitions/${exhibitionId}/uploads`);
+    const token = getToken();
+    if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     // Large museum scans and GLB files can legitimately take several minutes on
     // a local disk. The previous 5-minute cap caused false timeouts.
     xhr.timeout = 30 * 60_000;

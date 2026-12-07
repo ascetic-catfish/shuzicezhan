@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Box, Images } from "lucide-react";
+import { ArrowUpRight, Box, Globe2, Images } from "lucide-react";
+import clsx from "clsx";
 import { assetUrl } from "@/lib/api";
 import { hallInfo } from "@/lib/halls";
 import type { ExhibitionSummary } from "@/lib/types";
 import { AiBadge, StatusBadge } from "./Badges";
 
-export default function ExhibitionCard({ exhibition, onDelete }: { exhibition: ExhibitionSummary; onDelete?: (id: string) => void }) {
+interface ExhibitionCardProps {
+  exhibition: ExhibitionSummary;
+  onDelete?: (id: string) => void;
+  onTogglePublic?: (id: string, isPublic: boolean) => void;
+}
+
+export default function ExhibitionCard({ exhibition, onDelete, onTogglePublic }: ExhibitionCardProps) {
   const hall = hallInfo(exhibition.room_style || exhibition.visual_style);
   const href = exhibition.flow_version === "staged_v2" && exhibition.status !== "published"
     ? `/create/review/${exhibition.id}`
@@ -50,6 +57,21 @@ export default function ExhibitionCard({ exhibition, onDelete }: { exhibition: E
         </div>
         <div className="flex items-center gap-2">
           <AiBadge mode={exhibition.ai_mode} />
+          {onTogglePublic && (
+            <button
+              onClick={() => onTogglePublic(exhibition.id, !exhibition.is_public)}
+              className={clsx(
+                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] transition-colors",
+                exhibition.is_public
+                  ? "bg-jade/15 text-emerald-700 hover:bg-jade/25"
+                  : "text-ink/40 hover:bg-black/[0.05] hover:text-ink",
+              )}
+              title={exhibition.is_public ? "已在广场公开展示，点击取消公开" : "把这场展览公开到广场"}
+            >
+              <Globe2 size={12} />
+              {exhibition.is_public ? "已公开" : "公开到广场"}
+            </button>
+          )}
           {onDelete && (
             <button
               onClick={() => onDelete(exhibition.id)}

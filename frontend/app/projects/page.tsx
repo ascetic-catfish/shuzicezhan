@@ -8,6 +8,7 @@ import ExhibitionCard from "@/components/ExhibitionCard";
 import EmptyState from "@/components/EmptyState";
 import Toast, { type ToastState } from "@/components/Toast";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/AuthProvider";
 import { HALLS } from "@/lib/halls";
 import type { ExhibitionSummary } from "@/lib/types"
 
@@ -15,6 +16,7 @@ import type { ExhibitionSummary } from "@/lib/types"
 
 export default function ProjectsPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const [items, setItems] = useState<ExhibitionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -56,6 +58,21 @@ export default function ProjectsPage() {
       window.setTimeout(() => router.push(`/studio/${exhibition.id}`), 500);
     } catch (err) {
       setToast({ message: err instanceof Error ? err.message : "导入失败", type: "error" });
+    }
+  }
+
+  async function togglePublic(id: string, isPublic: boolean) {
+    try {
+      await api.setVisibility(id, isPublic);
+      setItems((current) =>
+        current.map((item) => (item.id === id ? { ...item, is_public: isPublic } : item)),
+      );
+      setToast({ message: isPublic ? "展览已公开到广场" : "展览已从广场撤下" });
+    } catch (err) {
+      setToast({
+        message: err instanceof Error ? err.message : (isPublic ? "公开失败" : "取消公开失败"),
+        type: "error",
+      });
     }
   }
 
@@ -117,7 +134,14 @@ export default function ProjectsPage() {
             <div className="flex h-64 items-center justify-center text-ink/35"><Loader2 className="animate-spin" /></div>
           ) : visible.length ? (
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {visible.map((item) => <ExhibitionCard key={item.id} exhibition={item} onDelete={remove} />)}
+              {visible.map((item) => (
+                <ExhibitionCard
+                  key={item.id}
+                  exhibition={item}
+                  onDelete={remove}
+                  onTogglePublic={user && item.owner_id === user.id ? togglePublic : undefined}
+                />
+              ))}
             </div>
           ) : (
             <EmptyState title={items.length ? "这个分类下还没有展览" : "还没有展览项目"} description="上传一组图片、文档或 3D 模型，系统会自动组织展品并生成可参观的 Godot 场馆。" />

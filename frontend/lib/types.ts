@@ -136,8 +136,31 @@ export interface ExhibitionSummary {
   exhibit_count: number;
   asset_count: number;
   cover: Asset | null;
+  is_public?: boolean;
+  owner_id?: string | null;
   created_at: string | null;
   updated_at: string | null;
+}
+
+export interface AuthUser {
+  id: string;
+  nickname: string;
+  created_at?: string | null;
+}
+
+export interface TokenResponse {
+  access_token: string;
+  token_type: string;
+  user: AuthUser;
+}
+
+export interface PlazaItem extends ExhibitionSummary {
+  owner?: string | null;
+}
+
+export interface PlazaResponse {
+  total: number;
+  items: PlazaItem[];
 }
 
 export interface Exhibition extends ExhibitionSummary {
