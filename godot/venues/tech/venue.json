@@ -1,0 +1,1537 @@
+{
+  "schema_version": "venue/1",
+  "venue_id": "tech",
+  "name": "科技沉浸馆",
+  "name_en": "Immersive Tech Pavilion",
+  "scene": "res://venues/tech/TechVenue.tscn",
+  "units": "meters",
+  "display": {
+    "vitrine": false
+  },
+  "description": "下沉光门与媒体隧道压暗视线，环形门厅围绕中央媒体核心展开，圆形沉浸厅以双层环幕包裹观众；上层环廊与跨厅天桥把动线抬升到屏幕之间，形成一条由暗到亮、由压缩到释放的科技参观序列。",
+  "coordinate_system": {
+    "up": "+Y",
+    "north": "-Z",
+    "floor_elevation": [
+      0.0,
+      4.2
+    ],
+    "note": "锚点 y 为楼层地面；wall 锚点位于环幕/墙面上，group 局部 -Z 指向房间内部。"
+  },
+  "floors": [
+    {
+      "level": 0,
+      "name": "隧道·环形门厅·沉浸厅",
+      "elevation": 0.0
+    },
+    {
+      "level": 1,
+      "name": "上层环廊·天桥",
+      "elevation": 4.2
+    }
+  ],
+  "safe_bounds": [
+    -11.6,
+    -19.6,
+    19.2,
+    33.0
+  ],
+  "spawn": {
+    "position": [
+      0.0,
+      0.37,
+      31.2
+    ],
+    "yaw": 0.0
+  },
+  "rooms": [
+    {
+      "id": "approach_plaza",
+      "name": "光之门广场",
+      "english": "LIGHT GATE PLAZA",
+      "bounds": [
+        -8.4,
+        25.8,
+        8.4,
+        32.8
+      ],
+      "role": "open",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 0.0,
+      "description": "光门与下沉坡道之前的校外集散广场，可摆面向公众的导览装置与点题件。",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          32.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "signage_anchor": {
+        "x": 8.05,
+        "z": 29.3,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "media_tunnel",
+      "name": "媒体隧道",
+      "english": "MEDIA TUNNEL",
+      "bounds": [
+        -2.9,
+        19.3,
+        2.9,
+        26.1
+      ],
+      "role": "service",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 4.2,
+      "description": "两侧连续媒体墙的压缩走廊，进入展厅前的过渡段，不放台座。",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          26.05
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "ring_foyer",
+      "name": "环形门厅",
+      "english": "RING FOYER",
+      "bounds": [
+        -8.4,
+        3.6,
+        8.4,
+        20.4
+      ],
+      "role": "foyer",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 9.0,
+      "description": "围合中央下沉媒体核心的环形前厅，兼作本馆门厅：前言墙沿弧墙展开，环廊可布展；三个门洞分别通往媒体隧道、设备楼梯厅与连接廊。",
+      "circle": {
+        "center_x": 0.0,
+        "center_z": 12.0,
+        "radius_in": 3.2,
+        "radius_out": 8.0
+      },
+      "door_arcs": [
+        {
+          "angle_deg": 90.0,
+          "half_deg": 19.6
+        },
+        {
+          "angle_deg": 0.0,
+          "half_deg": 19.0
+        },
+        {
+          "angle_deg": 270.0,
+          "half_deg": 13.8
+        }
+      ],
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          20.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "connector",
+      "name": "连接廊",
+      "english": "CONNECTOR",
+      "bounds": [
+        -2.1,
+        1.2,
+        2.1,
+        4.6
+      ],
+      "role": "service",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 6.4,
+      "description": "连接环形门厅与沉浸厅的短廊，不做展陈。",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          2.9
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "immersion_hall",
+      "name": "沉浸厅",
+      "english": "IMMERSION HALL",
+      "bounds": [
+        -10.8,
+        -19.2,
+        10.8,
+        2.2
+      ],
+      "role": "open",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 10.6,
+      "description": "双层环幕包裹的圆形沉浸厅；一层沿幕墙内侧与全息台外圈布展，中央留观演区。",
+      "circle": {
+        "center_x": 0.0,
+        "center_z": -8.5,
+        "radius_in": 1.4,
+        "radius_out": 9.8,
+        "placement_radius": 7.6
+      },
+      "door_arcs": [
+        {
+          "angle_deg": 90.0,
+          "half_deg": 10.7
+        }
+      ],
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "stair_annex",
+      "name": "设备楼梯厅",
+      "english": "STAIR ANNEX",
+      "bounds": [
+        7.4,
+        9.1,
+        18.6,
+        15.1
+      ],
+      "role": "service",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 8.4,
+      "description": "环形门厅东侧的设备与疏散楼梯厅，通往二层环廊，不做展陈。",
+      "entry": {
+        "point": [
+          8.0,
+          0.0,
+          12.0
+        ],
+        "inward": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "upper_gallery",
+      "name": "上层环厅",
+      "english": "UPPER GALLERY",
+      "bounds": [
+        -8.4,
+        3.6,
+        8.4,
+        20.4
+      ],
+      "role": "gallery",
+      "level": 1,
+      "floor_y": 4.2,
+      "ceiling_y": 9.0,
+      "description": "环形门厅上方的环形楼廊，俯瞰中央媒体核心，一圈连续展墙。",
+      "circle": {
+        "center_x": 0.0,
+        "center_z": 12.0,
+        "radius_in": 4.4,
+        "radius_out": 8.0
+      },
+      "door_arcs": [
+        {
+          "angle_deg": 0.0,
+          "half_deg": 19.0
+        },
+        {
+          "angle_deg": 270.0,
+          "half_deg": 10.5
+        }
+      ],
+      "entry": {
+        "point": [
+          8.0,
+          4.2,
+          12.0
+        ],
+        "inward": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "upper_catwalk",
+      "name": "环幕环廊",
+      "english": "SCREEN CATWALK",
+      "bounds": [
+        -10.8,
+        -19.2,
+        10.8,
+        2.2
+      ],
+      "role": "open",
+      "level": 1,
+      "floor_y": 4.2,
+      "ceiling_y": 10.6,
+      "description": "沉浸厅上层的环幕环廊，绕环幕一圈，可俯视全息台并沿外圈布展。",
+      "circle": {
+        "center_x": 0.0,
+        "center_z": -8.5,
+        "radius_in": 7.4,
+        "radius_out": 10.2,
+        "placement_radius": 8.5
+      },
+      "door_arcs": [
+        {
+          "angle_deg": 90.0,
+          "half_deg": 8.2
+        }
+      ],
+      "entry": {
+        "point": [
+          0.0,
+          4.2,
+          3.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "id": "tunnel_wall_west",
+      "kind": "wall",
+      "room": "media_tunnel",
+      "floor": 0,
+      "position": [
+        -2.37,
+        0.0,
+        23.3
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "媒体隧道 · 西壁"
+    },
+    {
+      "id": "tunnel_wall_east",
+      "kind": "wall",
+      "room": "media_tunnel",
+      "floor": 0,
+      "position": [
+        2.37,
+        0.0,
+        23.3
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "媒体隧道 · 东壁"
+    },
+    {
+      "id": "foyer_wall_west",
+      "kind": "wall",
+      "room": "ring_foyer",
+      "floor": 0,
+      "position": [
+        -7.78,
+        0.0,
+        12.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "环形门厅 · 西壁"
+    },
+    {
+      "id": "foyer_wall_se",
+      "kind": "wall",
+      "room": "ring_foyer",
+      "floor": 0,
+      "position": [
+        5.5,
+        0.0,
+        6.5
+      ],
+      "rotation_y_deg": 135.0,
+      "title": "环形门厅 · 东南壁"
+    },
+    {
+      "id": "foyer_vitrine",
+      "kind": "vitrine",
+      "room": "ring_foyer",
+      "floor": 0,
+      "position": [
+        -4.17,
+        0.0,
+        16.17
+      ],
+      "rotation_y_deg": -45.0,
+      "title": "环形门厅 · 展柜"
+    },
+    {
+      "id": "foyer_plinth",
+      "kind": "plinth",
+      "room": "ring_foyer",
+      "floor": 0,
+      "position": [
+        4.17,
+        0.0,
+        16.17
+      ],
+      "rotation_y_deg": 45.0,
+      "title": "环形门厅 · 展台"
+    },
+    {
+      "id": "ring_wall_east",
+      "kind": "wall",
+      "room": "immersion_hall",
+      "floor": 0,
+      "position": [
+        8.06,
+        0.0,
+        -2.86
+      ],
+      "rotation_y_deg": 55.0,
+      "title": "环幕 · 东段"
+    },
+    {
+      "id": "ring_wall_west",
+      "kind": "wall",
+      "room": "immersion_hall",
+      "floor": 0,
+      "position": [
+        -7.54,
+        0.0,
+        -2.17
+      ],
+      "rotation_y_deg": -50.0,
+      "title": "环幕 · 西段"
+    },
+    {
+      "id": "ring_wall_north",
+      "kind": "wall",
+      "room": "immersion_hall",
+      "floor": 0,
+      "position": [
+        -9.84,
+        0.0,
+        -8.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "环幕 · 北段"
+    },
+    {
+      "id": "ring_wall_ne",
+      "kind": "wall",
+      "room": "immersion_hall",
+      "floor": 0,
+      "position": [
+        7.54,
+        0.0,
+        -14.83
+      ],
+      "rotation_y_deg": 130.0,
+      "title": "环幕 · 东北段"
+    },
+    {
+      "id": "hall_plinth_center",
+      "kind": "plinth",
+      "room": "immersion_hall",
+      "floor": 0,
+      "position": [
+        0.0,
+        0.0,
+        -6.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "沉浸厅 · 中央展台"
+    },
+    {
+      "id": "hall_vitrine_north",
+      "kind": "vitrine",
+      "room": "immersion_hall",
+      "floor": 0,
+      "position": [
+        -7.73,
+        0.0,
+        -6.43
+      ],
+      "rotation_y_deg": -75.0,
+      "title": "沉浸厅 · 展柜"
+    },
+    {
+      "id": "catwalk_floor_west",
+      "kind": "floor",
+      "room": "upper_catwalk",
+      "floor": 1,
+      "position": [
+        -8.47,
+        4.2,
+        -7.01
+      ],
+      "rotation_y_deg": -80.0,
+      "title": "环幕环廊 · 西"
+    },
+    {
+      "id": "catwalk_floor_east",
+      "kind": "floor",
+      "room": "upper_catwalk",
+      "floor": 1,
+      "position": [
+        8.47,
+        4.2,
+        -7.01
+      ],
+      "rotation_y_deg": 80.0,
+      "title": "环幕环廊 · 东"
+    }
+  ],
+  "tour": [
+    {
+      "position": [
+        0.0,
+        0.37,
+        30.8
+      ],
+      "label": "光之门广场"
+    },
+    {
+      "position": [
+        0.0,
+        0.37,
+        27.2
+      ],
+      "label": "下行坡道"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        23.2
+      ],
+      "label": "媒体隧道"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        20.4
+      ],
+      "label": "隧道尽端"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        17.4
+      ],
+      "label": "环形门厅"
+    },
+    {
+      "position": [
+        -5.6,
+        0.02,
+        14.0
+      ],
+      "label": "媒体核心环廊"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        3.0
+      ],
+      "label": "连接廊"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        0.9
+      ],
+      "label": "沉浸厅入口"
+    },
+    {
+      "position": [
+        6.2,
+        0.02,
+        -6.2
+      ],
+      "label": "环幕之下"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        1.0
+      ],
+      "label": "返回厅门"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        3.4
+      ],
+      "label": "连接廊"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        7.0
+      ],
+      "label": "门厅南环"
+    },
+    {
+      "position": [
+        6.0,
+        0.02,
+        11.0
+      ],
+      "label": "门厅东环"
+    },
+    {
+      "position": [
+        8.4,
+        0.02,
+        12.0
+      ],
+      "label": "设备厅门"
+    },
+    {
+      "position": [
+        11.0,
+        0.02,
+        12.0
+      ],
+      "label": "设备厅地面"
+    },
+    {
+      "position": [
+        11.0,
+        0.02,
+        10.2
+      ],
+      "label": "台阶北侧"
+    },
+    {
+      "position": [
+        17.5,
+        0.02,
+        10.2
+      ],
+      "label": "台阶前"
+    },
+    {
+      "position": [
+        18.0,
+        0.02,
+        10.2
+      ],
+      "label": "台阶东侧"
+    },
+    {
+      "position": [
+        18.0,
+        0.02,
+        12.0
+      ],
+      "label": "台阶东南"
+    },
+    {
+      "position": [
+        17.5,
+        0.02,
+        12.0
+      ],
+      "label": "台阶基座"
+    },
+    {
+      "position": [
+        16.6,
+        0.02,
+        12.0
+      ],
+      "label": "设备楼梯底"
+    },
+    {
+      "position": [
+        14.0,
+        2.1,
+        12.0
+      ],
+      "label": "设备楼梯中"
+    },
+    {
+      "position": [
+        10.2,
+        4.22,
+        12.0
+      ],
+      "label": "设备楼梯顶"
+    },
+    {
+      "position": [
+        9.2,
+        4.22,
+        12.0
+      ],
+      "label": "设备厅上层"
+    },
+    {
+      "position": [
+        7.8,
+        4.22,
+        12.0
+      ],
+      "label": "门厅上层"
+    },
+    {
+      "position": [
+        9.2,
+        4.22,
+        12.0
+      ],
+      "label": "回设备厅上层"
+    },
+    {
+      "position": [
+        10.2,
+        4.22,
+        12.0
+      ],
+      "label": "设备楼梯顶"
+    },
+    {
+      "position": [
+        14.0,
+        2.1,
+        12.0
+      ],
+      "label": "设备楼梯中"
+    },
+    {
+      "position": [
+        16.6,
+        0.02,
+        12.0
+      ],
+      "label": "设备楼梯底"
+    },
+    {
+      "position": [
+        17.5,
+        0.02,
+        12.0
+      ],
+      "label": "台阶基座"
+    },
+    {
+      "position": [
+        18.0,
+        0.02,
+        12.0
+      ],
+      "label": "台阶东南"
+    },
+    {
+      "position": [
+        18.0,
+        0.02,
+        10.2
+      ],
+      "label": "台阶东侧"
+    },
+    {
+      "position": [
+        17.6,
+        0.02,
+        9.7
+      ],
+      "label": "台阶东北"
+    },
+    {
+      "position": [
+        11.0,
+        0.02,
+        9.7
+      ],
+      "label": "设备厅北侧"
+    },
+    {
+      "position": [
+        11.0,
+        0.02,
+        12.0
+      ],
+      "label": "设备厅地面"
+    },
+    {
+      "position": [
+        17.5,
+        0.02,
+        10.2
+      ],
+      "label": "台阶前"
+    },
+    {
+      "position": [
+        11.0,
+        0.02,
+        10.2
+      ],
+      "label": "台阶北侧"
+    },
+    {
+      "position": [
+        11.0,
+        0.02,
+        12.0
+      ],
+      "label": "设备厅地面"
+    },
+    {
+      "position": [
+        8.4,
+        0.02,
+        12.0
+      ],
+      "label": "设备厅门"
+    },
+    {
+      "position": [
+        6.0,
+        0.02,
+        11.0
+      ],
+      "label": "门厅东环"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        7.0
+      ],
+      "label": "门厅南环"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        3.4
+      ],
+      "label": "连接廊"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        0.9
+      ],
+      "label": "沉浸厅入口"
+    },
+    {
+      "position": [
+        6.2,
+        0.02,
+        -6.2
+      ],
+      "label": "环幕之下"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        1.0
+      ],
+      "label": "返回厅门"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        3.4
+      ],
+      "label": "返回连接廊"
+    },
+    {
+      "position": [
+        6.0,
+        0.02,
+        12.0
+      ],
+      "label": "门厅东侧"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        17.4
+      ],
+      "label": "门厅北侧"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        17.4
+      ],
+      "label": "门厅"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        23.0
+      ],
+      "label": "隧道"
+    },
+    {
+      "position": [
+        0.0,
+        0.37,
+        30.8
+      ],
+      "label": "广场"
+    }
+  ],
+  "signs": [],
+  "capture_views": [
+    {
+      "file": "01-tunnel-entrance.png",
+      "title": "隧道入口",
+      "kind": "approach",
+      "position": [
+        0.0,
+        0.37,
+        32.2
+      ],
+      "yaw": 0.0,
+      "pitch": 10.0
+    },
+    {
+      "file": "02-immersion-ring.png",
+      "title": "沉浸厅环幕",
+      "kind": "hall",
+      "position": [
+        0.0,
+        0.02,
+        0.4
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "03-upper-bridge.png",
+      "title": "天桥与中庭",
+      "kind": "upper",
+      "position": [
+        0.0,
+        4.22,
+        -0.6
+      ],
+      "yaw": 180.0,
+      "pitch": 2.0
+    }
+  ],
+  "environment": {
+    "hdri": "res://assets/gate3/hdri/dikhololo_night_2k.hdr",
+    "sky_shader": "res://shaders/starry_sky.gdshader",
+    "sky_zenith": [
+      0.022,
+      0.045,
+      0.11
+    ],
+    "sky_horizon": [
+      0.08,
+      0.14,
+      0.28
+    ],
+    "nebula_color": [
+      0.2,
+      0.32,
+      0.58
+    ],
+    "star_density": 0.975,
+    "star_brightness": 6.0,
+    "nebula_strength": 1.15,
+    "ambient": 0.85,
+    "ambient_color": [
+      0.72,
+      0.8,
+      0.95
+    ],
+    "background": 1.15,
+    "exposure": 1.02,
+    "sun_rotation": [
+      -42.0,
+      205.0
+    ],
+    "sun_color": [
+      0.6,
+      0.74,
+      1.0
+    ],
+    "sun_energy": 0.4,
+    "fog_color": [
+      0.08,
+      0.13,
+      0.22
+    ],
+    "fog_light": 0.3,
+    "ssil": true,
+    "ssr": true,
+    "fog_density": 0.0012,
+    "sdfgi": true,
+    "shadow_lights": 12,
+    "grade_contrast": 1.04,
+    "grade_saturation": 1.02,
+    "grade_brightness": 1.02
+  },
+  "audit_views": [
+    {
+      "file": "01-plaza-gate.png",
+      "title": "光之门广场·入口",
+      "issue": "入口过暗、门脸纯黑无层次、霓虹灯条过饱和、夜空纯黑无星空",
+      "position": [
+        0.0,
+        0.37,
+        32.2
+      ],
+      "yaw": 0.0,
+      "pitch": 22.0
+    },
+    {
+      "file": "02-tunnel.png",
+      "title": "媒体隧道",
+      "issue": "隧道照度不足、两侧灯条单一、地面无材质层次",
+      "position": [
+        0.0,
+        0.02,
+        25.0
+      ],
+      "yaw": 0.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "03-foyer-overview.png",
+      "title": "环形门厅总览",
+      "issue": "门厅大面积黑块、媒体核心过曝、灯条杂乱、展柜照明不足",
+      "position": [
+        0.0,
+        0.02,
+        18.8
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "04-foyer-pit.png",
+      "title": "下沉媒体坑与展柜",
+      "issue": "坑底高光过曝、栏杆与地面对齐、展柜支撑与穿模",
+      "position": [
+        -5.2,
+        0.02,
+        15.6
+      ],
+      "yaw": -55.0,
+      "pitch": -8.0
+    },
+    {
+      "file": "05-bridge-inward.png",
+      "title": "天桥回望顶层环厅",
+      "issue": "天桥洞口与顶层环厅交接、栏杆接地、门厅上层环廊",
+      "position": [
+        0.0,
+        4.22,
+        2.6
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    },
+    {
+      "file": "06-hall-screens.png",
+      "title": "沉浸厅环幕",
+      "issue": "环幕全黑、灯条刺眼、地面纯黑、无媒体内容层次、纯色几何",
+      "position": [
+        0.0,
+        0.02,
+        0.4
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "07-hall-ceiling.png",
+      "title": "大厅吊顶/穹顶",
+      "issue": "吊顶纯黑、无星空/穹顶结构、梁与环幕交接、灯带穿模",
+      "position": [
+        0.0,
+        0.02,
+        -3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 32.0
+    },
+    {
+      "file": "08-catwalk.png",
+      "title": "环幕环廊",
+      "issue": "环廊地面接缝、栏杆与环幕穿模、近景灯条过多",
+      "position": [
+        8.2,
+        4.22,
+        -5.4
+      ],
+      "yaw": 130.0,
+      "pitch": -6.0
+    },
+    {
+      "file": "09-hall-from-bridge.png",
+      "title": "天桥俯瞰沉浸厅",
+      "issue": "天桥与环廊交接、桥下结构、环幕与地面层次",
+      "position": [
+        0.0,
+        4.22,
+        -0.9
+      ],
+      "yaw": 0.0,
+      "pitch": -8.0
+    },
+    {
+      "file": "10-annex-stair.png",
+      "title": "设备楼梯厅",
+      "issue": "楼梯厅过暗、楼梯与墙交接、机柜/线槽细节、梯段照度",
+      "position": [
+        15.4,
+        0.02,
+        13.7
+      ],
+      "yaw": 63.0,
+      "pitch": 16.0
+    },
+    {
+      "file": "11-annex-landing.png",
+      "title": "楼梯上层平台",
+      "issue": "楼梯顶部与平台交接、栏杆接地、照明死区",
+      "position": [
+        9.6,
+        4.22,
+        12.0
+      ],
+      "yaw": -90.0,
+      "pitch": -14.0
+    },
+    {
+      "file": "12-exhibit-detail.png",
+      "title": "环幕展板近景",
+      "issue": "展板/展柜无墙/台支撑、画面过暗、灯条与边框穿模",
+      "position": [
+        2.2,
+        0.02,
+        -2.4
+      ],
+      "yaw": -78.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "99-sky-test.png",
+      "title": "星空背景测试",
+      "issue": "背景星空",
+      "position": [
+        0.0,
+        0.37,
+        32.4
+      ],
+      "yaw": 0.0,
+      "pitch": 38.0
+    },
+    {
+      "file": "13-plaza-stars.png",
+      "title": "广场星空",
+      "issue": "广场仰望星空：星点/银河是否可辨认",
+      "position": [
+        0.0,
+        0.37,
+        31.6
+      ],
+      "yaw": 0.0,
+      "pitch": 32.0
+    },
+    {
+      "file": "14-foyer-skylight.png",
+      "title": "门厅天窗星空",
+      "issue": "门厅天窗方向的星空与媒体核心衔接",
+      "position": [
+        0.0,
+        0.02,
+        17.2
+      ],
+      "yaw": 0.0,
+      "pitch": 30.0
+    }
+  ],
+  "static_batch": true,
+  "static_batch_cell_m": 14.0,
+  "gi_supports": {
+    "energy_scale": 0.8
+  },
+  "extra_slots": [
+    {
+      "id": "plaza_wall_west",
+      "kind": "wall",
+      "room": "approach_plaza",
+      "position": [
+        -8.2,
+        0.0,
+        29.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · plaza_wall_west",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "plaza_wall_east",
+      "kind": "wall",
+      "room": "approach_plaza",
+      "position": [
+        8.2,
+        0.0,
+        29.5
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · plaza_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "plaza_wall_north",
+      "kind": "wall",
+      "room": "approach_plaza",
+      "position": [
+        -5.0,
+        0.0,
+        25.98
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · plaza_wall_north",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "tunnel_wall_west_02",
+      "kind": "wall",
+      "room": "media_tunnel",
+      "position": [
+        -2.37,
+        0.0,
+        20.6
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · tunnel_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "tunnel_wall_east_02",
+      "kind": "wall",
+      "room": "media_tunnel",
+      "position": [
+        2.37,
+        0.0,
+        20.6
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · tunnel_wall_east_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "foyer_wall_west_02",
+      "kind": "wall",
+      "room": "ring_foyer",
+      "position": [
+        -7.78,
+        0.0,
+        7.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · foyer_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "foyer_wall_west_03",
+      "kind": "wall",
+      "room": "ring_foyer",
+      "position": [
+        -7.78,
+        0.0,
+        16.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · foyer_wall_west_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "foyer_plinth_02",
+      "kind": "plinth",
+      "room": "ring_foyer",
+      "position": [
+        3.5,
+        0.0,
+        11.0
+      ],
+      "rotation_y_deg": 45.0,
+      "title": "台座扩展槽位 · foyer_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "hall_plinth_02",
+      "kind": "plinth",
+      "room": "immersion_hall",
+      "position": [
+        0.0,
+        0.0,
+        -13.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · hall_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "hall_plinth_03",
+      "kind": "plinth",
+      "room": "immersion_hall",
+      "position": [
+        -5.0,
+        0.0,
+        -10.5
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · hall_plinth_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "hall_plinth_04",
+      "kind": "plinth",
+      "room": "immersion_hall",
+      "position": [
+        5.0,
+        0.0,
+        -10.5
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · hall_plinth_04",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "hall_plinth_05",
+      "kind": "plinth",
+      "room": "immersion_hall",
+      "position": [
+        -6.0,
+        0.0,
+        -15.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · hall_plinth_05",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "stair_annex_wall",
+      "kind": "wall",
+      "room": "stair_annex",
+      "position": [
+        13.0,
+        0.0,
+        9.28
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · stair_annex_wall",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "upper_gallery_wall_west",
+      "kind": "wall",
+      "room": "upper_gallery",
+      "position": [
+        -7.78,
+        4.2,
+        12.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · upper_gallery_wall_west",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "upper_gallery_wall_east",
+      "kind": "wall",
+      "room": "upper_gallery",
+      "position": [
+        7.78,
+        4.2,
+        12.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · upper_gallery_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "upper_gallery_plinth",
+      "kind": "plinth",
+      "room": "upper_gallery",
+      "position": [
+        0.0,
+        4.2,
+        9.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · upper_gallery_plinth",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    }
+  ],
+  "floor_obstacles": [
+    {
+      "room": "ring_foyer",
+      "shape": "circle",
+      "center": [
+        0.0,
+        12.0
+      ],
+      "radius": 3.4
+    },
+    {
+      "room": "immersion_hall",
+      "shape": "circle",
+      "center": [
+        0.0,
+        -8.5
+      ],
+      "radius": 1.5
+    },
+    {
+      "room": "approach_plaza",
+      "shape": "rect",
+      "bounds": [
+        6.48,
+        27.48,
+        6.72,
+        27.72
+      ],
+      "note": "自动：场景装饰 bollard/entrance_halo_housing/entrance_halo_light"
+    },
+    {
+      "room": "approach_plaza",
+      "shape": "rect",
+      "bounds": [
+        -2.405,
+        26.52,
+        2.405,
+        26.726
+      ],
+      "note": "自动：场景装饰 bollard/entrance_halo_housing/entrance_halo_light"
+    },
+    {
+      "room": "ring_foyer",
+      "shape": "rect",
+      "bounds": [
+        -2.917,
+        16.809,
+        -1.951,
+        17.588
+      ],
+      "note": "自动：场景装饰 kiosk_column/kiosk_neck/kiosk_screen"
+    },
+    {
+      "room": "immersion_hall",
+      "shape": "rect",
+      "bounds": [
+        3.791,
+        -1.294,
+        5.26,
+        -0.03
+      ],
+      "note": "自动：场景装饰 rack_body/rack_handle/rack_panel"
+    },
+    {
+      "room": "immersion_hall",
+      "shape": "rect",
+      "bounds": [
+        -5.259,
+        -16.969,
+        -3.79,
+        -15.705
+      ],
+      "note": "自动：场景装饰 rack_body/rack_handle/rack_panel"
+    },
+    {
+      "room": "immersion_hall",
+      "shape": "rect",
+      "bounds": [
+        3.791,
+        -16.969,
+        5.26,
+        -15.705
+      ],
+      "note": "自动：场景装饰 rack_body/rack_handle/rack_panel"
+    },
+    {
+      "room": "approach_plaza",
+      "shape": "rect",
+      "bounds": [
+        -6.8,
+        27.4,
+        -6.4,
+        27.72
+      ],
+      "note": "广场西侧路桩"
+    }
+  ]
+}

@@ -1,0 +1,1519 @@
+{
+  "schema_version": "venue/1",
+  "venue_id": "modern",
+  "name": "现代简约 · 光与体量",
+  "name_en": "Modern Volumes",
+  "scene": "res://venues/modern/ModernVenue.tscn",
+  "units": "meters",
+  "display": {
+    "vitrine": false
+  },
+  "description": "两个错动的白色体量夹出一个通高中庭：悬浮坡道从入口庭院升起，穿过空中连桥进入西翼夹层，条形天窗把天光投在桥上。清水混凝土、白墙、橡木与黑钢构成克制的现代材料语言，南端留出一处只有一棵树的极小内院。",
+  "coordinate_system": {
+    "up": "+Y",
+    "north": "-Z",
+    "floor_elevation": [
+      0.0,
+      4.0
+    ],
+    "note": "锚点 y 为楼层地面；wall 锚点位于墙面，group 局部 -Z 指向房间内部。"
+  },
+  "floors": [
+    {
+      "level": 0,
+      "name": "入口、中庭与地面展厅",
+      "elevation": 0.0
+    },
+    {
+      "level": 1,
+      "name": "夹层展厅与空中连桥",
+      "elevation": 4.0
+    }
+  ],
+  "safe_bounds": [
+    -20.0,
+    -18.5,
+    20.0,
+    17.4
+  ],
+  "spawn": {
+    "position": [
+      0.0,
+      0.02,
+      15.6
+    ],
+    "yaw": 0.0
+  },
+  "rooms": [
+    {
+      "id": "entry_plaza",
+      "name": "入口前庭",
+      "english": "ENTRY PLAZA",
+      "bounds": [
+        -6.0,
+        8.0,
+        6.0,
+        17.2
+      ],
+      "role": "open",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 0.0,
+      "description": "临街的雨棚前庭，两株细叶树与矮凳框住入口；雨棚柱之间可摆点题件。",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          17.2
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            -4.5,
+            9.5
+          ],
+          "to": [
+            4.5,
+            9.5
+          ],
+          "yaw": 180.0,
+          "spacing": 2.4
+        }
+      ],
+      "signage_anchor": {
+        "x": 5.78,
+        "z": 15.3,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "atrium",
+      "name": "通高中庭",
+      "english": "ATRIUM",
+      "bounds": [
+        -6.0,
+        -12.0,
+        6.0,
+        8.0
+      ],
+      "role": "foyer",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 9.6,
+      "description": "两座白色体量之间的通高中庭，兼本馆门厅：橡木坡道贴东墙攀升，空中连桥横跨天井，前言墙沿西墙展开。",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            -4.9,
+            -10.4
+          ],
+          "to": [
+            -4.9,
+            -6.2
+          ],
+          "yaw": -90.0,
+          "spacing": 2.6
+        },
+        {
+          "from": [
+            -4.9,
+            -1.6
+          ],
+          "to": [
+            -4.9,
+            0.6
+          ],
+          "yaw": -90.0,
+          "spacing": 2.6
+        },
+        {
+          "from": [
+            -2.6,
+            -9.7
+          ],
+          "to": [
+            2.0,
+            -9.7
+          ],
+          "yaw": 180.0,
+          "spacing": 2.3
+        }
+      ],
+      "signage_anchor": {
+        "x": -5.8,
+        "z": -3.9,
+        "yaw": -90.0
+      },
+      "chapter_anchor": {
+        "x": 5.78,
+        "z": -9.0,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "north_court",
+      "name": "小院",
+      "english": "TINY COURT",
+      "bounds": [
+        -6.0,
+        -18.0,
+        6.0,
+        -12.0
+      ],
+      "role": "open",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 0.0,
+      "description": "中轴北端 12×6 m 的碎石小院，一株细叶树配矮墙与长凳；东西两侧墙根可布展。",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          -12.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            2.4,
+            -13.2
+          ],
+          "to": [
+            2.4,
+            -15.6
+          ],
+          "yaw": 90.0,
+          "spacing": 2.4
+        }
+      ],
+      "signage_anchor": {
+        "x": 3.0,
+        "z": -17.8,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "west_volume",
+      "name": "西翼展厅",
+      "english": "WEST GALLERY",
+      "bounds": [
+        -19.5,
+        -16.0,
+        -6.0,
+        8.0
+      ],
+      "role": "gallery",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 7.4,
+      "description": "西翼两层展厅的地面层，南半段上方是橡木夹层，北半段为通高大厅并落下一部混凝土楼梯。",
+      "entry": {
+        "point": [
+          -6.0,
+          0.0,
+          2.0
+        ],
+        "inward": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": -19.2,
+        "z": 2.4,
+        "yaw": -90.0
+      }
+    },
+    {
+      "id": "west_mezzanine",
+      "name": "西翼夹层",
+      "english": "WEST MEZZANINE",
+      "bounds": [
+        -19.5,
+        0.0,
+        -6.0,
+        8.0
+      ],
+      "role": "gallery",
+      "level": 1,
+      "floor_y": 4.0,
+      "ceiling_y": 7.4,
+      "description": "西翼南半段的橡木夹层展厅，北缘栏杆俯瞰通高大厅，空中连桥由此跨回中庭。",
+      "entry": {
+        "point": [
+          -6.0,
+          4.0,
+          5.4
+        ],
+        "inward": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": -19.2,
+        "z": 3.0,
+        "yaw": -90.0
+      }
+    },
+    {
+      "id": "east_volume",
+      "name": "东翼展厅",
+      "english": "EAST GALLERY",
+      "bounds": [
+        6.0,
+        -12.0,
+        19.0,
+        14.0
+      ],
+      "role": "gallery",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 4.0,
+      "description": "东翼地面层展厅，北段上方是通高展厅的楼板，南段挑高到屋面并带南侧平台。",
+      "entry": {
+        "point": [
+          6.0,
+          0.0,
+          10.0
+        ],
+        "inward": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": 18.7,
+        "z": -3.0,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "east_upper_hall",
+      "name": "东翼通高展厅",
+      "english": "EAST UPPER HALL",
+      "bounds": [
+        6.0,
+        -12.0,
+        19.0,
+        8.0
+      ],
+      "role": "gallery",
+      "level": 1,
+      "floor_y": 4.0,
+      "ceiling_y": 10.8,
+      "description": "东翼上层的通高展厅，两条线形天窗洗亮白墙与清水混凝土，坡道平台直接接入。",
+      "entry": {
+        "point": [
+          6.0,
+          4.0,
+          -4.0
+        ],
+        "inward": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": 18.68,
+        "z": -2.0,
+        "yaw": 90.0
+      },
+      "placement_lines": [
+        {
+          "from": [
+            9.5,
+            4.5
+          ],
+          "to": [
+            16.5,
+            4.5
+          ],
+          "yaw": 180.0,
+          "spacing": 7.0
+        },
+        {
+          "from": [
+            9.5,
+            -6.5
+          ],
+          "to": [
+            16.5,
+            -6.5
+          ],
+          "yaw": 180.0,
+          "spacing": 7.0
+        }
+      ]
+    },
+    {
+      "id": "south_terrace",
+      "name": "南侧平台",
+      "english": "SOUTH TERRACE",
+      "bounds": [
+        6.0,
+        14.0,
+        19.0,
+        17.2
+      ],
+      "role": "open",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 0.0,
+      "description": "东翼南端的室外平台，栏杆外是庭院铺装；平台上可摆小型装置。",
+      "entry": {
+        "point": [
+          12.5,
+          0.0,
+          14.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            8.0,
+            16.2
+          ],
+          "to": [
+            17.0,
+            16.2
+          ],
+          "yaw": 0.0,
+          "spacing": 2.6
+        }
+      ],
+      "signage_anchor": {
+        "x": 12.5,
+        "z": 16.9,
+        "yaw": 0.0,
+        "legs": true
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "id": "atrium_wall_west",
+      "kind": "wall",
+      "room": "atrium",
+      "floor": 0,
+      "position": [
+        -5.82,
+        0.0,
+        -2.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "中庭 · 西壁"
+    },
+    {
+      "id": "atrium_wall_north",
+      "kind": "wall",
+      "room": "atrium",
+      "floor": 0,
+      "position": [
+        2.4,
+        0.0,
+        -11.82
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "中庭 · 北壁"
+    },
+    {
+      "id": "west_hall_wall",
+      "kind": "wall",
+      "room": "west_volume",
+      "floor": 0,
+      "position": [
+        -19.28,
+        0.0,
+        -8.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "西翼 · 通高展厅壁"
+    },
+    {
+      "id": "east_gallery_wall",
+      "kind": "wall",
+      "room": "east_volume",
+      "floor": 0,
+      "position": [
+        18.78,
+        0.0,
+        -4.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "东翼 · 展厅壁"
+    },
+    {
+      "id": "west_mezz_wall",
+      "kind": "wall",
+      "room": "west_mezzanine",
+      "floor": 1,
+      "position": [
+        -19.28,
+        4.0,
+        5.6
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "西翼夹层 · 壁"
+    },
+    {
+      "id": "east_upper_wall",
+      "kind": "wall",
+      "room": "east_upper_hall",
+      "floor": 1,
+      "position": [
+        18.78,
+        4.0,
+        2.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "东翼上层 · 壁"
+    },
+    {
+      "id": "atrium_plinth",
+      "kind": "plinth",
+      "room": "atrium",
+      "floor": 0,
+      "position": [
+        -2.4,
+        0.0,
+        0.5
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "中庭 · 展台"
+    },
+    {
+      "id": "west_hall_plinth",
+      "kind": "plinth",
+      "room": "west_volume",
+      "floor": 0,
+      "position": [
+        -13.5,
+        0.0,
+        -10.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "西翼通高展厅 · 展台"
+    },
+    {
+      "id": "east_upper_plinth",
+      "kind": "plinth",
+      "room": "east_upper_hall",
+      "floor": 1,
+      "position": [
+        12.0,
+        4.0,
+        0.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "东翼通高展厅 · 展台"
+    },
+    {
+      "id": "atrium_vitrine",
+      "kind": "vitrine",
+      "room": "atrium",
+      "floor": 0,
+      "position": [
+        -4.15,
+        0.0,
+        -9.6
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "中庭 · 展柜"
+    },
+    {
+      "id": "east_gallery_vitrine",
+      "kind": "vitrine",
+      "room": "east_volume",
+      "floor": 0,
+      "position": [
+        12.5,
+        0.0,
+        4.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "东翼展厅 · 展柜"
+    },
+    {
+      "id": "west_mezz_floor",
+      "kind": "floor",
+      "room": "west_mezzanine",
+      "floor": 1,
+      "position": [
+        -12.0,
+        4.0,
+        3.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "西翼夹层 · 展位"
+    },
+    {
+      "id": "atrium_floor",
+      "kind": "floor",
+      "room": "atrium",
+      "floor": 0,
+      "position": [
+        1.5,
+        0.0,
+        -1.5
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "中庭 · 展位"
+    }
+  ],
+  "tour": [
+    {
+      "position": [
+        0.0,
+        0.02,
+        15.6
+      ],
+      "label": "入口前庭"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        9.4
+      ],
+      "label": "门厅"
+    },
+    {
+      "position": [
+        -2.4,
+        0.02,
+        2.0
+      ],
+      "label": "通高中庭"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        8.2
+      ],
+      "label": "坡道前"
+    },
+    {
+      "position": [
+        3.8,
+        0.02,
+        8.2
+      ],
+      "label": "坡道南侧"
+    },
+    {
+      "position": [
+        3.8,
+        0.02,
+        7.4
+      ],
+      "label": "悬浮坡道底"
+    },
+    {
+      "position": [
+        3.8,
+        1.8,
+        2.5
+      ],
+      "label": "悬浮坡道中"
+    },
+    {
+      "position": [
+        3.8,
+        4.02,
+        -3.0
+      ],
+      "label": "坡道顶端"
+    },
+    {
+      "position": [
+        5.2,
+        4.02,
+        -3.6
+      ],
+      "label": "平台东行"
+    },
+    {
+      "position": [
+        5.6,
+        4.02,
+        -4.2
+      ],
+      "label": "平台东"
+    },
+    {
+      "position": [
+        7.4,
+        4.02,
+        -4.2
+      ],
+      "label": "东翼洞口"
+    },
+    {
+      "position": [
+        11.5,
+        4.02,
+        -2.0
+      ],
+      "label": "东翼通高展厅"
+    },
+    {
+      "position": [
+        8.0,
+        4.02,
+        5.4
+      ],
+      "label": "连桥东"
+    },
+    {
+      "position": [
+        0.0,
+        4.02,
+        5.4
+      ],
+      "label": "连桥中"
+    },
+    {
+      "position": [
+        -8.0,
+        4.02,
+        5.4
+      ],
+      "label": "连桥西"
+    },
+    {
+      "position": [
+        -9.5,
+        4.02,
+        0.6
+      ],
+      "label": "西翼夹层"
+    },
+    {
+      "position": [
+        -9.5,
+        4.02,
+        0.0
+      ],
+      "label": "夹层楼梯口"
+    },
+    {
+      "position": [
+        -9.5,
+        2.0,
+        -2.6
+      ],
+      "label": "楼梯中段"
+    },
+    {
+      "position": [
+        -9.5,
+        0.02,
+        -5.2
+      ],
+      "label": "楼梯底"
+    },
+    {
+      "position": [
+        -9.5,
+        0.02,
+        -7.5
+      ],
+      "label": "西翼展厅"
+    },
+    {
+      "position": [
+        -6.2,
+        0.02,
+        -6.0
+      ],
+      "label": "西翼门洞"
+    },
+    {
+      "position": [
+        -1.0,
+        0.02,
+        -9.0
+      ],
+      "label": "北中庭"
+    },
+    {
+      "position": [
+        -1.0,
+        0.02,
+        -14.5
+      ],
+      "label": "小院"
+    }
+  ],
+  "signs": [
+    {
+      "id": "entry_sign",
+      "position": [
+        -0.7,
+        3.5,
+        11.56
+      ],
+      "yaw": 180.0,
+      "width": 3.4,
+      "height": 0.62,
+      "title": "光与体量",
+      "subtitle": "LIGHT AND VOLUME",
+      "material": "black_metal"
+    }
+  ],
+  "capture_views": [
+    {
+      "file": "01-entry.png",
+      "title": "入口与双体量",
+      "kind": "approach",
+      "position": [
+        0.0,
+        0.02,
+        16.6
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "02-atrium-ramp.png",
+      "title": "中庭与悬浮坡道",
+      "kind": "atrium",
+      "position": [
+        0.0,
+        0.02,
+        7.6
+      ],
+      "yaw": -8.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "03-bridge-skylight.png",
+      "title": "夹层连桥与条形天窗",
+      "kind": "upper",
+      "position": [
+        9.5,
+        4.02,
+        5.4
+      ],
+      "yaw": 90.0,
+      "pitch": 12.0
+    }
+  ],
+  "audit_views": [
+    {
+      "file": "a01-entry.png",
+      "title": "入口外观",
+      "issue": "入口/雨棚/立面灯光、玻璃反射、立面接缝",
+      "position": [
+        0.0,
+        0.02,
+        16.6
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "a02-entry-canopy.png",
+      "title": "雨棚下与门厅",
+      "issue": "雨棚下过暗、门厅黑角、纯黑构件",
+      "position": [
+        0.0,
+        0.02,
+        11.0
+      ],
+      "yaw": 0.0,
+      "pitch": 18.0
+    },
+    {
+      "file": "a03-atrium-wide.png",
+      "title": "中庭全景",
+      "issue": "中庭开阔度、树/坡道/桥、明暗层次",
+      "position": [
+        0.0,
+        0.02,
+        7.4
+      ],
+      "yaw": -6.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "a04-ramp-bottom.png",
+      "title": "坡道起步",
+      "issue": "坡道底部接地/穿模、坡道下死黑、坡道板边收头",
+      "position": [
+        2.0,
+        0.02,
+        6.4
+      ],
+      "yaw": -30.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "a05-ramp-mid.png",
+      "title": "坡道中段",
+      "issue": "坡道净宽、栏杆贴墙、扶手高度、接缝",
+      "position": [
+        3.8,
+        1.7,
+        0.8
+      ],
+      "yaw": 0.0,
+      "pitch": 2.0
+    },
+    {
+      "file": "a06-ramp-top.png",
+      "title": "坡道顶端平台",
+      "issue": "用户反馈穿模：坡道/平台/栏杆交界、黑色剪切",
+      "position": [
+        4.2,
+        4.02,
+        -2.4
+      ],
+      "yaw": 8.0,
+      "pitch": -30.0
+    },
+    {
+      "file": "a07-ramp-top-user.png",
+      "title": "用户视角复现",
+      "issue": "复现穿模：平台/踏步/黑色大面",
+      "position": [
+        4.0,
+        4.02,
+        -3.6
+      ],
+      "yaw": 20.0,
+      "pitch": -38.0
+    },
+    {
+      "file": "a08-east-upper.png",
+      "title": "东翼通高展厅",
+      "issue": "展墙/展板/灯光昏暗、上层空角",
+      "position": [
+        7.4,
+        4.02,
+        -3.0
+      ],
+      "yaw": -75.0,
+      "pitch": 2.0
+    },
+    {
+      "file": "a09-east-ground.png",
+      "title": "东翼地面展厅",
+      "issue": "展柜/墙面/墙角死黑、地面反光",
+      "position": [
+        7.0,
+        0.02,
+        1.0
+      ],
+      "yaw": -90.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "a10-bridge.png",
+      "title": "空中连桥",
+      "issue": "连桥/桥面/栏杆/天窗、桥下光影",
+      "position": [
+        0.0,
+        4.02,
+        5.4
+      ],
+      "yaw": 90.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "a11-bridge-under.png",
+      "title": "桥下空间",
+      "issue": "桥下死黑、纯黑剪切、柱/结构杂乱",
+      "position": [
+        0.0,
+        0.02,
+        5.2
+      ],
+      "yaw": 180.0,
+      "pitch": 26.0
+    },
+    {
+      "file": "a12-west-mezz.png",
+      "title": "西翼夹层",
+      "issue": "夹层/楼梯口/护栏/展墙、地面接缝",
+      "position": [
+        -8.0,
+        4.02,
+        4.6
+      ],
+      "yaw": 135.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "a13-west-stair.png",
+      "title": "西翼楼梯",
+      "issue": "楼梯下死黑、踏步/栏杆/平台收边（旧机位在楼梯体内，已改为展厅内正视）",
+      "position": [
+        -9.5,
+        0.02,
+        -7.8
+      ],
+      "yaw": 180.0,
+      "pitch": 10.0
+    },
+    {
+      "file": "a14-west-hall.png",
+      "title": "西翼通高展厅",
+      "issue": "展墙/灯光/楼梯底面、墙角黑",
+      "position": [
+        -7.4,
+        0.02,
+        -7.4
+      ],
+      "yaw": 90.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "a15-court.png",
+      "title": "北侧小院与单树",
+      "issue": "树冠粗糙、小院空洞、灯光",
+      "position": [
+        1.6,
+        0.02,
+        -13.4
+      ],
+      "yaw": 60.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "a16-court-portal.png",
+      "title": "中庭北望小院",
+      "issue": "中庭北端黑暗、树冠/门洞比例",
+      "position": [
+        0.0,
+        0.02,
+        -8.6
+      ],
+      "yaw": 8.0,
+      "pitch": 2.0
+    },
+    {
+      "file": "a17-lobby.png",
+      "title": "东翼门厅",
+      "issue": "门厅/接待台/玻璃/灯光",
+      "position": [
+        8.0,
+        0.02,
+        11.4
+      ],
+      "yaw": -110.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "a18-skylight.png",
+      "title": "顶部天窗",
+      "issue": "天窗/屋面/黑缝/溢光",
+      "position": [
+        0.0,
+        0.02,
+        -4.0
+      ],
+      "yaw": 0.0,
+      "pitch": 52.0
+    },
+    {
+      "file": "a19-west-hall-wide.png",
+      "title": "西翼展厅全景",
+      "issue": "旧版悬空黑色竖条（板缝错位）、墙面单调、天花死黑",
+      "position": [
+        -7.2,
+        0.02,
+        2.4
+      ],
+      "yaw": 130.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "a20-mezz-look-down.png",
+      "title": "夹层俯视楼梯口",
+      "issue": "楼梯口净宽、栏杆收头、平台/踏步接缝",
+      "position": [
+        -10.2,
+        4.02,
+        2.0
+      ],
+      "yaw": 152.0,
+      "pitch": -16.0
+    }
+  ],
+  "environment": {
+    "hdri": "res://assets/gate3/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "ambient": 0.6,
+    "background": 0.72,
+    "exposure": 0.9,
+    "sky_energy": 1.0,
+    "sun_rotation": [
+      -34.0,
+      30.0
+    ],
+    "sun_color": [
+      1.0,
+      0.965,
+      0.925
+    ],
+    "sun_energy": 1.65,
+    "fog_color": [
+      0.62,
+      0.66,
+      0.72
+    ],
+    "fog_light": 0.3,
+    "fog_density": 0.0006,
+    "ssil": true,
+    "ssr": true,
+    "sdfgi": true,
+    "shadow_lights": 12,
+    "grade_contrast": 1.0,
+    "grade_saturation": 0.95,
+    "grade_brightness": 1.01
+  },
+  "static_batch": true,
+  "static_batch_cell_m": 14.0,
+  "gi_supports": {
+    "energy_scale": 0.38
+  },
+  "extra_slots": [
+    {
+      "id": "plaza_wall_west",
+      "kind": "wall",
+      "room": "entry_plaza",
+      "position": [
+        -5.82,
+        0.0,
+        12.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · plaza_wall_west",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "plaza_wall_east",
+      "kind": "wall",
+      "room": "entry_plaza",
+      "position": [
+        5.82,
+        0.0,
+        12.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · plaza_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "atrium_wall_west_02",
+      "kind": "wall",
+      "room": "atrium",
+      "position": [
+        -5.82,
+        0.0,
+        -6.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · atrium_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "atrium_wall_north_02",
+      "kind": "wall",
+      "room": "atrium",
+      "position": [
+        -3.0,
+        0.0,
+        -11.82
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · atrium_wall_north_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "atrium_plinth_02",
+      "kind": "plinth",
+      "room": "atrium",
+      "position": [
+        2.8,
+        0.0,
+        -6.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · atrium_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "north_court_wall",
+      "kind": "wall",
+      "room": "north_court",
+      "position": [
+        0.0,
+        0.0,
+        -17.82
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · north_court_wall",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_hall_wall_02",
+      "kind": "wall",
+      "room": "west_volume",
+      "position": [
+        -19.28,
+        0.0,
+        -12.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · west_hall_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_hall_wall_03",
+      "kind": "wall",
+      "room": "west_volume",
+      "position": [
+        -19.28,
+        0.0,
+        -3.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · west_hall_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_hall_plinth_02",
+      "kind": "plinth",
+      "room": "west_volume",
+      "position": [
+        -13.0,
+        0.0,
+        -3.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · west_hall_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_mezz_wall_02",
+      "kind": "wall",
+      "room": "west_mezzanine",
+      "position": [
+        -19.28,
+        4.0,
+        2.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · west_mezz_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_mezz_plinth_02",
+      "kind": "plinth",
+      "room": "west_mezzanine",
+      "position": [
+        -12.5,
+        4.0,
+        6.5
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · west_mezz_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_gallery_wall_02",
+      "kind": "wall",
+      "room": "east_volume",
+      "position": [
+        18.78,
+        0.0,
+        -9.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · east_gallery_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_gallery_wall_03",
+      "kind": "wall",
+      "room": "east_volume",
+      "position": [
+        18.78,
+        0.0,
+        2.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · east_gallery_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_gallery_plinth_02",
+      "kind": "plinth",
+      "room": "east_volume",
+      "position": [
+        13.0,
+        0.0,
+        -9.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · east_gallery_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_upper_wall_02",
+      "kind": "wall",
+      "room": "east_upper_hall",
+      "position": [
+        18.78,
+        4.0,
+        -4.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · east_upper_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_upper_plinth_02",
+      "kind": "plinth",
+      "room": "east_upper_hall",
+      "position": [
+        12.0,
+        4.0,
+        -7.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · east_upper_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "south_terrace_wall",
+      "kind": "wall",
+      "room": "south_terrace",
+      "position": [
+        12.5,
+        0.0,
+        17.02
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "墙面扩展槽位 · south_terrace_wall",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    }
+  ],
+  "floor_obstacles": [
+    {
+      "room": "atrium",
+      "shape": "rect",
+      "bounds": [
+        2.0,
+        -3.4,
+        5.8,
+        7.4
+      ],
+      "note": "橡木坡道"
+    },
+    {
+      "room": "atrium",
+      "shape": "rect",
+      "bounds": [
+        2.2,
+        -5.6,
+        6.0,
+        -2.6
+      ],
+      "note": "坡道平台"
+    },
+    {
+      "room": "west_volume",
+      "shape": "rect",
+      "bounds": [
+        -10.9,
+        -5.5,
+        -8.1,
+        0.3
+      ],
+      "note": "夹层楼梯"
+    },
+    {
+      "room": "north_court",
+      "shape": "circle",
+      "center": [
+        -0.9,
+        -15.2
+      ],
+      "radius": 1.7
+    },
+    {
+      "room": "north_court",
+      "shape": "rect",
+      "bounds": [
+        3.6,
+        -15.9,
+        6.0,
+        -14.1
+      ],
+      "note": "东侧长凳"
+    },
+    {
+      "room": "north_court",
+      "shape": "rect",
+      "bounds": [
+        -5.4,
+        -15.4,
+        -3.8,
+        -13.5
+      ],
+      "note": "西侧长凳"
+    },
+    {
+      "room": "entry_plaza",
+      "shape": "rect",
+      "bounds": [
+        -5.6,
+        11.4,
+        -3.5,
+        13.0
+      ],
+      "note": "西侧树池"
+    },
+    {
+      "room": "entry_plaza",
+      "shape": "rect",
+      "bounds": [
+        3.5,
+        11.4,
+        5.6,
+        13.0
+      ],
+      "note": "东侧树池"
+    },
+    {
+      "room": "entry_plaza",
+      "shape": "rect",
+      "bounds": [
+        -6.2,
+        13.4,
+        -3.0,
+        14.5
+      ],
+      "note": "西侧长凳"
+    },
+    {
+      "room": "entry_plaza",
+      "shape": "rect",
+      "bounds": [
+        2.4,
+        13.4,
+        4.9,
+        14.5
+      ],
+      "note": "东侧长凳"
+    },
+    {
+      "room": "atrium",
+      "shape": "rect",
+      "bounds": [
+        -5.02,
+        -0.38,
+        -3.991,
+        1.19
+      ],
+      "note": "自动：场景装饰 m_metal_brass_brushed/m_metal_steel_blackened/m_stone_sandstone_carved"
+    },
+    {
+      "room": "atrium",
+      "shape": "rect",
+      "bounds": [
+        3.648,
+        -10.201,
+        5.352,
+        -9.199
+      ],
+      "note": "自动：场景装饰 m_metal_brass_brushed/m_metal_steel_blackened/m_stone_sandstone_carved"
+    },
+    {
+      "room": "north_court",
+      "shape": "rect",
+      "bounds": [
+        -4.66,
+        -17.15,
+        -4.14,
+        -15.65
+      ],
+      "note": "自动：场景装饰 court_seat_b/m_metal_brass_brushed/m_metal_steel_blackened"
+    },
+    {
+      "room": "north_court",
+      "shape": "rect",
+      "bounds": [
+        4.548,
+        -15.78,
+        5.319,
+        -14.21
+      ],
+      "note": "自动：场景装饰 court_seat_b/m_metal_brass_brushed/m_metal_steel_blackened"
+    },
+    {
+      "room": "east_volume",
+      "shape": "rect",
+      "bounds": [
+        7.398,
+        12.049,
+        9.002,
+        13.152
+      ],
+      "note": "自动：场景装饰 m_stone_sandstone_carved/m_wall_limestone_ashlar"
+    }
+  ]
+}

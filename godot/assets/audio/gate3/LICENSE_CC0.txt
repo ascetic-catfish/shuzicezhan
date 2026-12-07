@@ -1,0 +1,44 @@
+Gate3「博物馆纪实」程序化音频素材 —— CC0 1.0 通用（公共领域贡献）
+Gate3 "Museum Documentary" Procedural Audio Assets — CC0 1.0 Universal (Public Domain Dedication)
+================================================================================
+
+一、来源 / Provenance
+--------------------------------------------------------------------------------
+本目录下所有 .wav 音频文件（ambient_museum_loop.wav、footstep_stone_01.wav 至
+footstep_stone_06.wav）均由本项目自有的生成脚本 scripts/generate_gate3_audio.py，
+使用 numpy 与 Python 标准库 wave 在本地程序化合成。全部合成参数（随机种子、采样率、
+时长、目标电平、合成模型）记录于同目录 MANIFEST.json，可由该脚本逐字节复现
+（同一 numpy 版本下 sha256 一致）。
+
+生成过程不联网；音频中不包含任何第三方录音、采样包、采样库、音效库、音乐作品、
+人声或可识别的第三方现场录音，也不包含上述内容的衍生片段。音频为纯数学合成信号
+（噪声、正弦、包络、卷积混响），其“博物馆纪实”定位指用途与风格，不是真实馆内录音。
+
+二、权利放弃 / Dedication
+--------------------------------------------------------------------------------
+在适用法律允许的最大范围内，本项目（D:\szcz 项目）作为上述音频的唯一权利人，
+依 CC0 1.0 Universal（https://creativecommons.org/publicdomain/zero/1.0/）
+将上述音频无条件贡献至公共领域（CC0-dedicated / public domain dedication），
+放弃包括署名权在内的全部相关权利。CC0 1.0 的法律文本见上述链接。
+
+To the greatest extent permitted by applicable law, the project (the D:\szcz project),
+as the sole rights holder of the audio files listed above, dedicates these files to the
+public domain under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/),
+waiving all rights, including attribution, to the fullest extent allowed by law.
+
+三、你可以 / You may
+--------------------------------------------------------------------------------
+- 复制、修改、分发、商业使用、嵌入游戏或其它作品，无需署名（署名欢迎但非必需）。
+- Copy, modify, distribute, and use commercially, without attribution
+  (attribution is welcome but not required).
+
+建议署名（可选）/ Suggested attribution (optional):
+  "Museum ambience & stone footsteps — procedurally generated for the D:\szcz project;
+   CC0 1.0."
+
+四、免责 / No warranty
+--------------------------------------------------------------------------------
+本音频按“现状”提供，不附带任何明示或默示担保。音频不含第三方权利，但使用者仍需
+自行确认其使用场景与本地法律合规。
+The audio is provided "as is", without warranty of any kind. It contains no third-party
+rights, but users remain responsible for confirming that their use complies with local law.

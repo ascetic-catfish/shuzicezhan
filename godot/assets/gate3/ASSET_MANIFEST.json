@@ -1,0 +1,516 @@
+{
+  "schema": "gate3-asset-manifest/1",
+  "generated_at": "2026-11-14T06:22:16Z",
+  "source": "Poly Haven",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "materials": [
+    {
+      "asset_id": "wall_plaster",
+      "polyhaven_id": "white_stucco",
+      "usage": "墙面与天花板：暖色石灰/灰泥",
+      "resolution": "2k",
+      "source_page_url": "https://polyhaven.com/a/white_stucco",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Amal Kumar",
+      "downloaded_at": "2026-11-14T06:21:55Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/wall_plaster/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_diff_2k.jpg",
+          "sha256": "a1cf9063e72d82306c5f3330cfaa56ed75ee365dc6a6eb875cde125395dbe4ea",
+          "bytes": 2326889,
+          "width": 2048,
+          "height": 2048
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/wall_plaster/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_nor_gl_2k.jpg",
+          "sha256": "d11eae11d09af20a1bd4e1262b1d35ad4259451a19651307a7fa8f6c0cadfc59",
+          "bytes": 4025312,
+          "width": 2048,
+          "height": 2048
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/wall_plaster/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_rough_2k.jpg",
+          "sha256": "6c2aea6bd796d46c926066e48378563366661fffa255df2e82913eae68c1e2f8",
+          "bytes": 1348405,
+          "width": 2048,
+          "height": 2048
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/wall_plaster/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_stucco/white_stucco_ao_2k.jpg",
+          "sha256": "7c77345981cf41abd02b6793db3088aec529fca2807871b09df9786c34c5e697",
+          "bytes": 1821323,
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "asset_id": "floor_marble",
+      "polyhaven_id": "marble_01",
+      "usage": "地面：暖色洞石/大理石大砖",
+      "resolution": "2k",
+      "source_page_url": "https://polyhaven.com/a/marble_01",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Rob Tuytel",
+      "downloaded_at": "2026-11-14T06:21:57Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/floor_marble/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+          "sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48",
+          "bytes": 1269188,
+          "width": 2048,
+          "height": 2048
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/floor_marble/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_nor_gl_2k.jpg",
+          "sha256": "d5e17ccb2913adbf28fcb781fddf0aa711259ddea6c1c918442f9a3589aa4660",
+          "bytes": 409581,
+          "width": 2048,
+          "height": 2048
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/floor_marble/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_rough_2k.jpg",
+          "sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a",
+          "bytes": 281388,
+          "width": 2048,
+          "height": 2048
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/floor_marble/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_ao_2k.jpg",
+          "sha256": "e0d535b591430f1ebfd8ffa38086949bb074ae470f6fec7f3dcd55f594f52d4e",
+          "bytes": 999921,
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "asset_id": "floor_parquet",
+      "polyhaven_id": "diagonal_parquet",
+      "usage": "东西翼：斜纹实木拼花地面",
+      "resolution": "2k",
+      "source_page_url": "https://polyhaven.com/a/diagonal_parquet",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Jenelle van Heerden, Sergej Majboroda",
+      "downloaded_at": "2026-11-14T06:21:59Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/floor_parquet/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/diagonal_parquet/diagonal_parquet_diff_2k.jpg",
+          "sha256": "86b51dd6f1d4e51b065122666e9d03dfb40e3ada47f7f64db9209a45bfbefc2f",
+          "bytes": 2948939,
+          "width": 2048,
+          "height": 2048
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/floor_parquet/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/diagonal_parquet/diagonal_parquet_nor_gl_2k.jpg",
+          "sha256": "0dc93d291b4f24d05842b5b207dae52accc7426dcb27bda318cc22e741937504",
+          "bytes": 2392214,
+          "width": 2048,
+          "height": 2048
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/floor_parquet/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/diagonal_parquet/diagonal_parquet_rough_2k.jpg",
+          "sha256": "0ec27d8618e6c14e3439c9a68638766af9df369e04f8eb2486f0726d081aaf2f",
+          "bytes": 1179813,
+          "width": 2048,
+          "height": 2048
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/floor_parquet/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/diagonal_parquet/diagonal_parquet_ao_2k.jpg",
+          "sha256": "4a983057a864ef0cd374e947d8a4818409747cb934838e83505a38550c142f97",
+          "bytes": 1803635,
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "asset_id": "wood_walnut",
+      "polyhaven_id": "black_walnut_veneer_02",
+      "usage": "木作：深胡桃木饰面、门套、框",
+      "resolution": "2k",
+      "source_page_url": "https://polyhaven.com/a/black_walnut_veneer_02",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Jenelle van Heerden",
+      "downloaded_at": "2026-11-14T06:22:02Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/wood_walnut/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_02/black_walnut_veneer_02_diff_2k.jpg",
+          "sha256": "ac4cd64753a55684efe4ccaf6f81b465e237a8a885fffb95377cc371924c0f88",
+          "bytes": 2365710,
+          "width": 2048,
+          "height": 2048
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/wood_walnut/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_02/black_walnut_veneer_02_nor_gl_2k.jpg",
+          "sha256": "125a46a42525157cb2cf277b712c9933a76518d5a729b43caafce1aebd96bbbb",
+          "bytes": 1877332,
+          "width": 2048,
+          "height": 2048
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/wood_walnut/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_02/black_walnut_veneer_02_rough_2k.jpg",
+          "sha256": "172832f6fa42e539e35b04f321c067b61962da7aebe106fcd7934b84aa5dc204",
+          "bytes": 2670532,
+          "width": 2048,
+          "height": 2048
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/wood_walnut/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_02/black_walnut_veneer_02_ao_2k.jpg",
+          "sha256": "fe27b499dc80cb22bf3b940c5e8937be0f4ace699acfad28e876c4453934e534",
+          "bytes": 2572941,
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "asset_id": "stone_limestone",
+      "polyhaven_id": "seaworn_sandstone_brick",
+      "usage": "楼梯/台座/门套：浅色磨石石材",
+      "resolution": "2k",
+      "source_page_url": "https://polyhaven.com/a/seaworn_sandstone_brick",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Dimitrios Savva",
+      "downloaded_at": "2026-11-14T06:22:04Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/stone_limestone/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_diff_2k.jpg",
+          "sha256": "40d17218ab4fc3d3ac701318d2ce732a6131ecdf79725e0e6ef0935cdfa25826",
+          "bytes": 2106724,
+          "width": 2048,
+          "height": 2048
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/stone_limestone/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_nor_gl_2k.jpg",
+          "sha256": "b1acf8a325fb72a8fe03a27fbcdf7d8174e684b037f9ca5b5b2977f1ea5a7b9e",
+          "bytes": 3885559,
+          "width": 2048,
+          "height": 2048
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/stone_limestone/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_rough_2k.jpg",
+          "sha256": "ab819d14a4fb7e8ccdb5e80de9f3e126ab7257b1c1a444cc214ca9c253046f3d",
+          "bytes": 1206054,
+          "width": 2048,
+          "height": 2048
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/stone_limestone/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_ao_2k.jpg",
+          "sha256": "4747629dacb6b193c8b02bc5bda4cef418401936577ffbbabdf19d1abe2acb95",
+          "bytes": 2696807,
+          "width": 2048,
+          "height": 2048
+        }
+      }
+    },
+    {
+      "asset_id": "metal_worn",
+      "polyhaven_id": "metal_plate_02",
+      "usage": "黄铜/黑钢细节的粗糙度与法线基底",
+      "resolution": "1k",
+      "source_page_url": "https://polyhaven.com/a/metal_plate_02",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Rob Tuytel",
+      "downloaded_at": "2026-11-14T06:22:06Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/metal_worn/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+          "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c",
+          "bytes": 625917,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/metal_worn/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_nor_gl_1k.jpg",
+          "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7",
+          "bytes": 183264,
+          "width": 1024,
+          "height": 1024
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/metal_worn/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_rough_1k.jpg",
+          "sha256": "73a6bd6393f6de7be42058584c2d382f2a3e9148ceabc2d02e748e2c860e74d1",
+          "bytes": 911772,
+          "width": 1024,
+          "height": 1024
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/metal_worn/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_ao_1k.jpg",
+          "sha256": "031142984b8deb259203d1998e737de37ee571833ae80e5c05e0add3c5b2b86e",
+          "bytes": 208277,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "asset_id": "leather_bench",
+      "polyhaven_id": "brown_leather",
+      "usage": "长凳软包：棕色皮革",
+      "resolution": "1k",
+      "source_page_url": "https://polyhaven.com/a/brown_leather",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Rob Tuytel",
+      "downloaded_at": "2026-11-14T06:22:07Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/leather_bench/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1",
+          "bytes": 503348,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/leather_bench/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d",
+          "bytes": 863280,
+          "width": 1024,
+          "height": 1024
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/leather_bench/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+          "sha256": "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3",
+          "bytes": 686142,
+          "width": 1024,
+          "height": 1024
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/leather_bench/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_ao_1k.jpg",
+          "sha256": "97492c06efca0ab7bdee4d948bcb8e440615065d0b71cd755958dc1e5c2f343c",
+          "bytes": 421319,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    },
+    {
+      "asset_id": "velvet_runner",
+      "polyhaven_id": "velour_velvet",
+      "usage": "回廊地毯/围栏绳：深红天鹅绒",
+      "resolution": "1k",
+      "source_page_url": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "colormass, Rico Cilliers",
+      "downloaded_at": "2026-11-14T06:22:09Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/velvet_runner/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg",
+          "sha256": "e6e92d808b3456deb892ff17905f3b44717fcfbcbce9fcf03ad7abcabda799df",
+          "bytes": 735556,
+          "width": 1024,
+          "height": 985
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/velvet_runner/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+          "sha256": "046c92c48c1cb36656d394addf21dea9582f563479b73f2c0b16f356128e872b",
+          "bytes": 695985,
+          "width": 1024,
+          "height": 985
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/velvet_runner/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_rough_1k.jpg",
+          "sha256": "82b6f22e9a225af76dc8960dab3ed4a936ad8a8061e9272137c3367af2970952",
+          "bytes": 943960,
+          "width": 1024,
+          "height": 985
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/velvet_runner/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_ao_1k.jpg",
+          "sha256": "6a87649c0cbbd7e3438450fad7991ee29a95209694def84719c62c24713ebe02",
+          "bytes": 717966,
+          "width": 1024,
+          "height": 985
+        }
+      }
+    },
+    {
+      "asset_id": "wool_acoustic",
+      "polyhaven_id": "poly_wool_herringbone",
+      "usage": "特展厅吸音织物：灰羊毛",
+      "resolution": "1k",
+      "source_page_url": "https://polyhaven.com/a/poly_wool_herringbone",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "colormass, Rico Cilliers",
+      "downloaded_at": "2026-11-14T06:22:12Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/wool_acoustic/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
+          "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5",
+          "bytes": 942966,
+          "width": 1024,
+          "height": 1045
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/wool_acoustic/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
+          "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98",
+          "bytes": 1045151,
+          "width": 1024,
+          "height": 1045
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/wool_acoustic/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_rough_1k.jpg",
+          "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c",
+          "bytes": 857426,
+          "width": 1024,
+          "height": 1045
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/wool_acoustic/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_ao_1k.jpg",
+          "sha256": "dd9616be0ebef6752b64d45cecedab4d8ecc19bf6d50799c4df838227a5a3cf2",
+          "bytes": 931071,
+          "width": 1024,
+          "height": 1045
+        }
+      }
+    },
+    {
+      "asset_id": "paving_courtyard",
+      "polyhaven_id": "rectangular_paving",
+      "usage": "室外前庭：暖色矩形石板",
+      "resolution": "1k",
+      "source_page_url": "https://polyhaven.com/a/rectangular_paving",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Dimitrios Savva",
+      "downloaded_at": "2026-11-14T06:22:14Z",
+      "maps": {
+        "albedo": {
+          "path": "godot/assets/gate3/materials/paving_courtyard/albedo.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_diff_1k.jpg",
+          "sha256": "23f3da5644a95fbcc1916165c8b03ac74d0836ce4b6f5bf2a28b0266dcdf84c5",
+          "bytes": 649580,
+          "width": 1024,
+          "height": 1024
+        },
+        "normal": {
+          "path": "godot/assets/gate3/materials/paving_courtyard/normal.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_nor_gl_1k.jpg",
+          "sha256": "0c3a0b827ce1e240ae52f447b773d52d9712730c8b81a6aa323a4df4c84f1108",
+          "bytes": 637525,
+          "width": 1024,
+          "height": 1024
+        },
+        "roughness": {
+          "path": "godot/assets/gate3/materials/paving_courtyard/roughness.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_rough_1k.jpg",
+          "sha256": "4d6a475b6c6c33e34c9dd42546dbe01eed5cc2cd704fddf574d8e2013414b3a8",
+          "bytes": 432381,
+          "width": 1024,
+          "height": 1024
+        },
+        "ao": {
+          "path": "godot/assets/gate3/materials/paving_courtyard/ao.jpg",
+          "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_ao_1k.jpg",
+          "sha256": "0f6716ef0c94c3c888cca96113e72b44a74e9d3e9ccc6dd26bff26ca3ecf2665",
+          "bytes": 694207,
+          "width": 1024,
+          "height": 1024
+        }
+      }
+    }
+  ],
+  "hdri": {
+    "asset_id": "hdri_museum_courtyard",
+    "polyhaven_id": "kloppenheim_06_puresky",
+    "usage": "WorldEnvironment 天空/环境反射；暖色黄昏纯天空",
+    "resolution": "2k",
+    "file": "godot/assets/gate3/hdri/kloppenheim_06_puresky_2k.hdr",
+    "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_06_puresky_2k.hdr",
+    "sha256": "99451201586489ef3288c97bfac2a2ac232a5491c51a1faf0ec8ea39f3ccd533",
+    "bytes": 4434394,
+    "source_page_url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "author": "Greg Zaal, Jarod Guest",
+    "downloaded_at": "2026-11-14T06:22:16Z"
+  },
+  "notes": [
+    "PBR maps are downloaded as JPG at 1K or 2K, no repacking/resampling.",
+    "Godot imports the files under res://assets/gate3; the ledger records each map and hash.",
+    "Metal albedo is intentionally used only as a subtle detail map; the museum brass uses color tinting plus this roughness/normal set.",
+    "Gate 4 adds two Poly Haven CC0 2K HDRIs for overcast and night skies; PBR maps are reused across the six procedurally built venues with tint/roughness derivatives only."
+  ],
+  "hdri_extra": [
+    {
+      "asset_id": "hdri_gate4_overcast",
+      "polyhaven_id": "kloofendal_48d_partly_cloudy",
+      "usage": "Gate 4 modern/gallery/campus 高对比多云天光",
+      "resolution": "2k",
+      "file": "godot/assets/gate3/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "sha256": "5244534E9CF5B606F2FF513AA00DDB161B0A4826FFD88A0D3BD03AC29247D198",
+      "bytes": 5451493,
+      "width": 2048,
+      "height": 1024,
+      "source_page_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Greg Zaal",
+      "downloaded_at": "2026-11-14T12:00:00Z"
+    },
+    {
+      "asset_id": "hdri_gate4_night",
+      "polyhaven_id": "dikhololo_night",
+      "usage": "Gate 4 tech 夜空/环境暗部",
+      "resolution": "2k",
+      "file": "godot/assets/gate3/hdri/dikhololo_night_2k.hdr",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/dikhololo_night_2k.hdr",
+      "sha256": "35B5EF6D664B9D32DB5EF852F52F97B4227A0DCA1830E9C8BDB3AF5DC2F169CF",
+      "bytes": 7050455,
+      "width": 2048,
+      "height": 1024,
+      "source_page_url": "https://polyhaven.com/a/dikhololo_night",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "author": "Greg Zaal",
+      "downloaded_at": "2026-11-14T12:00:00Z"
+    }
+  ]
+}

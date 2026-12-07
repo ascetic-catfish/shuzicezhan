@@ -1,0 +1,1488 @@
+{
+  "schema_version": "venue/1",
+  "venue_id": "campus",
+  "name": "校园文化馆",
+  "name_en": "Campus Culture Hall",
+  "scene": "res://venues/campus/CampusVenue.tscn",
+  "units": "meters",
+  "display": {
+    "vitrine": false
+  },
+  "description": "红砖 U 形两层校园文化馆：南侧双层挑高入口大厅，中央庭院，西翼荣誉走廊，东翼社团展廊，北端礼堂与舞台，二层图书阅读廊与横跨庭院、连接两翼的连桥。",
+  "coordinate_system": {
+    "up": "+Y",
+    "north": "-Z",
+    "floor_elevation": [
+      0.0,
+      3.8
+    ],
+    "note": "锚点 position 的 y 是所在楼层地面标高；礼堂舞台锚点 y=0.75 为抬高的舞台台面；wall 锚点位于墙内表面，group 局部 -Z 指向房间内部。"
+  },
+  "floors": [
+    {
+      "level": 0,
+      "name": "一层 · 入口大厅 / 庭院 / 荣誉走廊 / 社团展廊 / 礼堂",
+      "elevation": 0.0
+    },
+    {
+      "level": 1,
+      "name": "二层 · 荣誉陈列廊 / 图书阅读廊 / 连桥",
+      "elevation": 3.8
+    }
+  ],
+  "safe_bounds": [
+    -19.0,
+    -18.0,
+    19.0,
+    26.5
+  ],
+  "spawn": {
+    "position": [
+      0.0,
+      0.02,
+      24.0
+    ],
+    "yaw": 0.0
+  },
+  "rooms": [
+    {
+      "id": "forecourt",
+      "name": "校园前广场",
+      "english": "FORECOURT",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 2.2,
+      "bounds": [
+        -20.0,
+        19.0,
+        20.0,
+        26.5
+      ],
+      "description": "校门与红楼立面前的铺装广场，中央步道直达入口门廊；两侧铺装区可布展。",
+      "role": "open",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          19.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            -8.2,
+            21.4
+          ],
+          "to": [
+            -8.2,
+            25.9
+          ],
+          "yaw": -90.0,
+          "spacing": 2.9
+        },
+        {
+          "from": [
+            8.2,
+            21.4
+          ],
+          "to": [
+            8.2,
+            25.9
+          ],
+          "yaw": 90.0,
+          "spacing": 2.9
+        }
+      ],
+      "signage_anchor": {
+        "x": -3.84,
+        "z": 19.32,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "entry_hall",
+      "name": "入口大厅",
+      "english": "ENTRANCE HALL",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 8.6,
+      "bounds": [
+        -6.0,
+        12.0,
+        6.0,
+        19.0
+      ],
+      "description": "双层挑高的红砖门厅，天窗采光，北侧宽洞直通中央庭院；前言墙所在。",
+      "role": "foyer",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          19.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "signage_anchor": {
+        "x": -5.68,
+        "z": 15.4,
+        "yaw": -90.0
+      }
+    },
+    {
+      "id": "courtyard",
+      "name": "中央庭院",
+      "english": "COURTYARD",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 0.0,
+      "bounds": [
+        -9.0,
+        -2.0,
+        9.0,
+        12.0
+      ],
+      "description": "三面红砖柱廊围合的中央庭院，草坪树池、长凳与横跨的连桥；西侧树池以外可布展。",
+      "role": "open",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          12.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            -6.2,
+            0.7
+          ],
+          "to": [
+            6.2,
+            0.7
+          ],
+          "yaw": 180.0,
+          "spacing": 2.3
+        },
+        {
+          "from": [
+            4.8,
+            5.4
+          ],
+          "to": [
+            4.8,
+            11.0
+          ],
+          "yaw": 90.0,
+          "spacing": 2.3
+        }
+      ],
+      "signage_anchor": {
+        "x": -8.68,
+        "z": 3.4,
+        "yaw": -90.0
+      }
+    },
+    {
+      "id": "honor_corridor",
+      "name": "荣誉走廊",
+      "english": "HONOR CORRIDOR",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 7.15,
+      "bounds": [
+        -18.0,
+        -2.0,
+        -9.0,
+        12.0
+      ],
+      "description": "西翼首层展厅，荣誉墙、奖杯展柜与通往二层的室内楼梯。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          -9.0,
+          0.0,
+          5.0
+        ],
+        "inward": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": -17.68,
+        "z": 7.6,
+        "yaw": -90.0
+      }
+    },
+    {
+      "id": "club_gallery",
+      "name": "社团展廊",
+      "english": "CLUB GALLERY",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 7.15,
+      "bounds": [
+        9.0,
+        -2.0,
+        18.0,
+        12.0
+      ],
+      "description": "东翼首层学生社团展廊，公告板、黑板与班级荣誉墙。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          9.0,
+          0.0,
+          5.0
+        ],
+        "inward": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": 17.68,
+        "z": 7.6,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "auditorium",
+      "name": "礼堂",
+      "english": "AUDITORIUM",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 7.6,
+      "bounds": [
+        -18.0,
+        -17.0,
+        18.0,
+        -2.0
+      ],
+      "description": "北端通高礼堂，西端抬高舞台与红幕，木座椅面向舞台；舞台前后与东端后区可布展。",
+      "role": "open",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "inward": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "placement_lines": [
+        {
+          "from": [
+            -7.2,
+            -14.6
+          ],
+          "to": [
+            -7.2,
+            -4.6
+          ],
+          "yaw": -90.0,
+          "spacing": 2.3
+        },
+        {
+          "from": [
+            -3.6,
+            -14.6
+          ],
+          "to": [
+            -3.6,
+            -4.6
+          ],
+          "yaw": 90.0,
+          "spacing": 2.3
+        }
+      ],
+      "signage_anchor": {
+        "x": 11.0,
+        "z": -16.7,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "honor_gallery",
+      "name": "荣誉陈列廊",
+      "english": "HONOR GALLERY",
+      "level": 1,
+      "floor_y": 3.8,
+      "ceiling_y": 7.15,
+      "bounds": [
+        -18.0,
+        -2.0,
+        -9.0,
+        12.0
+      ],
+      "description": "西翼二层沿庭院柱廊展开的荣誉陈列廊，西楼梯井与防坠栏杆。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          -9.0,
+          3.8,
+          5.0
+        ],
+        "inward": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": -17.68,
+        "z": 7.6,
+        "yaw": -90.0
+      }
+    },
+    {
+      "id": "reading_gallery",
+      "name": "图书阅读廊",
+      "english": "READING GALLERY",
+      "level": 1,
+      "floor_y": 3.8,
+      "ceiling_y": 7.15,
+      "bounds": [
+        9.0,
+        -2.0,
+        18.0,
+        12.0
+      ],
+      "description": "东翼二层图书阅读廊，书架、阅读桌椅与面向庭院的开敞栏板；西侧栏板一带可布展。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          9.0,
+          3.8,
+          5.0
+        ],
+        "inward": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signage_anchor": {
+        "x": 9.4,
+        "z": 4.0,
+        "yaw": -90.0
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "id": "entry_wall_west",
+      "kind": "wall",
+      "room": "entry_hall",
+      "floor": 0,
+      "position": [
+        -5.75,
+        0.0,
+        15.4
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "入口大厅 · 校史西壁"
+    },
+    {
+      "id": "entry_plinth",
+      "kind": "plinth",
+      "room": "entry_hall",
+      "floor": 0,
+      "position": [
+        3.6,
+        0.0,
+        15.2
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "入口大厅 · 展台"
+    },
+    {
+      "id": "honor_wall_a",
+      "kind": "wall",
+      "room": "honor_corridor",
+      "floor": 0,
+      "position": [
+        -17.75,
+        0.0,
+        5.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "荣誉走廊 · 壁一"
+    },
+    {
+      "id": "honor_wall_b",
+      "kind": "wall",
+      "room": "honor_corridor",
+      "floor": 0,
+      "position": [
+        -17.75,
+        0.0,
+        10.2
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "荣誉走廊 · 壁二"
+    },
+    {
+      "id": "honor_vitrine",
+      "kind": "vitrine",
+      "room": "honor_corridor",
+      "floor": 0,
+      "position": [
+        -15.7,
+        0.0,
+        9.8
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "荣誉走廊 · 奖杯柜"
+    },
+    {
+      "id": "courtyard_plinth",
+      "kind": "plinth",
+      "room": "courtyard",
+      "floor": 0,
+      "position": [
+        -6.3,
+        0.0,
+        9.9
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "庭院 · 展台"
+    },
+    {
+      "id": "auditorium_stage_wall",
+      "kind": "wall",
+      "room": "auditorium",
+      "floor": 0,
+      "position": [
+        -17.21,
+        0.75,
+        -7.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "礼堂 · 舞台背景"
+    },
+    {
+      "id": "auditorium_east_wall",
+      "kind": "wall",
+      "room": "auditorium",
+      "floor": 0,
+      "position": [
+        17.75,
+        0.0,
+        -13.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "礼堂 · 东壁"
+    },
+    {
+      "id": "reading_wall_a",
+      "kind": "wall",
+      "room": "reading_gallery",
+      "floor": 1,
+      "position": [
+        17.75,
+        3.8,
+        5.2
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "阅读廊 · 东壁"
+    },
+    {
+      "id": "reading_wall_b",
+      "kind": "wall",
+      "room": "reading_gallery",
+      "floor": 1,
+      "position": [
+        16.0,
+        3.8,
+        11.75
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "阅读廊 · 南壁"
+    },
+    {
+      "id": "reading_vitrine",
+      "kind": "vitrine",
+      "room": "reading_gallery",
+      "floor": 1,
+      "position": [
+        13.2,
+        3.8,
+        6.6
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "阅读廊 · 珍本柜"
+    },
+    {
+      "id": "reading_floor",
+      "kind": "floor",
+      "room": "reading_gallery",
+      "floor": 1,
+      "position": [
+        10.6,
+        3.8,
+        10.4
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "阅读廊 · 地面展台"
+    },
+    {
+      "id": "upper_honor_wall",
+      "kind": "wall",
+      "room": "honor_gallery",
+      "floor": 1,
+      "position": [
+        -17.75,
+        3.8,
+        0.2
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "荣誉陈列廊 · 西壁"
+    }
+  ],
+  "tour": [
+    {
+      "position": [
+        0.0,
+        0.02,
+        24.0
+      ],
+      "label": "校园前广场"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        20.2
+      ],
+      "label": "入口台阶"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        15.5
+      ],
+      "label": "双层挑高入口"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        11.2
+      ],
+      "label": "庭院入口"
+    },
+    {
+      "position": [
+        5.6,
+        0.02,
+        11.2
+      ],
+      "label": "庭院东侧"
+    },
+    {
+      "position": [
+        -7.6,
+        0.02,
+        11.2
+      ],
+      "label": "庭院西侧"
+    },
+    {
+      "position": [
+        7.3,
+        0.02,
+        10.9
+      ],
+      "label": "庭院楼梯底"
+    },
+    {
+      "position": [
+        7.3,
+        1.8,
+        7.3
+      ],
+      "label": "庭院楼梯中"
+    },
+    {
+      "position": [
+        7.3,
+        3.82,
+        4.9
+      ],
+      "label": "庭院楼梯顶"
+    },
+    {
+      "position": [
+        8.8,
+        3.82,
+        3.45
+      ],
+      "label": "连桥东"
+    },
+    {
+      "position": [
+        10.6,
+        3.82,
+        3.45
+      ],
+      "label": "东翼上层"
+    },
+    {
+      "position": [
+        11.4,
+        3.82,
+        6.2
+      ],
+      "label": "东翼南行"
+    },
+    {
+      "position": [
+        13.2,
+        3.82,
+        9.0
+      ],
+      "label": "图书阅读廊"
+    },
+    {
+      "position": [
+        11.4,
+        3.82,
+        6.2
+      ],
+      "label": "回东翼南行"
+    },
+    {
+      "position": [
+        8.8,
+        3.82,
+        3.45
+      ],
+      "label": "回连桥东"
+    },
+    {
+      "position": [
+        -6.0,
+        3.82,
+        3.45
+      ],
+      "label": "连桥西"
+    },
+    {
+      "position": [
+        -13.5,
+        3.82,
+        3.0
+      ],
+      "label": "西翼荣誉廊"
+    },
+    {
+      "position": [
+        0.0,
+        3.82,
+        3.45
+      ],
+      "label": "回连桥中"
+    },
+    {
+      "position": [
+        7.3,
+        3.82,
+        4.9
+      ],
+      "label": "回庭院楼梯顶"
+    },
+    {
+      "position": [
+        7.3,
+        1.8,
+        7.3
+      ],
+      "label": "庭院楼梯中"
+    },
+    {
+      "position": [
+        7.3,
+        0.02,
+        10.9
+      ],
+      "label": "庭院楼梯底"
+    },
+    {
+      "position": [
+        5.6,
+        0.02,
+        11.8
+      ],
+      "label": "庭院东侧"
+    },
+    {
+      "position": [
+        5.6,
+        0.02,
+        4.0
+      ],
+      "label": "庭院东通道"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        -0.6
+      ],
+      "label": "北庭院"
+    },
+    {
+      "position": [
+        6.0,
+        0.02,
+        -9.5
+      ],
+      "label": "礼堂座席"
+    },
+    {
+      "position": [
+        -8.5,
+        0.02,
+        -9.5
+      ],
+      "label": "舞台前"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        1.0
+      ],
+      "label": "回到庭院"
+    }
+  ],
+  "signs": [
+    {
+      "id": "gate_sign",
+      "position": [
+        0.0,
+        2.75,
+        26.72
+      ],
+      "yaw": 0.0,
+      "width": 3.6,
+      "height": 1.0,
+      "title": "校园文化馆",
+      "subtitle": "CAMPUS CULTURE HALL",
+      "material": "school_wood"
+    }
+  ],
+  "capture_views": [
+    {
+      "file": "01-courtyard-entrance.png",
+      "title": "前广场与入口大厅",
+      "kind": "approach",
+      "position": [
+        0.0,
+        0.02,
+        26.3
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "02-auditorium-stage.png",
+      "title": "礼堂与舞台",
+      "kind": "auditorium",
+      "position": [
+        -1.0,
+        0.02,
+        -9.5
+      ],
+      "yaw": 90.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "03-library-bridge.png",
+      "title": "图书阅读廊与连桥",
+      "kind": "upper",
+      "position": [
+        -7.0,
+        3.82,
+        3.45
+      ],
+      "yaw": -90.0,
+      "pitch": -3.0
+    }
+  ],
+  "audit_views": [
+    {
+      "file": "01-auditorium-ceiling.png",
+      "title": "礼堂天花与屋架",
+      "issue": "礼堂死黑：天花/屋架几乎不可见，缺少暖白重点光与观众席补光",
+      "position": [
+        4.0,
+        0.02,
+        -7.0
+      ],
+      "yaw": 100.0,
+      "pitch": 38.0
+    },
+    {
+      "file": "02-auditorium-seats.png",
+      "title": "观众席座椅",
+      "issue": "座椅方块：只有座面/靠背两块木板和一块底座，无扶手与成排结构",
+      "position": [
+        -3.0,
+        0.02,
+        -7.0
+      ],
+      "yaw": 55.0,
+      "pitch": -8.0
+    },
+    {
+      "file": "03-stage-proscenium.png",
+      "title": "舞台与台口",
+      "issue": "舞台幕布/台口/灯杆不完整",
+      "position": [
+        2.5,
+        0.02,
+        -9.5
+      ],
+      "yaw": 90.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "04-entry-skylight.png",
+      "title": "入口大厅天窗与挂幅",
+      "issue": "入口大厅挂幅悬空、挡视线，天窗/屋面交接杂乱",
+      "position": [
+        0.0,
+        0.02,
+        15.2
+      ],
+      "yaw": 180.0,
+      "pitch": 40.0
+    },
+    {
+      "file": "05-courtyard-stair.png",
+      "title": "庭院楼梯与连桥交接",
+      "issue": "庭院楼梯悬空、与桥面/柱廊交接杂乱、地灯与垃圾桶挡路",
+      "position": [
+        3.5,
+        0.02,
+        11.5
+      ],
+      "yaw": -43.5,
+      "pitch": 10.0
+    },
+    {
+      "file": "06-bridge-fascia.png",
+      "title": "连桥栏板与标牌",
+      "issue": "连桥标牌过大悬空、栏板与桥面交接穿模",
+      "position": [
+        4.6,
+        0.02,
+        7.0
+      ],
+      "yaw": 0.0,
+      "pitch": 14.0
+    },
+    {
+      "file": "07-bridge-underside.png",
+      "title": "连桥底部结构",
+      "issue": "桥底斜撑杂乱、缺少正规托梁",
+      "position": [
+        4.8,
+        0.02,
+        6.4
+      ],
+      "yaw": 0.0,
+      "pitch": 30.0
+    },
+    {
+      "file": "08-courtyard-overview.png",
+      "title": "中央庭院与礼堂立面",
+      "issue": "庭院缺少校园感：树/草坪/公告/旗帜/长凳单薄，标牌杂乱",
+      "position": [
+        0.0,
+        0.02,
+        11.2
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "09-lawn-trees.png",
+      "title": "草坪与树池近景",
+      "issue": "球状树：球形树冠像绿色气球，近景树糊脸",
+      "position": [
+        0.0,
+        0.02,
+        11.3
+      ],
+      "yaw": 52.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "10-forecourt-gate.png",
+      "title": "前广场与校门",
+      "issue": "前广场校园感不足、围墙/校门缺少标识与层次",
+      "position": [
+        -12.0,
+        0.02,
+        24.5
+      ],
+      "yaw": -55.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "11-honor-corridor.png",
+      "title": "荣誉走廊",
+      "issue": "荣誉走廊偏暗、展墙与展柜层次不足",
+      "position": [
+        -13.0,
+        0.02,
+        -1.2
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    },
+    {
+      "file": "12-reading-gallery.png",
+      "title": "图书阅读廊",
+      "issue": "图书阅读廊灯光偏暗、书架/阅读区层次不足",
+      "position": [
+        9.5,
+        3.82,
+        3.6
+      ],
+      "yaw": -90.0,
+      "pitch": -3.0
+    },
+    {
+      "file": "13-entry-hall-east-bench.png",
+      "title": "入口大厅东侧长凳与花盆",
+      "issue": "长凳与圆柱花盆/绿植重叠（花盆压在坐面上）",
+      "position": [
+        -2.2,
+        0.02,
+        14.2
+      ],
+      "yaw": -80.0,
+      "pitch": -5.0
+    },
+    {
+      "file": "14-entry-hall-west-bench.png",
+      "title": "入口大厅西侧长凳与花盆",
+      "issue": "长凳与圆柱花盆/绿植重叠（花盆压在坐面上）",
+      "position": [
+        2.2,
+        0.02,
+        14.2
+      ],
+      "yaw": 95.0,
+      "pitch": -5.0
+    },
+    {
+      "file": "15-tree-bridge-clearance.png",
+      "title": "庭院树与连桥净距",
+      "issue": "庭院树树冠穿过上层连桥/栏杆，叶子糊在桥面/走道上",
+      "position": [
+        0.0,
+        0.02,
+        1.4
+      ],
+      "yaw": 126.0,
+      "pitch": 10.0
+    }
+  ],
+  "environment": {
+    "hdri": "res://assets/gate3/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "ambient": 0.95,
+    "background": 0.7,
+    "exposure": 1.02,
+    "sky_energy": 0.95,
+    "sun_rotation": [
+      -26.0,
+      38.0
+    ],
+    "sun_color": [
+      1.0,
+      0.89,
+      0.74
+    ],
+    "sun_energy": 1.8,
+    "fog_light": 0.3,
+    "fog_density": 0.0007,
+    "ssao": true,
+    "ssil": true,
+    "ssr": true,
+    "sdfgi": true,
+    "shadow_lights": 12,
+    "grade_contrast": 1.0,
+    "grade_saturation": 0.94,
+    "grade_brightness": 1.0
+  },
+  "static_batch": true,
+  "static_batch_cell_m": 14.0,
+  "gi_supports": {
+    "energy_scale": 1.0
+  },
+  "extra_slots": [
+    {
+      "id": "forecourt_wall",
+      "kind": "wall",
+      "room": "forecourt",
+      "position": [
+        -8.0,
+        0.0,
+        26.32
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · forecourt_wall",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "entry_wall_west_02",
+      "kind": "wall",
+      "room": "entry_hall",
+      "position": [
+        -5.75,
+        0.0,
+        17.9
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · entry_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "entry_wall_east",
+      "kind": "wall",
+      "room": "entry_hall",
+      "position": [
+        5.75,
+        0.0,
+        15.4
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · entry_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "entry_wall_east_02",
+      "kind": "wall",
+      "room": "entry_hall",
+      "position": [
+        5.75,
+        0.0,
+        13.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · entry_wall_east_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "entry_plinth_02",
+      "kind": "plinth",
+      "room": "entry_hall",
+      "position": [
+        -3.6,
+        0.0,
+        15.2
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · entry_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "courtyard_south_wall_w",
+      "kind": "wall",
+      "room": "courtyard",
+      "position": [
+        -4.5,
+        0.0,
+        -1.82
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "墙面扩展槽位 · courtyard_south_wall_w",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "courtyard_south_wall_e",
+      "kind": "wall",
+      "room": "courtyard",
+      "position": [
+        4.5,
+        0.0,
+        -1.82
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "墙面扩展槽位 · courtyard_south_wall_e",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "courtyard_plinth_02",
+      "kind": "plinth",
+      "room": "courtyard",
+      "position": [
+        6.3,
+        0.0,
+        9.9
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "台座扩展槽位 · courtyard_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "honor_wall_c",
+      "kind": "wall",
+      "room": "honor_corridor",
+      "position": [
+        -17.75,
+        0.0,
+        7.6
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · honor_wall_c",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "honor_wall_d",
+      "kind": "wall",
+      "room": "honor_corridor",
+      "position": [
+        -17.75,
+        0.0,
+        2.4
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · honor_wall_d",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "honor_plinth",
+      "kind": "plinth",
+      "room": "honor_corridor",
+      "position": [
+        -12.5,
+        0.0,
+        5.0
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "台座扩展槽位 · honor_plinth",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "club_wall_north",
+      "kind": "wall",
+      "room": "club_gallery",
+      "position": [
+        13.5,
+        0.0,
+        11.82
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · club_wall_north",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "club_wall_east",
+      "kind": "wall",
+      "room": "club_gallery",
+      "position": [
+        17.82,
+        0.0,
+        5.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · club_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "club_plinth",
+      "kind": "plinth",
+      "room": "club_gallery",
+      "position": [
+        13.0,
+        0.0,
+        7.5
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · club_plinth",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "auditorium_wall_west_02",
+      "kind": "wall",
+      "room": "auditorium",
+      "position": [
+        -17.21,
+        0.0,
+        -11.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · auditorium_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "honor_gallery_wall_02",
+      "kind": "wall",
+      "room": "honor_gallery",
+      "position": [
+        -17.75,
+        3.8,
+        4.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · honor_gallery_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "reading_wall_c",
+      "kind": "wall",
+      "room": "reading_gallery",
+      "position": [
+        17.75,
+        3.8,
+        9.5
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · reading_wall_c",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    }
+  ],
+  "floor_obstacles": [
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -3.4,
+        19.0,
+        3.4,
+        26.5
+      ]
+    },
+    {
+      "room": "forecourt",
+      "shape": "circle",
+      "center": [
+        -12.6,
+        21.6
+      ],
+      "radius": 2.8
+    },
+    {
+      "room": "forecourt",
+      "shape": "circle",
+      "center": [
+        12.6,
+        21.6
+      ],
+      "radius": 2.8
+    },
+    {
+      "room": "courtyard",
+      "shape": "circle",
+      "center": [
+        -6.8,
+        6.9
+      ],
+      "radius": 1.7
+    },
+    {
+      "room": "courtyard",
+      "shape": "circle",
+      "center": [
+        -6.8,
+        9.6
+      ],
+      "radius": 1.8
+    },
+    {
+      "room": "auditorium",
+      "shape": "rect",
+      "bounds": [
+        -1.4,
+        -15.1,
+        15.1,
+        -4.2
+      ],
+      "note": "观众席（前 7 排已移除，舞台前 8 m 进深让给展区）"
+    },
+    {
+      "room": "auditorium",
+      "shape": "rect",
+      "bounds": [
+        -17.5,
+        -15.6,
+        -10.0,
+        -3.4
+      ]
+    },
+    {
+      "room": "reading_gallery",
+      "shape": "rect",
+      "bounds": [
+        11.8,
+        -2.0,
+        18.0,
+        12.0
+      ]
+    },
+    {
+      "room": "auditorium",
+      "shape": "rect",
+      "bounds": [
+        -12.2,
+        -10.3,
+        -8.5,
+        -8.7
+      ],
+      "note": "舞台踏步"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -3.4,
+        6.4,
+        3.4,
+        10.4
+      ],
+      "note": "中央草坪树池"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -9.3,
+        -0.3,
+        -6.8,
+        2.3
+      ],
+      "note": "西侧长凳"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        6.8,
+        -0.4,
+        9.3,
+        2.2
+      ],
+      "note": "东侧长凳"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -6.99,
+        19.25,
+        -5.62,
+        21.34
+      ],
+      "note": "前广场西长凳"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        5.62,
+        19.25,
+        6.99,
+        21.34
+      ],
+      "note": "前广场东长凳"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        6.15,
+        4.6,
+        8.45,
+        11.1
+      ],
+      "note": "庭院东侧楼梯"
+    },
+    {
+      "room": "auditorium",
+      "shape": "rect",
+      "bounds": [
+        -9.55,
+        -11.31,
+        -8.25,
+        -11.17
+      ],
+      "note": "舞台踏步侧板 1"
+    },
+    {
+      "room": "auditorium",
+      "shape": "rect",
+      "bounds": [
+        -9.55,
+        -7.97,
+        -8.25,
+        -7.83
+      ],
+      "note": "舞台踏步侧板 2"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -6.7,
+        22.35,
+        -4.1,
+        24.05
+      ],
+      "note": "前广场西花池"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        4.1,
+        22.35,
+        6.7,
+        24.05
+      ],
+      "note": "前广场东花池"
+    }
+  ]
+}

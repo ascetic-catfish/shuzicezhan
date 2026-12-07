@@ -1,0 +1,2943 @@
+{
+  "version": "gate9-assets/1",
+  "assets": {
+    "auditorium_seat_01": {
+      "id": "auditorium_seat_01",
+      "category": "campus",
+      "path": "res://assets/library/assets/campus/auditorium_seat_01.glb",
+      "dimensions_m": [
+        0.55,
+        1.128,
+        0.629
+      ],
+      "center_m": [
+        0.0,
+        0.564,
+        -0.0245
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 8.0,
+        "lod2_begin": 20.0
+      },
+      "triangles": {
+        "lod0": 1008,
+        "lod1": 393,
+        "lod2": 112
+      },
+      "materials": [
+        "fabric_velvet_red",
+        "metal_brass_brushed",
+        "metal_cast_iron",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.5,
+            1.05,
+            0.52
+          ],
+          "position": [
+            0.0,
+            0.525,
+            -0.02
+          ]
+        }
+      ],
+      "sha256": "36527043C6AEE58F3ECAC3233A67A256E28305805D64D221F9831F1DA280031C",
+      "bytes": 57920,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_campus.py",
+      "import_note": "LOD 8/20 m (repeated MultiMesh furniture). Collision: 1 box 0.50x1.05x0.52 (centre y=0.525, z=-0.02). Materials: fabric_velvet_red (座垫/靠背垫/头枕/前卷边), metal_cast_iron (底脚/支腿/靠背壳/扶手立柱), wood_oak_plank (扶手), metal_brass_brushed (扶手铜头/空白排号牌). 项目 authored：礼堂座椅多部件（0.5 m 宽 seat），适合 MultiMesh 批处理；排号牌不写文字（避免伪文字）。",
+      "imported": false
+    },
+    "bench_leather_01": {
+      "id": "bench_leather_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/bench_leather_01.glb",
+      "dimensions_m": [
+        1.6,
+        0.478,
+        0.5556
+      ],
+      "center_m": [
+        0.0,
+        0.239,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1568,
+        "lod1": 496,
+        "lod2": 116
+      },
+      "materials": [
+        "fabric_leather_brown",
+        "metal_brass_brushed",
+        "special_blackout",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.64,
+            0.52,
+            0.58
+          ],
+          "position": [
+            0.0,
+            0.26,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "56B476AB1A1F7FD7D32BD3653C2ECC227E13F3CED1047A00EBBCD8D48527D50F",
+      "bytes": 82676,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 1.6k tri; -col 1 box 1.64x0.52x0.58 on floor; walnut frame + brass reveal + domed leather cushion with piping/tuft buttons + tapered brass legs; fabric_leather_brown + wood_walnut_veneer + metal_brass_brushed.",
+      "imported": false
+    },
+    "bench_steel_wood_01": {
+      "id": "bench_steel_wood_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/bench_steel_wood_01.glb",
+      "dimensions_m": [
+        1.6,
+        0.4645,
+        0.5165
+      ],
+      "center_m": [
+        0.0,
+        0.2323,
+        0.0213
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1792,
+        "lod1": 588,
+        "lod2": 214
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.62,
+            0.47,
+            0.54
+          ],
+          "position": [
+            0.0,
+            0.235,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "94161540C74229478CC81301E6C2C98E09FA80D6C68D502FC8F54BBE9CD0D074",
+      "bytes": 90624,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 1.4k tri; -col 1 box 1.62x0.47x0.54 on floor; 4 oak slats + blackened steel side frames/gussets/braces + brass cap plates and rivets; wood_oak_plank + metal_steel_blackened + metal_brass_brushed; pivot floor_center.",
+      "imported": false
+    },
+    "bench_walnut_01": {
+      "id": "bench_walnut_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/bench_walnut_01.glb",
+      "dimensions_m": [
+        1.8,
+        0.46,
+        0.533
+      ],
+      "center_m": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1936,
+        "lod1": 696,
+        "lod2": 162
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "special_blackout",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.84,
+            0.5,
+            0.6
+          ],
+          "position": [
+            0.0,
+            0.25,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "292D1D2BB94ECE2A0D138A642387C89E08A6B71D0F8C36D0312EE218EB3CFADA",
+      "bytes": 91196,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 1.5k tri / LOD1 35% / LOD2 10%; -col 1 box 1.84x0.50x0.60 on floor; 3 walnut slats + apron + brass reveal + turned legs/ferrules + brass bolts; wood_walnut_veneer + metal_brass_brushed; pivot floor_center, long axis X.",
+      "imported": false
+    },
+    "bridge_deck_steel_01": {
+      "id": "bridge_deck_steel_01",
+      "category": "traffic",
+      "path": "res://assets/library/assets/traffic/bridge_deck_steel_01.glb",
+      "dimensions_m": [
+        2.0,
+        0.354,
+        2.46
+      ],
+      "center_m": [
+        1.0,
+        -0.133,
+        0.0
+      ],
+      "pivot": "segment_start_deck_top",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 12.0,
+        "lod2_begin": 26.0
+      },
+      "triangles": {
+        "lod0": 1680,
+        "lod1": 428,
+        "lod2": 152
+      },
+      "materials": [
+        "metal_steel_blackened"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            0.3,
+            2.4
+          ],
+          "position": [
+            1.0,
+            -0.15,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "D4A4DDF7E56AE1B8087592D11F538421DF29B589F645BAEA59D2C5635A1D40F8",
+      "bytes": 76116,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_traffic.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.00x0.30x2.40 m deck box (centre y=-0.15); authored steel bridge segment: deck plate with chequer strips, built-up edge I-beams (flange/web/flange), railing base plates with bolt rows, transverse ribs, diagonal cross bracing, end diaphragms, splice plates + bolts, fascia angles, bearing pads; pivot = segment start on the deck top surface, +X = bridge axis, Z = deck width.",
+      "imported": false
+    },
+    "bridge_railing_stone_01": {
+      "id": "bridge_railing_stone_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/bridge_railing_stone_01.glb",
+      "dimensions_m": [
+        2.04,
+        1.11,
+        0.3
+      ],
+      "center_m": [
+        1.0,
+        0.555,
+        0.0
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1040,
+        "lod1": 372,
+        "lod2": 88
+      },
+      "materials": [
+        "floor_granite_dark",
+        "stone_sandstone_carved"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            1.03,
+            0.26
+          ],
+          "position": [
+            1.0,
+            0.515,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "B25B68A63799D7BA9DB1C826BD2A8C9FE6584A0A36EC1C91E816DBC409E4506B",
+      "bytes": 52308,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_chinese.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 2.0x1.03x0.26 (centre x=1.0,y=0.515) at segment start x=0..2. Materials: stone_sandstone_carved (地栿/望柱/栏板/扶手), floor_granite_dark (压线). 项目 authored 简化件：2 m 石桥栏板段（双望柱+栏板+圆形浮雕）；无卷云纹/榫头，建议后续委托。",
+      "imported": false
+    },
+    "casing_door_01": {
+      "id": "casing_door_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/casing_door_01.glb",
+      "dimensions_m": [
+        1.108,
+        2.185,
+        0.38
+      ],
+      "center_m": [
+        0.0,
+        1.0825,
+        0.0
+      ],
+      "pivot": "opening_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 712,
+        "lod1": 212,
+        "lod2": 76
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.06,
+            2.2,
+            0.24
+          ],
+          "position": [
+            0.0,
+            1.1,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "50A645EDA06B6C803FE009EF340D1A5266A76CD361AAAB1B3B3B63585557E28A",
+      "bytes": 36944,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=door opening box (1.06x2.20x0.24 m, centre y=1.10); authored double-sided architrave (chamfered casing profile + backband), reveal linings, corner blocks and plinth blocks, brass threshold; oak; pivot = floor opening centre, +Z = primary room face.",
+      "imported": false
+    },
+    "casing_window_01": {
+      "id": "casing_window_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/casing_window_01.glb",
+      "dimensions_m": [
+        1.708,
+        1.415,
+        0.43
+      ],
+      "center_m": [
+        0.0,
+        0.5675,
+        0.025
+      ],
+      "pivot": "sill_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 8.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 616,
+        "lod1": 210,
+        "lod2": 46
+      },
+      "materials": [
+        "metal_steel_blackened",
+        "wall_limestone_ashlar",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.6,
+            1.26,
+            0.24
+          ],
+          "position": [
+            0.0,
+            0.6,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "CCD29DB719AF73A2C34345575F23573F89A9E5BD61B9E20E95B789080A9E80F6",
+      "bytes": 36480,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=window opening box (1.60x1.26x0.24 m, centre y=0.30); authored double-sided architrave + backband, reveal linings, corner blocks, oak stool + apron, sloped limestone exterior sill with steel drip; pivot = sill centre, +Z = interior face.",
+      "imported": false
+    },
+    "column_base_stone_01": {
+      "id": "column_base_stone_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/column_base_stone_01.glb",
+      "dimensions_m": [
+        0.5,
+        0.4,
+        0.5
+      ],
+      "center_m": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 968,
+        "lod1": 408,
+        "lod2": 408
+      },
+      "materials": [
+        "floor_granite_dark",
+        "stone_sandstone_carved"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.5,
+            0.44,
+            0.5
+          ],
+          "position": [
+            0.0,
+            0.22,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "BBD1D014895EA2225FB8A4F0BA4F299C7908D67E121176DEE220663284685529",
+      "bytes": 56972,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_chinese.py",
+      "import_note": "LOD 6/14 m (LOD1 35%/LOD2 10%). Collision: 1 box 0.50x0.44x0.50 (centre y=0.22, floor). Materials: stone_sandstone_carved (基座/覆盆/鼓墩/鼓镜/四角海棠块), floor_granite_dark (影缝). 项目 authored 简化件：覆盆+鼓墩+鼓镜轮廓；无莲瓣/卷草浮雕与榫槽，建议后续委托细化。",
+      "imported": false
+    },
+    "cornice_run_01": {
+      "id": "cornice_run_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/cornice_run_01.glb",
+      "dimensions_m": [
+        2.424,
+        0.186,
+        0.24
+      ],
+      "center_m": [
+        1.188,
+        0.073,
+        0.055
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 10.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 632,
+        "lod1": 238,
+        "lod2": 44
+      },
+      "materials": [
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.4,
+            0.186,
+            0.175
+          ],
+          "position": [
+            1.2,
+            0.073,
+            0.0875
+          ]
+        }
+      ],
+      "sha256": "FC283E93993E5823E10E6DB289DBD14B10572737F04828B088026878DE3096E5",
+      "bytes": 33168,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.40x0.19x0.175 m cornice band; authored convex cavetto cornice profile + 16 dentils + bed mould + top fascia + mitre end caps; limestone ashlar; pivot = segment start, +X = run direction, +Z = room side.",
+      "imported": false
+    },
+    "door_double_wood_01": {
+      "id": "door_double_wood_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/door_double_wood_01.glb",
+      "dimensions_m": [
+        1.96,
+        2.52,
+        0.23
+      ],
+      "center_m": [
+        0.0,
+        1.26,
+        0.0
+      ],
+      "pivot": "threshold_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 15.0
+      },
+      "triangles": {
+        "lod0": 2464,
+        "lod1": 616,
+        "lod2": 184
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.96,
+            2.52,
+            0.2
+          ],
+          "position": [
+            0.0,
+            1.26,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "E8DC71B1124DE1BD0043B52ED2EE7D5293F0694B8E573202E766FDF39DC9E053",
+      "bytes": 107560,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=closed double-door proxy box (1.96x2.52x0.20 m, centre y=1.26); authored: walnut frame with stops, brass threshold, two rebated leaves with applied panel mouldings, astragal, lever handles + escutcheons, 3 strap hinges per leaf; pivot = threshold floor centre, +Z = interior face.",
+      "imported": false
+    },
+    "door_single_steel_01": {
+      "id": "door_single_steel_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/door_single_steel_01.glb",
+      "dimensions_m": [
+        1.12,
+        2.18,
+        0.22
+      ],
+      "center_m": [
+        0.0,
+        1.09,
+        0.0
+      ],
+      "pivot": "threshold_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 15.0
+      },
+      "triangles": {
+        "lod0": 1248,
+        "lod1": 372,
+        "lod2": 125
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.12,
+            2.18,
+            0.16
+          ],
+          "position": [
+            0.0,
+            1.09,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "B14EB1DBF84DBE606975BAEBBFDCE640B73619B9C843FFE302117941E6E9BF14",
+      "bytes": 61308,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=closed single-door proxy box (1.12x2.18x0.16 m, centre y=1.09); authored: blackened-steel frame, rebated leaf with two pressed panels + back stiffener, brass kick plate, 3 hinges, lever handles/escutcheons, surface-mounted door closer with arm and bracket; pivot = threshold floor centre.",
+      "imported": false
+    },
+    "dougong_bracket_01": {
+      "id": "dougong_bracket_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/dougong_bracket_01.glb",
+      "dimensions_m": [
+        1.0,
+        0.685,
+        1.0
+      ],
+      "center_m": [
+        0.0,
+        0.3425,
+        0.0
+      ],
+      "pivot": "bracket_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2256,
+        "lod1": 736,
+        "lod2": 152
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "wood_teak_slat",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.0,
+            0.64,
+            1.0
+          ],
+          "position": [
+            0.0,
+            0.32,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "05A46864D7A17A31BC2070DF0853C1C72DA7B4BEF40960AEB81D77599FEDB100",
+      "bytes": 102596,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_chinese.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 1.0x0.64x1.0 (centre y=0.32) covering 枋至栌斗体积. Materials: wood_walnut_veneer (栌斗/斗欹/瓜子拱/枋), wood_teak_slat (华拱/泥道拱/慢拱/昂), metal_brass_brushed (斗口销钉). 项目 authored 简化件：柱头斗拱（栌斗+两跳拱+昂+柱头/罗汉枋+8 散斗）；无卷杀/拱瓣剖面，建议后续委托。",
+      "imported": false
+    },
+    "downlight_01": {
+      "id": "downlight_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/downlight_01.glb",
+      "dimensions_m": [
+        0.12,
+        0.101,
+        0.12
+      ],
+      "center_m": [
+        0.0,
+        -0.0445,
+        0.0
+      ],
+      "pivot": "ceiling_mount",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 12.0
+      },
+      "triangles": {
+        "lod0": 948,
+        "lod1": 320,
+        "lod2": 132
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_diffuser_warm"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.13,
+            0.1,
+            0.13
+          ],
+          "position": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "38D9A15038C06D1137819FFFEB223DE6735659180E8CF372BD117131199E21E1",
+      "bytes": 51720,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 0.9k tri; -col 1 box 0.13x0.10x0.13 recessed above ceiling plane; brass trim ring + steel housing + brass reflector cone + recessed diffuser disc + retaining ring and spring clips; metal_brass_brushed + metal_steel_blackened + special_diffuser_warm; pivot ceiling_mount.",
+      "imported": false,
+      "light": {
+        "kind": "spot",
+        "offset_m": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "energy": 1.4,
+        "range_m": 4.5,
+        "angle_deg": 65.0,
+        "color": [
+          1.0,
+          0.88,
+          0.74
+        ],
+        "shadows": false
+      }
+    },
+    "frame_art_01": {
+      "id": "frame_art_01",
+      "category": "display",
+      "path": "res://assets/library/assets/display/frame_art_01.glb",
+      "dimensions_m": [
+        1.0011,
+        1.4011,
+        0.1088
+      ],
+      "center_m": [
+        -0.0005,
+        0.0005,
+        0.0286
+      ],
+      "pivot": "wall_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 12.0
+      },
+      "triangles": {
+        "lod0": 1656,
+        "lod1": 376,
+        "lod2": 186
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout",
+        "wall_plaster_warm",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.04,
+            1.42,
+            0.085
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.042
+          ]
+        }
+      ],
+      "sha256": "A7F1122FD9A0BAA88F3EAB9EA1DFA85760E5392A2034B7DDACD329214D8FD5E9",
+      "bytes": 82116,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_display.py",
+      "import_note": "LOD0 1.8k tri; -col 1 thin box 1.04x1.42x0.085 centred on the wall plane (z=0.042); walnut stepped frame borders with brass fillets, mitre blocks, blackout backing + plaster mat board + brass sight edge, brass D-rings/steel hanger wire/bumper pads; art image is supplied at runtime in the mat opening; pivot wall_center, body extends +Z, 1.0x1.4 m.",
+      "imported": false
+    },
+    "label_bracket_01": {
+      "id": "label_bracket_01",
+      "category": "display",
+      "path": "res://assets/library/assets/display/label_bracket_01.glb",
+      "dimensions_m": [
+        0.17,
+        0.6803,
+        0.2636
+      ],
+      "center_m": [
+        0.0,
+        0.2902,
+        0.1285
+      ],
+      "pivot": "wall_mount",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 12.0
+      },
+      "triangles": {
+        "lod0": 848,
+        "lod1": 303,
+        "lod2": 85
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.07,
+            0.66,
+            0.29
+          ],
+          "position": [
+            0.0,
+            0.29,
+            0.145
+          ]
+        }
+      ],
+      "sha256": "9E579997E03AE0F33CE652B235E4F1F37F86076D037D83BA46C2DD615A06BA31",
+      "bytes": 47436,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_display.py",
+      "import_note": "LOD0 1.0k tri; -col 1 thin box 0.07x0.66x0.29 centred at y=0.29/z=0.13 against the wall; steel wall plate with brass screws, square steel post, brass collar, elbow, horizontal arm, tilted label tray with brass lips, blackout backing and two brass spring clips; metal_steel_blackened + metal_brass_brushed + special_blackout; pivot wall_mount, tray tilts -18deg about X, label is runtime text.",
+      "imported": false
+    },
+    "lantern_chinese_01": {
+      "id": "lantern_chinese_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/lantern_chinese_01.glb",
+      "dimensions_m": [
+        0.452,
+        0.634,
+        0.452
+      ],
+      "center_m": [
+        0.0,
+        -0.3238,
+        0.0
+      ],
+      "pivot": "hang_point",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1544,
+        "lod1": 509,
+        "lod2": 172
+      },
+      "materials": [
+        "fabric_velvet_red",
+        "metal_brass_brushed",
+        "special_diffuser_warm",
+        "wood_teak_slat"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.42,
+            0.64,
+            0.42
+          ],
+          "position": [
+            0.0,
+            -0.32,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "93DB9708FE8A133C66F1B1C1065C7EC2CA2D623F00FD4CA4F582322E4A59D854",
+      "bytes": 82328,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 2.4k tri; -col 1 box 0.42x0.64x0.42 hanging below the eye; teak octagonal caps + 8 turned ribs + brass rings + 8 recessed silk diffuser panels + tassel (velvet head and strands); wood_teak_slat + metal_brass_brushed + fabric_velvet_red + special_diffuser_warm; pivot hang_point.",
+      "imported": false,
+      "light": {
+        "kind": "omni",
+        "offset_m": [
+          0.0,
+          -0.29,
+          0.0
+        ],
+        "energy": 1.8,
+        "range_m": 5.0,
+        "color": [
+          1.0,
+          0.78,
+          0.54
+        ],
+        "shadows": false
+      }
+    },
+    "lattice_panel_01": {
+      "id": "lattice_panel_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/lattice_panel_01.glb",
+      "dimensions_m": [
+        1.5,
+        1.96,
+        0.16
+      ],
+      "center_m": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "pivot": "sill_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 912,
+        "lod1": 310,
+        "lod2": 82
+      },
+      "materials": [
+        "stone_sandstone_carved",
+        "wall_plaster_warm",
+        "wood_teak_slat",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.4,
+            1.9,
+            0.14
+          ],
+          "position": [
+            0.0,
+            0.95,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "64CB2F21B768FD7ABE2CAB911754C4D4F80FFE61D2DB77B1CEF14B56BC9C6561",
+      "bytes": 51764,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_chinese.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 1.4x1.9x0.14 (centre y=0.95). Materials: wood_teak_slat (框/中槛), wood_walnut_veneer (棂条), wall_plaster_warm (纸面背板), stone_sandstone_carved (窗台). 项目 authored 简化件：双线框+直棂格；无冰裂纹/海棠棂，建议后续委托。",
+      "imported": false
+    },
+    "lightbox_frame_01": {
+      "id": "lightbox_frame_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/lightbox_frame_01.glb",
+      "dimensions_m": [
+        0.9,
+        0.6,
+        0.102
+      ],
+      "center_m": [
+        0.0,
+        0.0,
+        0.021
+      ],
+      "pivot": "wall_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 12.0
+      },
+      "triangles": {
+        "lod0": 1032,
+        "lod1": 368,
+        "lod2": 144
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout",
+        "special_diffuser_warm"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.92,
+            0.62,
+            0.09
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.045
+          ]
+        }
+      ],
+      "sha256": "A936A9E529D5B749456FB59ED978CF508FFCC1158D9A8F05CB2A9828CCECF90C",
+      "bytes": 58312,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 1.3k tri; -col 1 box 0.92x0.62x0.09 on the wall; blackout back plate + diffuser face + 4 brass frame members with steel liners + corner blocks + wall brackets/screws + brass cable grommet; metal_brass_brushed + metal_steel_blackened + special_blackout + special_diffuser_warm; pivot wall_center, body extends +Z.",
+      "imported": false,
+      "light": {
+        "kind": "omni",
+        "offset_m": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "energy": 0.8,
+        "range_m": 2.2,
+        "color": [
+          1.0,
+          0.93,
+          0.84
+        ],
+        "shadows": false
+      }
+    },
+    "media_panel_01": {
+      "id": "media_panel_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/media_panel_01.glb",
+      "dimensions_m": [
+        1.2,
+        1.375,
+        0.182
+      ],
+      "center_m": [
+        0.0,
+        0.3075,
+        -0.019
+      ],
+      "pivot": "panel_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 672,
+        "lod1": 229,
+        "lod2": 90
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_cast_iron",
+        "metal_steel_blackened",
+        "special_screen_lit"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.2,
+            0.82,
+            0.14
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.02
+          ]
+        }
+      ],
+      "sha256": "7C72209D8EEA5288692AFBBE23B434A07CC6825CD2295655FDB5FC8CA10DEB13",
+      "bytes": 43708,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_tech.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 1.20x0.82x0.14 at panel (bracket is visual only). Materials: metal_cast_iron (背板), metal_steel_blackened (边框/吊杆/连接板/压边), special_blackout (屏幕面), metal_brass_brushed (铜钉). 项目 authored：媒体面板（1.2x0.8 屏 + 双吊杆 + 吊顶连接板）。",
+      "imported": false
+    },
+    "moon_gate_01": {
+      "id": "moon_gate_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/moon_gate_01.glb",
+      "dimensions_m": [
+        2.7,
+        2.9,
+        0.46
+      ],
+      "center_m": [
+        0.0,
+        1.45,
+        0.0
+      ],
+      "pivot": "wall_center_bottom",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1712,
+        "lod1": 374,
+        "lod2": 112
+      },
+      "materials": [
+        "roof_clay_tile",
+        "stone_sandstone_carved",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.5,
+            2.8,
+            0.24
+          ],
+          "position": [
+            -1.05,
+            1.4,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.5,
+            2.8,
+            0.24
+          ],
+          "position": [
+            1.05,
+            1.4,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            1.6,
+            0.5,
+            0.24
+          ],
+          "position": [
+            0.0,
+            0.25,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            1.6,
+            0.8,
+            0.24
+          ],
+          "position": [
+            0.0,
+            2.4,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.22,
+            0.8,
+            0.24
+          ],
+          "position": [
+            -0.7,
+            1.7,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.22,
+            0.8,
+            0.24
+          ],
+          "position": [
+            0.7,
+            1.7,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "97CCE10D43EE3F9566C1704263D487069AA2066D953F4DD2A92065EA52BDF919",
+      "bytes": 98372,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_chinese.py",
+      "import_note": "LOD 6/14 m. Collision: 6 boxes approximate 2.6x2.8 wall with 1.6 m circular opening (2 piers+sill+head+2 spandrels); opening remains walkable. Materials: wall_limestone_ashlar (墙身), stone_sandstone_carved (门圈石/门槛/角柱石/压顶石), roof_clay_tile (瓦顶). 项目 authored 简化件：真圆孔墙身 mesh + 双面门圈石；总尺寸 2.6x2.8 墙身 + 0.1 m 压顶（bbox 高 2.9）；无砖缝/瓦当，建议后续委托。",
+      "imported": false
+    },
+    "pedestal_special_01": {
+      "id": "pedestal_special_01",
+      "category": "display",
+      "path": "res://assets/library/assets/display/pedestal_special_01.glb",
+      "dimensions_m": [
+        0.99,
+        0.905,
+        0.99
+      ],
+      "center_m": [
+        0.0,
+        0.4525,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1072,
+        "lod1": 384,
+        "lod2": 148
+      },
+      "materials": [
+        "fabric_velvet_red",
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.0,
+            0.91,
+            1.0
+          ],
+          "position": [
+            0.0,
+            0.455,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "625A3B52561B184BA54CB1F7C143C0EDE3CD704671DFF5ACBBE073FBB07EFDCD",
+      "bytes": 62448,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_display.py",
+      "import_note": "LOD0 1.0k tri; -col 1 box 1.00x0.91x1.00 centred on y=0.455 (octagon simplified); eight-facet blackened steel base/shaft/cap with eight brass corner reveals, brass reveal band, velvet display deck with brass edge ring, blackout foot glides; metal_steel_blackened + metal_brass_brushed + fabric_velvet_red + special_blackout; pivot floor_center, 1.0 m nominal diameter.",
+      "imported": false
+    },
+    "pendant_museum_01": {
+      "id": "pendant_museum_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/pendant_museum_01.glb",
+      "dimensions_m": [
+        1.1,
+        1.574,
+        1.1
+      ],
+      "center_m": [
+        0.0,
+        -0.787,
+        0.0
+      ],
+      "pivot": "ceiling_mount",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 8.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 2200,
+        "lod1": 772,
+        "lod2": 292
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_diffuser_warm"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.1,
+            1.58,
+            1.1
+          ],
+          "position": [
+            0.0,
+            -0.79,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "5A700592D63CB946F78E11B6A59F910AB87BC6646286832308283AB045A6421E",
+      "bytes": 108160,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 2.8k tri; -col 1 box 1.10x1.58x1.10 hanging below ceiling; brass canopy + 1.44 m rod + hub + 8 spokes + 1.1 m brass ring with recessed diffuser plate and under-ring/finial + 3 stabiliser cables; metal_brass_brushed + metal_steel_blackened + special_diffuser_warm; pivot ceiling_mount, ring is 1.1 m diameter.",
+      "imported": false,
+      "light": {
+        "kind": "omni",
+        "offset_m": [
+          0.0,
+          -1.5,
+          0.0
+        ],
+        "energy": 3.0,
+        "range_m": 7.5,
+        "color": [
+          1.0,
+          0.86,
+          0.68
+        ],
+        "shadows": true
+      }
+    },
+    "planter_steel_01": {
+      "id": "planter_steel_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/planter_steel_01.glb",
+      "dimensions_m": [
+        0.9,
+        0.585,
+        0.9
+      ],
+      "center_m": [
+        0.0,
+        0.2925,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 2480,
+        "lod1": 812,
+        "lod2": 306
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.91,
+            0.59,
+            0.91
+          ],
+          "position": [
+            0.0,
+            0.295,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "DCE184CAE8973689A994F96613B1BAB779C07E1310F410A6881CAD36C99B7EB5",
+      "bytes": 116236,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 1.3k tri; -col 1 box 0.91x0.59x0.91 centred on y=0.295 (lands on floor); lathe-turned steel bucket + brass bands/vertical seam straps/rivets + blackout soil + brass drain plug; metal_steel_blackened + metal_brass_brushed + special_blackout; pivot floor_center, 0.9 m diameter.",
+      "imported": false
+    },
+    "planter_stone_01": {
+      "id": "planter_stone_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/planter_stone_01.glb",
+      "dimensions_m": [
+        0.812,
+        0.532,
+        0.812
+      ],
+      "center_m": [
+        0.0,
+        0.266,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1200,
+        "lod1": 476,
+        "lod2": 154
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "special_blackout",
+        "stone_sandstone_carved",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.82,
+            0.53,
+            0.82
+          ],
+          "position": [
+            0.0,
+            0.265,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "9D388E9D9B3E81F76AD5219B93757888F095FDF2FBF49712CC37998E24351B59",
+      "bytes": 68200,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 1.0k tri; -col 1 box 0.82x0.53x0.82 centred on y=0.265 (lands on floor); limestone body with sandstone carved fields/quoins + flush stone rim + brass reveal + blackout soil with brass drainage grid; wall_limestone_ashlar + stone_sandstone_carved + metal_brass_brushed; pivot floor_center, 0.8 m square.",
+      "imported": false
+    },
+    "plinth_stone_01": {
+      "id": "plinth_stone_01",
+      "category": "display",
+      "path": "res://assets/library/assets/display/plinth_stone_01.glb",
+      "dimensions_m": [
+        0.66,
+        0.915,
+        0.66
+      ],
+      "center_m": [
+        0.0,
+        0.4575,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1120,
+        "lod1": 392,
+        "lod2": 152
+      },
+      "materials": [
+        "fabric_wool_herringbone",
+        "metal_brass_brushed",
+        "special_blackout",
+        "stone_sandstone_carved",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.66,
+            0.9,
+            0.66
+          ],
+          "position": [
+            0.0,
+            0.45,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "BBBE9FD2F8D29B3D5F5FFC9BC6B1E6AC53CC41176DBF48346BE1489B39A3C109",
+      "bytes": 66256,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_display.py",
+      "import_note": "LOD0 1.3k tri; -col 1 box 0.66x0.90x0.66 centred on y=0.45 (lands on floor); sandstone kick + limestone shaft with recessed carved fields/quoins + stepped stone cap with brass reveal + blackout/wool display pad; wall_limestone_ashlar + stone_sandstone_carved + metal_brass_brushed; pivot floor_center, 0.6x0.6x0.9 m.",
+      "imported": false
+    },
+    "pool_edge_stone_01": {
+      "id": "pool_edge_stone_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/pool_edge_stone_01.glb",
+      "dimensions_m": [
+        2.04,
+        0.31,
+        0.52
+      ],
+      "center_m": [
+        1.0,
+        0.155,
+        -0.01
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 960,
+        "lod1": 204,
+        "lod2": 107
+      },
+      "materials": [
+        "floor_granite_dark",
+        "stone_sandstone_carved"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            0.31,
+            0.5
+          ],
+          "position": [
+            1.0,
+            0.155,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "6CF4C2788128A06112F9E2644B74FAB8D735416EE33E6196E6442BAAD34BAED9",
+      "bytes": 45488,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_chinese.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 2.0x0.31x0.50 (centre x=1.0,y=0.155) at segment start x=0..2. Materials: stone_sandstone_carved (岸石/压顶/錾面), floor_granite_dark (石缝/临水压边). 项目 authored 简化件：2 m 池岸石段（5 石缝+6 錾面）；无榫卯/转角石，建议后续委托。",
+      "imported": false
+    },
+    "railing_glass_01": {
+      "id": "railing_glass_01",
+      "category": "traffic",
+      "path": "res://assets/library/assets/traffic/railing_glass_01.glb",
+      "dimensions_m": [
+        2.13,
+        1.106,
+        0.13
+      ],
+      "center_m": [
+        1.0,
+        0.553,
+        0.0
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 20.0
+      },
+      "triangles": {
+        "lod0": 1284,
+        "lod1": 310,
+        "lod2": 146
+      },
+      "materials": [
+        "floor_marble_gray",
+        "metal_steel_blackened"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            1.1,
+            0.13
+          ],
+          "position": [
+            1.0,
+            0.55,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "EECDAF24DED71C09E30D2B0D0463423179505D111DE39C3429FE22D028F15297",
+      "bytes": 59148,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_traffic.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.00x1.10x0.13 m thin railing box (centre y=0.55); authored glass balustrade: continuous shoe with lips and covers, three posts on base plates with anchor bolts and clamp plates, two glass infill panels (placeholder floor_marble_gray), D-section handrail with turned end caps; glass_placeholder=true; pivot = segment start on floor, +X = run direction.",
+      "imported": false,
+      "glass_placeholder": true
+    },
+    "railing_steel_01": {
+      "id": "railing_steel_01",
+      "category": "traffic",
+      "path": "res://assets/library/assets/traffic/railing_steel_01.glb",
+      "dimensions_m": [
+        2.14,
+        1.044,
+        0.15
+      ],
+      "center_m": [
+        1.0,
+        0.522,
+        -0.005
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 20.0
+      },
+      "triangles": {
+        "lod0": 1076,
+        "lod1": 208,
+        "lod2": 56
+      },
+      "materials": [
+        "metal_steel_blackened"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            1.05,
+            0.12
+          ],
+          "position": [
+            1.0,
+            0.525,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "FAE11504C1BE66A5D0F1CC3622B24474174A5CFFF0043AED49DD887C3F2A5248",
+      "bytes": 45988,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_traffic.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.00x1.05x0.12 m thin railing box (centre y=0.525); authored steel railing: square posts with base plates/anchor bolts/collars, D-section handrail with end caps, mid+bottom tube rails, 8 round balusters, end returns; pivot = segment start on floor.",
+      "imported": false
+    },
+    "railing_stone_01": {
+      "id": "railing_stone_01",
+      "category": "traffic",
+      "path": "res://assets/library/assets/traffic/railing_stone_01.glb",
+      "dimensions_m": [
+        2.24,
+        1.068,
+        0.28
+      ],
+      "center_m": [
+        1.0,
+        0.534,
+        0.0
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 20.0
+      },
+      "triangles": {
+        "lod0": 1096,
+        "lod1": 396,
+        "lod2": 114
+      },
+      "materials": [
+        "stone_sandstone_carved",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            1.07,
+            0.3
+          ],
+          "position": [
+            1.0,
+            0.535,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "7B6B3A70B66060D4E5CDF43A9FDC18848B2784CEC19BD05C07A9484305EF1CA5",
+      "bytes": 56804,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_traffic.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.00x1.07x0.30 m stone railing box (centre y=0.535); authored stone balustrade: plinth, carved newels (pedestal/shaft/neck/cap/turned ball) with recessed shaft panels, solid carved panel with recessed fields + rosette discs, moulded stone handrail; sandstone + limestone; pivot = segment start on floor.",
+      "imported": false
+    },
+    "reception_desk_01": {
+      "id": "reception_desk_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/reception_desk_01.glb",
+      "dimensions_m": [
+        2.43,
+        1.0561,
+        0.7502
+      ],
+      "center_m": [
+        0.0,
+        0.528,
+        -0.0001
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 8.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 2008,
+        "lod1": 319,
+        "lod2": 207
+      },
+      "materials": [
+        "floor_marble_warm",
+        "metal_brass_brushed",
+        "special_blackout",
+        "wood_teak_slat",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.44,
+            1.05,
+            0.76
+          ],
+          "position": [
+            0.0,
+            0.525,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "080994151C63E2C694FFE4B56975732607D20F76E8F9902FCAE57B82BA465B38",
+      "bytes": 92532,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 2.0k tri; -col 1 box 2.44x1.05x0.76 centred on y=0.525 (whole desk on floor); walnut carcass + three raised front bays with teak/brass reveals + marble counter with brass edge and cable grommet + staff doors with bow pulls + brass corner caps; wood_walnut_veneer + wood_teak_slat + floor_marble_warm + metal_brass_brushed; pivot floor_center, front (public) faces +Z, 2.4 m nominal.",
+      "imported": false
+    },
+    "ring_light_01": {
+      "id": "ring_light_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/ring_light_01.glb",
+      "dimensions_m": [
+        2.11,
+        0.7992,
+        2.11
+      ],
+      "center_m": [
+        0.0,
+        -0.3996,
+        0.0
+      ],
+      "pivot": "hang_point",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1648,
+        "lod1": 514,
+        "lod2": 160
+      },
+      "materials": [
+        "metal_steel_blackened",
+        "special_ring_glow"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.4,
+            0.1,
+            0.4
+          ],
+          "position": [
+            0.0,
+            -0.02,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "0125B67F2E7E45B9CFF4FDB8B73D9D54A71E1B324CFB82FF03A4986B18EE9F19",
+      "bytes": 73880,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_tech.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 0.40x0.10x0.40 at canopy (ceiling lamp; ring non-walkable). Materials: metal_steel_blackened (吊顶盘/吊索/灯体/接线盒/辐条), special_diffuser_warm (扩散罩). 项目 authored：环形吊灯（直径 2.0 m，4 吊索+中心接线盒）；extra.light = omni offset [0,-0.1,0] energy 1.8 range 6.5 warm。",
+      "imported": false,
+      "light": {
+        "kind": "omni",
+        "offset_m": [
+          0,
+          -0.1,
+          0
+        ],
+        "energy": 1.8,
+        "range_m": 6.5,
+        "color": [
+          1.0,
+          0.86,
+          0.66
+        ]
+      }
+    },
+    "roof_eave_tile_01": {
+      "id": "roof_eave_tile_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/roof_eave_tile_01.glb",
+      "dimensions_m": [
+        2.0,
+        0.3206,
+        0.3682
+      ],
+      "center_m": [
+        1.0,
+        -0.125,
+        0.1509
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 12.0,
+        "lod2_begin": 28.0
+      },
+      "triangles": {
+        "lod0": 1360,
+        "lod1": 529,
+        "lod2": 155
+      },
+      "materials": [
+        "metal_steel_blackened",
+        "roof_clay_tile",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            0.3,
+            0.38
+          ],
+          "position": [
+            1.0,
+            -0.15,
+            0.19
+          ]
+        }
+      ],
+      "sha256": "50C158D47F1A9D4D71411E908B14B9D411320653ED67C6737693FF07179DDCD7",
+      "bytes": 70704,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.00x0.30x0.38 m eave band (centre y=-0.15); authored eave: 8 pan+roll clay tile units with exposed tile-end discs, battens, boarding, fascia + soffit boards, drip tube, rafter tails, steel fixing straps; pivot = segment start at eave top edge.",
+      "imported": false
+    },
+    "roof_ridge_01": {
+      "id": "roof_ridge_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/roof_ridge_01.glb",
+      "dimensions_m": [
+        2.03,
+        0.253,
+        0.3
+      ],
+      "center_m": [
+        0.995,
+        0.0115,
+        0.0
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 12.0,
+        "lod2_begin": 28.0
+      },
+      "triangles": {
+        "lod0": 596,
+        "lod1": 184,
+        "lod2": 81
+      },
+      "materials": [
+        "metal_steel_blackened",
+        "roof_slate_tile",
+        "stone_sandstone_carved"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.0,
+            0.17,
+            0.3
+          ],
+          "position": [
+            1.0,
+            -0.03,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "A36E623406EA820D94E1DC0EC5C9F040B627EA18E4B307558723FDD502F6B46E",
+      "bytes": 35756,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.00x0.17x0.30 m ridge band (centre y=-0.03); authored barrel ridge caps (convex 9-point profile, 5 overlapping units + joint collars + end plates), slate tile, sandstone mortar bed, ridge board, steel straps; pivot = segment start.",
+      "imported": false
+    },
+    "sconce_wall_01": {
+      "id": "sconce_wall_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/sconce_wall_01.glb",
+      "dimensions_m": [
+        0.238,
+        0.2108,
+        0.269
+      ],
+      "center_m": [
+        0.0,
+        0.0304,
+        0.1345
+      ],
+      "pivot": "wall_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1076,
+        "lod1": 422,
+        "lod2": 211
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_diffuser_warm",
+        "special_glass_frosted"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.24,
+            0.21,
+            0.3
+          ],
+          "position": [
+            0.0,
+            0.03,
+            0.15
+          ]
+        }
+      ],
+      "sha256": "335BA26097ECEF6CAA23C5604713894C602AAEEA908392FEBF8B7DA0F122DB17",
+      "bytes": 64920,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 1.8k tri; -col 1 box 0.24x0.21x0.30 on the wall; brass lathe backplate + curved arm/elbow + open bowl shell (outer/rim/inner walls) + brass rim band + recessed diffuser + frosted glass ring + finial; metal_brass_brushed + metal_steel_blackened + special_glass_frosted + special_diffuser_warm; pivot wall_center, body extends +Z.",
+      "imported": false,
+      "light": {
+        "kind": "spot",
+        "offset_m": [
+          0.0,
+          0.1,
+          0.15
+        ],
+        "energy": 1.2,
+        "range_m": 4.0,
+        "angle_deg": 50.0,
+        "color": [
+          1.0,
+          0.84,
+          0.64
+        ],
+        "shadows": false
+      }
+    },
+    "screen_ring_panel_01": {
+      "id": "screen_ring_panel_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/screen_ring_panel_01.glb",
+      "dimensions_m": [
+        1.9389,
+        1.24,
+        0.3628
+      ],
+      "center_m": [
+        0.0,
+        0.0,
+        0.1087
+      ],
+      "pivot": "panel_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 688,
+        "lod1": 292,
+        "lod2": 92
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_screen_lit"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.86,
+            1.24,
+            0.32
+          ],
+          "position": [
+            0.0,
+            0.0,
+            0.1
+          ]
+        }
+      ],
+      "sha256": "9CFE71062907D12E18C956AB05E580064D36501F9B2DE67C9C163C63E849569D",
+      "bytes": 54564,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_tech.py",
+      "import_note": "LOD 6/14 m. Collision: 1 box 1.86x1.24x0.32 (chord approximation, panel_center). Materials: metal_steel_blackened (弧壳/上下框/3 竖框/2 端柱), special_blackout (凹面屏幕面), metal_brass_brushed (铜钉). 项目 authored：真弧 mesh（弦长 1.80 m / 曲率半径 2.63 m）；屏幕面不烘焙内容，由运行时材质/纹理接管。",
+      "imported": false
+    },
+    "skirting_run_01": {
+      "id": "skirting_run_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/skirting_run_01.glb",
+      "dimensions_m": [
+        2.43,
+        0.116,
+        0.044
+      ],
+      "center_m": [
+        1.185,
+        0.058,
+        0.007
+      ],
+      "pivot": "segment_start",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 10.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 288,
+        "lod1": 78,
+        "lod2": 40
+      },
+      "materials": [
+        "metal_steel_blackened",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.4,
+            0.113,
+            0.03
+          ],
+          "position": [
+            1.2,
+            0.0565,
+            0.015
+          ]
+        }
+      ],
+      "sha256": "AEBEFA6F24A7B00F6EF1F6485B64B82D6D1B1AAAF89A5885D5AB4BE6817C0F0D",
+      "bytes": 20316,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=2.40x0.113x0.03 m thin base board; authored chamfered skirting profile with 3 mm shadow groove, countersunk fixing plugs, scribed end blocks; oak; pivot = segment start on floor, +X = run direction, +Z = room side.",
+      "imported": false
+    },
+    "skylight_frame_01": {
+      "id": "skylight_frame_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/skylight_frame_01.glb",
+      "dimensions_m": [
+        2.6,
+        0.206,
+        1.45
+      ],
+      "center_m": [
+        0.0,
+        0.103,
+        0.025
+      ],
+      "pivot": "frame_bottom_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 10.0,
+        "lod2_begin": 22.0
+      },
+      "triangles": {
+        "lod0": 1008,
+        "lod1": 256,
+        "lod2": 144
+      },
+      "materials": [
+        "floor_marble_gray",
+        "metal_steel_blackened",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.6,
+            0.22,
+            1.4
+          ],
+          "position": [
+            0.0,
+            0.11,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "5D514EB9646CCFBA286F468F9DE3C4261192C9DD015981398481F8CB67C2C143",
+      "bytes": 52076,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=skylight curb/frame box (2.60x0.22x1.40 m, centre y=0.11); authored: limestone curb flange, steel upstand frame with mitred corner blocks, centre mullion, glazing beads on the rebate, drip lip, fixing cleats + bolts; glass placeholder floor_marble_gray (glass_placeholder=true); blackened steel.",
+      "imported": false,
+      "glass_placeholder": true
+    },
+    "stair_flight_stone_01": {
+      "id": "stair_flight_stone_01",
+      "category": "traffic",
+      "path": "res://assets/library/assets/traffic/stair_flight_stone_01.glb",
+      "dimensions_m": [
+        3.416,
+        1.241,
+        1.32
+      ],
+      "center_m": [
+        1.692,
+        0.6205,
+        -0.0
+      ],
+      "pivot": "first_tread_floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 10.0,
+        "lod2_begin": 22.0
+      },
+      "triangles": {
+        "lod0": 1872,
+        "lod1": 568,
+        "lod2": 183
+      },
+      "materials": [
+        "floor_granite_dark",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.94,
+            0.4,
+            1.2
+          ],
+          "position": [
+            0.47,
+            0.2,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.93,
+            0.8,
+            1.2
+          ],
+          "position": [
+            1.395,
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.94,
+            1.2,
+            1.2
+          ],
+          "position": [
+            2.33,
+            0.6,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "8DD3AF2B0BCEC3D320DA8139E6A8DA525148CFB81E6071E06A90374D1D8C429E",
+      "bytes": 88876,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_traffic.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=3 stepped boxes (approx. slope, asset capability only); authored stone flight: 10 solid steps, 20 mm nosing treads, paired granite anti-slip strips, recessed riser shadow lines, closed stone side stringers, top landing + granite nosing; limestone + dark granite; pivot = first tread front edge on floor, rises along +X.",
+      "imported": false
+    },
+    "stair_flight_wood_01": {
+      "id": "stair_flight_wood_01",
+      "category": "traffic",
+      "path": "res://assets/library/assets/traffic/stair_flight_wood_01.glb",
+      "dimensions_m": [
+        3.4281,
+        1.2332,
+        1.36
+      ],
+      "center_m": [
+        1.6859,
+        0.6216,
+        0.0
+      ],
+      "pivot": "first_tread_floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 10.0,
+        "lod2_begin": 22.0
+      },
+      "triangles": {
+        "lod0": 1616,
+        "lod1": 509,
+        "lod2": 130
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.94,
+            0.4,
+            1.2
+          ],
+          "position": [
+            0.47,
+            0.2,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.93,
+            0.8,
+            1.2
+          ],
+          "position": [
+            1.395,
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "size": [
+            0.94,
+            1.2,
+            1.2
+          ],
+          "position": [
+            2.33,
+            0.6,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "E5CDA7C6360C3F663DDD8DCA2D5DE1A51C9E1C41B278C126A85E855744B930C3",
+      "bytes": 82396,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_traffic.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=3 stepped boxes (approx. slope, asset capability only); authored wood flight: 10 oak treads with nosing, recessed oak risers, brass anti-slip nosings, steel support brackets, segmented steel stringers (kept above the floor) with base plates, brass top nosing + landing bearer; pivot = first tread front edge on floor, rises along +X.",
+      "imported": false
+    },
+    "stone_lamp_01": {
+      "id": "stone_lamp_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/stone_lamp_01.glb",
+      "dimensions_m": [
+        0.56,
+        1.1,
+        0.56
+      ],
+      "center_m": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1520,
+        "lod1": 468,
+        "lod2": 212
+      },
+      "materials": [
+        "special_diffuser_warm",
+        "stone_sandstone_carved",
+        "wall_limestone_ashlar"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.56,
+            1.1,
+            0.56
+          ],
+          "position": [
+            0.0,
+            0.55,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "FAE6A3081B5030B84C51D6E1F7E298B3DA83825635A2A0A9896562DA3EEC1B55",
+      "bytes": 78208,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 2.2k tri; -col 1 box 0.56x1.10x0.56 on the floor; sandstone base with carved panels + turned octagonal shaft + stone light chamber (4 corner posts, sill, 4 recessed diffuser windows) + two roof courses + carved finial; stone_sandstone_carved + wall_limestone_ashlar + special_diffuser_warm; pivot floor_center.",
+      "imported": false,
+      "light": {
+        "kind": "omni",
+        "offset_m": [
+          0.0,
+          0.7,
+          0.0
+        ],
+        "energy": 1.2,
+        "range_m": 4.5,
+        "color": [
+          1.0,
+          0.84,
+          0.62
+        ],
+        "shadows": false
+      }
+    },
+    "stool_round_01": {
+      "id": "stool_round_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/stool_round_01.glb",
+      "dimensions_m": [
+        0.358,
+        0.45,
+        0.378
+      ],
+      "center_m": [
+        0.0,
+        0.225,
+        -0.01
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 12.0
+      },
+      "triangles": {
+        "lod0": 1512,
+        "lod1": 622,
+        "lod2": 429
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_cast_iron",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.38,
+            0.46,
+            0.38
+          ],
+          "position": [
+            0.0,
+            0.23,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "74AFC2165DB244A08DE312E371DE151D5693B1B53F8CB0754C3DCF961C06963F",
+      "bytes": 86704,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 0.9k tri; -col 1 box 0.38x0.46x0.38 on floor; turned walnut seat + brass seat ring + cast-iron tripod/base ring/foot pads; wood_walnut_veneer + metal_cast_iron + metal_brass_brushed; pivot floor_center.",
+      "imported": false
+    },
+    "table_reading_01": {
+      "id": "table_reading_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/table_reading_01.glb",
+      "dimensions_m": [
+        1.2,
+        0.75,
+        0.7
+      ],
+      "center_m": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 1920,
+        "lod1": 533,
+        "lod2": 230
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "special_blackout",
+        "wood_teak_slat",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.24,
+            0.75,
+            0.74
+          ],
+          "position": [
+            0.0,
+            0.375,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "86CEC5694A0A37748DC8C01C43077EDC204BAC7E909A27A5A945E51B7E639A1E",
+      "bytes": 93280,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_furniture.py",
+      "import_note": "LOD0 2.0k tri; -col 1 box 1.24x0.75x0.74 on floor; walnut top + teak edge banding + brass reveal + drawer with brass bow pull + tapered legs and H-stretchers; wood_walnut_veneer + wood_teak_slat + metal_brass_brushed; pivot floor_center, long axis X.",
+      "imported": false
+    },
+    "track_light_01": {
+      "id": "track_light_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/track_light_01.glb",
+      "dimensions_m": [
+        1.2,
+        0.3191,
+        0.1323
+      ],
+      "center_m": [
+        0.0,
+        -0.1595,
+        -0.0101
+      ],
+      "pivot": "ceiling_mount",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1720,
+        "lod1": 518,
+        "lod2": 214
+      },
+      "materials": [
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout",
+        "special_diffuser_warm"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.24,
+            0.33,
+            0.13
+          ],
+          "position": [
+            0.0,
+            -0.165,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "5B1A86F53FC99B4510AE7089FCF5419C0E7199172B889E285B5AB716D94C0A6B",
+      "bytes": 87876,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_lighting.py",
+      "import_note": "LOD0 1.9k tri; -col 1 box 1.24x0.33x0.13 hanging below ceiling; extruded steel U-track + coupler + 2 aimable heads (stem/yoke/tapered shade) with recessed diffuser lens behind brass lens ring; metal_steel_blackened + metal_brass_brushed + special_diffuser_warm; pivot ceiling_mount, track along X, heads tilt +X axis 14deg.",
+      "imported": false,
+      "light": {
+        "kind": "spot",
+        "offset_m": [
+          0.0,
+          -0.3,
+          0.0
+        ],
+        "energy": 2.6,
+        "range_m": 6.0,
+        "angle_deg": 40.0,
+        "color": [
+          1.0,
+          0.86,
+          0.68
+        ],
+        "shadows": true,
+        "heads": 2
+      }
+    },
+    "tree_lowpoly_01": {
+      "id": "tree_lowpoly_01",
+      "category": "campus",
+      "path": "res://assets/library/assets/campus/tree_lowpoly_01.glb",
+      "dimensions_m": [
+        1.84,
+        2.58,
+        1.66
+      ],
+      "center_m": [
+        0.02,
+        1.29,
+        0.03
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 10.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 856,
+        "lod1": 484,
+        "lod2": 419
+      },
+      "materials": [
+        "special_foliage_green",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.28,
+            2.6,
+            0.28
+          ],
+          "position": [
+            0.0,
+            1.3,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "A4584FC1F8FDD8E449554710BA1A8E55F2501F40E8653022903AEB0931935F42",
+      "bytes": 57864,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_campus.py",
+      "import_note": "LOD 10/24 m. Collision: 1 box 0.28x2.60x0.28 around trunk (canopy non-collidable, consistent with current tree pits). Materials: wood_walnut_veneer (根盘/主干/5 枝干), fabric_wool_herringbone (6 叶团占位：26 套材质库无植被集，建议后续补 foliage 材质或运行时绿色 tint). 项目 authored：低模树（高约 2.58 m，6 叶团+5 枝干，无叶卡）；近景需后续细化。",
+      "imported": false
+    },
+    "vitrine_glass_01": {
+      "id": "vitrine_glass_01",
+      "category": "display",
+      "path": "res://assets/library/assets/display/vitrine_glass_01.glb",
+      "dimensions_m": [
+        0.97,
+        1.911,
+        0.57
+      ],
+      "center_m": [
+        0.0,
+        0.9555,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1776,
+        "lod1": 432,
+        "lod2": 236
+      },
+      "materials": [
+        "fabric_wool_herringbone",
+        "floor_marble_warm",
+        "metal_brass_brushed",
+        "metal_steel_blackened",
+        "special_blackout",
+        "special_glass_clear",
+        "wood_teak_slat",
+        "wood_walnut_veneer"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            0.96,
+            1.91,
+            0.57
+          ],
+          "position": [
+            0.0,
+            0.955,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "6C7CC7AF63E310027842F2D5405797914C3052CC3758706AFAB69578CEF5BF95",
+      "bytes": 98872,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_display.py",
+      "import_note": "LOD0 1.8k tri; -col 1 box 0.96x1.91x0.57 centred on y=0.955 (whole case on floor); walnut cabinet with teak door fronts and brass pulls, marble cap, blackout/wool deck and dark back, four brass corner posts + 4 clear glass panes + brass rails, teak/steel top cornice; wood_walnut_veneer + wood_teak_slat + floor_marble_warm + metal_brass_brushed + special_glass_clear; pivot floor_center, 0.9x0.5x1.9 m.",
+      "imported": false
+    },
+    "window_casement_02": {
+      "id": "window_casement_02",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/window_casement_02.glb",
+      "dimensions_m": [
+        1.32,
+        1.5,
+        0.394
+      ],
+      "center_m": [
+        0.0,
+        0.75,
+        0.003
+      ],
+      "pivot": "sill_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1344,
+        "lod1": 496,
+        "lod2": 110
+      },
+      "materials": [
+        "floor_marble_gray",
+        "metal_steel_blackened",
+        "wall_limestone_ashlar",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            1.2,
+            1.5,
+            0.18
+          ],
+          "position": [
+            0.0,
+            0.75,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "B4EC69BBEE7E17586B06A8D36F239DF9436014651D1D93EA2A2CA1C7FFD33F1F",
+      "bytes": 72084,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=casement window opening box (1.20x1.50x0.18 m, centre y=0.75); authored: oak frame + centre mullion, two outward casement sashes (moulded stiles/rails, glass placeholder, glazing beads, hinge barrels), espagnolette handles, sloped limestone sill + steel drip + oak stool, head weather seal; glass_placeholder=true.",
+      "imported": false,
+      "glass_placeholder": true
+    },
+    "window_clerestory_01": {
+      "id": "window_clerestory_01",
+      "category": "architecture",
+      "path": "res://assets/library/assets/architecture/window_clerestory_01.glb",
+      "dimensions_m": [
+        2.54,
+        1.215,
+        0.4281
+      ],
+      "center_m": [
+        0.0,
+        0.5925,
+        -0.004
+      ],
+      "pivot": "sill_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 17.0
+      },
+      "triangles": {
+        "lod0": 1088,
+        "lod1": 236,
+        "lod2": 94
+      },
+      "materials": [
+        "floor_marble_gray",
+        "metal_steel_blackened",
+        "wall_limestone_ashlar",
+        "wood_oak_plank"
+      ],
+      "collision_proxy": true,
+      "collision_boxes": [
+        {
+          "size": [
+            2.4,
+            1.2,
+            0.2
+          ],
+          "position": [
+            0.0,
+            0.6,
+            0.0
+          ]
+        }
+      ],
+      "sha256": "EB12ED87FA0C73948DB5B02FA520BE05633D3A42C498F743519FECABF8690B5A",
+      "bytes": 57292,
+      "license": "project-authored (procedural geometry, CC0-dedicated)",
+      "generator": "gen_architecture.py",
+      "import_note": "LOD0/1/2 auto-decimated; collision=window opening box (2.40x1.20x0.20 m, centre y=0.60); authored clerestory: oak frame/jambs/head, centre mullion + transom, four glazed lights with glass placeholder and rebate beads on both faces, sloped limestone exterior sill with steel drip, oak interior stool, steel fixing cleats; glass_placeholder=true; pivot = sill bottom centre.",
+      "imported": false,
+      "glass_placeholder": true
+    }
+  }
+}

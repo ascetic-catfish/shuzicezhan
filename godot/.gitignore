@@ -1,0 +1,9 @@
+# Godot 4 editor cache / imported resources
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# Local build output
+build/
+*.log

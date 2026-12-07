@@ -1,0 +1,133 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/museum_builder.gd" id="1_museum"]
+
+[node name="Museum" type="Node3D"]
+script = ExtResource("1_museum")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="Placeholders" type="Node3D" parent="."]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="RoomSigns" type="Node3D" parent="."]
+
+[node name="AnchorDebug" type="Node3D" parent="."]
+visible = false
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Anchors" type="Node3D" parent="."]
+
+[node name="foyer_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(-6.82, 0, 22.5)
+rotation = Vector3(0, -1.5708, 0)
+metadata/kind = "wall"
+metadata/room = "entrance_foyer"
+metadata/floor = 0
+metadata/title = "门厅 · 墙锚点 01"
+
+[node name="foyer_plinth_01" type="Marker3D" parent="Anchors"]
+position = Vector3(4.6, 0, 23)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "plinth"
+metadata/room = "entrance_foyer"
+metadata/floor = 0
+metadata/title = "门厅 · 台座锚点 01"
+
+[node name="central_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(4.5, 0, -1.82)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "wall"
+metadata/room = "central_hall"
+metadata/floor = 0
+metadata/title = "中央大厅 · 墙锚点 01"
+
+[node name="central_plinth_01" type="Marker3D" parent="Anchors"]
+position = Vector3(-7, 0, 15.6)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "plinth"
+metadata/room = "central_hall"
+metadata/floor = 0
+metadata/title = "中央大厅 · 台座锚点 01"
+
+[node name="central_floor_01" type="Marker3D" parent="Anchors"]
+position = Vector3(7.5, 0, 9)
+metadata/kind = "floor"
+metadata/room = "central_hall"
+metadata/floor = 0
+metadata/title = "中央大厅 · 地面锚点 01"
+
+[node name="west_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(-24, 0, 2.18)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "wall"
+metadata/room = "west_wing"
+metadata/floor = 0
+metadata/title = "西翼 · 墙锚点 01"
+
+[node name="west_vitrine_01" type="Marker3D" parent="Anchors"]
+position = Vector3(-26, 0, 9)
+rotation = Vector3(0, -1.5708, 0)
+metadata/kind = "vitrine"
+metadata/room = "west_wing"
+metadata/floor = 0
+metadata/title = "西翼 · 展柜锚点 01"
+
+[node name="east_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(24, 0, 2.18)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "wall"
+metadata/room = "east_wing"
+metadata/floor = 0
+metadata/title = "东翼 · 墙锚点 01"
+
+[node name="east_plinth_01" type="Marker3D" parent="Anchors"]
+position = Vector3(26, 0, 9)
+rotation = Vector3(0, 1.5708, 0)
+metadata/kind = "plinth"
+metadata/room = "east_wing"
+metadata/floor = 0
+metadata/title = "东翼 · 台座锚点 01"
+
+[node name="rear_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(0, 0, -15.79)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "wall"
+metadata/room = "rear_hall"
+metadata/floor = 0
+metadata/title = "后厅 · 墙锚点 01"
+
+[node name="rear_vitrine_01" type="Marker3D" parent="Anchors"]
+position = Vector3(-8, 0, -10)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "vitrine"
+metadata/room = "rear_hall"
+metadata/floor = 0
+metadata/title = "后厅 · 展柜锚点 01"
+
+[node name="gallery_floor_01" type="Marker3D" parent="Anchors"]
+position = Vector3(11.2, 6.6, 8)
+metadata/kind = "floor"
+metadata/room = "upper_gallery"
+metadata/floor = 1
+metadata/title = "二层回廊 · 地面锚点 01"
+
+[node name="gallery_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(-12.82, 6.6, 9)
+rotation = Vector3(0, -1.5708, 0)
+metadata/kind = "wall"
+metadata/room = "upper_gallery"
+metadata/floor = 1
+metadata/title = "二层回廊 · 墙锚点 01"
+
+[node name="special_wall_01" type="Marker3D" parent="Anchors"]
+position = Vector3(0, 6.6, -15.79)
+rotation = Vector3(0, 3.14159, 0)
+metadata/kind = "wall"
+metadata/room = "special_exhibition"
+metadata/floor = 1
+metadata/title = "特展厅 · 墙锚点 01"

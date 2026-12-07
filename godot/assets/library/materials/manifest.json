@@ -1,0 +1,2215 @@
+{
+  "schema": "gate9-material-library/1",
+  "sets": [
+    {
+      "set_id": "wall_plaster_warm",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "plaster",
+        "painted",
+        "warm",
+        "interior",
+        "matte"
+      ],
+      "approx": true,
+      "approx_reason": "ambientCG 无“暖色抹灰”专用套；用暖米色涂刷抹灰近似（可后续 tint）。",
+      "ambientcg": {
+        "asset_id": "PaintedPlaster018",
+        "display_name": "Painted Plaster 018",
+        "page_url": "https://ambientcg.com/a/PaintedPlaster018",
+        "short_link": "https://ambientcg.com/a/PaintedPlaster018",
+        "download_url": "https://ambientcg.com/get?file=PaintedPlaster018_1K-JPG.zip",
+        "download_bytes": 8851753,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "18",
+          "damaged",
+          "painted",
+          "plaster",
+          "yellow"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_plaster_warm/albedo.jpg",
+          "source_file": "PaintedPlaster018_1K-JPG_Color.jpg",
+          "bytes": 1208310,
+          "sha256": "6594245d2435c24959cb911d599b25b6d2176bc690b1aabcad406e51c70b4877",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_plaster_warm/normal.jpg",
+          "source_file": "PaintedPlaster018_1K-JPG_NormalGL.jpg",
+          "bytes": 2163618,
+          "sha256": "512b7f9b526ee2a25ed14ade154bff6676148ce4e043c93c77a78c3bf88d710b",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_plaster_warm/roughness.jpg",
+          "source_file": "PaintedPlaster018_1K-JPG_Roughness.jpg",
+          "bytes": 551252,
+          "sha256": "9a7e8ea6417154c284d10a1d40da0f7964149aa0b06eec22c1166255e0dac95b",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_plaster_warm/ao.jpg",
+          "source_file": "PaintedPlaster018_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 717110,
+          "sha256": "421752599989eb7e8f103b3def02d7a17f9b5d807225b1c17d75506c340df0b6",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 4640290,
+      "downloaded_at_utc": "2026-11-16T03:05:33Z",
+      "metallic": 0.0,
+      "roughness": 0.9
+    },
+    {
+      "set_id": "wall_plaster_cool",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "plaster",
+        "painted",
+        "cool",
+        "interior",
+        "matte"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "approx": true,
+      "approx_reason": "ambientCG 无“冷色抹灰”专用套；用冷灰细混凝土/中性抹灰近似（偏冷白）。",
+      "ambientcg": {
+        "asset_id": "Concrete025",
+        "display_name": "Concrete 025",
+        "page_url": "https://ambientcg.com/a/Concrete025",
+        "short_link": "https://ambientcg.com/a/Concrete025",
+        "download_url": "https://ambientcg.com/get?file=Concrete025_1K-JPG.zip",
+        "download_bytes": 9868579,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "25",
+          "concrete",
+          "gray",
+          "light"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_plaster_cool/albedo.jpg",
+          "source_file": "Concrete025_1K-JPG_Color.jpg",
+          "bytes": 1579375,
+          "sha256": "c0b3d0682f83edb6d03369c1010e946d8257703cc0a10d2d72dc2633f63fb80a",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_plaster_cool/normal.jpg",
+          "source_file": "Concrete025_1K-JPG_NormalGL.jpg",
+          "bytes": 2577145,
+          "sha256": "6b353dad80c3e36fba372a5375c5c335b0256a31bebb759252a0fcf1bd146664",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_plaster_cool/roughness.jpg",
+          "source_file": "Concrete025_1K-JPG_Roughness.jpg",
+          "bytes": 653877,
+          "sha256": "3cb3b27b7bb444fa437efaca31a73425b73df1e813968dc95d06a0e1e06871e0",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_plaster_cool/ao.jpg",
+          "source_file": "Concrete025_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 471424,
+          "sha256": "15abc03cedec7bd3cfa0d2806604583468c335fd12ed85d55e9f8615a27f77ba",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 5281821,
+      "downloaded_at_utc": "2026-11-16T03:30:53Z"
+    },
+    {
+      "set_id": "wall_limestone_ashlar",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "limestone",
+        "ashlar",
+        "masonry",
+        "stone",
+        "exterior"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.82,
+      "approx": true,
+      "approx_reason": "ambientCG 无 limestone ashlar 墙面专用套；用暖色/中性砂岩砌块（Bricks 族）近似方整石砌墙，实际资产见 ambientcg.asset_id。",
+      "ambientcg": {
+        "asset_id": "Bricks008",
+        "display_name": "Bricks 008",
+        "page_url": "https://ambientcg.com/a/Bricks008",
+        "short_link": "https://ambientcg.com/a/Bricks008",
+        "download_url": "https://ambientcg.com/get?file=Bricks008_1K-JPG.zip",
+        "download_bytes": 7379568,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "8",
+          "bricks",
+          "church",
+          "clean",
+          "flat",
+          "medieval",
+          "old",
+          "sandstone",
+          "stone",
+          "wall"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_limestone_ashlar/albedo.jpg",
+          "source_file": "Bricks008_1K-JPG_Color.jpg",
+          "bytes": 1027474,
+          "sha256": "3c6efca4cd6cd0eb3aa8e2fde436fdefa1e095dd426da9953c63612e3d5517fc",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_limestone_ashlar/normal.jpg",
+          "source_file": "Bricks008_1K-JPG_NormalGL.jpg",
+          "bytes": 1981372,
+          "sha256": "7f7fe87d04d06e815b62b93ddbd9ae5aeddc7f72c8e5e6dac4dc4c6558fb1b0d",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_limestone_ashlar/roughness.jpg",
+          "source_file": "Bricks008_1K-JPG_Roughness.jpg",
+          "bytes": 479225,
+          "sha256": "5267fe438283536b200a7ffc15ea1dcd389e0ebd7e2514507aaf481086d245b4",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_limestone_ashlar/ao.jpg",
+          "source_file": "Bricks008_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 292415,
+          "sha256": "385cc7de666a8c3ca1b88f5c6e7776d539762cc3b79514be8723d6d59eaf4746",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3780486,
+      "downloaded_at_utc": "2026-11-16T03:31:03Z"
+    },
+    {
+      "set_id": "wall_brick_red",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "brick",
+        "red",
+        "masonry",
+        "exterior",
+        "campus",
+        "chinese"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "Bricks092",
+        "display_name": "Bricks 092",
+        "page_url": "https://ambientcg.com/a/Bricks092",
+        "short_link": "https://ambientcg.com/a/Bricks092",
+        "download_url": "https://ambientcg.com/get?file=Bricks092_1K-JPG.zip",
+        "download_bytes": 7153708,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "92",
+          "bricks",
+          "modern",
+          "orange",
+          "simple",
+          "wall"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.8,
+      "texel_density_px_per_m": 568.9,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_brick_red/albedo.jpg",
+          "source_file": "Bricks092_1K-JPG_Color.jpg",
+          "bytes": 1164686,
+          "sha256": "0602ee6408e34cd31921f6a0599812a6e5859254c9928d11aedd11a3138eebae",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_brick_red/normal.jpg",
+          "source_file": "Bricks092_1K-JPG_NormalGL.jpg",
+          "bytes": 1579980,
+          "sha256": "0f7fa37cb8b2c8d2e9b1f4239cec77b6d51d2832fcd185e4272ce78ac6fb5049",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_brick_red/roughness.jpg",
+          "source_file": "Bricks092_1K-JPG_Roughness.jpg",
+          "bytes": 464476,
+          "sha256": "79008ce353161efe6448c5f04603e729e3f60d5f2777d480784a03751f1d9715",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_brick_red/ao.jpg",
+          "source_file": "Bricks092_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 493104,
+          "sha256": "b253ae30ae212945793630bfbe080d7cc7cbc15f8f5659683e5c6ac68a0be8a0",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3702246,
+      "downloaded_at_utc": "2026-11-16T03:31:10Z"
+    },
+    {
+      "set_id": "wall_brick_gray",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "brick",
+        "gray",
+        "masonry",
+        "exterior",
+        "tech",
+        "modern"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "Bricks060",
+        "display_name": "Bricks 060",
+        "page_url": "https://ambientcg.com/a/Bricks060",
+        "short_link": "https://ambientcg.com/a/Bricks060",
+        "download_url": "https://ambientcg.com/get?file=Bricks060_1K-JPG.zip",
+        "download_bytes": 7852794,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "60",
+          "brick",
+          "bricks",
+          "bright",
+          "light",
+          "wall",
+          "white"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.8,
+      "texel_density_px_per_m": 568.9,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_brick_gray/albedo.jpg",
+          "source_file": "Bricks060_1K-JPG_Color.jpg",
+          "bytes": 1169954,
+          "sha256": "d56a6900be43dc9d37c0725257a04ee4e0d3840efd53ad9bab82cc6897de8435",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_brick_gray/normal.jpg",
+          "source_file": "Bricks060_1K-JPG_NormalGL.jpg",
+          "bytes": 1838326,
+          "sha256": "c4b8fffa7cb3d2e9462f93d6e65ffcd6e8edc2f202b782018ae6a508c23998cd",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_brick_gray/roughness.jpg",
+          "source_file": "Bricks060_1K-JPG_Roughness.jpg",
+          "bytes": 640257,
+          "sha256": "143f9c13813031150016ffdf6f771deb6f9c0852a4a28a143b8b8b575f00d22f",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_brick_gray/ao.jpg",
+          "source_file": "Bricks060_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 555466,
+          "sha256": "1e7209acbc67b231209631ca5d645f3e1ae02ab817dbda469acc2e747e78d55d",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 4204003,
+      "downloaded_at_utc": "2026-11-16T03:31:14Z"
+    },
+    {
+      "set_id": "wall_concrete_board",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "concrete",
+        "board",
+        "formwork",
+        "panel",
+        "modern",
+        "tech"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "approx": true,
+      "approx_reason": "ambientCG 无带模板板缝的混凝土板套；用平滑浇筑混凝土近似（板缝需 shader/几何补）。",
+      "ambientcg": {
+        "asset_id": "Concrete042A",
+        "display_name": "Concrete 042 A",
+        "page_url": "https://ambientcg.com/a/Concrete042A",
+        "short_link": "https://ambientcg.com/a/Concrete042A",
+        "download_url": "https://ambientcg.com/get?file=Concrete042A_1K-JPG.zip",
+        "download_bytes": 7136271,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "42",
+          "concrete",
+          "smooth"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_concrete_board/albedo.jpg",
+          "source_file": "Concrete042A_1K-JPG_Color.jpg",
+          "bytes": 888228,
+          "sha256": "22986233ff2b78703bc6808a351cafea0da80bfb76a932675034722a356f691c",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_concrete_board/normal.jpg",
+          "source_file": "Concrete042A_1K-JPG_NormalGL.jpg",
+          "bytes": 1606107,
+          "sha256": "404bc2653f47bfde272792048091431998baa879599cc682b01903eecd18414f",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_concrete_board/roughness.jpg",
+          "source_file": "Concrete042A_1K-JPG_Roughness.jpg",
+          "bytes": 693875,
+          "sha256": "1385698b5563f81492a66cc5d81e5f8f4f774b8b4dafc0906881d72f2e03a3f9",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_concrete_board/ao.jpg",
+          "source_file": "Concrete042A_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 506452,
+          "sha256": "8c941072f216dbb16e992e48589c9fab3d6767f7b6ef266841745765410a0ed2",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3694662,
+      "downloaded_at_utc": "2026-11-16T03:31:17Z"
+    },
+    {
+      "set_id": "wall_terrazzo_white",
+      "status": "ok",
+      "semantic_tags": [
+        "wall",
+        "terrazzo",
+        "white",
+        "polished",
+        "gallery",
+        "modern",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.52,
+      "approx": true,
+      "approx_reason": "ambientCG 的 Terrazzo 族与白色瓷砖套 1K-JPG 基本不含 AO；用含 AO 的米色水磨石地砖 Tiles110 近似白色水磨石（白色可由 tint 提亮）。",
+      "ambientcg": {
+        "asset_id": "Tiles110",
+        "display_name": "Tiles 110",
+        "page_url": "https://ambientcg.com/a/Tiles110",
+        "short_link": "https://ambientcg.com/a/Tiles110",
+        "download_url": "https://ambientcg.com/get?file=Tiles110_1K-JPG.zip",
+        "download_bytes": 5507696,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "110",
+          "beige",
+          "terrazzo",
+          "tiles"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.6,
+      "texel_density_px_per_m": 640.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wall_terrazzo_white/albedo.jpg",
+          "source_file": "Tiles110_1K-JPG_Color.jpg",
+          "bytes": 1820904,
+          "sha256": "dfad49776cb52844ab7f7a01e3d0cb199f1dc1388b2c9068a4c45915cfcc1a82",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wall_terrazzo_white/normal.jpg",
+          "source_file": "Tiles110_1K-JPG_NormalGL.jpg",
+          "bytes": 519727,
+          "sha256": "9f18aca91e40deda2c93e7544868db602778ea0c03f2f0315787073d4d9ff48f",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wall_terrazzo_white/roughness.jpg",
+          "source_file": "Tiles110_1K-JPG_Roughness.jpg",
+          "bytes": 675157,
+          "sha256": "4b3a61f08eb03c08c0bc20641deec599caea0e790427ee2f3cf49e1a5a728a4a",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wall_terrazzo_white/ao.jpg",
+          "source_file": "Tiles110_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 151295,
+          "sha256": "9a840411006b126b253b8fe559caaeac74cd038256b72b83547fe70b498af8f0",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3167083,
+      "downloaded_at_utc": "2026-11-16T03:45:08Z"
+    },
+    {
+      "set_id": "floor_marble_warm",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "marble",
+        "warm",
+        "beige",
+        "polished",
+        "museum",
+        "gallery",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.46,
+      "approx": true,
+      "approx_reason": "ambientCG Marble 族 1K-JPG 不含 AO；优先取含 AO 的暖米色洞石/大理石近似（实际资产见 ambientcg.asset_id）。",
+      "ambientcg": {
+        "asset_id": "Travertine009",
+        "display_name": "Travertine 009",
+        "page_url": "https://ambientcg.com/a/Travertine009",
+        "short_link": "https://ambientcg.com/a/Travertine009",
+        "download_url": "https://ambientcg.com/get?file=Travertine009_1K-JPG.zip",
+        "download_bytes": 3292870,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "9",
+          "beige",
+          "light",
+          "marble",
+          "stone",
+          "travertine",
+          "white"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.8,
+      "texel_density_px_per_m": 568.9,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_marble_warm/albedo.jpg",
+          "source_file": "Travertine009_1K-JPG_Color.jpg",
+          "bytes": 922573,
+          "sha256": "6561c87d92aef321aef4095fbcc5518cec4d711e642be6beaa90d13829e6cd2b",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_marble_warm/normal.jpg",
+          "source_file": "Travertine009_1K-JPG_NormalGL.jpg",
+          "bytes": 332407,
+          "sha256": "635256a78537253a2d2bc5fef5fcda6e4e03349b960c57f15cf721b7cf5ba098",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_marble_warm/roughness.jpg",
+          "source_file": "Travertine009_1K-JPG_Roughness.jpg",
+          "bytes": 298778,
+          "sha256": "f4094c2149e257f4b6e17e5c5da70101fcbffaf0ce4016ab5d6aac7e45112e37",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_marble_warm/ao.jpg",
+          "source_file": "Travertine009_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 37077,
+          "sha256": "6333a47aa0ee5007da41f095aad67536658a68cdd88a3d21e7dd4469fdb6389b",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 1590835,
+      "downloaded_at_utc": "2026-11-16T03:31:44Z"
+    },
+    {
+      "set_id": "floor_marble_gray",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "marble",
+        "gray",
+        "polished",
+        "gallery",
+        "modern",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.46,
+      "approx": true,
+      "approx_reason": "ambientCG Marble 族 1K-JPG 不含 AO；用含 AO 的冷灰洞石 Travertine002 近似灰色大理石。",
+      "ambientcg": {
+        "asset_id": "Travertine002",
+        "display_name": "Travertine 002",
+        "page_url": "https://ambientcg.com/a/Travertine002",
+        "short_link": "https://ambientcg.com/a/Travertine002",
+        "download_url": "https://ambientcg.com/get?file=Travertine002_1K-JPG.zip",
+        "download_bytes": 3220262,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "2",
+          "blue",
+          "gray",
+          "marble",
+          "stone",
+          "travertine"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.8,
+      "texel_density_px_per_m": 568.9,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_marble_gray/albedo.jpg",
+          "source_file": "Travertine002_1K-JPG_Color.jpg",
+          "bytes": 853241,
+          "sha256": "dffebfc3053f3efe1b0971e450ce2853fd8e37fe65c9d971c0760cf172c54df6",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_marble_gray/normal.jpg",
+          "source_file": "Travertine002_1K-JPG_NormalGL.jpg",
+          "bytes": 333392,
+          "sha256": "3f6d262dc4ccb9a73bb2e575db5bac4d2801b389d942081795752a299f356612",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_marble_gray/roughness.jpg",
+          "source_file": "Travertine002_1K-JPG_Roughness.jpg",
+          "bytes": 245461,
+          "sha256": "10caf2a5d078e260b10c6e7fbd161fef54a78831370e960456852c7eaa7206fc",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_marble_gray/ao.jpg",
+          "source_file": "Travertine002_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 36275,
+          "sha256": "0a2c6b62a8a6175b2c3986b54108260557ab66b521d24994c3d1f1d4c26e7b7b",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 1468369,
+      "downloaded_at_utc": "2026-11-16T03:45:09Z"
+    },
+    {
+      "set_id": "floor_granite_dark",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "granite",
+        "dark",
+        "polished",
+        "museum",
+        "modern",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "approx": true,
+      "approx_reason": "ambientCG Granite/Marble 族 1K-JPG 不含 AO；用含 AO 的深色旧石板 Tiles093 近似深色花岗岩地面。",
+      "ambientcg": {
+        "asset_id": "Tiles093",
+        "display_name": "Tiles 093",
+        "page_url": "https://ambientcg.com/a/Tiles093",
+        "short_link": "https://ambientcg.com/a/Tiles093",
+        "download_url": "https://ambientcg.com/get?file=Tiles093_1K-JPG.zip",
+        "download_bytes": 8574136,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "93",
+          "black",
+          "dark",
+          "old",
+          "random",
+          "tiles"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.8,
+      "texel_density_px_per_m": 568.9,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_granite_dark/albedo.jpg",
+          "source_file": "Tiles093_1K-JPG_Color.jpg",
+          "bytes": 1059920,
+          "sha256": "a86ba7e3fb8dacdda45fbe132fdae14bf6a1af9cc53b6fba2dfd434b5367ca0f",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_granite_dark/normal.jpg",
+          "source_file": "Tiles093_1K-JPG_NormalGL.jpg",
+          "bytes": 2154644,
+          "sha256": "77d812345193f4a1be19ff83bb89d256a7c1314c96350976afe5311a73f9434c",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_granite_dark/roughness.jpg",
+          "source_file": "Tiles093_1K-JPG_Roughness.jpg",
+          "bytes": 671790,
+          "sha256": "966e9e63f9fbaeb1ab1c238be31907e8954c0590ae4471635a79bdf2535c9a11",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_granite_dark/ao.jpg",
+          "source_file": "Tiles093_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 658373,
+          "sha256": "0b99382b8e9a648588047637568b33ed9a0e8b979c3b8dc9400f3cf248deb3e6",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 4544727,
+      "downloaded_at_utc": "2026-11-16T03:45:11Z"
+    },
+    {
+      "set_id": "floor_parquet_walnut",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "parquet",
+        "walnut",
+        "dark",
+        "wood",
+        "museum",
+        "chinese"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.58,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "WoodFloor025",
+        "display_name": "Wood Floor 025",
+        "page_url": "https://ambientcg.com/a/WoodFloor025",
+        "short_link": "https://ambientcg.com/a/WoodFloor025",
+        "download_url": "https://ambientcg.com/get?file=WoodFloor025_1K-JPG.zip",
+        "download_bytes": 5296040,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "25",
+          "clean",
+          "dark",
+          "floor",
+          "parquet",
+          "shiny",
+          "wood"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_parquet_walnut/albedo.jpg",
+          "source_file": "WoodFloor025_1K-JPG_Color.jpg",
+          "bytes": 1207635,
+          "sha256": "9215a2188ba431c70ad24cc96af653a26755b36a9cd101db4b3b482ef8de40fa",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_parquet_walnut/normal.jpg",
+          "source_file": "WoodFloor025_1K-JPG_NormalGL.jpg",
+          "bytes": 715480,
+          "sha256": "8c15ed0ab371b6d6aa84c19eb501958f644c76e55fe311cefe5721ba585fb59e",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_parquet_walnut/roughness.jpg",
+          "source_file": "WoodFloor025_1K-JPG_Roughness.jpg",
+          "bytes": 566718,
+          "sha256": "afef29c8c2755b0723966c4df96554ff79636216144cf7aa66e5e215ed608630",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_parquet_walnut/ao.jpg",
+          "source_file": "WoodFloor025_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 219307,
+          "sha256": "9a2b37d0b5e45d261c89aba1765dc702089f82b7aa21d2feade7d4a48a6d3640",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 2709140,
+      "downloaded_at_utc": "2026-11-16T03:32:09Z",
+      "runtime_hint": "wood"
+    },
+    {
+      "set_id": "floor_oak_herringbone",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "oak",
+        "herringbone",
+        "parquet",
+        "light",
+        "gallery",
+        "modern"
+      ],
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "WoodFloor036",
+        "display_name": "Wood Floor 036",
+        "page_url": "https://ambientcg.com/a/WoodFloor036",
+        "short_link": "https://ambientcg.com/a/WoodFloor036",
+        "download_url": "https://ambientcg.com/get?file=WoodFloor036_1K-JPG.zip",
+        "download_bytes": 5806436,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "36",
+          "floor",
+          "herringbone",
+          "parquet",
+          "wood"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_oak_herringbone/albedo.jpg",
+          "source_file": "WoodFloor036_1K-JPG_Color.jpg",
+          "bytes": 800669,
+          "sha256": "f23b9280d11eb6576c6fc93df3e1116e5cc52993137523d9386ab565be238f92",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_oak_herringbone/normal.jpg",
+          "source_file": "WoodFloor036_1K-JPG_NormalGL.jpg",
+          "bytes": 1210827,
+          "sha256": "9b833f319bddd16ad53c99f37d170994bdd11c19fa77816e37b0a03d76a2db50",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_oak_herringbone/roughness.jpg",
+          "source_file": "WoodFloor036_1K-JPG_Roughness.jpg",
+          "bytes": 327454,
+          "sha256": "8657f7788ae592b848e22b96eec18c7c22042f37b410063d81e55062790a35d0",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_oak_herringbone/ao.jpg",
+          "source_file": "WoodFloor036_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 339837,
+          "sha256": "745dc2c9a18254bd659f698b472ce3754df9029b03761bf5de003f21e5f4a2a5",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 2678787,
+      "downloaded_at_utc": "2026-11-16T03:05:36Z",
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "runtime_hint": "wood"
+    },
+    {
+      "set_id": "floor_terrazzo_speckle",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "terrazzo",
+        "speckle",
+        "colorful",
+        "campus",
+        "modern",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.54,
+      "approx": true,
+      "approx_reason": "ambientCG 彩色水磨石族 1K-JPG 不含 AO；用含 AO 的骨料/碎石面 Rocks022 近似水磨石斑点地面，彩色骨料需 shader tint 补。",
+      "ambientcg": {
+        "asset_id": "Rocks022",
+        "display_name": "Rocks 022",
+        "page_url": "https://ambientcg.com/a/Rocks022",
+        "short_link": "https://ambientcg.com/a/Rocks022",
+        "download_url": "https://ambientcg.com/get?file=Rocks022_1K-JPG.zip",
+        "download_bytes": 9367268,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "22",
+          "gravel",
+          "pebble",
+          "pebbles",
+          "rocks",
+          "small",
+          "stone"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.6,
+      "texel_density_px_per_m": 640.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_terrazzo_speckle/albedo.jpg",
+          "source_file": "Rocks022_1K-JPG_Color.jpg",
+          "bytes": 1601563,
+          "sha256": "7881a47286ac4f8d65db2574798de789b7678abc1a1344f94dc09ea943e81b57",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_terrazzo_speckle/normal.jpg",
+          "source_file": "Rocks022_1K-JPG_NormalGL.jpg",
+          "bytes": 2218773,
+          "sha256": "75f01f74d9c7ed85f5446ba2a9992c62cf64743bf034763f6cd11a0d3dd2700e",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_terrazzo_speckle/roughness.jpg",
+          "source_file": "Rocks022_1K-JPG_Roughness.jpg",
+          "bytes": 597981,
+          "sha256": "1eebaef1276c095b7a34f0f303185d508da0be9571fdf9b1f94eed2e465b6546",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_terrazzo_speckle/ao.jpg",
+          "source_file": "Rocks022_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 611962,
+          "sha256": "a31984d614ca70ecfd8dacea6ecf114c09faddd79d67a47bbc788f3fde1e4650",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 5030279,
+      "downloaded_at_utc": "2026-11-16T03:45:14Z"
+    },
+    {
+      "set_id": "floor_stone_paving",
+      "status": "ok",
+      "semantic_tags": [
+        "floor",
+        "stone",
+        "paving",
+        "blocks",
+        "exterior",
+        "campus",
+        "chinese"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "PavingStones125A",
+        "display_name": "Paving Stones 125 A",
+        "page_url": "https://ambientcg.com/a/PavingStones125A",
+        "short_link": "https://ambientcg.com/a/PavingStones125A",
+        "download_url": "https://ambientcg.com/get?file=PavingStones125A_1K-JPG.zip",
+        "download_bytes": 8537423,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "125",
+          "blocks",
+          "floor",
+          "grey",
+          "paving",
+          "stone",
+          "stones"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 2.0,
+      "texel_density_px_per_m": 512.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/floor_stone_paving/albedo.jpg",
+          "source_file": "PavingStones125A_1K-JPG_Color.jpg",
+          "bytes": 1402941,
+          "sha256": "7728af31f799e883743519e49d9e3d8d6ddac86162ec0d471643f6b2c5676b8c",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/floor_stone_paving/normal.jpg",
+          "source_file": "PavingStones125A_1K-JPG_NormalGL.jpg",
+          "bytes": 1932060,
+          "sha256": "278174489481a18d7c1e59ddeb8c608d459892df1fdcf56f98cc67bef9731a99",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/floor_stone_paving/roughness.jpg",
+          "source_file": "PavingStones125A_1K-JPG_Roughness.jpg",
+          "bytes": 613528,
+          "sha256": "4c00565971b0b13934f4fc7ba7cb470c89d88109fb08be17ff6d268efe36a9e6",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/floor_stone_paving/ao.jpg",
+          "source_file": "PavingStones125A_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 743954,
+          "sha256": "6c19209b4cc41f4a6d25e5cfca32c824eaac7de5216b7fb929af4db0c69abf31",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 4692483,
+      "downloaded_at_utc": "2026-11-16T03:32:24Z"
+    },
+    {
+      "set_id": "roof_clay_tile",
+      "status": "ok",
+      "semantic_tags": [
+        "roof",
+        "clay",
+        "tile",
+        "terracotta",
+        "exterior",
+        "chinese",
+        "campus"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.78,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "RoofingTiles012A",
+        "display_name": "Roofing Tiles 012 A",
+        "page_url": "https://ambientcg.com/a/RoofingTiles012A",
+        "short_link": "https://ambientcg.com/a/RoofingTiles012A",
+        "download_url": "https://ambientcg.com/get?file=RoofingTiles012A_1K-JPG.zip",
+        "download_bytes": 4757375,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "12",
+          "clay",
+          "roof",
+          "roofing",
+          "tiles",
+          "tiling"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.2,
+      "texel_density_px_per_m": 853.3,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/roof_clay_tile/albedo.jpg",
+          "source_file": "RoofingTiles012A_1K-JPG_Color.jpg",
+          "bytes": 509699,
+          "sha256": "a1b613af4009bcb05b0b20ee30914d1f912495f53d78c2fdb652582ba10de582",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/roof_clay_tile/normal.jpg",
+          "source_file": "RoofingTiles012A_1K-JPG_NormalGL.jpg",
+          "bytes": 827625,
+          "sha256": "c9e96a1e33fb5204cf461591d895504fe51ce27f09bec89504e43c781c5385de",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/roof_clay_tile/roughness.jpg",
+          "source_file": "RoofingTiles012A_1K-JPG_Roughness.jpg",
+          "bytes": 569980,
+          "sha256": "3f0461ab42515d522eb74a1180ea5a74966aaa29d4df88b31ed17cd1b4f77465",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/roof_clay_tile/ao.jpg",
+          "source_file": "RoofingTiles012A_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 343691,
+          "sha256": "de747422ab907724fb8d77883e00a3cf0b522e583565cca9024f92a34c4da900",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 2250995,
+      "downloaded_at_utc": "2026-11-16T03:32:26Z"
+    },
+    {
+      "set_id": "roof_slate_tile",
+      "status": "ok",
+      "semantic_tags": [
+        "roof",
+        "slate",
+        "tile",
+        "dark",
+        "exterior",
+        "gallery",
+        "modern"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "RoofingTiles009",
+        "display_name": "Roofing Tiles 009",
+        "page_url": "https://ambientcg.com/a/RoofingTiles009",
+        "short_link": "https://ambientcg.com/a/RoofingTiles009",
+        "download_url": "https://ambientcg.com/get?file=RoofingTiles009_1K-JPG.zip",
+        "download_bytes": 6995466,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "9",
+          "black",
+          "modern",
+          "roofing",
+          "tiles"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.2,
+      "texel_density_px_per_m": 853.3,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/roof_slate_tile/albedo.jpg",
+          "source_file": "RoofingTiles009_1K-JPG_Color.jpg",
+          "bytes": 567654,
+          "sha256": "60253b3195c62d4776bf0785ccb4cb2a32366ce773e72728ca0a4335c28d09e0",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/roof_slate_tile/normal.jpg",
+          "source_file": "RoofingTiles009_1K-JPG_NormalGL.jpg",
+          "bytes": 1802972,
+          "sha256": "6b8ffa6bff25031084de7091deef8c37a8f8a72a68003324ec1d01b2d80399b8",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/roof_slate_tile/roughness.jpg",
+          "source_file": "RoofingTiles009_1K-JPG_Roughness.jpg",
+          "bytes": 656281,
+          "sha256": "9cb68cd600d5de380fa5ebb242c2c58ca0af79538fba6057cad1e8acecc9523c",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/roof_slate_tile/ao.jpg",
+          "source_file": "RoofingTiles009_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 527448,
+          "sha256": "88de45efe6e833201f13929fb5d0b7d16a55afbcc370979d9fa3120cb92ebdb3",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3554355,
+      "downloaded_at_utc": "2026-11-16T03:32:34Z"
+    },
+    {
+      "set_id": "wood_walnut_veneer",
+      "status": "ok",
+      "semantic_tags": [
+        "wood",
+        "walnut",
+        "veneer",
+        "furniture",
+        "dark",
+        "interior",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.52,
+      "approx": true,
+      "approx_reason": "ambientCG 实木/饰面族 Wood 1K-JPG 不含 AO；用含 AO 的深胡桃色木地板 WoodFloor011 近似胡桃木饰面（板缝可忽略/由几何遮蔽）。",
+      "ambientcg": {
+        "asset_id": "WoodFloor011",
+        "display_name": "Wood Floor 011",
+        "page_url": "https://ambientcg.com/a/WoodFloor011",
+        "short_link": "https://ambientcg.com/a/WoodFloor011",
+        "download_url": "https://ambientcg.com/get?file=WoodFloor011_1K-JPG.zip",
+        "download_bytes": 6136174,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "11",
+          "clean",
+          "dark",
+          "floor",
+          "parquet",
+          "smooth",
+          "wood"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.2,
+      "texel_density_px_per_m": 853.3,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wood_walnut_veneer/albedo.jpg",
+          "source_file": "WoodFloor011_1K-JPG_Color.jpg",
+          "bytes": 957947,
+          "sha256": "504d485a5d4051eca0a39172ffd5e1d0cc16c61ffc3bdd7acc5244cc1a14ace1",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wood_walnut_veneer/normal.jpg",
+          "source_file": "WoodFloor011_1K-JPG_NormalGL.jpg",
+          "bytes": 1434829,
+          "sha256": "a4d247029c5f105d08975b4c84f5cf53e2f4fb8f36df66ece5b16332a638c61d",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wood_walnut_veneer/roughness.jpg",
+          "source_file": "WoodFloor011_1K-JPG_Roughness.jpg",
+          "bytes": 396003,
+          "sha256": "6727ef7a287f52e9480df41e47a8ed626d5662a30268bbca637a45a02f7ee46f",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wood_walnut_veneer/ao.jpg",
+          "source_file": "WoodFloor011_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 65839,
+          "sha256": "8f4c8fa3f11e77956d406c6e41b98233437ac946ac4fd6dba87c87f24838f0b1",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 2854618,
+      "downloaded_at_utc": "2026-11-16T03:45:17Z",
+      "runtime_hint": "wood"
+    },
+    {
+      "set_id": "wood_oak_plank",
+      "status": "ok",
+      "semantic_tags": [
+        "wood",
+        "oak",
+        "plank",
+        "light",
+        "interior",
+        "campus",
+        "modern"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.62,
+      "approx": false,
+      "approx_reason": null,
+      "ambientcg": {
+        "asset_id": "Wood061",
+        "display_name": "Wood 061",
+        "page_url": "https://ambientcg.com/a/Wood061",
+        "short_link": "https://ambientcg.com/a/Wood061",
+        "download_url": "https://ambientcg.com/get?file=Wood061_1K-JPG.zip",
+        "download_bytes": 10688989,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "61",
+          "light",
+          "rough",
+          "wood"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.8,
+      "texel_density_px_per_m": 568.9,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wood_oak_plank/albedo.jpg",
+          "source_file": "Wood061_1K-JPG_Color.jpg",
+          "bytes": 1900618,
+          "sha256": "0de1dc854fb175041f3f91067c88e8ff2ae1c7cfa2ff7e26105b1b2ba4ef2046",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wood_oak_plank/normal.jpg",
+          "source_file": "Wood061_1K-JPG_NormalGL.jpg",
+          "bytes": 2507124,
+          "sha256": "31a36d5bb4058a07b70336b747f556514cb26821f084cfc4da522656ac0a8cd5",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wood_oak_plank/roughness.jpg",
+          "source_file": "Wood061_1K-JPG_Roughness.jpg",
+          "bytes": 784399,
+          "sha256": "0e8524d244bf364c08507bd604953a02c4ac5a59a8c12abaf287d7591f2f19b2",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wood_oak_plank/ao.jpg",
+          "source_file": "Wood061_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 701029,
+          "sha256": "b383db0f64ab62eae98da82ac29135b92671fa9b609856ce1db8d0b29d0c8380",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 5893170,
+      "downloaded_at_utc": "2026-11-16T03:32:56Z",
+      "runtime_hint": "wood"
+    },
+    {
+      "set_id": "wood_teak_slat",
+      "status": "ok",
+      "semantic_tags": [
+        "wood",
+        "teak",
+        "slat",
+        "golden",
+        "exterior",
+        "modern",
+        "tech"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.58,
+      "approx": true,
+      "approx_reason": "ambientCG 无“柚木条板/格栅”套；用暖黄色木板条（Planks021）近似，板条细分需几何补。",
+      "ambientcg": {
+        "asset_id": "Planks021",
+        "display_name": "Planks 021",
+        "page_url": "https://ambientcg.com/a/Planks021",
+        "short_link": "https://ambientcg.com/a/Planks021",
+        "download_url": "https://ambientcg.com/get?file=Planks021_1K-JPG.zip",
+        "download_bytes": 7052612,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "21",
+          "brown",
+          "floor",
+          "planks",
+          "raw",
+          "rough",
+          "wall",
+          "wood",
+          "yellow"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.2,
+      "texel_density_px_per_m": 853.3,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/wood_teak_slat/albedo.jpg",
+          "source_file": "Planks021_1K-JPG_Color.jpg",
+          "bytes": 1303570,
+          "sha256": "6b097e51414d636635831cec06874908297107463b3bf11406301e0c18d24ca4",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/wood_teak_slat/normal.jpg",
+          "source_file": "Planks021_1K-JPG_NormalGL.jpg",
+          "bytes": 1621032,
+          "sha256": "969e44589937ff5b25a976cc26e5bb04198b51dd5927414ff874991f898a6cb8",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/wood_teak_slat/roughness.jpg",
+          "source_file": "Planks021_1K-JPG_Roughness.jpg",
+          "bytes": 450338,
+          "sha256": "a2d7ed6f260a90e94be5726f48d7348efce8afc77ece42e91254055c578bac36",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/wood_teak_slat/ao.jpg",
+          "source_file": "Planks021_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 354737,
+          "sha256": "47c2ee8277281564961ec157072b59e53a92c6155df1cbd0511672e3869ee9de",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3729677,
+      "downloaded_at_utc": "2026-11-16T03:32:59Z",
+      "runtime_hint": "wood"
+    },
+    {
+      "set_id": "metal_brass_brushed",
+      "status": "ok",
+      "semantic_tags": [
+        "metal",
+        "brass",
+        "brushed",
+        "warm",
+        "fixture",
+        "detail",
+        "approx"
+      ],
+      "metallic": 1.0,
+      "roughness": 0.45,
+      "approx": true,
+      "approx_reason": "ambientCG 的金属族 1K-JPG 基本不含 AO（brass 专用套也不存在）；改用含 AO 的暖金色金属板 CorrugatedSteel004 近似拉丝黄铜，波纹/拉丝方向需 shader 法线与 tint 弱化。",
+      "ambientcg": {
+        "asset_id": "CorrugatedSteel004",
+        "display_name": "Corrugated Steel 004",
+        "page_url": "https://ambientcg.com/a/CorrugatedSteel004",
+        "short_link": "https://ambientcg.com/a/CorrugatedSteel004",
+        "download_url": "https://ambientcg.com/get?file=CorrugatedSteel004_1K-JPG.zip",
+        "download_bytes": 4913427,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "4",
+          "corrugated",
+          "orange",
+          "painted",
+          "steel",
+          "yellow"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "texel_density_px_per_m": 1024.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/metal_brass_brushed/albedo.jpg",
+          "source_file": "CorrugatedSteel004_1K-JPG_Color.jpg",
+          "bytes": 1038896,
+          "sha256": "f8b8d16a4d78edecdab153829104d3593142b0b45ee8dc3a4f86830e2f835174",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/metal_brass_brushed/normal.jpg",
+          "source_file": "CorrugatedSteel004_1K-JPG_NormalGL.jpg",
+          "bytes": 788504,
+          "sha256": "10ee80614c109012d2ef27f86ad865c639263a180d56d42903982cd4ecead224",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/metal_brass_brushed/roughness.jpg",
+          "source_file": "CorrugatedSteel004_1K-JPG_Roughness.jpg",
+          "bytes": 635062,
+          "sha256": "1b6cb8990948e5b1a6322ff27e359743f3a419640fb4c152180bdb506a1eab9c",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/metal_brass_brushed/ao.jpg",
+          "source_file": "CorrugatedSteel004_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 195025,
+          "sha256": "4a1d5786ed13e58c9dc4645e614362e851d6ccb8dcee4e45fb4d6ea07eac1316",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 2657487,
+      "downloaded_at_utc": "2026-11-16T03:33:02Z",
+      "runtime_hint": "metal"
+    },
+    {
+      "set_id": "metal_steel_blackened",
+      "status": "ok",
+      "semantic_tags": [
+        "metal",
+        "steel",
+        "blackened",
+        "dark",
+        "fixture",
+        "structure",
+        "tech",
+        "modern",
+        "approx"
+      ],
+      "metallic": 1.0,
+      "roughness": 0.5,
+      "approx": true,
+      "approx_reason": "ambientCG 发黑钢专用套不含 AO；用含 AO 的中性灰钢板 CorrugatedSteel005 近似发黑钢，暗色由 shader tint/roughness 压暗。",
+      "ambientcg": {
+        "asset_id": "CorrugatedSteel005",
+        "display_name": "Corrugated Steel 005",
+        "page_url": "https://ambientcg.com/a/CorrugatedSteel005",
+        "short_link": "https://ambientcg.com/a/CorrugatedSteel005",
+        "download_url": "https://ambientcg.com/get?file=CorrugatedSteel005_1K-JPG.zip",
+        "download_bytes": 5894008,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "5",
+          "bare",
+          "corrugated",
+          "metal",
+          "painted",
+          "steel"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "texel_density_px_per_m": 1024.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/metal_steel_blackened/albedo.jpg",
+          "source_file": "CorrugatedSteel005_1K-JPG_Color.jpg",
+          "bytes": 1039858,
+          "sha256": "82d50f2081aa71ad6bbfe5733e94eeac228e9e9ddc8df1a9e3c801fa30342ca2",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/metal_steel_blackened/normal.jpg",
+          "source_file": "CorrugatedSteel005_1K-JPG_NormalGL.jpg",
+          "bytes": 999551,
+          "sha256": "5eadc958fa5b752c81fdccd4a406906ab9d93052aa65c64e235651d7648920b4",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/metal_steel_blackened/roughness.jpg",
+          "source_file": "CorrugatedSteel005_1K-JPG_Roughness.jpg",
+          "bytes": 638135,
+          "sha256": "35de527844a28ed21ece7888bed83ceb0592743e15897e68995af9b465bb12a9",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/metal_steel_blackened/ao.jpg",
+          "source_file": "CorrugatedSteel005_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 234486,
+          "sha256": "aa5b24adb781d1871f53f6e77949d33e844c1feb2deaed2b397575a820013ba7",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 2912030,
+      "downloaded_at_utc": "2026-11-16T03:33:04Z",
+      "runtime_hint": "metal"
+    },
+    {
+      "set_id": "metal_cast_iron",
+      "status": "ok",
+      "semantic_tags": [
+        "metal",
+        "cast_iron",
+        "iron",
+        "dark",
+        "detail",
+        "museum",
+        "approx"
+      ],
+      "metallic": 1.0,
+      "roughness": 0.66,
+      "approx": true,
+      "approx_reason": "ambientCG 铸铁专用套不含 AO；用含 AO 的深色铸铁/格栅金属面近似（实际资产见 ambientcg.asset_id），铸件粗糙度/颜色接近。",
+      "ambientcg": {
+        "asset_id": "Grate001",
+        "display_name": "Grate 001",
+        "page_url": "https://ambientcg.com/a/Grate001",
+        "short_link": "https://ambientcg.com/a/Grate001",
+        "download_url": "https://ambientcg.com/get?file=Grate001_1K-JPG.zip",
+        "download_bytes": 7592915,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "1",
+          "asphalt",
+          "cover",
+          "decal",
+          "detail",
+          "dirt",
+          "grate",
+          "street"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "texel_density_px_per_m": 1024.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/metal_cast_iron/albedo.jpg",
+          "source_file": "Grate001_1K-JPG_Color.jpg",
+          "bytes": 851234,
+          "sha256": "3d1e8be823a2de9cc8120e7a94325807a0f2a3277695f96660fb3c36f8013072",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/metal_cast_iron/normal.jpg",
+          "source_file": "Grate001_1K-JPG_NormalGL.jpg",
+          "bytes": 1981625,
+          "sha256": "275ababb07fc011ec78b315b88d8802cef22b6c300bba4f07b864f9805c77a1d",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/metal_cast_iron/roughness.jpg",
+          "source_file": "Grate001_1K-JPG_Roughness.jpg",
+          "bytes": 498940,
+          "sha256": "ab35354cdc51a130a84ca4fd1eae21f9af8571b6bb49e5dff26d86929330a489",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/metal_cast_iron/ao.jpg",
+          "source_file": "Grate001_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 377890,
+          "sha256": "1c30afeb7f2d8f7070dc6b4f50a1b4dd9951daa5db68537398606e980aad1c6e",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 3709689,
+      "downloaded_at_utc": "2026-11-16T03:33:10Z",
+      "runtime_hint": "metal"
+    },
+    {
+      "set_id": "fabric_velvet_red",
+      "status": "ok",
+      "semantic_tags": [
+        "fabric",
+        "velvet",
+        "red",
+        "textile",
+        "chinese",
+        "campus"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "approx": true,
+      "approx_reason": "ambientCG 无 velvet 套且 Fabric 族多数不含 AO；用含 AO 的红色绒毯/织物近似丝绒（实际资产见 ambientcg.asset_id），绒面反光需 shader 补。",
+      "ambientcg": {
+        "asset_id": "Carpet015",
+        "display_name": "Carpet 015",
+        "page_url": "https://ambientcg.com/a/Carpet015",
+        "short_link": "https://ambientcg.com/a/Carpet015",
+        "download_url": "https://ambientcg.com/get?file=Carpet015_1K-JPG.zip",
+        "download_bytes": 9924897,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "15",
+          "carpet",
+          "fabric",
+          "red"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "texel_density_px_per_m": 1024.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/fabric_velvet_red/albedo.jpg",
+          "source_file": "Carpet015_1K-JPG_Color.jpg",
+          "bytes": 1672012,
+          "sha256": "3d0af57bf282a8b4fe61641d3b482052df3f9ead626b8db85524dbf61d9b74da",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/fabric_velvet_red/normal.jpg",
+          "source_file": "Carpet015_1K-JPG_NormalGL.jpg",
+          "bytes": 2300882,
+          "sha256": "a8d6bd6b8abc1ec3ab7a4734f6d203d64ea9ef9bbfae02793007d37225a18c39",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/fabric_velvet_red/roughness.jpg",
+          "source_file": "Carpet015_1K-JPG_Roughness.jpg",
+          "bytes": 647478,
+          "sha256": "42f46459671e2077d2b0f0791a76121207d95c8b5f1fe4395992e75314313250",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/fabric_velvet_red/ao.jpg",
+          "source_file": "Carpet015_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 727861,
+          "sha256": "a950333d17e2b1d263ebfe9a3fc00f4d2675a0b49f3e44494b9828d2b4d8ae76",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 5348233,
+      "downloaded_at_utc": "2026-11-16T03:33:15Z",
+      "runtime_hint": "fabric"
+    },
+    {
+      "set_id": "fabric_wool_herringbone",
+      "status": "ok",
+      "semantic_tags": [
+        "fabric",
+        "wool",
+        "herringbone",
+        "textile",
+        "acoustic",
+        "museum",
+        "campus"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.94,
+      "approx": true,
+      "approx_reason": "ambientCG 无 herringbone 毛料套；用含 AO 的羊毛/粗织物近似（实际资产见 ambientcg.asset_id），人字纹需 shader 补。",
+      "ambientcg": {
+        "asset_id": "Fabric045",
+        "display_name": "Fabric 045",
+        "page_url": "https://ambientcg.com/a/Fabric045",
+        "short_link": "https://ambientcg.com/a/Fabric045",
+        "download_url": "https://ambientcg.com/get?file=Fabric045_1K-JPG.zip",
+        "download_bytes": 9237703,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "45",
+          "fabric",
+          "grey",
+          "rough",
+          "rug",
+          "white"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "texel_density_px_per_m": 1024.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/fabric_wool_herringbone/albedo.jpg",
+          "source_file": "Fabric045_1K-JPG_Color.jpg",
+          "bytes": 1124059,
+          "sha256": "c262b80d58ae5ad1e87e690188f372a822ad4cdc08f59d944ea5818ac363c9d3",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/fabric_wool_herringbone/normal.jpg",
+          "source_file": "Fabric045_1K-JPG_NormalGL.jpg",
+          "bytes": 2462113,
+          "sha256": "31649ae483d26bc8c795de1994c6ceb365212b548dd2f09f0484bb45b0b76005",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/fabric_wool_herringbone/roughness.jpg",
+          "source_file": "Fabric045_1K-JPG_Roughness.jpg",
+          "bytes": 615798,
+          "sha256": "33f128a7adca7e9f42c9b95790ce31a5611e0ec1b831778bd4290c1fff4fddaf",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/fabric_wool_herringbone/ao.jpg",
+          "source_file": "Fabric045_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 550179,
+          "sha256": "3c6c3406205cdaaf0531f81a6ff931b0ea5f017aa806aa2b4b3f4f400436c5c2",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 4752149,
+      "downloaded_at_utc": "2026-11-16T03:33:29Z",
+      "runtime_hint": "fabric"
+    },
+    {
+      "set_id": "fabric_leather_brown",
+      "status": "ok",
+      "semantic_tags": [
+        "fabric",
+        "leather",
+        "brown",
+        "seat",
+        "furniture",
+        "museum",
+        "approx"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.56,
+      "approx": true,
+      "approx_reason": "ambientCG Leather 族 1K-JPG 均不含 AO；用含 AO 的棕色粗织物 Fabric053 近似棕色皮革，皮革颗粒/高光需 shader 补。",
+      "ambientcg": {
+        "asset_id": "Fabric053",
+        "display_name": "Fabric 053",
+        "page_url": "https://ambientcg.com/a/Fabric053",
+        "short_link": "https://ambientcg.com/a/Fabric053",
+        "download_url": "https://ambientcg.com/get?file=Fabric053_1K-JPG.zip",
+        "download_bytes": 9464799,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "53",
+          "fabric",
+          "pattern",
+          "red",
+          "tartan"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "texel_density_px_per_m": 1024.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/fabric_leather_brown/albedo.jpg",
+          "source_file": "Fabric053_1K-JPG_Color.jpg",
+          "bytes": 1599860,
+          "sha256": "e9379cbb61d9da3e2b841401affff454b8038076fd19c04baf26717a7cab54f7",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/fabric_leather_brown/normal.jpg",
+          "source_file": "Fabric053_1K-JPG_NormalGL.jpg",
+          "bytes": 2043091,
+          "sha256": "4cb95acaa3a04be183b733c3d5e8fd89bb8ca54d534d65dace963ae3d2337476",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/fabric_leather_brown/roughness.jpg",
+          "source_file": "Fabric053_1K-JPG_Roughness.jpg",
+          "bytes": 673664,
+          "sha256": "55eeb9f42615c28168c1ceb3a2007bdcc50fd0c226202f85cfe5d33fc4823bc9",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/fabric_leather_brown/ao.jpg",
+          "source_file": "Fabric053_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 636774,
+          "sha256": "87b36f0fdf6c910e0898484dea80b621cc666735257572c1d6869258c0687e95",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 4953389,
+      "downloaded_at_utc": "2026-11-16T03:45:20Z",
+      "runtime_hint": "fabric"
+    },
+    {
+      "set_id": "stone_sandstone_carved",
+      "status": "ok",
+      "semantic_tags": [
+        "stone",
+        "sandstone",
+        "carved",
+        "relief",
+        "exterior",
+        "chinese",
+        "campus"
+      ],
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "approx": true,
+      "approx_reason": "ambientCG 无“雕刻砂岩浮雕”套；用中世纪石墙凿面（Rocks025）近似雕刻面，具体浮雕轮廓需几何补。",
+      "ambientcg": {
+        "asset_id": "Rocks025",
+        "display_name": "Rocks 025",
+        "page_url": "https://ambientcg.com/a/Rocks025",
+        "short_link": "https://ambientcg.com/a/Rocks025",
+        "download_url": "https://ambientcg.com/get?file=Rocks025_1K-JPG.zip",
+        "download_bytes": 9037823,
+        "license": "CC0-1.0",
+        "author": null,
+        "author_note": "ambientCG API 未提供作者字段；ambientCG 素材为 CC0-1.0，站点署名 Lennart Demes。",
+        "asset_creation_method": "Height field photogrammetry",
+        "asset_tags": [
+          "25",
+          "floor",
+          "medieval",
+          "rocks",
+          "stone",
+          "wall"
+        ]
+      },
+      "resolution": "1K",
+      "world_repeat_m": 1.4,
+      "texel_density_px_per_m": 731.4,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/stone_sandstone_carved/albedo.jpg",
+          "source_file": "Rocks025_1K-JPG_Color.jpg",
+          "bytes": 1730929,
+          "sha256": "2fad8b83d07cadc01914b122dc325ffc758d4bc9896fa35ff76ffa3cc01cf018",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/stone_sandstone_carved/normal.jpg",
+          "source_file": "Rocks025_1K-JPG_NormalGL.jpg",
+          "bytes": 1975803,
+          "sha256": "f53181cde6fb6403872ce9e735d1f67bacdad9d91bad1ac8de9534dc550c6b4c",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGB"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/stone_sandstone_carved/roughness.jpg",
+          "source_file": "Rocks025_1K-JPG_Roughness.jpg",
+          "bytes": 633958,
+          "sha256": "e9507ad2f9dfa738e759755e7dffaa0270195468bcf60fd765193c1959958992",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/stone_sandstone_carved/ao.jpg",
+          "source_file": "Rocks025_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 697725,
+          "sha256": "2d547b316f187c63f8d6e4abe6dffb7b1284fc300fdd5ca9171c1d79979b0c16",
+          "width": 1024,
+          "height": 1024,
+          "mode": "L"
+        }
+      },
+      "map_bytes_total": 5038415,
+      "downloaded_at_utc": "2026-11-16T03:33:46Z"
+    }
+  ],
+  "generated_at_utc": "2026-11-16T03:45:20Z",
+  "source": "ambientCG (https://ambientcg.com)",
+  "license": "CC0-1.0",
+  "resolution": "1K (1024x1024 JPEG)",
+  "base_path": "godot/assets/library/materials",
+  "totals": {
+    "sets_total": 26,
+    "sets_ok": 26,
+    "sets_missing": 0,
+    "missing": [],
+    "maps_total": 104,
+    "map_bytes_total": 98839418,
+    "texel_density_px_per_m_min": 512.0,
+    "texel_density_px_per_m_max": 1024.0
+  },
+  "res_root": "res://assets/library/materials"
+}

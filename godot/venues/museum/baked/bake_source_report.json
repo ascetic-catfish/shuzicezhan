@@ -1,0 +1,24 @@
+{
+	"baked_light_count": 28,
+	"environment_custom_color": [
+		0.62,
+		0.57,
+		0.48
+	],
+	"environment_custom_energy": 0.9,
+	"environment_mode": "custom_color",
+	"file_bytes": 2364140,
+	"generated_at": "2026-11-14T08:18:46",
+	"gi_lightmap_scale": "4x",
+	"lightmap_quality": "medium",
+	"max_texture_size": 4096,
+	"mesh_instances_with_uv2": 671,
+	"scene": "res://venues/museum/baked/MuseumBakeSource.tscn",
+	"subtrees": [
+		"Architecture",
+		"RoomSigns",
+		"Gate3Props",
+		"Lighting"
+	],
+	"texel_scale": 0.8
+}

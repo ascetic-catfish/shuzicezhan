@@ -1,0 +1,1032 @@
+{
+  "schema_version": "venue/1",
+  "venue_id": "museum",
+  "name": "博物馆纪实",
+  "name_en": "Museum of Memory",
+  "scene": "res://Museum.tscn",
+  "units": "meters",
+  "display": {
+    "vitrine": true
+  },
+  "description": "两层、六房间的博物馆纪实灰盒：入口门厅、中央大厅、东西两翼、后厅、特展厅，以及环绕中央大厅的二层回廊。",
+  "coordinate_system": {
+    "up": "+Y",
+    "north": "-Z",
+    "floor_elevation": [
+      0.0,
+      6.6
+    ],
+    "note": "锚点 position 的 y 是所在楼层地面标高；wall 锚点位于墙内表面，本地 -Z 指向房间内部。"
+  },
+  "floors": [
+    {
+      "level": 0,
+      "name": "一层",
+      "elevation": 0.0
+    },
+    {
+      "level": 1,
+      "name": "二层",
+      "elevation": 6.6
+    }
+  ],
+  "rooms": [
+    {
+      "id": "entrance_foyer",
+      "name": "入口门厅",
+      "name_en": "Entrance Foyer",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 6.6,
+      "bounds": [
+        -7.0,
+        18.0,
+        7.0,
+        26.0
+      ],
+      "description": "售票与导览门厅，南侧为入口玻璃门，北侧宽门洞通向中央大厅。",
+      "role": "foyer",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          25.2
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "central_hall",
+      "name": "中央大厅",
+      "name_en": "Grand Hall",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 13.2,
+      "bounds": [
+        -13.0,
+        -2.0,
+        13.0,
+        18.0
+      ],
+      "description": "双层通高核心空间，中央大楼梯通向二层回廊，北墙两侧门洞通往后厅。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          17.4
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      },
+      "chapter_anchor": {
+        "x": 12.778,
+        "z": 7.4,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "west_wing",
+      "name": "西翼展厅",
+      "name_en": "West Wing",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 6.6,
+      "bounds": [
+        -30.0,
+        2.0,
+        -13.0,
+        17.0
+      ],
+      "description": "侧光展厅，南北两道门与中央大厅相连；墙面与独立展柜承载常设展品。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          -13.8,
+          0.0,
+          14.0
+        ],
+        "inward": [
+          -1.0,
+          0.0
+        ]
+      },
+      "chapter_anchor": {
+        "x": -16.834,
+        "z": 2.222,
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "east_wing",
+      "name": "东翼展厅",
+      "name_en": "East Wing",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 6.6,
+      "bounds": [
+        13.0,
+        2.0,
+        30.0,
+        17.0
+      ],
+      "description": "与西翼镜像的侧光展厅；可经中央大厅或后厅两侧门洞到达。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          13.8,
+          0.0,
+          14.0
+        ],
+        "inward": [
+          1.0,
+          0.0
+        ]
+      },
+      "chapter_anchor": {
+        "x": 16.834,
+        "z": 2.222,
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "rear_hall",
+      "name": "后厅",
+      "name_en": "Rear Hall",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 6.3,
+      "bounds": [
+        -13.0,
+        -16.0,
+        13.0,
+        -2.0
+      ],
+      "description": "压低层高的后部展厅，上方为特展厅；两个门洞回望中央大厅。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      },
+      "chapter_anchor": {
+        "x": 12.778,
+        "z": -5.4,
+        "yaw": 90.0
+      }
+    },
+    {
+      "id": "special_exhibition",
+      "name": "特展厅",
+      "name_en": "Special Exhibition",
+      "level": 1,
+      "floor_y": 6.6,
+      "ceiling_y": 13.2,
+      "bounds": [
+        -13.0,
+        -16.0,
+        13.0,
+        -2.0
+      ],
+      "description": "位于后厅上方的独立二层展厅，仅通过二层北回廊的中央门洞进入。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          0.0,
+          6.6,
+          -2.0
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    }
+  ],
+  "wall_obstacles": [
+    {
+      "room": "entrance_foyer",
+      "side": "east",
+      "along": 20.4,
+      "half": 0.12,
+      "note": "门厅壁灯 sconce @ x=6.78 z=20.4"
+    },
+    {
+      "room": "entrance_foyer",
+      "side": "east",
+      "along": 23.7,
+      "half": 0.12,
+      "note": "门厅壁灯 sconce @ x=6.78 z=23.7"
+    },
+    {
+      "room": "entrance_foyer",
+      "side": "west",
+      "along": 20.4,
+      "half": 0.12,
+      "note": "门厅壁灯 sconce @ x=-6.78 z=20.4"
+    },
+    {
+      "room": "entrance_foyer",
+      "side": "west",
+      "along": 23.7,
+      "half": 0.12,
+      "note": "门厅壁灯 sconce @ x=-6.78 z=23.7"
+    },
+    {
+      "room": "central_hall",
+      "side": "east",
+      "along": 0.6,
+      "half": 0.5,
+      "note": "壁柱 pilaster @ z=0.6"
+    },
+    {
+      "room": "central_hall",
+      "side": "east",
+      "along": 9.2,
+      "half": 0.5,
+      "note": "壁柱 pilaster @ z=9.2"
+    },
+    {
+      "room": "central_hall",
+      "side": "east",
+      "along": 17.1,
+      "half": 0.5,
+      "note": "壁柱 pilaster @ z=17.1"
+    },
+    {
+      "room": "central_hall",
+      "side": "west",
+      "along": 0.6,
+      "half": 0.5,
+      "note": "壁柱 pilaster @ z=0.6"
+    },
+    {
+      "room": "central_hall",
+      "side": "west",
+      "along": 9.2,
+      "half": 0.5,
+      "note": "壁柱 pilaster @ z=9.2"
+    },
+    {
+      "room": "central_hall",
+      "side": "west",
+      "along": 17.1,
+      "half": 0.5,
+      "note": "壁柱 pilaster @ z=17.1"
+    },
+    {
+      "room": "west_wing",
+      "side": "west",
+      "along": 3.8,
+      "half": 0.45,
+      "note": "端墙壁柱 @ z=3.8"
+    },
+    {
+      "room": "east_wing",
+      "side": "east",
+      "along": 3.8,
+      "half": 0.45,
+      "note": "端墙壁柱 @ z=3.8"
+    },
+    {
+      "room": "west_wing",
+      "side": "west",
+      "along": 15.2,
+      "half": 0.45,
+      "note": "端墙壁柱 @ z=15.2"
+    },
+    {
+      "room": "east_wing",
+      "side": "east",
+      "along": 15.2,
+      "half": 0.45,
+      "note": "端墙壁柱 @ z=15.2"
+    },
+    {
+      "room": "west_wing",
+      "side": "south",
+      "along": -25.9,
+      "half": 1.55,
+      "note": "侧窗 3m @ x=-25.9"
+    },
+    {
+      "room": "west_wing",
+      "side": "south",
+      "along": -20.9,
+      "half": 1.55,
+      "note": "侧窗 3m @ x=-20.9"
+    },
+    {
+      "room": "west_wing",
+      "side": "south",
+      "along": -15.899999999999999,
+      "half": 1.55,
+      "note": "侧窗 3m @ x=-15.9"
+    },
+    {
+      "room": "east_wing",
+      "side": "south",
+      "along": 15.9,
+      "half": 1.55,
+      "note": "侧窗 3m @ x=15.9"
+    },
+    {
+      "room": "east_wing",
+      "side": "south",
+      "along": 20.9,
+      "half": 1.55,
+      "note": "侧窗 3m @ x=20.9"
+    },
+    {
+      "room": "east_wing",
+      "side": "south",
+      "along": 25.9,
+      "half": 1.55,
+      "note": "侧窗 3m @ x=25.9"
+    }
+  ],
+  "circulation": [
+    {
+      "id": "upper_gallery",
+      "name": "二层回廊",
+      "name_en": "Upper Gallery",
+      "level": 1,
+      "floor_y": 6.6,
+      "bounds": [
+        [
+          -13.0,
+          -2.0,
+          -9.5,
+          18.0
+        ],
+        [
+          9.5,
+          -2.0,
+          13.0,
+          18.0
+        ],
+        [
+          -9.5,
+          -2.0,
+          9.5,
+          2.0
+        ]
+      ],
+      "description": "沿中央大厅东西两侧及北侧布置的 U 形回廊；内侧设石质栏板，中央大楼梯在回廊北侧登陆。"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "foyer_wall_01",
+      "kind": "wall",
+      "room": "entrance_foyer",
+      "floor": 0,
+      "position": [
+        -6.82,
+        0.0,
+        22.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "门厅 · 墙锚点 01",
+      "placeholder_note": "墙面挂画位，尚未绑定展览素材"
+    },
+    {
+      "id": "foyer_plinth_01",
+      "kind": "plinth",
+      "room": "entrance_foyer",
+      "floor": 0,
+      "position": [
+        4.6,
+        0.0,
+        23.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "门厅 · 台座锚点 01",
+      "placeholder_note": "独立台座，尚未绑定展览素材"
+    },
+    {
+      "id": "central_wall_01",
+      "kind": "wall",
+      "room": "central_hall",
+      "floor": 0,
+      "position": [
+        4.5,
+        0.0,
+        -1.82
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "中央大厅 · 墙锚点 01",
+      "placeholder_note": "北墙主画面位，尚未绑定展览素材"
+    },
+    {
+      "id": "central_plinth_01",
+      "kind": "plinth",
+      "room": "central_hall",
+      "floor": 0,
+      "position": [
+        -7.0,
+        0.0,
+        15.6
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "中央大厅 · 台座锚点 01",
+      "placeholder_note": "楼梯西侧独立台座，尚未绑定展览素材"
+    },
+    {
+      "id": "central_floor_01",
+      "kind": "floor",
+      "room": "central_hall",
+      "floor": 0,
+      "position": [
+        7.5,
+        0.0,
+        9.0
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "中央大厅 · 地面锚点 01",
+      "placeholder_note": "地面装置位，尚未绑定展览素材"
+    },
+    {
+      "id": "west_wall_01",
+      "kind": "wall",
+      "room": "west_wing",
+      "floor": 0,
+      "position": [
+        -24.0,
+        0.0,
+        2.18
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "西翼 · 墙锚点 01",
+      "placeholder_note": "西翼北墙挂画位，尚未绑定展览素材"
+    },
+    {
+      "id": "west_vitrine_01",
+      "kind": "vitrine",
+      "room": "west_wing",
+      "floor": 0,
+      "position": [
+        -26.0,
+        0.0,
+        9.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "西翼 · 展柜锚点 01",
+      "placeholder_note": "独立玻璃展柜，尚未绑定展览素材"
+    },
+    {
+      "id": "east_wall_01",
+      "kind": "wall",
+      "room": "east_wing",
+      "floor": 0,
+      "position": [
+        24.0,
+        0.0,
+        2.18
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "东翼 · 墙锚点 01",
+      "placeholder_note": "东翼北墙挂画位，尚未绑定展览素材"
+    },
+    {
+      "id": "east_plinth_01",
+      "kind": "plinth",
+      "room": "east_wing",
+      "floor": 0,
+      "position": [
+        26.0,
+        0.0,
+        9.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "东翼 · 台座锚点 01",
+      "placeholder_note": "独立台座，尚未绑定展览素材"
+    },
+    {
+      "id": "rear_wall_01",
+      "kind": "wall",
+      "room": "rear_hall",
+      "floor": 0,
+      "position": [
+        0.0,
+        0.0,
+        -15.79
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "后厅 · 墙锚点 01",
+      "placeholder_note": "后厅端墙主画面位，尚未绑定展览素材"
+    },
+    {
+      "id": "rear_vitrine_01",
+      "kind": "vitrine",
+      "room": "rear_hall",
+      "floor": 0,
+      "position": [
+        -8.0,
+        0.0,
+        -10.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "后厅 · 展柜锚点 01",
+      "placeholder_note": "独立玻璃展柜，尚未绑定展览素材"
+    },
+    {
+      "id": "gallery_floor_01",
+      "kind": "floor",
+      "room": "upper_gallery",
+      "floor": 1,
+      "position": [
+        11.2,
+        6.6,
+        8.0
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "二层回廊 · 地面锚点 01",
+      "placeholder_note": "回廊地面装置位，尚未绑定展览素材"
+    },
+    {
+      "id": "gallery_wall_01",
+      "kind": "wall",
+      "room": "upper_gallery",
+      "floor": 1,
+      "position": [
+        -12.82,
+        6.6,
+        9.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "二层回廊 · 墙锚点 01",
+      "placeholder_note": "回廊西墙挂画位，尚未绑定展览素材"
+    },
+    {
+      "id": "special_wall_01",
+      "kind": "wall",
+      "room": "special_exhibition",
+      "floor": 1,
+      "position": [
+        0.0,
+        6.6,
+        -15.79
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "特展厅 · 墙锚点 01",
+      "placeholder_note": "特展厅端墙主画面位，尚未绑定展览素材"
+    }
+  ],
+  "tour": {
+    "name": "Gate 1 主参观动线",
+    "target_length_m": [
+      120.0,
+      180.0
+    ],
+    "points": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 23.2,
+        "label": "入口门厅"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 18.6,
+        "label": "中央大厅入口"
+      },
+      {
+        "x": -9.0,
+        "y": 0.0,
+        "z": 16.2,
+        "label": "大厅西侧"
+      },
+      {
+        "x": -13.4,
+        "y": 0.0,
+        "z": 14.0,
+        "label": "西翼门洞"
+      },
+      {
+        "x": -16.8,
+        "y": 0.0,
+        "z": 14.0,
+        "label": "西翼展厅"
+      },
+      {
+        "x": -13.4,
+        "y": 0.0,
+        "z": 14.0,
+        "label": "回到大厅"
+      },
+      {
+        "x": 13.4,
+        "y": 0.0,
+        "z": 14.0,
+        "label": "东翼门洞"
+      },
+      {
+        "x": 16.8,
+        "y": 0.0,
+        "z": 14.0,
+        "label": "东翼展厅"
+      },
+      {
+        "x": 13.4,
+        "y": 0.0,
+        "z": 14.0,
+        "label": "回到大厅"
+      },
+      {
+        "x": 8.2,
+        "y": 0.0,
+        "z": 7.0,
+        "label": "大厅东侧"
+      },
+      {
+        "x": 7.7,
+        "y": 0.0,
+        "z": -2.0,
+        "label": "后厅东门洞"
+      },
+      {
+        "x": 7.7,
+        "y": 0.0,
+        "z": -8.5,
+        "label": "后厅东侧"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -12.5,
+        "label": "后厅深处"
+      },
+      {
+        "x": -7.7,
+        "y": 0.0,
+        "z": -8.5,
+        "label": "后厅西侧"
+      },
+      {
+        "x": -7.7,
+        "y": 0.0,
+        "z": -2.0,
+        "label": "回到中央大厅"
+      },
+      {
+        "x": -6.8,
+        "y": 0.0,
+        "z": 13.4,
+        "label": "绕过楼梯西侧"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 13.5,
+        "label": "大楼梯前"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 12.0,
+        "label": "大楼梯底"
+      },
+      {
+        "x": 0.0,
+        "y": 6.6,
+        "z": 2.0,
+        "label": "二层回廊"
+      },
+      {
+        "x": 0.0,
+        "y": 6.6,
+        "z": -2.4,
+        "label": "特展厅门洞"
+      },
+      {
+        "x": 0.0,
+        "y": 6.6,
+        "z": -7.5,
+        "label": "特展厅"
+      },
+      {
+        "x": 0.0,
+        "y": 6.6,
+        "z": -2.4,
+        "label": "回到回廊"
+      },
+      {
+        "x": 0.0,
+        "y": 6.6,
+        "z": 2.0,
+        "label": "楼梯口"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 12.0,
+        "label": "下至大厅"
+      },
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 20.8,
+        "label": "回到入口门厅"
+      }
+    ]
+  },
+  "environment": {},
+  "gi_supports": {
+    "energy_scale": 0.6,
+    "probe_scale": 1.0
+  },
+  "extra_slots": [
+    {
+      "id": "foyer_wall_02",
+      "kind": "wall",
+      "room": "entrance_foyer",
+      "position": [
+        -6.82,
+        0.0,
+        19.9
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · foyer_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "foyer_wall_03",
+      "kind": "wall",
+      "room": "entrance_foyer",
+      "position": [
+        6.82,
+        0.0,
+        21.5
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · foyer_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "central_wall_02",
+      "kind": "wall",
+      "room": "central_hall",
+      "position": [
+        -4.2,
+        0.0,
+        -1.82
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · central_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "central_plinth_02",
+      "kind": "plinth",
+      "room": "central_hall",
+      "position": [
+        -9.5,
+        0.0,
+        6.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "台座扩展槽位 · central_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_wall_02",
+      "kind": "wall",
+      "room": "west_wing",
+      "position": [
+        -27.4,
+        0.0,
+        2.18
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · west_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_wall_03",
+      "kind": "wall",
+      "room": "west_wing",
+      "position": [
+        -20.6,
+        0.0,
+        2.18
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · west_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_plinth_02",
+      "kind": "plinth",
+      "room": "west_wing",
+      "position": [
+        -21.0,
+        0.0,
+        9.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "台座扩展槽位 · west_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_wall_02",
+      "kind": "wall",
+      "room": "east_wing",
+      "position": [
+        27.4,
+        0.0,
+        2.18
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · east_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_wall_03",
+      "kind": "wall",
+      "room": "east_wing",
+      "position": [
+        20.6,
+        0.0,
+        2.18
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · east_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "east_plinth_02",
+      "kind": "plinth",
+      "room": "east_wing",
+      "position": [
+        21.0,
+        0.0,
+        9.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "台座扩展槽位 · east_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "rear_wall_02",
+      "kind": "wall",
+      "room": "rear_hall",
+      "position": [
+        -5.6,
+        0.0,
+        -15.79
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · rear_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "rear_wall_03",
+      "kind": "wall",
+      "room": "rear_hall",
+      "position": [
+        5.6,
+        0.0,
+        -15.79
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · rear_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "gallery_wall_02",
+      "kind": "wall",
+      "room": "upper_gallery",
+      "position": [
+        -12.82,
+        6.6,
+        5.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · gallery_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "gallery_plinth_02",
+      "kind": "plinth",
+      "room": "upper_gallery",
+      "position": [
+        -11.2,
+        6.6,
+        8.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "台座扩展槽位 · gallery_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "special_wall_02",
+      "kind": "wall",
+      "room": "special_exhibition",
+      "position": [
+        -5.6,
+        6.6,
+        -15.79
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · special_wall_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "special_wall_03",
+      "kind": "wall",
+      "room": "special_exhibition",
+      "position": [
+        5.6,
+        6.6,
+        -15.79
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · special_wall_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "west_plinth_01",
+      "kind": "plinth",
+      "room": "west_wing",
+      "position": [
+        -28.5,
+        0.0,
+        9.5
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "西翼 · 台座扩展槽位",
+      "placeholder_note": "策展规划器使用的台座类型锚点",
+      "extra": true
+    },
+    {
+      "id": "rear_plinth_01",
+      "kind": "plinth",
+      "room": "rear_hall",
+      "position": [
+        -11.5,
+        0.0,
+        -14.5
+      ],
+      "rotation_y_deg": 45.0,
+      "title": "后厅 · 台座扩展槽位",
+      "placeholder_note": "策展规划器使用的台座类型锚点",
+      "extra": true
+    },
+    {
+      "id": "special_plinth_01",
+      "kind": "plinth",
+      "room": "special_exhibition",
+      "position": [
+        11.5,
+        6.6,
+        -3.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "特展厅 · 台座扩展槽位",
+      "placeholder_note": "策展规划器使用的台座类型锚点",
+      "extra": true
+    }
+  ],
+  "floor_obstacles": [
+    {
+      "room": "east_wing",
+      "shape": "rect",
+      "bounds": [
+        21.4,
+        15.002,
+        24.6,
+        15.599
+      ],
+      "note": "自动：场景装饰 m_metal_brass_brushed/m_wood_walnut_veneer"
+    }
+  ]
+}

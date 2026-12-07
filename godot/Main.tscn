@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://HUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://ExhibitPanel.tscn" id="5_panel"]
+[ext_resource type="Script" path="res://scripts/museum_audio.gd" id="6_audio"]
+[ext_resource type="PackedScene" path="res://NarratorPanel.tscn" id="7_narrator"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, 0.392699, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 2.6
+shadow_enabled = true
+
+[node name="BounceFill" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.407, 2.62, 0)
+light_color = Color(0.7, 0.8, 0.94, 1)
+light_energy = 0.42
+shadow_enabled = false
+
+[node name="MuseumRoot" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector3(0, 0.02, 23.2)
+
+[node name="MuseumAudio" type="Node" parent="."]
+script = ExtResource("6_audio")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="UI" instance=ExtResource("4_hud")]
+
+[node name="PanelLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ExhibitPanel" parent="PanelLayer" instance=ExtResource("5_panel")]
+
+[node name="NarratorPanel" parent="PanelLayer" instance=ExtResource("7_narrator")]

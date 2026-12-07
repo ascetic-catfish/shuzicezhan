@@ -1,0 +1,344 @@
+{
+  "museum": [
+    {
+      "file": "01-1.5m-bench-west.png",
+      "title": "1.5m · 西翼长凳（hero bench）",
+      "kind": "closeup",
+      "position": [
+        -21.4,
+        1.1,
+        13.9
+      ],
+      "target": [
+        -23.0,
+        0.5,
+        15.3
+      ]
+    },
+    {
+      "file": "02-3m-pendant-central.png",
+      "title": "3m · 中央吊灯（hero pendant）",
+      "kind": "mid",
+      "position": [
+        0.0,
+        2.1,
+        13.2
+      ],
+      "target": [
+        0.0,
+        9.6,
+        8.0
+      ]
+    },
+    {
+      "file": "03-panorama-grand-hall.png",
+      "title": "全景 · 中央大厅",
+      "kind": "panorama",
+      "position": [
+        0.0,
+        2.2,
+        24.6
+      ],
+      "target": [
+        0.0,
+        3.4,
+        4.0
+      ]
+    },
+    {
+      "file": "04-gallery-railing.png",
+      "title": "二层回廊石栏杆",
+      "kind": "closeup",
+      "position": [
+        -3.5,
+        7.8,
+        16.0
+      ],
+      "target": [
+        -9.5,
+        7.0,
+        10.0
+      ]
+    }
+  ],
+  "modern": [
+    {
+      "file": "01-1.5m-bench-atrium.png",
+      "title": "1.5m · 中庭长凳（hero bench）",
+      "kind": "closeup",
+      "position": [
+        -2.1,
+        1.2,
+        2.7
+      ],
+      "target": [
+        -4.55,
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "file": "02-3m-planter-entry.png",
+      "title": "3m · 入口花池（hero planter）",
+      "kind": "mid",
+      "position": [
+        -5.8,
+        1.45,
+        15.8
+      ],
+      "target": [
+        -7.4,
+        0.55,
+        12.9
+      ]
+    },
+    {
+      "file": "03-panorama-atrium.png",
+      "title": "全景 · 中庭",
+      "kind": "panorama",
+      "position": [
+        0.0,
+        2.3,
+        11.5
+      ],
+      "target": [
+        0.0,
+        2.6,
+        -2.0
+      ]
+    },
+    {
+      "file": "04-upper-rail.png",
+      "title": "二层连桥钢栏杆",
+      "kind": "closeup",
+      "position": [
+        0.0,
+        5.3,
+        10.8
+      ],
+      "target": [
+        -8.0,
+        4.6,
+        5.4
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "file": "01-1.5m-bench-gallery.png",
+      "title": "1.5m · 画廊长凳（hero bench）",
+      "kind": "closeup",
+      "position": [
+        -4.0,
+        1.25,
+        6.4
+      ],
+      "target": [
+        -6.02,
+        0.5,
+        5.6
+      ]
+    },
+    {
+      "file": "02-3m-bench-gallery.png",
+      "title": "3m · 画廊 hero 长凳",
+      "kind": "mid",
+      "position": [
+        -2.6,
+        1.6,
+        8.4
+      ],
+      "target": [
+        -6.02,
+        0.6,
+        5.6
+      ]
+    },
+    {
+      "file": "03-panorama-whitecube.png",
+      "title": "全景 · 白盒内院",
+      "kind": "panorama",
+      "position": [
+        0.0,
+        2.2,
+        12.0
+      ],
+      "target": [
+        0.0,
+        2.2,
+        -1.0
+      ]
+    }
+  ],
+  "campus": [
+    {
+      "file": "01-1.5m-bench-courtyard.png",
+      "title": "1.5m · 庭院 hero 长凳",
+      "kind": "closeup",
+      "position": [
+        6.2,
+        1.15,
+        2.2
+      ],
+      "target": [
+        8.0,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "file": "02-3m-bridge.png",
+      "title": "3m · 连桥与栏杆",
+      "kind": "mid",
+      "position": [
+        0.0,
+        2.2,
+        12.0
+      ],
+      "target": [
+        0.0,
+        3.2,
+        4.0
+      ]
+    },
+    {
+      "file": "03-panorama-courtyard.png",
+      "title": "全景 · 入口庭院",
+      "kind": "panorama",
+      "position": [
+        0.0,
+        2.3,
+        26.0
+      ],
+      "target": [
+        0.0,
+        3.0,
+        6.0
+      ]
+    }
+  ],
+  "tech": [
+    {
+      "file": "01-1.5m-hall-bench.png",
+      "title": "1.5m · 环厅长凳（hero bench）",
+      "kind": "closeup",
+      "position": [
+        4.33,
+        1.25,
+        -7.1
+      ],
+      "target": [
+        5.85,
+        0.45,
+        -6.6
+      ]
+    },
+    {
+      "file": "02-3m-hall-ring.png",
+      "title": "3m · 环厅与 hero 环形灯",
+      "kind": "mid",
+      "position": [
+        0.0,
+        1.75,
+        0.6
+      ],
+      "target": [
+        0.0,
+        2.6,
+        -8.5
+      ]
+    },
+    {
+      "file": "03-panorama-hall.png",
+      "title": "全景 · 沉浸厅",
+      "kind": "panorama",
+      "position": [
+        0.0,
+        2.3,
+        14.0
+      ],
+      "target": [
+        0.0,
+        3.2,
+        -6.0
+      ]
+    },
+    {
+      "file": "04-ring-panels.png",
+      "title": "环幕面板细节",
+      "kind": "closeup",
+      "position": [
+        0.0,
+        1.7,
+        -2.0
+      ],
+      "target": [
+        0.0,
+        3.2,
+        -9.9
+      ]
+    }
+  ],
+  "chinese": [
+    {
+      "file": "01-1.5m-column-base.png",
+      "title": "1.5m · 柱础（hero column base）",
+      "kind": "closeup",
+      "position": [
+        -0.35,
+        1.1,
+        14.35
+      ],
+      "target": [
+        -1.9,
+        0.35,
+        13.0
+      ]
+    },
+    {
+      "file": "02-3m-roof-eave.png",
+      "title": "3m · 屋面檐口",
+      "kind": "mid",
+      "position": [
+        0.0,
+        2.0,
+        18.0
+      ],
+      "target": [
+        0.0,
+        5.0,
+        8.0
+      ]
+    },
+    {
+      "file": "03-panorama-courtyard.png",
+      "title": "全景 · 山水庭院",
+      "kind": "panorama",
+      "position": [
+        0.0,
+        2.3,
+        24.0
+      ],
+      "target": [
+        0.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "file": "04-moon-gate.png",
+      "title": "后园月洞门",
+      "kind": "closeup",
+      "position": [
+        0.0,
+        1.6,
+        -1.2
+      ],
+      "target": [
+        0.0,
+        1.35,
+        -7.2
+      ]
+    }
+  ]
+}

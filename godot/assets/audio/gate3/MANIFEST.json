@@ -1,0 +1,538 @@
+{
+  "schema": "gate3-audio-manifest/1",
+  "generator": {
+    "script": "scripts/generate_gate3_audio.py",
+    "version": 1,
+    "python": "3.14.9",
+    "numpy": "2.5.4",
+    "deterministic": true,
+    "note": "同一 numpy 版本 + 固定 seed 重复运行生成字节级一致的 WAV；sha256 为实证。"
+  },
+  "project": "D:/szcz — Godot Gate3「博物馆纪实」",
+  "license": {
+    "id": "CC0-1.0",
+    "file": "LICENSE_CC0.txt",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "third_party_samples": false,
+    "recordings": false,
+    "music_or_voice": false
+  },
+  "format": {
+    "container": "RIFF/WAVE",
+    "encoding": "PCM 16-bit little-endian",
+    "sample_rate_hz": 48000,
+    "bit_depth": 16
+  },
+  "master_seed": 20260714,
+  "assets": [
+    {
+      "file": "ambient_museum_loop.wav",
+      "kind": "ambient_loop",
+      "usage": "Gate3 博物馆纪实展厅常驻室内底噪（无缝循环播放；无音乐/人声/外部街道声）",
+      "channels": 2,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 1920000,
+      "duration_s": 40.0,
+      "bytes": 7680044,
+      "sha256": "d22284c3ded8da7d9c6e7d307213e804aa4e70bcb38d92cc01f900c7e2ff4c13",
+      "generation": {
+        "seed": 20260714,
+        "target_duration_s": 40.0,
+        "rms_target_dbfs": -26.0,
+        "peak_target_dbfs": -6.7,
+        "loop_seconds": 40.0,
+        "loop_construction": "frequency-domain periodic synthesis (random-phase IFFT, integer-cycle LFO/hum) + circular event placement + hall IR tails; no crossfade",
+        "events": [
+          {
+            "kind": "creak",
+            "at_s": 6.4,
+            "duration_s": 1.35,
+            "relative_peak": 0.26,
+            "f0_hz": 92.0
+          },
+          {
+            "kind": "thud",
+            "at_s": 11.7,
+            "duration_s": 0.22,
+            "relative_peak": 1.0
+          },
+          {
+            "kind": "creak",
+            "at_s": 22.9,
+            "duration_s": 1.05,
+            "relative_peak": 0.19,
+            "f0_hz": 118.0
+          },
+          {
+            "kind": "creak",
+            "at_s": 30.6,
+            "duration_s": 0.85,
+            "relative_peak": 0.14,
+            "f0_hz": 76.0
+          },
+          {
+            "kind": "thud",
+            "at_s": 34.2,
+            "duration_s": 0.18,
+            "relative_peak": 0.42
+          }
+        ]
+      },
+      "measured": {
+        "peak_dbfs": -6.701,
+        "rms_dbfs": -26.0,
+        "per_channel_rms_dbfs": [
+          -25.928,
+          -26.073
+        ],
+        "dc_offset_dbfs": -109.51,
+        "max_abs_int16": 15150,
+        "clipped_sample_count": 0
+      },
+      "loop_verification": {
+        "construction": "frequency-domain periodic synthesis + circular event placement; no crossfade/wrap seam processing",
+        "first_last_delta_lsb": 86.0,
+        "first_last_delta_dbfs": -51.62,
+        "median_adjacent_delta_lsb": 94.0,
+        "p999_adjacent_delta_lsb": 462.0,
+        "max_adjacent_delta_lsb": 750.0,
+        "seam_delta_below_p999": true
+      },
+      "seam_window": {
+        "seam_20ms_rms_dbfs": -28.61,
+        "median_10ms_window_rms_dbfs": -27.148,
+        "difference_db": -1.463
+      },
+      "stereo": {
+        "lr_correlation": 0.8047,
+        "channel_rms_dbfs": [
+          -25.928,
+          -26.073
+        ],
+        "channel_rms_imbalance_db": 0.145
+      },
+      "band_rms_dbfs": {
+        "20-60": -30.92,
+        "60-250": -29.04,
+        "250-1000": -37.71,
+        "1000-4000": -48.88,
+        "4000-12000": -51.05
+      }
+    },
+    {
+      "file": "footstep_stone_01.wav",
+      "kind": "footstep_stone",
+      "usage": "石质地面脚步 1/6：轻跟落地 + 短摩擦，中等明亮",
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 13440,
+      "duration_s": 0.28,
+      "bytes": 26924,
+      "sha256": "6ae715f9bf8f758175ef609eeaf6a332d855faf30e08d76655607f3e4bca2b73",
+      "generation": {
+        "seed": 20260715,
+        "target_duration_s": 0.28,
+        "peak_target_dbfs": -4.0,
+        "heel_hz": 128.0,
+        "body_hz": 210.0,
+        "tick_brightness": 0.65,
+        "scuff_amount": 0.35,
+        "scuff_tau_s": 0.07,
+        "double_contact": false,
+        "toe_delay_s": 0.0,
+        "toe_level": 0.0,
+        "character": "轻跟落地 + 短摩擦，中等明亮"
+      },
+      "measured": {
+        "peak_dbfs": -4.0,
+        "rms_dbfs": -20.472,
+        "dc_offset_dbfs": -83.98,
+        "max_abs_int16": 20675,
+        "clipped_sample_count": 0
+      },
+      "tail": {
+        "last_5ms_rms_dbfs": -75.64,
+        "last_10ms_block_rms_dbfs": [
+          -33.2,
+          -34.19,
+          -36.3,
+          -40.34,
+          -47.48,
+          -62.05
+        ],
+        "decaying_to_end": true
+      },
+      "edge_samples": {
+        "first_sample_int16": 0,
+        "last_sample_int16": 0
+      },
+      "spectral_centroid_hz": 3193.2
+    },
+    {
+      "file": "footstep_stone_02.wav",
+      "kind": "footstep_stone",
+      "usage": "石质地面脚步 2/6：前掌轻触，干燥明亮，摩擦短",
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 11520,
+      "duration_s": 0.24,
+      "bytes": 23084,
+      "sha256": "8c64cac3413807cc172ec233640f9cf8f31887c40884bb5ec89847fb74f42ef8",
+      "generation": {
+        "seed": 20260716,
+        "target_duration_s": 0.24,
+        "peak_target_dbfs": -5.5,
+        "heel_hz": 150.0,
+        "body_hz": 262.0,
+        "tick_brightness": 0.85,
+        "scuff_amount": 0.18,
+        "scuff_tau_s": 0.045,
+        "double_contact": false,
+        "toe_delay_s": 0.0,
+        "toe_level": 0.0,
+        "character": "前掌轻触，干燥明亮，摩擦短"
+      },
+      "measured": {
+        "peak_dbfs": -5.5,
+        "rms_dbfs": -21.03,
+        "dc_offset_dbfs": -109.68,
+        "max_abs_int16": 17396,
+        "clipped_sample_count": 0
+      },
+      "tail": {
+        "last_5ms_rms_dbfs": -69.94,
+        "last_10ms_block_rms_dbfs": [
+          -30.77,
+          -31.23,
+          -32.78,
+          -35.89,
+          -42.77,
+          -56.51
+        ],
+        "decaying_to_end": true
+      },
+      "edge_samples": {
+        "first_sample_int16": 0,
+        "last_sample_int16": 0
+      },
+      "spectral_centroid_hz": 2676.5
+    },
+    {
+      "file": "footstep_stone_03.wav",
+      "kind": "footstep_stone",
+      "usage": "石质地面脚步 3/6：脚跟 + 前掌双接触，中等摩擦",
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 15360,
+      "duration_s": 0.32,
+      "bytes": 30764,
+      "sha256": "4c42399d95dcdfbb3b07b3aa77aa7da52c34687132abffdd4fadbeb90a50ed39",
+      "generation": {
+        "seed": 20260717,
+        "target_duration_s": 0.32,
+        "peak_target_dbfs": -3.2,
+        "heel_hz": 120.0,
+        "body_hz": 185.0,
+        "tick_brightness": 0.55,
+        "scuff_amount": 0.45,
+        "scuff_tau_s": 0.085,
+        "double_contact": true,
+        "toe_delay_s": 0.078,
+        "toe_level": 0.38,
+        "character": "脚跟 + 前掌双接触，中等摩擦"
+      },
+      "measured": {
+        "peak_dbfs": -3.2,
+        "rms_dbfs": -19.653,
+        "dc_offset_dbfs": -72.09,
+        "max_abs_int16": 22670,
+        "clipped_sample_count": 0
+      },
+      "tail": {
+        "last_5ms_rms_dbfs": -83.21,
+        "last_10ms_block_rms_dbfs": [
+          -40.54,
+          -35.27,
+          -40.61,
+          -49.17,
+          -51.03,
+          -68.07
+        ],
+        "decaying_to_end": false
+      },
+      "edge_samples": {
+        "first_sample_int16": 0,
+        "last_sample_int16": 0
+      },
+      "spectral_centroid_hz": 3482.2
+    },
+    {
+      "file": "footstep_stone_04.wav",
+      "kind": "footstep_stone",
+      "usage": "石质地面脚步 4/6：沉闷、厚底、低频重",
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 12480,
+      "duration_s": 0.26,
+      "bytes": 25004,
+      "sha256": "b8d731d2afe0040941303368881132a0669bea1338555ec2356189d0cf769458",
+      "generation": {
+        "seed": 20260718,
+        "target_duration_s": 0.26,
+        "peak_target_dbfs": -6.4,
+        "heel_hz": 96.0,
+        "body_hz": 152.0,
+        "tick_brightness": 0.25,
+        "scuff_amount": 0.5,
+        "scuff_tau_s": 0.095,
+        "double_contact": false,
+        "toe_delay_s": 0.0,
+        "toe_level": 0.0,
+        "character": "沉闷、厚底、低频重"
+      },
+      "measured": {
+        "peak_dbfs": -6.4,
+        "rms_dbfs": -22.776,
+        "dc_offset_dbfs": -81.9,
+        "max_abs_int16": 15684,
+        "clipped_sample_count": 0
+      },
+      "tail": {
+        "last_5ms_rms_dbfs": -76.07,
+        "last_10ms_block_rms_dbfs": [
+          -37.83,
+          -38.7,
+          -40.0,
+          -43.78,
+          -51.47,
+          -66.12
+        ],
+        "decaying_to_end": true
+      },
+      "edge_samples": {
+        "first_sample_int16": 0,
+        "last_sample_int16": 0
+      },
+      "spectral_centroid_hz": 3578.0
+    },
+    {
+      "file": "footstep_stone_05.wav",
+      "kind": "footstep_stone",
+      "usage": "石质地面脚步 5/6：急促轻快，高频颗粒感强",
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 11040,
+      "duration_s": 0.23,
+      "bytes": 22124,
+      "sha256": "95bc1643bb559d65dee7e7d422f19bd73a8a068e3fdac151bb4c7a5aaeb1b12a",
+      "generation": {
+        "seed": 20260719,
+        "target_duration_s": 0.23,
+        "peak_target_dbfs": -4.8,
+        "heel_hz": 140.0,
+        "body_hz": 238.0,
+        "tick_brightness": 0.95,
+        "scuff_amount": 0.25,
+        "scuff_tau_s": 0.055,
+        "double_contact": false,
+        "toe_delay_s": 0.0,
+        "toe_level": 0.0,
+        "character": "急促轻快，高频颗粒感强"
+      },
+      "measured": {
+        "peak_dbfs": -4.8,
+        "rms_dbfs": -19.632,
+        "dc_offset_dbfs": -77.94,
+        "max_abs_int16": 18856,
+        "clipped_sample_count": 0
+      },
+      "tail": {
+        "last_5ms_rms_dbfs": -69.41,
+        "last_10ms_block_rms_dbfs": [
+          -29.26,
+          -29.82,
+          -30.8,
+          -34.01,
+          -40.81,
+          -54.25
+        ],
+        "decaying_to_end": true
+      },
+      "edge_samples": {
+        "first_sample_int16": 0,
+        "last_sample_int16": 0
+      },
+      "spectral_centroid_hz": 3112.8
+    },
+    {
+      "file": "footstep_stone_06.wav",
+      "kind": "footstep_stone",
+      "usage": "石质地面脚步 6/6：轻扫摩擦为主，最柔和",
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "bit_depth": 16,
+      "frames": 16320,
+      "duration_s": 0.34,
+      "bytes": 32684,
+      "sha256": "e82f2d10b43368d06b93c55506c65b11a655c574b7f700554efc63578dd94cea",
+      "generation": {
+        "seed": 20260720,
+        "target_duration_s": 0.34,
+        "peak_target_dbfs": -7.1,
+        "heel_hz": 108.0,
+        "body_hz": 174.0,
+        "tick_brightness": 0.4,
+        "scuff_amount": 0.7,
+        "scuff_tau_s": 0.11,
+        "double_contact": false,
+        "toe_delay_s": 0.0,
+        "toe_level": 0.0,
+        "character": "轻扫摩擦为主，最柔和"
+      },
+      "measured": {
+        "peak_dbfs": -7.1,
+        "rms_dbfs": -23.273,
+        "dc_offset_dbfs": -71.89,
+        "max_abs_int16": 14469,
+        "clipped_sample_count": 0
+      },
+      "tail": {
+        "last_5ms_rms_dbfs": -84.05,
+        "last_10ms_block_rms_dbfs": [
+          -39.83,
+          -41.26,
+          -43.83,
+          -49.44,
+          -56.43,
+          -73.16
+        ],
+        "decaying_to_end": true
+      },
+      "edge_samples": {
+        "first_sample_int16": 0,
+        "last_sample_int16": 0
+      },
+      "spectral_centroid_hz": 3952.1
+    }
+  ],
+  "footstep_distinctness": {
+    "max_abs_correlation": 0.2876,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "correlation": -0.0487
+      },
+      {
+        "pair": [
+          1,
+          3
+        ],
+        "correlation": 0.1784
+      },
+      {
+        "pair": [
+          1,
+          4
+        ],
+        "correlation": -0.1253
+      },
+      {
+        "pair": [
+          1,
+          5
+        ],
+        "correlation": 0.0858
+      },
+      {
+        "pair": [
+          1,
+          6
+        ],
+        "correlation": -0.0584
+      },
+      {
+        "pair": [
+          2,
+          3
+        ],
+        "correlation": -0.1762
+      },
+      {
+        "pair": [
+          2,
+          4
+        ],
+        "correlation": 0.0688
+      },
+      {
+        "pair": [
+          2,
+          5
+        ],
+        "correlation": -0.0194
+      },
+      {
+        "pair": [
+          2,
+          6
+        ],
+        "correlation": 0.0327
+      },
+      {
+        "pair": [
+          3,
+          4
+        ],
+        "correlation": 0.0342
+      },
+      {
+        "pair": [
+          3,
+          5
+        ],
+        "correlation": 0.0989
+      },
+      {
+        "pair": [
+          3,
+          6
+        ],
+        "correlation": 0.0668
+      },
+      {
+        "pair": [
+          4,
+          5
+        ],
+        "correlation": -0.2876
+      },
+      {
+        "pair": [
+          4,
+          6
+        ],
+        "correlation": -0.0055
+      },
+      {
+        "pair": [
+          5,
+          6
+        ],
+        "correlation": -0.0309
+      }
+    ]
+  },
+  "verification": {
+    "method": "从磁盘重新读取 WAV 后计算：时长/采样率/通道/峰值/RMS/削波/循环首尾差/接缝窗能量/结尾衰减/两两相关；命令见 README",
+    "listening_test": "未进行人耳主观听感验收（仅数值指标）"
+  }
+}

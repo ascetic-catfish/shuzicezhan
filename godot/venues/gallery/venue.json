@@ -1,0 +1,1225 @@
+{
+  "schema_version": "venue/1",
+  "venue_id": "gallery",
+  "name": "艺术画廊 · 白盒与内院",
+  "name_en": "Gallery of White Cubes",
+  "scene": "res://venues/gallery/GalleryVenue.tscn",
+  "units": "meters",
+  "display": {
+    "vitrine": false
+  },
+  "description": "一座以白盒序列、偏轴雕塑内院与夹层阅读廊构成的当代艺术画廊：入口压低、白盒一释放、白盒二再压缩，高厅的长条天光落在雕塑上；内院天窗格栅下只有一棵树，木楼梯通往可俯瞰内院的夹层阅读廊。",
+  "coordinate_system": {
+    "up": "+Y",
+    "north": "-Z",
+    "floor_elevation": [
+      0.0,
+      3.9
+    ],
+    "note": "锚点 y 为楼层地面；wall 锚点位于墙面，局部 -Z 指向房间内部。入口在南侧 +Z，白盒序列沿 -Z 推进，内院偏东（+X），夹层在内院北侧。"
+  },
+  "floors": [
+    {
+      "level": 0,
+      "name": "白盒序列与雕塑内院",
+      "elevation": 0.0
+    },
+    {
+      "level": 1,
+      "name": "夹层阅读廊",
+      "elevation": 3.9
+    }
+  ],
+  "safe_bounds": [
+    -9.5,
+    -16.5,
+    21.0,
+    19.5
+  ],
+  "spawn": {
+    "position": [
+      0.0,
+      0.02,
+      15.8
+    ],
+    "yaw": 0.0
+  },
+  "rooms": [
+    {
+      "id": "approach",
+      "name": "入口前庭",
+      "english": "APPROACH COURT",
+      "name_en": "Approach Court",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 0.0,
+      "bounds": [
+        -7.0,
+        12.0,
+        7.0,
+        19.0
+      ],
+      "description": "室外入口前庭，铺装与水磨石镶边，无顶棚、全天光；仅作集散与导视，不陈设展品。",
+      "role": "exterior",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          18.6
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "vestibule",
+      "name": "门厅",
+      "english": "COMPRESSED FOYER",
+      "name_en": "Compressed Foyer",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 3.0,
+      "bounds": [
+        -6.5,
+        8.5,
+        6.5,
+        12.0
+      ],
+      "description": "压低入口玄关，净高 3 米，售票、导览与寄存；南侧为临街入口，北面宽门洞直通白盒一。",
+      "role": "foyer",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          11.45
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "seq1",
+      "name": "白盒一",
+      "english": "WHITE CUBE I",
+      "name_en": "White Cube I",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 4.4,
+      "bounds": [
+        -6.5,
+        2.5,
+        6.5,
+        8.5
+      ],
+      "description": "第一个白盒展厅，净高 4.4 米，南北贯通、四壁留白；顶部轨道洗墙，光环境均匀可控，适合中等体量。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "seq2",
+      "name": "白盒二",
+      "english": "WHITE CUBE II",
+      "name_en": "White Cube II",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 3.2,
+      "bounds": [
+        -5.0,
+        -3.0,
+        5.0,
+        2.5
+      ],
+      "description": "压缩段白盒，净高 3.2 米，体量最小，中央一方下沉光池；适合小件与纸本，观众在此放慢脚步。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          1.6,
+          0.0,
+          2.0
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "tall_room",
+      "name": "高厅",
+      "english": "TALL GALLERY",
+      "name_en": "Tall Room",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 6.4,
+      "bounds": [
+        -8.0,
+        -12.0,
+        8.0,
+        -3.0
+      ],
+      "description": "高厅，净高 6.4 米，北端长条天光落在雕塑上，西侧高窗侧光明显；适合大体量与全展高潮段落。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          0.0,
+          0.0,
+          -3.5
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "courtyard",
+      "name": "雕塑内院",
+      "english": "SCULPTURE COURT",
+      "name_en": "Sculpture Court",
+      "level": 0,
+      "floor_y": 0.0,
+      "ceiling_y": 7.4,
+      "bounds": [
+        8.0,
+        -12.0,
+        20.0,
+        -3.0
+      ],
+      "description": "偏东的雕塑内院，净高 7.4 米，顶部天窗格栅把天光切成条状直射而下，院中一株乔木；适合雕塑与装置，纸绢书画须避光。",
+      "role": "gallery",
+      "entry": {
+        "point": [
+          8.8,
+          0.0,
+          -8.5
+        ],
+        "inward": [
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "mezzanine",
+      "name": "夹层阅读廊",
+      "english": "READING MEZZANINE",
+      "name_en": "Reading Mezzanine",
+      "level": 1,
+      "floor_y": 3.9,
+      "ceiling_y": 7.2,
+      "bounds": [
+        8.0,
+        -15.6,
+        20.0,
+        -10.4
+      ],
+      "description": "内院北侧悬浮夹层阅读廊，楼板 3.9 米、净空仅 3.3 米，天窗光带落在阅读桌上；仅经内院东墙木楼梯到达，是阅读区而非展厅。",
+      "role": "reading",
+      "entry": {
+        "point": [
+          18.9,
+          3.9,
+          -10.9
+        ],
+        "inward": [
+          0.0,
+          -1.0
+        ]
+      }
+    }
+  ],
+  "floor_obstacles": [
+    {
+      "room": "courtyard",
+      "shape": "circle",
+      "center": [
+        12.7,
+        -7.9
+      ],
+      "radius": 1.25,
+      "note": "内院乔木与土台（TREE_BASE），含近景余量"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        18.0,
+        -10.8,
+        19.8,
+        -4.4
+      ],
+      "note": "东墙木楼梯及起步平台（STAIR_WEST=18.2 / RUN 5.8）"
+    },
+    {
+      "room": "tall_room",
+      "shape": "rect",
+      "bounds": [
+        -0.95,
+        -5.1,
+        0.95,
+        -4.3
+      ],
+      "note": "高厅中央长凳（1.8 m，@ 0,-4.7）"
+    },
+    {
+      "room": "tall_room",
+      "shape": "rect",
+      "bounds": [
+        -6.18,
+        -11.75,
+        -5.62,
+        -9.45
+      ],
+      "note": "自动：场景装饰 m_metal_brass_brushed/m_wood_walnut_veneer"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        9.45,
+        -3.98,
+        11.75,
+        -3.42
+      ],
+      "note": "自动：场景装饰 m_metal_brass_brushed/m_wood_walnut_veneer"
+    },
+    {
+      "room": "tall_room",
+      "shape": "rect",
+      "bounds": [
+        4.1,
+        -11.1,
+        5.1,
+        -10.1
+      ],
+      "note": "高厅中央展台与刀片装饰"
+    }
+  ],
+  "wall_obstacles": [
+    {
+      "room": "courtyard",
+      "side": "east",
+      "along": -7.5,
+      "half": 2.9,
+      "note": "东墙木楼梯（z -10.4~-4.6，离墙 0.24 m）占位，章节牌让位"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "seq1_wall_west",
+      "kind": "wall",
+      "room": "seq1",
+      "floor": 0,
+      "position": [
+        -6.3,
+        0.0,
+        5.6
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "白盒一 · 西壁"
+    },
+    {
+      "id": "seq1_wall_north",
+      "kind": "wall",
+      "room": "seq1",
+      "floor": 0,
+      "position": [
+        -3.4,
+        0.0,
+        2.72
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "白盒一 · 北壁"
+    },
+    {
+      "id": "seq1_wall_east",
+      "kind": "wall",
+      "room": "seq1",
+      "floor": 0,
+      "position": [
+        6.3,
+        0.0,
+        6.0
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "白盒一 · 东壁"
+    },
+    {
+      "id": "seq1_plinth",
+      "kind": "plinth",
+      "room": "seq1",
+      "floor": 0,
+      "position": [
+        4.2,
+        0.0,
+        6.6
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "白盒一 · 展台"
+    },
+    {
+      "id": "seq2_vitrine",
+      "kind": "vitrine",
+      "room": "seq2",
+      "floor": 0,
+      "position": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "白盒二 · 光池展柜"
+    },
+    {
+      "id": "tall_wall_west",
+      "kind": "wall",
+      "room": "tall_room",
+      "floor": 0,
+      "position": [
+        -7.8,
+        0.0,
+        -8.4
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "高厅 · 侧光壁"
+    },
+    {
+      "id": "tall_plinth",
+      "kind": "plinth",
+      "room": "tall_room",
+      "floor": 0,
+      "position": [
+        0.0,
+        0.0,
+        -7.5
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "高厅 · 中央雕塑台"
+    },
+    {
+      "id": "court_wall_south",
+      "kind": "wall",
+      "room": "courtyard",
+      "floor": 0,
+      "position": [
+        15.6,
+        0.0,
+        -3.22
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "内院 · 南壁"
+    },
+    {
+      "id": "court_plinth",
+      "kind": "plinth",
+      "room": "courtyard",
+      "floor": 0,
+      "position": [
+        11.6,
+        0.0,
+        -4.9
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "内院 · 树下展台"
+    },
+    {
+      "id": "court_floor",
+      "kind": "floor",
+      "room": "courtyard",
+      "floor": 0,
+      "position": [
+        16.6,
+        0.0,
+        -4.9
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "内院 · 地面展场"
+    },
+    {
+      "id": "mezz_wall_north",
+      "kind": "wall",
+      "room": "mezzanine",
+      "floor": 1,
+      "position": [
+        11.5,
+        3.9,
+        -15.42
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "夹层 · 北壁"
+    },
+    {
+      "id": "mezz_wall_east",
+      "kind": "wall",
+      "room": "mezzanine",
+      "floor": 1,
+      "position": [
+        19.78,
+        3.9,
+        -13.6
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "夹层 · 东壁"
+    },
+    {
+      "id": "mezz_plinth",
+      "kind": "plinth",
+      "room": "mezzanine",
+      "floor": 1,
+      "position": [
+        12.0,
+        3.9,
+        -12.6
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "夹层 · 阅读展台"
+    }
+  ],
+  "tour": [
+    {
+      "position": [
+        0.0,
+        0.02,
+        17.2
+      ],
+      "label": "入口前庭"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        12.9
+      ],
+      "label": "压低门厅"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        6.6
+      ],
+      "label": "白盒一"
+    },
+    {
+      "position": [
+        -4.6,
+        0.02,
+        5.2
+      ],
+      "label": "白盒一西墙"
+    },
+    {
+      "position": [
+        1.6,
+        0.02,
+        3.4
+      ],
+      "label": "偏轴门洞"
+    },
+    {
+      "position": [
+        1.0,
+        0.02,
+        0.2
+      ],
+      "label": "白盒二光池"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        -4.4
+      ],
+      "label": "高厅"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        -5.6
+      ],
+      "label": "高厅北端"
+    },
+    {
+      "position": [
+        5.6,
+        0.02,
+        -8.4
+      ],
+      "label": "偏轴内院"
+    },
+    {
+      "position": [
+        10.6,
+        0.02,
+        -7.6
+      ],
+      "label": "内院东侧"
+    },
+    {
+      "position": [
+        13.0,
+        0.02,
+        -6.2
+      ],
+      "label": "内院北"
+    },
+    {
+      "position": [
+        17.4,
+        0.02,
+        -5.2
+      ],
+      "label": "内院南"
+    },
+    {
+      "position": [
+        19.0,
+        0.02,
+        -3.6
+      ],
+      "label": "木楼梯口"
+    },
+    {
+      "position": [
+        19.0,
+        1.0,
+        -5.0
+      ],
+      "label": "楼梯下段"
+    },
+    {
+      "position": [
+        19.0,
+        2.2,
+        -7.0
+      ],
+      "label": "楼梯中段"
+    },
+    {
+      "position": [
+        19.0,
+        3.7,
+        -9.0
+      ],
+      "label": "楼梯上段"
+    },
+    {
+      "position": [
+        18.8,
+        3.92,
+        -11.0
+      ],
+      "label": "夹层北端"
+    },
+    {
+      "position": [
+        14.6,
+        3.92,
+        -12.4
+      ],
+      "label": "夹层阅读廊"
+    },
+    {
+      "position": [
+        10.8,
+        3.92,
+        -13.8
+      ],
+      "label": "阅读廊天窗"
+    }
+  ],
+  "signs": [
+    {
+      "id": "facade_sign",
+      "position": [
+        0.0,
+        3.5,
+        12.28
+      ],
+      "yaw": 180.0,
+      "width": 4.4,
+      "height": 0.82,
+      "title": "艺术画廊",
+      "subtitle": "GALLERY OF WHITE CUBES",
+      "material": "black_metal"
+    }
+  ],
+  "capture_views": [
+    {
+      "file": "01-entry-whitecube.png",
+      "title": "入口与白盒序列",
+      "kind": "approach",
+      "position": [
+        0.0,
+        0.02,
+        17.2
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "02-whitecube-courtyard.png",
+      "title": "白盒序列 · 偏轴内院",
+      "kind": "suite",
+      "position": [
+        3.2,
+        0.02,
+        -8.2
+      ],
+      "yaw": -86.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "03-mezzanine-skylight.png",
+      "title": "夹层阅读廊 · 天窗",
+      "kind": "mezzanine",
+      "position": [
+        16.6,
+        3.9,
+        -10.8
+      ],
+      "yaw": 15.0,
+      "pitch": 12.0
+    }
+  ],
+  "environment": {
+    "hdri": "res://assets/gate3/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "ambient": 0.55,
+    "background": 0.64,
+    "exposure": 0.88,
+    "sky_energy": 1.0,
+    "sun_rotation": [
+      -50.0,
+      40.0
+    ],
+    "sun_color": [
+      1.0,
+      0.96,
+      0.9
+    ],
+    "sun_energy": 1.4,
+    "fog_light": 0.28,
+    "fog_density": 0.0005,
+    "ssil": true,
+    "ssr": true,
+    "sdfgi": true,
+    "shadow_lights": 12,
+    "grade_contrast": 1.0,
+    "grade_saturation": 0.94,
+    "grade_brightness": 1.01
+  },
+  "audit_views": [
+    {
+      "file": "01-courtyard-tree.png",
+      "title": "内院树冠近景",
+      "issue": "美术粗糙：巨型球状树冠糊满画面",
+      "position": [
+        9.8,
+        0.02,
+        -4.8
+      ],
+      "yaw": -42.0,
+      "pitch": 11.0
+    },
+    {
+      "file": "02-courtyard-up.png",
+      "title": "内院仰视天窗与树",
+      "issue": "美术粗糙/穿模：天窗框与树冠",
+      "position": [
+        15.3,
+        0.02,
+        -5.0
+      ],
+      "yaw": -55.0,
+      "pitch": 32.0
+    },
+    {
+      "file": "03-stair-wall.png",
+      "title": "楼梯贴墙与扶手",
+      "issue": "结构：楼梯贴墙、扶手/立柱位置",
+      "position": [
+        16.9,
+        0.02,
+        -4.9
+      ],
+      "yaw": -52.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "04-stair-base.png",
+      "title": "楼梯下与起步收边",
+      "issue": "结构/灯光：楼梯下死黑、收边",
+      "position": [
+        17.2,
+        0.02,
+        -3.8
+      ],
+      "yaw": -55.0,
+      "pitch": 2.0
+    },
+    {
+      "file": "05-stair-top.png",
+      "title": "楼梯口净宽与楼板交接（从梯口下望）",
+      "issue": "穿模/结构：栏板/楼板黑缝、楼梯口净宽",
+      "position": [
+        18.95,
+        3.92,
+        -10.62
+      ],
+      "yaw": 178.0,
+      "pitch": -22.0
+    },
+    {
+      "file": "06-entry-threshold.png",
+      "title": "入口门套近景",
+      "issue": "穿模：门套/立面交接",
+      "position": [
+        0.0,
+        0.02,
+        14.4
+      ],
+      "yaw": 0.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "07-vestibule.png",
+      "title": "门厅与白盒一暗部",
+      "issue": "灯光昏暗：门厅/白盒一",
+      "position": [
+        0.0,
+        0.02,
+        10.9
+      ],
+      "yaw": 0.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "08-cube1-west-art.png",
+      "title": "白盒一西墙展板支撑",
+      "issue": "结构：展板悬空",
+      "position": [
+        -3.6,
+        0.02,
+        5.6
+      ],
+      "yaw": 90.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "09-cube1-north-art.png",
+      "title": "白盒一北壁展板与标牌",
+      "issue": "结构：标牌挡展板",
+      "position": [
+        0.2,
+        0.02,
+        6.6
+      ],
+      "yaw": 44.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "10-cube2-blue.png",
+      "title": "白盒二蓝墙与展柜",
+      "issue": "灯光昏暗：白盒二",
+      "position": [
+        2.8,
+        0.02,
+        1.9
+      ],
+      "yaw": -52.0,
+      "pitch": 1.0
+    },
+    {
+      "file": "11-courtyard-niche.png",
+      "title": "内院北侧壁龛与出挑",
+      "issue": "灯光昏暗：夹层下/楼梯角落",
+      "position": [
+        17.2,
+        0.02,
+        -5.6
+      ],
+      "yaw": 49.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "12-mezzanine.png",
+      "title": "夹层阅读廊暗部",
+      "issue": "灯光昏暗：夹层",
+      "position": [
+        16.8,
+        3.9,
+        -11.0
+      ],
+      "yaw": 15.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "13-glass-railing.png",
+      "title": "玻璃栏板与楼板交接",
+      "issue": "悬空/穿模：玻璃栏板",
+      "position": [
+        14.6,
+        3.9,
+        -11.2
+      ],
+      "yaw": 175.0,
+      "pitch": -18.0
+    },
+    {
+      "file": "14-skylight-frame.png",
+      "title": "内院天窗格栅",
+      "issue": "穿模/z-fighting：天窗框",
+      "position": [
+        16.6,
+        0.02,
+        -5.6
+      ],
+      "yaw": -28.0,
+      "pitch": 52.0
+    },
+    {
+      "file": "15-mezz-art.png",
+      "title": "夹层北墙展板支撑",
+      "issue": "结构：展板悬空",
+      "position": [
+        12.4,
+        3.9,
+        -12.9
+      ],
+      "yaw": 20.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "16-cube2-display.png",
+      "title": "白盒二光池展台",
+      "issue": "结构：展台支撑/灯光",
+      "position": [
+        2.6,
+        0.02,
+        1.7
+      ],
+      "yaw": 50.0,
+      "pitch": 0.0
+    },
+    {
+      "file": "17-courtyard-overview.png",
+      "title": "内院树庭总览",
+      "issue": "美术粗糙：树冠/树池/石庭与楼梯关系",
+      "position": [
+        9.4,
+        0.02,
+        -4.4
+      ],
+      "yaw": -48.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "18-cube2-vitrine.png",
+      "title": "白盒二展台正面",
+      "issue": "结构：展台朝向/支撑（Gate6 复核）",
+      "position": [
+        1.6,
+        0.02,
+        3.7
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0
+    },
+    {
+      "file": "19-mezz-bench-plant.png",
+      "title": "夹层长凳与盆栽间距",
+      "issue": "装饰冲突：长凳/绿植间距（Gate6）",
+      "position": [
+        13.0,
+        3.9,
+        -13.6
+      ],
+      "yaw": -137.0,
+      "pitch": -12.0
+    },
+    {
+      "file": "20-courtyard-decor.png",
+      "title": "内院树池/卵石/长凳",
+      "issue": "装饰冲突：树池/卵石/长凳（Gate6）",
+      "position": [
+        16.9,
+        0.02,
+        -6.4
+      ],
+      "yaw": 82.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "21-entry-identity-sign.png",
+      "title": "入口唯一身份牌",
+      "issue": "装饰标牌：仅保留入口身份牌（Gate6）",
+      "position": [
+        0.0,
+        0.02,
+        17.2
+      ],
+      "yaw": 0.0,
+      "pitch": 6.0
+    }
+  ],
+  "static_batch": true,
+  "static_batch_cell_m": 14.0,
+  "gi_supports": {
+    "energy_scale": 0.35
+  },
+  "extra_slots": [
+    {
+      "id": "approach_wall_01",
+      "kind": "wall",
+      "room": "approach",
+      "position": [
+        -6.82,
+        0.0,
+        15.5
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · approach_wall_01",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "seq1_wall_west_02",
+      "kind": "wall",
+      "room": "seq1",
+      "position": [
+        -6.3,
+        0.0,
+        3.15
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · seq1_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "seq1_wall_east_02",
+      "kind": "wall",
+      "room": "seq1",
+      "position": [
+        6.3,
+        0.0,
+        3.4
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · seq1_wall_east_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "seq1_wall_north_02",
+      "kind": "wall",
+      "room": "seq1",
+      "position": [
+        2.8,
+        0.0,
+        2.72
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · seq1_wall_north_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "seq1_plinth_02",
+      "kind": "plinth",
+      "room": "seq1",
+      "position": [
+        -3.0,
+        0.0,
+        6.8
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · seq1_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "seq2_wall_west",
+      "kind": "wall",
+      "room": "seq2",
+      "position": [
+        -4.82,
+        0.0,
+        0.8
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · seq2_wall_west",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "seq2_wall_east",
+      "kind": "wall",
+      "room": "seq2",
+      "position": [
+        4.82,
+        0.0,
+        0.8
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · seq2_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "tall_wall_west_02",
+      "kind": "wall",
+      "room": "tall_room",
+      "position": [
+        -7.8,
+        0.0,
+        -5.0
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · tall_wall_west_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "tall_wall_west_03",
+      "kind": "wall",
+      "room": "tall_room",
+      "position": [
+        -7.8,
+        0.0,
+        -10.8
+      ],
+      "rotation_y_deg": -90.0,
+      "title": "墙面扩展槽位 · tall_wall_west_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "tall_wall_east",
+      "kind": "wall",
+      "room": "tall_room",
+      "position": [
+        7.8,
+        0.0,
+        -7.5
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · tall_wall_east",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "tall_plinth_02",
+      "kind": "plinth",
+      "room": "tall_room",
+      "position": [
+        4.5,
+        0.0,
+        -10.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · tall_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "court_wall_south_02",
+      "kind": "wall",
+      "room": "courtyard",
+      "position": [
+        11.0,
+        0.0,
+        -3.22
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "墙面扩展槽位 · court_wall_south_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "court_wall_south_03",
+      "kind": "wall",
+      "room": "courtyard",
+      "position": [
+        18.6,
+        0.0,
+        -3.22
+      ],
+      "rotation_y_deg": 0.0,
+      "title": "墙面扩展槽位 · court_wall_south_03",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "court_plinth_02",
+      "kind": "plinth",
+      "room": "courtyard",
+      "position": [
+        18.0,
+        0.0,
+        -8.0
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · court_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "mezz_wall_north_02",
+      "kind": "wall",
+      "room": "mezzanine",
+      "position": [
+        15.5,
+        3.9,
+        -15.42
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "墙面扩展槽位 · mezz_wall_north_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "mezz_wall_east_02",
+      "kind": "wall",
+      "room": "mezzanine",
+      "position": [
+        19.78,
+        3.9,
+        -11.2
+      ],
+      "rotation_y_deg": 90.0,
+      "title": "墙面扩展槽位 · mezz_wall_east_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    },
+    {
+      "id": "mezz_plinth_02",
+      "kind": "plinth",
+      "room": "mezzanine",
+      "position": [
+        16.5,
+        3.9,
+        -12.8
+      ],
+      "rotation_y_deg": 180.0,
+      "title": "台座扩展槽位 · mezz_plinth_02",
+      "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
+      "extra": true
+    }
+  ]
+}

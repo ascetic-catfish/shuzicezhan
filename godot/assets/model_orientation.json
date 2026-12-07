@@ -1,0 +1,36 @@
+{
+  "schema_version": "model-orientation/1",
+  "note": "手工正面朝向校正表：源 GLB 无朝向元数据，数值为人工看图判定（渲染证据 docs/godot/gate12/turntable/）。yaw_deg 使模型正面朝向 +Z（展签面板相机方向），展厅内应用时会再加 180° 面向展签。2026-11-25 起上下朝向（pitch）不再使用本表：mview2glb 扫描模型已由 tools/fix_glb_up_axis.py 把验证过的翻正旋转烘进文件本身（asset.extras.up_axis_fixed），加载器不再做任何 pitch 校正。请勿在此重新引入 pitch_deg，否则已烘焙文件会被二次旋转。",
+  "models": {
+    "2b00a06129b348ddbcb3526f57e5d020": {
+      "yaw_deg": 270,
+      "title": "一口晴天 · 汉堡",
+      "source_file": "models/2b00a06129b348ddbcb3526f57e5d020.glb"
+    },
+    "377fe226e97043e4be6435d328a366c6": {
+      "yaw_deg": 0,
+      "title": "奶龙 挥手问候 · 角色形象",
+      "source_file": "models/377fe226e97043e4be6435d328a366c6.glb"
+    },
+    "c64928f6acb3462a8dd5d5984a6bf832": {
+      "yaw_deg": 0,
+      "title": "奶龙 欢笑时刻 · 角色形象",
+      "source_file": "models/c64928f6acb3462a8dd5d5984a6bf832.glb"
+    },
+    "4542341e0e9d47c3a514ede0a62d3afd": {
+      "yaw_deg": 0,
+      "title": "重音Teto 粉色节拍 · 虚拟角色",
+      "source_file": "models/4542341e0e9d47c3a514ede0a62d3afd.glb"
+    },
+    "d07eb5ace89b44519070efa2033b8b01": {
+      "yaw_deg": 180,
+      "title": "星伴 · 机器人",
+      "source_file": "models/d07eb5ace89b44519070efa2033b8b01.glb"
+    },
+    "b619e7c31912435f9fdd31a7668e6773": {
+      "yaw_deg": 0,
+      "title": "水豚噜噜 海风冬日 · 动物角色",
+      "source_file": "models/b619e7c31912435f9fdd31a7668e6773.glb"
+    }
+  }
+}

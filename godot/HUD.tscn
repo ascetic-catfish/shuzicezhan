@@ -1,0 +1,559 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://ui/museum_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansSC-Variable.ttf" id="3_font"]
+
+[sub_resource type="Gradient" id="Gradient_top"]
+offsets = PackedFloat32Array(0, 0.48, 1)
+colors = PackedColorArray(0.018, 0.016, 0.013, 0.74, 0.018, 0.016, 0.013, 0.34, 0.018, 0.016, 0.013, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_top"]
+gradient = SubResource("Gradient_top")
+width = 32
+height = 256
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_hud")
+
+[node name="TopScrim" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 188.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_top")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TopBar" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 108.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 44
+
+[node name="TopRow" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Identity" type="VBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Kicker" type="Label" parent="TopBar/TopRow/Identity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.769, 0.584, 0.345, 1)
+theme_override_font_sizes/font_size = 12
+text = "数字策展平台  /  GODOT 参观阶段"
+
+[node name="Title" type="Label" parent="TopBar/TopRow/Identity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.965, 0.933, 0.875, 1)
+theme_override_font_sizes/font_size = 28
+text = "博物馆纪实"
+
+[node name="Sub" type="Label" parent="TopBar/TopRow/Identity"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.651, 0.612, 0.553, 1)
+theme_override_font_sizes/font_size = 11
+text = "MUSEUM OF MEMORY   ·   GATE 3 本地展览"
+
+[node name="Spacer" type="Control" parent="TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Meta" type="VBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Line1" type="Label" parent="TopBar/TopRow/Meta"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.925, 0.89, 0.827, 1)
+theme_override_font_sizes/font_size = 13
+text = "10 件展品  ·  14 个展陈锚点"
+horizontal_alignment = 2
+
+[node name="Line2" type="Label" parent="TopBar/TopRow/Meta"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.733, 0.69, 0.612, 1)
+theme_override_font_sizes/font_size = 12
+text = "本地展览包  ·  无后端请求"
+horizontal_alignment = 2
+
+[node name="Line3" type="Label" parent="TopBar/TopRow/Meta"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.49, 1)
+theme_override_font_sizes/font_size = 11
+text = "画质 高  ·  音频 开  ·  F2 / M"
+horizontal_alignment = 2
+
+[node name="RoomBanner" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 116.0
+offset_bottom = 184.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="RoomBanner"]
+custom_minimum_size = Vector2(354, 62)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margins_preset = 0
+
+[node name="RoomBox" type="VBoxContainer" parent="RoomBanner/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -1
+
+[node name="RoomTitle" type="Label" parent="RoomBanner/Panel/RoomBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.957, 0.914, 0.831, 1)
+theme_override_font_sizes/font_size = 21
+text = "入口门厅"
+horizontal_alignment = 1
+
+[node name="RoomEnglish" type="Label" parent="RoomBanner/Panel/RoomBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.702, 0.569, 0.392, 1)
+theme_override_font_sizes/font_size = 10
+text = "ENTRANCE FOYER"
+horizontal_alignment = 1
+
+[node name="Crosshair" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dot" type="ColorRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.5
+offset_top = -1.5
+offset_right = 1.5
+offset_bottom = 1.5
+mouse_filter = 2
+color = Color(0.941, 0.831, 0.635, 0.9)
+
+[node name="Horizontal" type="ColorRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -0.5
+offset_right = -4.0
+offset_bottom = 0.5
+mouse_filter = 2
+color = Color(0.855, 0.749, 0.576, 0.65)
+
+[node name="Horizontal2" type="ColorRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -0.5
+offset_right = 12.0
+offset_bottom = 0.5
+mouse_filter = 2
+color = Color(0.855, 0.749, 0.576, 0.65)
+
+[node name="Vertical" type="ColorRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -12.0
+offset_right = 0.5
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.855, 0.749, 0.576, 0.65)
+
+[node name="Vertical2" type="ColorRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = 4.0
+offset_right = 0.5
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.855, 0.749, 0.576, 0.65)
+
+[node name="ControlsCard" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -184.0
+offset_right = 360.0
+offset_bottom = -38.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="ControlsCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Heading" type="Label" parent="ControlsCard/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.776, 0.592, 0.357, 1)
+theme_override_font_sizes/font_size = 10
+text = "参观方式  /  VISITOR CONTROLS"
+
+[node name="Walk" type="Label" parent="ControlsCard/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.941, 0.902, 0.835, 1)
+theme_override_font_sizes/font_size = 13
+text = "W A S D     行走          SHIFT     疾跑"
+
+[node name="Look" type="Label" parent="ControlsCard/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.941, 0.902, 0.835, 1)
+theme_override_font_sizes/font_size = 13
+text = "鼠标          观察          ESC       释放鼠标"
+
+[node name="Resume" type="Label" parent="ControlsCard/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.79, 0.745, 0.66, 1)
+theme_override_font_sizes/font_size = 11
+text = "点击画面重新捕获  ·  R 回到入口"
+
+[node name="UtilityHints" type="Label" parent="ControlsCard/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.675, 0.598, 1)
+theme_override_font_sizes/font_size = 11
+text = "E 展签  ·  F 讲解员  ·  F2 画质  ·  M 音频  ·  F1 界面"
+
+[node name="InteractionHint" type="Label" parent="ControlsCard/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.58, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 11
+text = ""
+
+[node name="BottomRight" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -322.0
+offset_top = -90.0
+offset_right = -44.0
+offset_bottom = -38.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="AnchorMeta" type="Label" parent="BottomRight"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.745, 0.705, 0.635, 1)
+theme_override_font_sizes/font_size = 11
+text = "锚点 14  ·  F3 显示定位  ·  F4 性能"
+horizontal_alignment = 2
+
+[node name="AnchorActive" type="Label" parent="BottomRight"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.596, 0.831, 0.713, 1)
+theme_override_font_sizes/font_size = 10
+text = "锚点定位已开启"
+horizontal_alignment = 2
+
+[node name="PerfPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 122.0
+offset_right = -44.0
+offset_bottom = 264.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="PerfBox" type="VBoxContainer" parent="PerfPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="PerfTitle" type="Label" parent="PerfPanel/PerfBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.776, 0.592, 0.357, 1)
+theme_override_font_sizes/font_size = 10
+text = "实时性能  /  F4 关闭"
+
+[node name="PerfData" type="Label" parent="PerfPanel/PerfBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.878, 0.851, 0.794, 1)
+theme_override_font_sizes/font_size = 12
+text = "FPS       --\nDRAW      --\nTRI       --\nROOM      --"
+
+[node name="InteractPrompt" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -238.0
+offset_right = 330.0
+offset_bottom = -192.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="InteractPrompt"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InteractText" type="Label" parent="InteractPrompt/Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.914, 0.839, 1)
+theme_override_font_sizes/font_size = 13
+text = "点击 / E 查看展签"
+horizontal_alignment = 1
+
+[node name="ReleaseHint" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="ReleaseHint"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Text" type="VBoxContainer" parent="ReleaseHint/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Main" type="Label" parent="ReleaseHint/Panel/Text"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.914, 0.839, 1)
+theme_override_font_sizes/font_size = 18
+text = "鼠标已释放"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="ReleaseHint/Panel/Text"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.698, 0.616, 0.494, 1)
+theme_override_font_sizes/font_size = 11
+text = "点击画面继续参观"
+horizontal_alignment = 1
+
+[node name="StartOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.031, 0.027, 0.023, 0.94)
+
+[node name="StartCenter" type="CenterContainer" parent="StartOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StartCard" type="VBoxContainer" parent="StartOverlay/StartCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Kicker" type="Label" parent="StartOverlay/StartCenter/StartCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.769, 0.584, 0.345, 1)
+theme_override_font_sizes/font_size = 11
+text = "数字策展平台   /   WEB 策展 + GODOT 参观"
+horizontal_alignment = 1
+
+[node name="RuleTop" type="ColorRect" parent="StartOverlay/StartCenter/StartCard"]
+custom_minimum_size = Vector2(72, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.729, 0.545, 0.322, 0.78)
+
+[node name="Title" type="Label" parent="StartOverlay/StartCenter/StartCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.965, 0.933, 0.875, 1)
+theme_override_font_sizes/font_size = 72
+text = "博物馆纪实"
+horizontal_alignment = 1
+
+[node name="English" type="Label" parent="StartOverlay/StartCenter/StartCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.757, 0.671, 0.549, 1)
+theme_override_font_sizes/font_size = 15
+text = "M U S E U M   O F   M E M O R Y"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="StartOverlay/StartCenter/StartCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71, 0.667, 0.596, 1)
+theme_override_font_sizes/font_size = 13
+text = "两层  ·  六间展厅  ·  双层通高中庭  ·  二层回廊"
+horizontal_alignment = 1
+
+[node name="ExhibitionInfo" type="Label" parent="StartOverlay/StartCenter/StartCard"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 40)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.79, 0.63, 1)
+theme_override_font_sizes/font_size = 13
+text = "正在读取本地展览包…"
+horizontal_alignment = 1
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="StartOverlay/StartCenter/StartCard"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="EnterButton" type="Button" parent="StartOverlay/StartCenter/StartCard"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(226, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 0
+focus_neighbor_top = NodePath(".")
+text = "进 入 场 馆"
+
+[node name="Hint" type="Label" parent="StartOverlay/StartCenter/StartCard"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.58, 0.535, 0.46, 1)
+theme_override_font_sizes/font_size = 10
+text = "W A S D 行走  ·  点击展品看展签  ·  F 问讲解员  ·  ESC 释放鼠标"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="GateTag" type="Label" parent="StartOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -64.0
+offset_right = 540.0
+offset_bottom = -38.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.5, 0.42, 1)
+theme_override_font_sizes/font_size = 10
+text = "GATE 3  ·  美术 / 光照 / 音频升级  ·  本地展览包"
+
+[connection signal="pressed" from="StartOverlay/StartCenter/StartCard/EnterButton" to="." method="_on_enter_button_pressed"]
