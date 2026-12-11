@@ -49,6 +49,21 @@ function Show-LogTail([string]$Path) {
     }
 }
 
+function Invoke-NativeQuiet([string]$FilePath, [string[]]$ArgumentList) {
+    # python/pip/npm 会把进度和警告写到 stderr。脚本开着 $ErrorActionPreference = "Stop",
+    # 而 Windows PowerShell 5.1 会把原生命令的第一行 stderr 变成终止性 NativeCommandError,
+    # 导致"检测依赖失败 -> 安装依赖"的兜底分支永远走不到。这里把 stderr 并入 stdout 并
+    # 临时放宽偏好, 让成功与否只由真实退出码决定。
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $FilePath @ArgumentList 2>&1 | ForEach-Object { Write-Host "$_" }
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    return [int]$LASTEXITCODE
+}
+
 function Get-EnvValue([string]$Name) {
     if (-not (Test-Path -LiteralPath $EnvFile)) { return "" }
     $match = Get-Content -LiteralPath $EnvFile |
@@ -78,28 +93,28 @@ if (-not (Test-Path -LiteralPath $Python)) {
     Write-Host "Creating Python virtual environment..." -ForegroundColor Cyan
     $launcher = Get-Command py -ErrorAction SilentlyContinue
     if ($launcher) {
-        & $launcher.Source -3 -m venv (Join-Path $Root ".venv")
+        $venvExit = Invoke-NativeQuiet $launcher.Source @("-3", "-m", "venv", (Join-Path $Root ".venv"))
     } else {
         $python = Get-Command python -ErrorAction SilentlyContinue
         if (-not $python) { throw "Python not found. Install Python 3.11-3.14 first." }
-        & $python.Source -m venv (Join-Path $Root ".venv")
+        $venvExit = Invoke-NativeQuiet $python.Source @("-m", "venv", (Join-Path $Root ".venv"))
     }
-    if ($LASTEXITCODE -ne 0) { throw "Failed to create .venv." }
+    if ($venvExit -ne 0) { throw "Failed to create .venv." }
 }
 
-& $Python -c "import fastapi, uvicorn, sqlalchemy, PIL, trimesh, trafilatura" 2>$null
-if ($LASTEXITCODE -ne 0) {
+$depsExit = Invoke-NativeQuiet $Python @("-c", "import fastapi, uvicorn, sqlalchemy, PIL, trimesh, trafilatura")
+if ($depsExit -ne 0) {
     Write-Host "Installing backend dependencies..." -ForegroundColor Cyan
-    & $Python -m pip install --disable-pip-version-check -r (Join-Path $BackendDir "requirements.txt")
-    if ($LASTEXITCODE -ne 0) { throw "Backend dependency installation failed." }
+    $pipExit = Invoke-NativeQuiet $Python @("-m", "pip", "install", "--disable-pip-version-check", "-r", (Join-Path $BackendDir "requirements.txt"))
+    if ($pipExit -ne 0) { throw "Backend dependency installation failed." }
 }
 
 if (-not (Test-Path -LiteralPath (Join-Path $FrontendDir "node_modules"))) {
     Write-Host "Installing frontend dependencies..." -ForegroundColor Cyan
     Push-Location $FrontendDir
     try {
-        & $Npm install --no-audit --no-fund
-        if ($LASTEXITCODE -ne 0) { throw "Frontend dependency installation failed." }
+        $npmExit = Invoke-NativeQuiet $Npm @("install", "--no-audit", "--no-fund")
+        if ($npmExit -ne 0) { throw "Frontend dependency installation failed." }
     } finally {
         Pop-Location
     }
@@ -132,8 +147,8 @@ if ($needsBuild) {
     Write-Host "Building the frontend production bundle..." -ForegroundColor Cyan
     Push-Location $FrontendDir
     try {
-        & $Npm run build
-        if ($LASTEXITCODE -ne 0) { throw "Frontend build failed." }
+        $buildExit = Invoke-NativeQuiet $Npm @("run", "build")
+        if ($buildExit -ne 0) { throw "Frontend build failed." }
     } finally {
         Pop-Location
     }
@@ -149,8 +164,8 @@ if (-not (Test-Path -LiteralPath $Database)) {
     Write-Host "First run: generating the sample exhibition..." -ForegroundColor Cyan
     Push-Location $BackendDir
     try {
-        & $Python -m app.seed
-        if ($LASTEXITCODE -ne 0) { throw "Sample exhibition generation failed." }
+        $seedExit = Invoke-NativeQuiet $Python @("-m", "app.seed")
+        if ($seedExit -ne 0) { throw "Sample exhibition generation failed." }
     } finally {
         Pop-Location
     }
