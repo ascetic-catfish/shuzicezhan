@@ -46,3 +46,9 @@ godot/build/
 测试/
 
 
+
+# --- 本地产物与生成资料（2026-12-15 新增）---
+frontend/.next.bak-*/
+*.miora
+docs/showcase/
+docs/logo/
