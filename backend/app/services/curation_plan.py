@@ -166,32 +166,34 @@ def venue_path(room_style: str) -> Path:
     return Path(settings.godot_project_dir) / "venues" / slug / "venue.json"
 
 
-def _signage_zones(raw: dict[str, Any], room: Room) -> list[dict[str, float]]:
-    """把厅牌/前言墙的挂点转成台座净空区。
+def _signage_zones(raw: dict[str, Any], room: Room) -> list[dict[str, Any]]:
+    """把厅牌/前言墙的固定挂点转成台座净空区（有朝向的长方形）。
 
-    牌面宽度按 1.9 m（章节牌）/ 2.9 m（前言墙）计，半宽 0.95 / 1.45；
-    进深在大厅里取 2.0 m，保证观众站在牌前 2~3 m 时视线不被台座切断；
-    窄回廊（短边 < 6 m）只留 0.55 m 物理间隙，靠排位线自身断开让位。
+    数据集约定：门厅前言墙用 ``signage_anchor``（宽 2.9 m，只有 role=foyer
+    才生效），每厅章节牌用 ``chapter_anchor``（宽 1.9 m）。净空区在牌面正前方
+    展开：大房间（≥60 m² 且短边≥6 m）进深 2.0 m 留观展视线，窄回廊只留
+    0.55 m 物理间隙。坐标按挂点 yaw 旋转，圆形厅任意角度的弧墙挂点同样成立。
     """
-    zones: list[dict[str, float]] = []
-    for key, is_foyer in (("signage_anchor", room.role == "foyer"), ("chapter_anchor", False)):
+    zones: list[dict[str, Any]] = []
+    for key in ("signage_anchor", "chapter_anchor"):
+        is_foyer = key == "signage_anchor"
+        if is_foyer and room.role != "foyer":
+            continue
         anchor = raw.get(key)
         if not isinstance(anchor, dict):
             continue
         if "x" not in anchor or "z" not in anchor:
             continue
         yaw = math.radians(_as_float(anchor.get("yaw"), 0.0))
-        along = 1.45 if is_foyer else 0.95
+        half_width = 1.45 if is_foyer else 0.95
         depth = 2.0 if (room.area >= 60.0 and min(room.width, room.depth) >= 6.0) else 0.55
-        if abs(math.sin(yaw)) > 0.7:
-            half_x, half_z = depth, along
-        else:
-            half_x, half_z = along, depth
         zones.append({
             "x": _as_float(anchor.get("x")),
             "z": _as_float(anchor.get("z")),
-            "half_x": half_x,
-            "half_z": half_z,
+            "sin": math.sin(yaw),
+            "cos": math.cos(yaw),
+            "half_width": half_width,
+            "depth": depth,
         })
     return zones
 
@@ -841,7 +843,7 @@ def _circle_points(room: Room, inset: float, spacing: float) -> list[tuple[float
             continue
         x = room.cx + math.cos(angle) * radius
         z = room.cz + math.sin(angle) * radius
-        if _blocked_by_obstacle(room, x, z):
+        if _blocked_by_obstacle(room, x, z) or _in_signage_zone(room, x, z, PEDESTAL_RADIUS):
             continue
         points.append((x, z))
     return points
@@ -898,13 +900,18 @@ def _blocked_by_obstacle(room: Room, x: float, z: float) -> bool:
     return False
 
 
-def _in_signage_zone(room: Room, x: float, z: float) -> bool:
-    """台座外接圆不能压进厅牌/前言墙正前方的净空区。"""
+def _in_signage_zone(room: Room, x: float, z: float, radius: float = PEDESTAL_RADIUS) -> bool:
+    """台座外接圆不能压进厅牌/前言墙正前方的净空区（按挂点朝向做局部坐标）。"""
     for zone in room.signage_zones:
-        if (
-            abs(x - float(zone["x"])) <= float(zone["half_x"]) + 0.5
-            and abs(z - float(zone["z"])) <= float(zone["half_z"]) + 0.5
-        ):
+        dx = x - float(zone["x"])
+        dz = z - float(zone["z"])
+        sin_y = float(zone.get("sin", 0.0))
+        cos_y = float(zone.get("cos", 1.0))
+        along = dx * cos_y - dz * sin_y
+        # 局部 +Z 朝墙内，-Z 是牌面正前方
+        front = dx * sin_y + dz * cos_y
+        pad = radius + 0.10
+        if abs(along) <= float(zone["half_width"]) + pad and -float(zone["depth"]) - pad <= front <= pad:
             return True
     return False
 
@@ -943,7 +950,7 @@ def _line_points(room: Room) -> list[WallPoint]:
             x, z = _clamp_inside_walls(room, x, z)
             if any(math.hypot(x - dx, z - dz) < 2.2 for dx, dz in doors):
                 continue
-            if _blocked_by_obstacle(room, x, z):
+            if _blocked_by_obstacle(room, x, z) or _in_signage_zone(room, x, z, PEDESTAL_RADIUS):
                 continue
             if any(math.hypot(x - ux, z - uz) < 1.7 for ux, uz in used):
                 continue
@@ -986,7 +993,7 @@ def _floor_candidates(room: Room, inset: float, spacing: float) -> list[WallPoin
     for x, z in ring:
         if any(math.hypot(x - dx, z - dz) < 2.0 for dx, dz in doors):
             continue
-        if _blocked_by_obstacle(room, x, z):
+        if _blocked_by_obstacle(room, x, z) or _in_signage_zone(room, x, z, PEDESTAL_RADIUS):
             continue
         dx, dz = center_x - x, center_z - z
         yaw = math.degrees(math.atan2(-dx, -dz))
@@ -1092,8 +1099,10 @@ def _line_layout(room: Room, count: int) -> list[WallPoint]:
             x = ax + (bx - ax) * (along / length)
             z = az + (bz - az) * (along / length)
             x, z = _clamp_inside_walls(room, x, z)
-            if any(math.hypot(x - dx, z - dz) < 2.2 for dx, dz in doors) or _blocked_by_obstacle(
-                room, x, z
+            if (
+                any(math.hypot(x - dx, z - dz) < 2.2 for dx, dz in doors)
+                or _blocked_by_obstacle(room, x, z)
+                or _in_signage_zone(room, x, z, PEDESTAL_RADIUS)
             ):
                 # 被门洞或家具挡住：沿线以 0.15 m 步长向两侧找最近的空位，
                 # 只挪一点点就够，排距看着仍然是等距的。
@@ -1109,7 +1118,9 @@ def _line_layout(room: Room, count: int) -> list[WallPoint]:
                     ax2, az2 = _clamp_inside_walls(room, ax2, az2)
                     if any(math.hypot(ax2 - dx, az2 - dz) < 2.2 for dx, dz in doors):
                         continue
-                    if _blocked_by_obstacle(room, ax2, az2):
+                    if _blocked_by_obstacle(room, ax2, az2) or _in_signage_zone(
+                        room, ax2, az2, PEDESTAL_RADIUS
+                    ):
                         continue
                     if any(
                         math.hypot(ax2 - p.position[0], az2 - p.position[2]) < 1.7
@@ -1210,7 +1221,7 @@ def _spot_free(
             return False
     if _blocked_by_obstacle(room, x, z):
         return False
-    if _in_signage_zone(room, x, z):
+    if _in_signage_zone(room, x, z, radius):
         return False
     for ox, oz, other in settled:
         if math.hypot(x - ox, z - oz) < radius + other + MIN_PED_GAP:

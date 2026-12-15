@@ -631,6 +631,16 @@ def publish_exhibition(db: Session, exhibition: Exhibition, room_style: str) -> 
         )
 
     notes = dict(exhibition.generation_notes or {})
+    plan = notes.get("curation_plan")
+    if isinstance(plan, dict) and str(plan.get("venue") or "").strip():
+        aliases = {"minimal": "modern"}
+        plan_venue = aliases.get(str(plan["venue"]).strip(), str(plan["venue"]).strip())
+        target_venue = aliases.get(str(room_style).strip(), str(room_style).strip())
+        if plan_venue != target_venue:
+            raise ValueError(
+                f"策展方案对应场馆「{plan_venue}」，与当前选择的「{target_venue}」不一致；"
+                "请先回到选馆步骤重新生成策展方案，避免套用旧场馆坐标。"
+            )
     notes["flow_version"] = "staged_v2"
     notes["flow_stage"] = "published"
     notes["published_at"] = utcnow().isoformat() + "Z"

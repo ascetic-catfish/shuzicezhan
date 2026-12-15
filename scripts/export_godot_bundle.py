@@ -1041,6 +1041,56 @@ def _floor_obstacles_of(venue: Venue, room: dict[str, Any]):
     return hit
 
 
+def _signage_zones_of(room: dict[str, Any]) -> list[dict[str, float]]:
+    """与后端 curation_plan._signage_zones 同口径：牌面固定挂点前的台座净空区。
+
+    门厅前言墙读 signage_anchor（仅 role=foyer 生效，半宽 1.45 m），每厅章节牌
+    读 chapter_anchor（半宽 0.95 m）；净空区带挂点朝向，圆形厅弧墙同样适用。
+    """
+    zones: list[dict[str, float]] = []
+    role = str(room.get("role") or "")
+    bounds = room.get("bounds") or []
+    area = 0.0
+    min_side = 0.0
+    if isinstance(bounds, list) and len(bounds) == 4:
+        width = abs(float(bounds[2]) - float(bounds[0]))
+        depth = abs(float(bounds[3]) - float(bounds[1]))
+        area = width * depth
+        min_side = min(width, depth)
+    for key in ("signage_anchor", "chapter_anchor"):
+        is_foyer = key == "signage_anchor"
+        if is_foyer and role != "foyer":
+            continue
+        anchor = room.get(key)
+        if not isinstance(anchor, dict) or "x" not in anchor or "z" not in anchor:
+            continue
+        try:
+            yaw = math.radians(float(anchor.get("yaw") or 0.0))
+            zones.append({
+                "x": float(anchor.get("x") or 0.0),
+                "z": float(anchor.get("z") or 0.0),
+                "sin": math.sin(yaw),
+                "cos": math.cos(yaw),
+                "half_width": 1.45 if is_foyer else 0.95,
+                "depth": 2.0 if (area >= 60.0 and min_side >= 6.0) else 0.55,
+            })
+        except (TypeError, ValueError):
+            continue
+    return zones
+
+
+def _in_signage_zone(room: dict[str, Any], x: float, z: float, radius: float) -> bool:
+    pad = radius + 0.10
+    for zone in _signage_zones_of(room):
+        dx = x - zone["x"]
+        dz = z - zone["z"]
+        along = dx * zone["cos"] - dz * zone["sin"]
+        front = dx * zone["sin"] + dz * zone["cos"]
+        if abs(along) <= zone["half_width"] + pad and -zone["depth"] - pad <= front <= pad:
+            return True
+    return False
+
+
 def _canonical_angle(angle: float) -> float:
     return angle % (2 * math.pi)
 
@@ -1092,7 +1142,7 @@ def _circle_floor_points(
             continue
         x = cx + math.cos(angle) * radius
         z = cz + math.sin(angle) * radius
-        if obstacle_hits(x, z):
+        if obstacle_hits(x, z) or _in_signage_zone(room, x, z, PEDESTAL_RADIUS):
             continue
         yaw = math.degrees(math.atan2(-(cx - x), -(cz - z)))
         out.append((round(x, 3), round(floor_y, 3), round(z, 3), round(yaw, 2)))
@@ -1138,7 +1188,7 @@ def _room_floor_points(
                 blocked = any(math.hypot(x - dx, z - dz) < FLOOR_DOOR_CLEAR * 0.8 for dx, dz in door_points)
             if blocked:
                 continue
-            if obstacle_hits(x, z):
+            if obstacle_hits(x, z) or _in_signage_zone(room, x, z, PEDESTAL_RADIUS):
                 continue
             yaw = math.degrees(math.atan2(-(center_x - x), -(center_z - z)))
             out.append((round(x, 3), round(floor_y, 3), round(z, 3), round(yaw, 2)))
@@ -1228,6 +1278,8 @@ def _spot_free(
         if not (x_low + pad <= x <= x_high - pad and z_low + pad <= z <= z_high - pad):
             return False
     if _floor_obstacles_of(venue, room)(x, z, radius):
+        return False
+    if _in_signage_zone(room, x, z, radius):
         return False
     for ox, oz, other in settled:
         if math.hypot(x - ox, z - oz) < radius + other + MIN_PED_GAP:
@@ -1751,6 +1803,13 @@ def _build_in_staging(
         _finalize_exhibit(exhibit, warnings)
     plan = notes.get("curation_plan")
     if isinstance(plan, dict):
+        plan_style = str(plan.get("venue") or "").strip()
+        plan_style = ROOM_STYLE_VENUE_ALIASES.get(plan_style, plan_style)
+        if plan_style and plan_style != venue.venue_id:
+            raise ExportError(
+                f"策展方案对应场馆 {plan_style!r}，但当前展览展厅是 {venue.venue_id!r}；"
+                "请先在策展规划步骤重新生成方案，避免把旧场馆坐标套进新场馆。"
+            )
         current_ids = {str(row["id"]) for row in exhibits}
         plan_ids = {
             str(item.get("exhibit_id") or "")

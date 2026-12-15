@@ -1057,6 +1057,17 @@ async def generate_exhibit_model_route(
 @router.post("/exhibitions/{exhibition_id}/style")
 def change_style(exhibition_id: str, payload: StyleUpdate, db: Session = Depends(get_db)):
     exhibition = _get_exhibition(db, exhibition_id)
+    aliases = {"minimal": "modern"}
+    notes = exhibition.generation_notes or {}
+    plan = notes.get("curation_plan") if isinstance(notes, dict) else None
+    if isinstance(plan, dict) and str(plan.get("venue") or "").strip():
+        plan_venue = aliases.get(str(plan["venue"]).strip(), str(plan["venue"]).strip())
+        target_venue = aliases.get(str(payload.room_style).strip(), str(payload.room_style).strip())
+        if plan_venue != target_venue:
+            raise HTTPException(
+                status_code=409,
+                detail="当前策展方案是按另一座场馆生成的；切换展厅后请先在选馆步骤重新生成策展方案。",
+            )
     exhibition.room_style = payload.room_style
     exhibition.visual_style = payload.room_style
     exhibition.updated_at = utcnow()
