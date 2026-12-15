@@ -1724,37 +1724,6 @@ func _build_props() -> void:
 	kit.table_detailed(theme_props, "lobby_table", Vector3(15.6, 0.0, 9.2), 1.5, 0.85, 0.40, OAK, DARK_STEEL, 0.0)
 	kit.chair_detailed(theme_props, "lobby_chair", Vector3(14.35, 0.0, 9.2), FELT, DARK_STEEL, 90.0)
 	kit.chair_detailed(theme_props, "lobby_chair", Vector3(16.85, 0.0, 9.2), FELT, DARK_STEEL, -90.0)
-	# A sculptural stone basin in the atrium void grounds the axis under the
-	# skylights (no text, no fake signage; just one more layer of object).
-	#
-	# Built as an open trough (floor slab + four 12 cm walls) instead of one
-	# solid chamfer box. The old solid block carried a 12 mm water slab at
-	# y = 0.435, i.e. its top face landed 1 mm above the stone top at 0.44: the
-	# two faces fought for the same pixels over the whole 1.32 x 0.54 m top, so
-	# the basin shimmered and looked like a lifted lid while walking past it.
-	# With the stone open, the water sits 3 cm inside a real rim and no two
-	# faces are coincident.
-	var basin_x := 1.25
-	var basin_z := 1.6
-	var basin_rim := 0.44
-	var basin_wall := 0.12
-	_chamfer("atrium_basin_floor", Vector3(basin_x, 0.055, basin_z), Vector3(1.5, 0.11, 0.7), STONE_BASE, 0.02, 0.0, theme_props)
-	# Plain boxes, not chamfer boxes: bevels on all twelve edges left a V notch
-	# at every rim corner where two walls met, and the notch opened straight into
-	# the trough. Sharp walls butt cleanly, and the 20 mm bevel stays on the
-	# floor slab where it reads against the paving.
-	for offset: float in [-1.0, 1.0]:
-		_box_prop(
-			"atrium_basin_wall",
-			Vector3(basin_x, basin_rim * 0.5 + 0.055, basin_z + offset * 0.29),
-			Vector3(1.5, basin_rim - 0.11, basin_wall), STONE_BASE
-		)
-		_box_prop(
-			"atrium_basin_wall",
-			Vector3(basin_x + offset * 0.69, basin_rim * 0.5 + 0.055, basin_z),
-			Vector3(basin_wall, basin_rim - 0.11, 0.7 - basin_wall * 2.0), STONE_BASE
-		)
-	_detail("atrium_basin_water", Vector3(basin_x, 0.40, basin_z), Vector3(1.24, 0.012, 0.44), "water")
 
 
 func _box_prop(node_name: String, position: Vector3, size: Vector3, material_key: String) -> MeshInstance3D:

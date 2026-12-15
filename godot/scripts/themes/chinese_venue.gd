@@ -199,8 +199,10 @@ func _build_gatehouse() -> void:
 		kit.box(architecture, "gate_face_beam", Vector3(side * 4.25, 3.9, 15.23), Vector3(4.2, 0.18, 0.12), TIMBER, false)
 		kit.box(architecture, "gate_face_beam", Vector3(side * 4.25, 0.85, 15.23), Vector3(4.2, 0.16, 0.12), TIMBER, false)
 		# Round 漏窗 with ice-crack bars and a dim paper glow inside: the gate
-		# facade reads as a built wall with lit rooms behind it.
-		_round_lattice_window(Vector3(side * 4.25, 2.42, 15.32), 0.5, 0.0)
+		# facade reads as a built wall with lit rooms behind it. The east bay
+		# stays blank: it carries the fixed thesis wall anchor (signage_anchor).
+		if side < 0.0:
+			_round_lattice_window(Vector3(side * 4.25, 2.42, 15.32), 0.5, 0.0)
 	# Gate side-chamber eave boards close the transition into the gate roof.
 	for side: float in [-1.0, 1.0]:
 		kit.box(architecture, "gate_side_eave", Vector3(side * 4.25, 4.06, 15.18), Vector3(4.9, 0.22, 0.34), TIMBER, false)
@@ -250,8 +252,6 @@ func _build_corridors() -> void:
 				kit.box(architecture, "corridor_fascia_bar", Vector3(side * 8.75, 2.80, z - 0.6 + float(bar) * 0.4), Vector3(0.06, 0.22, 0.06), "dark_timber", false)
 		# Tiled lean-to roof; ridge along the corridor length.
 		kit.gable_roof("corridor_roof", Vector3(side * 11.0, 3.40, 8.6), 9.2, 4.8, 1.18, 0.17, ROOF, PI * 0.5)
-		# Timber bench facing the courtyard.
-		_bench(Vector3(side * 10.85, 0.0, 8.6), 90.0 if side < 0.0 else -90.0, RED, "stone_limestone")
 	# Tiled opening at the courtyard threshold.
 	for side: float in [-1.0, 1.0]:
 		kit.box(architecture, "corridor_threshold", Vector3(side * 8.78, 0.04, 8.5), Vector3(0.18, 0.08, 9.0), "stone_dark", false)

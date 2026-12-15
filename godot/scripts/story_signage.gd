@@ -294,54 +294,28 @@ func _wall_spot(
 	occupied: Array,
 	want: String = "foyer"
 ) -> Dictionary:
-	# 兼作门厅的展厅（现代馆中庭）：前言墙与本章节牌不能抢同一块墙，
-	# 用 chapter_anchor 把章节牌引到另一段墙面。
-	var anchor_key := "signage_anchor"
-	if want == "chapter" and room.has("chapter_anchor"):
-		anchor_key = "chapter_anchor"
-	if room.has(anchor_key):
-		# 场馆直接指定挂点：室外广场这类四周都是展台、没有一面"空墙"的房间，
-		# 沿墙搜索永远被 `_exhibit_blocks` 判掉，交给数据钉死。
-		var anchor: Dictionary = room.get(anchor_key, {})
-		if anchor.has("x") and anchor.has("z"):
-			return {
-				"x": float(anchor.get("x", 0.0)),
-				"z": float(anchor.get("z", 0.0)),
-				"yaw": float(anchor.get("yaw", 0.0)),
-				"nx": 0.0,
-				"nz": 0.0,
-				"legs": bool(anchor.get("legs", false)),
-				"bottom": float(anchor.get("bottom", 0.0)),
-			}
-	if room.has("circle"):
-		return _circle_wall_spot(room, width, occupied)
-	var bounds := _bounds(room)
-	if bounds.is_empty():
+	## 牌面位置只由 venue.json 的固定挂点决定，不再按本次展品位置动态搜墙：
+	## 同样标题的牌在每场展览都挂在同一面墙的同一位置，只改变上面的文字。
+	## 数据集约定：门厅前言墙读 `signage_anchor`，每厅章节牌读 `chapter_anchor`；
+	## 缺少挂点时宁可不挂（并告警），也不退回动态搜索把牌甩到门洞或路中间。
+	var anchor_key := "signage_anchor" if want != "chapter" else "chapter_anchor"
+	var anchor_raw: Variant = room.get(anchor_key)
+	if not (anchor_raw is Dictionary):
+		push_warning("房间 %s 缺少固定挂点 %s，牌面跳过。" % [room.get("id", ""), anchor_key])
 		return {}
-	var entry: Dictionary = room.get("entry", {})
-	var point_raw: Array = entry.get("point", [])
-	var inward_raw: Array = entry.get("inward", [])
-	if point_raw.size() != 3 or inward_raw.size() != 2:
+	var anchor: Dictionary = anchor_raw
+	if not anchor.has("x") or not anchor.has("z"):
+		push_warning("房间 %s 的 %s 缺少 x/z，牌面跳过。" % [room.get("id", ""), anchor_key])
 		return {}
-	var entry_point := Vector2(float(point_raw[0]), float(point_raw[2]))
-	var inward := Vector2(float(inward_raw[0]), float(inward_raw[1])).normalized()
-	var right := Vector2(-inward.y, inward.x)
-	var entry_wall := _wall_of_point(entry_point, bounds)
-	var doors := _door_zones(venue, bounds)
-	var walls := _wall_list(bounds)
-	var room_id := String(room.get("id", ""))
-	var blockers := _wall_blockers(venue, room, doors)
-	var spot := _search_wall(walls, entry_wall, false, entry_point, right, blockers, width, occupied, room_id)
-	if spot.is_empty():
-		# 极端小房间：允许挂到入口那面墙，仍然贴墙不落地。
-		spot = _search_wall(walls, entry_wall, true, entry_point, right, blockers, width, occupied, room_id)
-	if spot.is_empty():
-		return {}
-	# 落点从房间 bounds 推到粉刷墙面外：板背贴墙裙面，不埋进墙体。
-	var push := WALL_FACE_OFFSET + PANEL_DEPTH * 0.5 + WALL_GAP
-	spot["x"] = float(spot["x"]) + float(spot.get("nx", 0.0)) * push
-	spot["z"] = float(spot["z"]) + float(spot.get("nz", 0.0)) * push
-	return spot
+	return {
+		"x": float(anchor.get("x", 0.0)),
+		"z": float(anchor.get("z", 0.0)),
+		"yaw": float(anchor.get("yaw", 0.0)),
+		"nx": 0.0,
+		"nz": 0.0,
+		"legs": bool(anchor.get("legs", false)),
+		"bottom": float(anchor.get("bottom", 0.0)),
+	}
 
 
 func _search_wall(

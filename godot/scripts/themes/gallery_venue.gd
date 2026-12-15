@@ -1149,11 +1149,7 @@ func _build_props() -> void:
 	_bench(Vector3(8.5, 0.0, 15.0), 90.0, OAK, METAL, false)
 	for side: float in [-1.0, 1.0]:
 		_planter_box(Vector3(side * 4.35, 0.0, 13.5))
-	# 门厅：接待台 + 长凳
-	_desk(Vector3(-4.9, 0.0, 9.35))
-	# Vestibule bench: runs along the seq1 south wall (yaw 0) and sits east of
-	# the 5 m doorway; yaw 90 drove its far end 0.30 m through the wall.
-	_bench(Vector3(4.2, 0.0, 9.4), 0.0, OAK, METAL, false)
+	# 门厅保持净空：前言墙/章节牌有固定挂点，不再在 3.5 m 进深的玄关里放接待台与长凳。
 	# 白盒一：西侧高窗与西壁作品下的长凳
 	_bench(Vector3(-6.02, 0.0, 5.6), -90.0, OAK, METAL, true)
 	# 高厅：面向中央雕塑的长凳 + 北墙下的第二条长凳
