@@ -4,8 +4,8 @@ import { AuthProvider } from "@/lib/AuthProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "数字策展平台 · Digital Curation Platform",
-  description: "从资料到 Godot 桌面展馆：个人策展、素材管理与沉浸参观。",
+  title: "数字策展平台",
+  description: "上传资料，生成可参观的数字展览。",
 };
 
 export const viewport: Viewport = {

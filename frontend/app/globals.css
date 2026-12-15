@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --ink: #171512;
+  --ink: #191612;
   --paper: #f4efe5;
-  --porcelain: #ece5d8;
-  --bronze: #b06c3c;
-  --jade: #617f72;
+  --porcelain: #ebe4d6;
+  --bronze: #a5612f;
+  --jade: #5d7a6d;
 }
 
 * {
@@ -33,12 +33,12 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 100;
-  opacity: 0.035;
+  opacity: 0.024;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: rgba(176, 108, 60, 0.24);
+  background: rgba(165, 97, 47, 0.22);
 }
 
 ::-webkit-scrollbar {
@@ -49,42 +49,42 @@ body::before {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(80, 66, 52, 0.25);
+  background: rgba(80, 66, 52, 0.22);
   border-radius: 4px;
 }
 
 @layer components {
   .display {
     font-family: "Songti SC", "STSong", "SimSun", serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-[0.28em] text-bronze;
+    @apply text-[11px] font-medium tracking-[0.16em] text-bronze;
   }
 
   .paper-card {
-    @apply rounded-[24px] border border-black/[0.07] bg-white/55 shadow-card backdrop-blur-sm;
+    @apply rounded-[22px] border border-black/[0.07] bg-white/60 backdrop-blur-sm;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-all hover:-translate-y-0.5 hover:bg-black hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-[13px] font-medium tracking-wide text-paper transition-all duration-200 hover:bg-[#2c2620] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-black/15 bg-white/60 px-5 py-2.5 text-sm font-medium text-ink transition-all hover:border-black/35 hover:bg-white disabled:cursor-not-allowed disabled:opacity-45;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-black/[0.12] bg-white/70 px-5 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-black/25 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm text-ink/70 transition-colors hover:bg-black/[0.05] hover:text-ink;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink/60 transition-colors hover:bg-black/[0.05] hover:text-ink;
   }
 
   .field {
-    @apply w-full rounded-2xl border border-black/10 bg-white/70 px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-ink/35 focus:border-bronze/60 focus:bg-white focus:ring-4 focus:ring-bronze/10;
+    @apply w-full rounded-xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-ink/30 focus:border-ink/30 focus:bg-white focus:ring-4 focus:ring-ink/[0.04];
   }
 
   .label {
-    @apply mb-2 block text-sm font-medium text-ink/75;
+    @apply mb-2 block text-[13px] font-medium text-ink/70;
   }
 
   .hairline {
@@ -92,20 +92,20 @@ body::before {
   }
 
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium tracking-wide;
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium;
   }
 
   .prose-editorial p {
-    @apply mb-4 leading-[1.95] text-ink/70;
+    @apply mb-4 leading-[2] text-ink/70;
   }
 }
 
 .hero-grid {
   background-image:
-    linear-gradient(rgba(45, 38, 30, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(45, 38, 30, 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 82%);
+    linear-gradient(rgba(45, 38, 30, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 38, 30, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 88%);
 }
 
 .line-clamp-2 {
@@ -151,7 +151,7 @@ body::before {
 
 @keyframes riseIn {
   from {
-    transform: translateY(18px);
+    transform: translateY(16px);
     opacity: 0;
   }
   to {
@@ -161,7 +161,7 @@ body::before {
 }
 
 .animate-rise {
-  animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: riseIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hall-preview {

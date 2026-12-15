@@ -15,7 +15,7 @@ import type { Asset } from "@/lib/types";
 const ModelViewer = dynamic(() => import("@/components/ModelViewerCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full items-center justify-center text-[10px] text-white/45">
+    <div className="flex h-full items-center justify-center text-[12px] text-white/45">
       <Loader2 size={16} className="mr-2 animate-spin" /> 正在加载 3D 查看器
     </div>
   ),
@@ -41,17 +41,17 @@ export default function ModelPreviewModal({
       <div className="relative flex max-h-[92vh] w-full max-w-[880px] flex-col overflow-hidden rounded-[24px] border border-black/10 bg-[#f7f2e8] shadow-2xl">
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-black/[0.08] px-5 py-3.5">
           <div className="min-w-0">
-            <p className="truncate text-[13px] text-ink/85">{asset.original_name}</p>
-            <p className="mt-0.5 text-[9px] text-ink/35">
+            <p className="truncate text-[14px] font-medium text-ink/90">{asset.original_name}</p>
+            <p className="mt-0.5 text-[12px] text-ink/40">
               {formatBytes(asset.size_bytes)}
-              {asset.is_ai_reconstruction ? " · Tripo 推断，非实物扫描" : ""}
+              {asset.is_ai_reconstruction ? " · Tripo 推断" : ""}
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setResetKey((value) => value + 1)}
-              className="btn-secondary !px-3 !py-1.5 !text-[10px]"
+              className="btn-secondary !px-3 !py-1.5 !text-[12px]"
             >
               复位视角
             </button>

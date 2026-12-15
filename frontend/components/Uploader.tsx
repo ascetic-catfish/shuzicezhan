@@ -114,32 +114,25 @@ export default function Uploader({
           addFiles(event.dataTransfer.files);
         }}
         className={clsx(
-          "group relative cursor-pointer overflow-hidden rounded-[24px] border border-dashed text-center transition-all",
-          compact ? "px-5 py-6" : "px-6 py-9",
-          dragging ? "border-bronze bg-bronze/[0.08]" : "border-black/15 bg-white/40 hover:border-bronze/60 hover:bg-white/70",
+          "group relative cursor-pointer overflow-hidden rounded-[18px] border border-dashed text-center transition-all",
+          compact ? "px-5 py-6" : "px-6 py-10",
+          dragging ? "border-bronze bg-bronze/[0.06]" : "border-black/15 bg-white/40 hover:border-bronze/50 hover:bg-white/70",
         )}
       >
-        <span className={clsx("mx-auto mb-4 flex items-center justify-center rounded-full bg-ink text-paper transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-3", compact ? "h-10 w-10" : "h-12 w-12")}>
-          <UploadCloud size={compact ? 16 : 19} />
+        <span className={clsx("mx-auto mb-4 flex items-center justify-center rounded-full bg-ink text-paper transition-transform duration-300 group-hover:-translate-y-0.5", compact ? "h-10 w-10" : "h-11 w-11")}>
+          <UploadCloud size={compact ? 16 : 18} />
         </span>
         <p className={clsx("font-medium", compact ? "text-[13px]" : "text-sm")}>
           {compact ? "点击选择文件，或拖放到这里" : "拖放文件到这里，或点击选择"}
         </p>
-        <p className="mt-2 text-[11px] leading-5 text-ink/40">
+        <p className="mx-auto mt-2 max-w-lg text-[12px] leading-6 text-ink/45">
           {allowModels
-            ? "支持 JPG / PNG / WebP / PDF / DOCX / DOC / TXT / Markdown / GLB / glTF / OBJ"
-            : "支持 JPG / PNG / WebP / PDF / DOCX / DOC / TXT / Markdown"}
+            ? "图片 JPG / PNG / WebP · 文档 PDF / DOCX / TXT / Markdown · 模型 GLB / glTF / OBJ"
+            : "图片 JPG / PNG / WebP · 文档 PDF / DOCX / DOC / TXT / Markdown"}
           <br />
           图片与文档单文件不超过 {config.max_upload_mb}MB
           {allowModels ? `，3D 模型不超过 ${config.max_model_upload_mb}MB` : ""}，单批不超过 {config.max_batch_upload_mb}MB，最多 {limitFiles} 个
-          <br />
-          超出单批上限会自动拆分上传，大文件直接写入磁盘
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-          {(allowModels ? ["图片", "文档", "3D 模型", "glTF 配套"] : ["图片", "文字资料"]).map((tag) => (
-            <span key={tag} className="rounded-full border border-black/[0.07] bg-white/50 px-2.5 py-1 text-[8px] uppercase tracking-[0.12em] text-ink/40">{tag}</span>
-          ))}
-        </div>
       </div>
 
       <input
@@ -154,7 +147,7 @@ export default function Uploader({
         }}
       />
 
-      {notice && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[10px] leading-5 text-amber-800/80">{notice}</p>}
+      {notice && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[12px] leading-5 text-amber-800/85">{notice}</p>}
 
       {files.length > 0 && (
         <div className="mt-4 space-y-2">
@@ -165,13 +158,13 @@ export default function Uploader({
             const limitMb = perFileLimit(file);
             const oversized = file.size > limitMb * 1024 * 1024;
             return (
-              <div key={`${file.name}-${file.size}-${index}`} className={clsx("flex items-center gap-3 rounded-2xl border px-4 py-2.5", oversized ? "border-red-200 bg-red-50/50" : "border-black/[0.06] bg-white/55")}>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-porcelain text-ink/55">
+              <div key={`${file.name}-${file.size}-${index}`} className={clsx("flex items-center gap-3 rounded-xl border px-3.5 py-2.5", oversized ? "border-red-200 bg-red-50/50" : "border-black/[0.06] bg-white/60")}>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-porcelain text-ink/55">
                   {isImage ? <ImageIcon size={15} /> : isDocument ? <FileText size={15} /> : isModel ? <Box size={15} /> : <Plus size={15} />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] font-medium">{file.name}</p>
-                  <p className={clsx("text-[9px]", oversized ? "text-red-600/80" : "text-ink/40")}>
+                  <p className="truncate text-[13px] font-medium">{file.name}</p>
+                  <p className={clsx("text-[11px]", oversized ? "text-red-600/80" : "text-ink/40")}>
                     {formatBytes(file.size)} · {oversized ? `超过 ${limitMb}MB 上限` : isModel ? "3D 模型" : isDocument ? "文档资料" : isImage ? "图片素材" : "配套文件"}
                   </p>
                 </div>
@@ -186,9 +179,9 @@ export default function Uploader({
               </div>
             );
           })}
-          <div className="flex items-center justify-between px-1 pt-1 text-[9px] text-ink/35">
+          <div className="flex items-center justify-between px-1 pt-1 text-[12px] text-ink/40">
             <span>{files.length} 个文件 · {formatBytes(totalSize)}</span>
-            <span>{totalSize > batchLimit ? "超过单批上限，开始时会自动拆分上传" : "可继续追加文件"}</span>
+            <span>{totalSize > batchLimit ? "超过单批上限，将自动拆分上传" : "可继续添加"}</span>
           </div>
         </div>
       )}

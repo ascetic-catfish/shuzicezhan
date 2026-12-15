@@ -10,7 +10,7 @@ import { ModelOnPedestal } from "./model/ModelOnPedestal";
 function ModelLoading() {
   return (
     <Html center>
-      <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-[9px] text-white/70 backdrop-blur">
+      <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-[12px] text-white/75 backdrop-blur">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-bronze" /> 正在载入 3D 模型
       </div>
     </Html>
@@ -25,7 +25,7 @@ function ModelMissing() {
         <meshStandardMaterial color="#9d8d78" roughness={0.5} wireframe />
       </mesh>
       <Html center position={[0, 0.7, 0]}>
-        <div className="rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-[9px] text-white/60">模型暂不可用，可继续浏览图片</div>
+        <div className="rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-[12px] text-white/65">模型暂不可用，可继续浏览图片</div>
       </Html>
     </group>
   );

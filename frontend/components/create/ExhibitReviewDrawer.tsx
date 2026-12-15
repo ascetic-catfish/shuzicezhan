@@ -32,15 +32,15 @@ export default function ExhibitReviewDrawer({
 }) {
   return (
     <div className="fixed inset-0 z-[85] flex justify-end">
-      <button className="absolute inset-0 bg-black/55 backdrop-blur-md" onClick={onClose} aria-label="关闭展品校对" />
-      <aside className="relative flex h-full w-full max-w-[920px] flex-col overflow-hidden bg-[#f7f2e8] shadow-[-30px_0_100px_rgba(0,0,0,0.35)]">
+      <button className="absolute inset-0 bg-black/50 backdrop-blur-md" onClick={onClose} aria-label="关闭展品校对" />
+      <aside className="relative flex h-full w-full max-w-[920px] flex-col overflow-hidden bg-[#f7f2e8] shadow-[-30px_0_100px_rgba(0,0,0,0.32)]">
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-black/[0.08] px-5 py-4 md:px-7">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[9px] uppercase tracking-[0.22em] text-ink/35">Exhibit {String(exhibit.display_order + 1).padStart(2, "0")}</span>
+              <span className="text-[12px] text-ink/45">第 {exhibit.display_order + 1} 件展品</span>
               <AiBadge mode={exhibition.ai_mode} />
             </div>
-            <h2 className="display mt-2 truncate text-[26px] leading-tight md:text-[30px]">{exhibit.title}</h2>
+            <h2 className="display mt-1.5 truncate text-[24px] leading-tight md:text-[28px]">{exhibit.title}</h2>
           </div>
           <button onClick={onClose} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink/45 transition-colors hover:bg-black/[0.06] hover:text-ink" aria-label="关闭">
             <X size={17} />

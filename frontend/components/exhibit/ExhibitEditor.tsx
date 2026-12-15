@@ -30,7 +30,7 @@ import type { Asset, Exhibition, Exhibit, ImageSearchBatch, ImageSearchCandidate
 const ModelViewer = dynamic(() => import("@/components/ModelViewerCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full items-center justify-center text-[10px] text-white/45">
+    <div className="flex h-full items-center justify-center text-[12px] text-white/45">
       <Loader2 size={16} className="mr-2 animate-spin" /> 正在加载 3D 查看器
     </div>
   ),
@@ -60,7 +60,7 @@ function sourceTone(asset: Asset): string {
   if (asset.source_type === "ai_generated") return "bg-violet-500/90 text-white";
   if (asset.source_type === "web_image_search") return "bg-sky-600/90 text-white";
   if (asset.source_type === "concept_placeholder") return "bg-amber-500/90 text-white";
-  return "bg-black/45 text-white/80";
+  return "bg-black/50 text-white/85";
 }
 
 interface IdentityMeta {
@@ -126,10 +126,6 @@ export default function ExhibitEditor({
   const metadata = useMemo(() => (exhibit.original_metadata || {}) as Record<string, unknown>, [exhibit.original_metadata]);
   const identity = useMemo(() => (metadata.identity || {}) as IdentityMeta, [metadata.identity]);
   const hasWebBackground = Boolean((identity.key_facts || []).length);
-  const materialDocuments = useMemo(() => {
-    const refs = exhibit.material_map?.documents || [];
-    return refs.map((ref) => ref.title).filter(Boolean);
-  }, [exhibit.material_map]);
 
   const images = useMemo(() => {
     // Legacy concept posters are not displayable material; keep them out of the
@@ -205,7 +201,7 @@ export default function ExhibitEditor({
 
   async function rewriteWithResearch() {
     const confirmed = window.confirm(
-      "联网重写会重新识别这件展品、检索公开资料，并用结果覆盖当前概览；介绍会重置为你上传的文字资料。未保存的修改会丢失，是否继续？",
+      "联网重写会重新识别这件展品并检索公开资料，覆盖当前概览；介绍会重置为上传的文字资料。未保存的修改会丢失，是否继续？",
     );
     if (!confirmed) return;
     setRewriting(true);
@@ -243,7 +239,7 @@ export default function ExhibitEditor({
       if (result.errors.length) {
         onToast(`${result.errors.length} 张图片未能上传：${result.errors.map((item) => `${item.file}（${item.error}）`).join("；")}`, "error");
       } else {
-        onToast(`已补充 ${result.count} 张图片素材`);
+        onToast(`已补充 ${result.count} 张图片`);
       }
     } catch (error) {
       onToast(error instanceof Error ? error.message : "图片上传失败", "error");
@@ -277,7 +273,7 @@ export default function ExhibitEditor({
       if (result.errors.length) {
         onToast(result.errors.map((item) => `${item.file}（${item.error}）`).join("；"), "error");
       } else {
-        onToast("3D 模型已上传并关联到这件展品");
+        onToast("3D 模型已上传并关联");
       }
     } catch (error) {
       onToast(error instanceof Error ? error.message : "模型上传失败", "error");
@@ -289,7 +285,7 @@ export default function ExhibitEditor({
 
   async function generateImage() {
     setGeneratingImage(true);
-    setBusyMessage("AI 正在生成图片…");
+    setBusyMessage("正在生成图片…");
     try {
       const result = await api.generateExhibitImage(exhibit.id);
       await onRefresh();
@@ -311,7 +307,7 @@ export default function ExhibitEditor({
       setSearchBatch(result);
       setAttachedCandidates({});
       if (!result.candidates.length) {
-        setSearchError(result.errors[0] || "这一批没有可用图片，可换一批再看看。");
+        setSearchError(result.errors[0] || "这一批没有可用图片，可换一批再试。");
       }
     } catch (error) {
       setSearchBatch(null);
@@ -369,11 +365,11 @@ export default function ExhibitEditor({
       return;
     }
     setGeneratingModel(true);
-    setBusyMessage("Tripo 正在从图片推断 3D 模型，可能需要 1–3 分钟…");
+    setBusyMessage("正在从图片推断 3D 模型，可能需要 1–3 分钟…");
     try {
       await api.generateExhibitModel(exhibit.id, selectedImageId);
       await onRefresh();
-      onToast("已生成推断性 3D 模型，展台将优先展示它");
+      onToast("已生成 3D 模型，展台将优先展示它");
     } catch (error) {
       onToast(error instanceof Error ? error.message : "3D 推断失败", "error");
     } finally {
@@ -409,7 +405,7 @@ export default function ExhibitEditor({
     try {
       await api.updateExhibit(exhibit.id, { cover_asset_id: assetId });
       await onRefresh();
-      onToast("已设为封面图，展厅展台会优先展示它");
+      onToast("已设为封面，展厅展台会优先展示它");
     } catch (error) {
       onToast(error instanceof Error ? error.message : "设置封面失败", "error");
     }
@@ -441,12 +437,12 @@ export default function ExhibitEditor({
           type="button"
           onClick={() => setTab(item.key)}
           className={clsx(
-            "flex items-center gap-1.5 border-b-2 px-3 py-3 text-[11px] transition-colors",
-            tab === item.key ? "border-ink text-ink" : "border-transparent text-ink/35 hover:text-ink/65",
+            "flex items-center gap-1.5 border-b-2 px-3 py-3 text-[13px] transition-colors",
+            tab === item.key ? "border-ink font-medium text-ink" : "border-transparent text-ink/45 hover:text-ink/75",
           )}
         >
           {item.label}
-          {typeof item.count === "number" && <span className="rounded-full bg-black/[0.05] px-1.5 py-0.5 text-[8px] text-ink/40">{item.count}</span>}
+          {typeof item.count === "number" && <span className="rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[11px] text-ink/50">{item.count}</span>}
         </button>
       ))}
     </div>
@@ -456,18 +452,18 @@ export default function ExhibitEditor({
     <>
       {tab === "images" && (
         <div className="space-y-5 px-5 py-5 md:px-7">
-          <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="overflow-hidden rounded-[22px] border border-black/[0.07] bg-[#171410]">
+          <div className="grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
+            <div className="overflow-hidden rounded-[18px] border border-black/[0.07] bg-[#171410]">
               <div className="relative aspect-[4/3]">
                 {currentImage ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={assetUrl(currentImage.file_url)} alt={exhibit.title} className="h-full w-full object-contain" />
-                    <span className={clsx("absolute left-3 top-3 rounded-full px-2.5 py-1 text-[9px] backdrop-blur", sourceTone(currentImage))}>
+                    <span className={clsx("absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] backdrop-blur", sourceTone(currentImage))}>
                       {sourceLabel(currentImage)}
                     </span>
                     {currentImage.id === exhibit.cover_asset_id && (
-                      <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[9px] text-ink">封面图</span>
+                      <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] text-ink">封面</span>
                     )}
                   </>
                 ) : (
@@ -478,87 +474,83 @@ export default function ExhibitEditor({
                 )}
               </div>
               {!exhibit.displayable.ok && (
-                <div className="border-t border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-[10px] leading-5 text-amber-100/90">
-                  还没有可展示素材：进入展厅前，请至少补充一张图片或一个可读取的 3D 模型。
+                <div className="border-t border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-[12px] leading-5 text-amber-100/90">
+                  缺少可展示素材，请补充一张图片或一个 3D 模型。
                 </div>
               )}
               {!currentImage && exhibit.displayable.has_model && (
-                <div className="border-t border-jade/25 bg-jade/10 px-4 py-2.5 text-[10px] leading-5 text-emerald-100/90">
-                  这件展品没有图片素材，展厅将直接展示 3D 模型。
+                <div className="border-t border-jade/25 bg-jade/10 px-4 py-2.5 text-[12px] leading-5 text-emerald-100/90">
+                  暂无图片，展厅会直接展示 3D 模型。
                 </div>
               )}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-[9px] text-white/45">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-[11px] text-white/45">
                 <span className="truncate">
                   {currentImage?.attribution || currentImage?.original_name || "暂无素材"}
                   {currentImage?.license ? ` · ${currentImage.license}` : ""}
                 </span>
                 {currentImage?.source_url && (
                   <a href={currentImage.source_url} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 text-sky-300/80 hover:text-sky-200">
-                    来源页面 <ExternalLink size={10} />
+                    来源页面 <ExternalLink size={11} />
                   </a>
                 )}
               </div>
             </div>
 
-            <div className="space-y-2.5">
-              <button type="button" onClick={() => imageInputRef.current?.click()} disabled={imageUploading} className="btn-secondary w-full !justify-start !rounded-2xl">
+            <div className="space-y-2">
+              <button type="button" onClick={() => imageInputRef.current?.click()} disabled={imageUploading} className="btn-secondary w-full !justify-start !rounded-xl">
                 {imageUploading ? <Loader2 size={14} className="animate-spin" /> : <UploadCloud size={14} />}
-                {imageUploading ? `上传中 ${uploadProgress}%` : "上传补充图片"}
+                {imageUploading ? `上传中 ${uploadProgress}%` : "上传图片"}
               </button>
-              <button type="button" onClick={generateImage} disabled={generatingImage} className="btn-secondary w-full !justify-start !rounded-2xl">
+              <button type="button" onClick={generateImage} disabled={generatingImage} className="btn-secondary w-full !justify-start !rounded-xl">
                 {generatingImage ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                {generatingImage ? "AI 生成中…" : "让 AI 生成一张图"}
+                {generatingImage ? "正在生成…" : "AI 生成图片"}
               </button>
-              <button type="button" onClick={() => searchImages(0)} disabled={searchingImage} className="btn-secondary w-full !justify-start !rounded-2xl">
+              <button type="button" onClick={() => searchImages(0)} disabled={searchingImage} className="btn-secondary w-full !justify-start !rounded-xl">
                 {searchingImage ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />}
-                {searchingImage ? "正在搜索候选图…" : searchOpen ? "重新搜索候选图" : "从互联网搜索图片"}
+                {searchingImage ? "正在搜索…" : searchOpen ? "重新搜索" : "联网搜索图片"}
               </button>
               {currentImage && currentImage.id !== exhibit.cover_asset_id && (
-                <button type="button" onClick={() => setCover(currentImage.id)} className="btn-secondary w-full !justify-start !rounded-2xl">
-                  <Check size={14} /> 将当前图片设为封面
+                <button type="button" onClick={() => setCover(currentImage.id)} className="btn-secondary w-full !justify-start !rounded-xl">
+                  <Check size={14} /> 设为封面
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => currentImage && deleteImage(currentImage.id)}
                 disabled={!currentImage}
-                className="btn-ghost w-full !justify-start !rounded-2xl !text-[11px] !text-red-700/65 hover:!bg-red-50 disabled:opacity-30"
+                className="btn-ghost w-full !justify-start !rounded-xl !text-red-700/70 hover:!bg-red-50 disabled:opacity-30"
               >
-                <Trash2 size={13} /> 删除当前图片
+                <Trash2 size={13} /> 删除图片
               </button>
-              {busyMessage && <p className="rounded-xl bg-bronze/[0.08] px-3 py-2 text-[10px] leading-5 text-bronzeDark">{busyMessage}</p>}
-              <p className="px-1 text-[9px] leading-5 text-ink/35">
-                联网图片来自公开网页，版权归原作者；AI 图片不代表实物照片。概念占位图不计入可展示素材。
-              </p>
+              {busyMessage && <p className="rounded-xl bg-bronze/[0.08] px-3 py-2 text-[12px] leading-5 text-bronzeDark">{busyMessage}</p>}
             </div>
           </div>
 
           {searchOpen && (
-            <div className="rounded-[22px] border border-black/[0.07] bg-white/55 p-4">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-ink/35">联网图片候选</p>
-                  <p className="mt-1 text-[10px] leading-5 text-ink/45">
-                    {searchBatch?.candidates?.length ? `本次搜索到 ${searchBatch.candidates.length} 张。` : ""}
-                    点击任意一张直接加入素材集；换一批不会移除已经加入的图片。
-                  </p>
+            <div className="rounded-[18px] border border-black/[0.07] bg-white/60 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-baseline gap-2">
+                  <h3 className="text-[13px] font-medium">联网搜图</h3>
+                  {searchBatch?.candidates?.length ? (
+                    <span className="text-[12px] text-ink/40">找到 {searchBatch.candidates.length} 张，点击即可加入</span>
+                  ) : null}
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => searchImages(searchBatch ? searchBatch.batch + 1 : 0)}
                     disabled={searchingImage}
-                    className="btn-secondary !px-3 !py-1.5 !text-[10px]"
+                    className="btn-secondary !px-3 !py-1.5 !text-[12px]"
                   >
                     <RefreshCw size={12} className={searchingImage ? "animate-spin" : ""} /> 换一批
                   </button>
-                  <button type="button" onClick={() => setSearchOpen(false)} className="btn-ghost !px-3 !py-1.5 !text-[10px]">
+                  <button type="button" onClick={() => setSearchOpen(false)} className="btn-ghost !px-3 !py-1.5 !text-[12px]">
                     收起
                   </button>
                 </div>
               </div>
 
-              {searchError && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[10px] leading-5 text-red-700">{searchError}</p>}
+              {searchError && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[12px] leading-5 text-red-700">{searchError}</p>}
 
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
                 {searchingImage && !searchBatch
@@ -574,7 +566,7 @@ export default function ExhibitEditor({
                           type="button"
                           onClick={() => attachCandidate(candidate)}
                           disabled={Boolean(addedAssetId) || busy || searchingImage}
-                          title={candidate.title || candidate.site || "联网候选图"}
+                          title={candidate.title || candidate.site || "候选图片"}
                           className={clsx(
                             "group relative aspect-square overflow-hidden rounded-xl border-2 transition-all",
                             addedAssetId ? "border-jade/60" : "border-transparent hover:border-bronze/50",
@@ -583,7 +575,7 @@ export default function ExhibitEditor({
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={candidate.thumb_url ? assetUrl(candidate.thumb_url) : "/placeholder.svg"}
-                            alt={candidate.title || "联网候选图"}
+                            alt={candidate.title || "候选图片"}
                             referrerPolicy="no-referrer"
                             className="h-full w-full object-cover"
                             onError={(event) => {
@@ -594,8 +586,8 @@ export default function ExhibitEditor({
                             }}
                           />
                           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1.5 pb-1 pt-4 text-left">
-                            <span className="block truncate text-[8px] text-white/90">{candidate.title || "未命名图片"}</span>
-                            <span className="block truncate text-[7px] text-white/55">
+                            <span className="block truncate text-[11px] text-white/90">{candidate.title || "未命名图片"}</span>
+                            <span className="block truncate text-[11px] text-white/55">
                               {candidate.site}
                               {candidate.width && candidate.height ? ` · ${candidate.width}×${candidate.height}` : ""}
                             </span>
@@ -608,7 +600,7 @@ export default function ExhibitEditor({
                           {addedAssetId && (
                             <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-jade/75 text-white">
                               <Check size={18} />
-                              <span className="text-[9px]">已加入</span>
+                              <span className="text-[11px]">已加入</span>
                             </span>
                           )}
                         </button>
@@ -617,19 +609,17 @@ export default function ExhibitEditor({
               </div>
 
               {searchBatch && !searchBatch.candidates.length && !searchingImage && !searchError && (
-                <p className="mt-3 text-[10px] text-ink/35">这一批没有可用图片，点「换一批」再试。</p>
+                <p className="mt-3 text-[12px] text-ink/40">这一批没有可用图片，换一批再试。</p>
               )}
-              <p className="mt-3 text-[9px] leading-5 text-ink/35">图片来自公开网页，版权归原作者；加入前请确认是否适合展览使用。</p>
             </div>
           )}
 
           <div>
-            <div className="mb-2 flex items-center justify-between">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-ink/35">
+            <div className="mb-2.5 flex items-center justify-between">
+              <p className="text-[12px] text-ink/45">
                 素材集 · {exhibit.displayable.image_count} 张可展示
                 {exhibit.displayable.has_model ? " · 1 个 3D 模型" : ""}
               </p>
-              <span className="text-[9px] text-ink/30">封面默认使用第一张可展示图片</span>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
               {images.map((image) => (
@@ -645,7 +635,7 @@ export default function ExhibitEditor({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={assetUrl(image.file_url)} alt="" className="h-full w-full object-cover" />
-                  <span className={clsx("absolute inset-x-1 bottom-1 truncate rounded px-1 py-0.5 text-left text-[7px]", sourceTone(image))}>{sourceLabel(image)}</span>
+                  <span className={clsx("absolute inset-x-1 bottom-1 truncate rounded px-1 py-0.5 text-left text-[11px]", sourceTone(image))}>{sourceLabel(image)}</span>
                 </button>
               ))}
               <button
@@ -654,7 +644,7 @@ export default function ExhibitEditor({
                 className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-black/15 text-ink/35 transition-colors hover:border-bronze/50 hover:text-bronze"
               >
                 <UploadCloud size={16} />
-                <span className="text-[8px]">补充</span>
+                <span className="text-[11px]">添加</span>
               </button>
             </div>
           </div>
@@ -675,44 +665,29 @@ export default function ExhibitEditor({
 
       {tab === "text" && (
         <div className="space-y-5 px-5 py-5 md:px-7">
-          <div className="rounded-2xl border border-black/[0.07] bg-white/55 p-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-ink/35">展签重写</p>
-                <p className="mt-1 max-w-xl text-[10px] leading-5 text-ink/45">
-                  重新识别这件展品、联网检索公开资料并重写概览；介绍仍只依据你上传的文字资料。会覆盖当前概览，未保存的修改将丢失。
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={rewriteWithResearch}
-                disabled={rewriting}
-                title="重新识别展品、联网查询公开资料并重写展签（即原先的「重写展签」，未配置联网检索时改用已有资料重写）"
-                className="btn-secondary shrink-0 !px-3 !py-2 !text-[10px]"
-              >
-                {rewriting ? <Loader2 size={12} className="animate-spin" /> : <Globe2 size={12} />}
-                {rewriting ? "联网检索中…" : "联网重写展签"}
-              </button>
-            </div>
-            {webSearchReady === false && (
-              <p className="mt-2 flex items-center gap-1 text-[9px] leading-4 text-amber-800">
-                <AlertTriangle size={10} /> 当前未配置联网检索，会沿用已有资料重写。
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-black/[0.07] bg-white/60 px-4 py-3.5">
+            <div className="min-w-0">
+              <p className="text-[13px] font-medium">联网重写展签</p>
+              <p className="mt-0.5 max-w-xl text-[12px] leading-5 text-ink/45">
+                重新识别展品并检索公开资料，覆盖当前概览
+                {webSearchReady === false ? "；当前未配置联网检索，将沿用已有资料" : ""}
               </p>
-            )}
-            {rewriteMessages.length > 0 && (
-              <div className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-[10px] leading-5 text-amber-800">
-                {rewriteMessages.map((message, index) => <p key={index}>· {message}</p>)}
-              </div>
-            )}
+            </div>
+            <button
+              type="button"
+              onClick={rewriteWithResearch}
+              disabled={rewriting}
+              className="btn-secondary shrink-0 !px-3.5 !py-2 !text-[12px]"
+            >
+              {rewriting ? <Loader2 size={13} className="animate-spin" /> : <Globe2 size={13} />}
+              {rewriting ? "正在重写…" : "开始重写"}
+            </button>
           </div>
-
-          <div className="rounded-2xl border border-black/[0.06] bg-white/45 px-4 py-3 text-[10px] leading-5 text-ink/45">
-            <p className="text-[9px] uppercase tracking-[0.16em] text-ink/30">素材归类</p>
-            <p className="mt-1">
-              {images.length} 张图片
-              {materialDocuments.length > 0 ? ` · 关联文字：${materialDocuments.slice(0, 3).join("、")}` : " · 没有关联文字段落"}
-            </p>
-          </div>
+          {rewriteMessages.length > 0 && (
+            <div className="rounded-xl bg-amber-50 px-3.5 py-2.5 text-[12px] leading-5 text-amber-800">
+              {rewriteMessages.map((message, index) => <p key={index}>· {message}</p>)}
+            </div>
+          )}
 
           <div>
             <label className="label" htmlFor={`title-${exhibit.id}`}>展签标题</label>
@@ -720,31 +695,28 @@ export default function ExhibitEditor({
           </div>
 
           <div>
-            <div className="mb-2 flex items-end justify-between gap-3">
-              <label className="label !mb-0" htmlFor={`overview-${exhibit.id}`}>概览</label>
-              <span className="text-[9px] text-ink/30">根据素材与背景资料整理，可编辑</span>
-            </div>
+            <label className="label" htmlFor={`overview-${exhibit.id}`}>概览</label>
             <textarea
               id={`overview-${exhibit.id}`}
               rows={5}
               className="field resize-y leading-7"
               value={overview}
               onChange={(event) => setOverview(event.target.value)}
-              placeholder="2–4 句，说明这是什么、来自哪里、为什么值得看。"
+              placeholder="2–4 句话说明这件展品。"
             />
-            <p className="mt-1.5 text-[9px] leading-5 text-ink/30">
-              {!overview
-                ? <span className="text-amber-700">概览为空，建议补充后再生成展厅。</span>
-                : hasWebBackground ? "部分背景来自公开网页资料" : `展览文案 · ${overview.length} 字`}
-            </p>
+            {!overview ? (
+              <p className="mt-1.5 text-[12px] text-amber-700">概览为空，建议补充后再生成展厅。</p>
+            ) : hasWebBackground ? (
+              <p className="mt-1.5 text-[12px] text-ink/40">部分背景来自公开网页资料</p>
+            ) : null}
           </div>
 
           <div>
-            <div className="mb-2 flex items-end justify-between gap-3">
-              <label className="label !mb-0" htmlFor={`detail-${exhibit.id}`}>介绍</label>
-              <span className="text-[9px] text-ink/30">
-                {exhibit.has_user_text ? "以你上传的文字资料为主，可继续整理" : detail ? "你已手动补充介绍" : "未上传文字资料，此处暂时留白"}
-              </span>
+            <div className="flex items-end justify-between gap-3">
+              <label className="label !mb-2" htmlFor={`detail-${exhibit.id}`}>介绍</label>
+              {exhibit.has_user_text && detail && (
+                <span className="mb-2 text-[12px] text-ink/35">以你上传的文字资料为主</span>
+              )}
             </div>
             <textarea
               id={`detail-${exhibit.id}`}
@@ -752,15 +724,12 @@ export default function ExhibitEditor({
               className="field resize-y leading-7"
               value={detail}
               onChange={(event) => setDetail(event.target.value)}
-              placeholder="这件展品的详细介绍。没有文字资料时留白，也可以现在补写。"
+              placeholder="这件展品的详细介绍，没有文字资料时可留白。"
             />
-            <p className="mt-1.5 text-[9px] leading-5 text-ink/35">
-              {detail ? `${detail.length} 字` : "留白状态：展厅展签仍会显示概览。"}
-            </p>
           </div>
 
           <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.08] bg-[#f7f2e8]/95 py-3 backdrop-blur">
-            <button type="button" onClick={deleteExhibit} className="btn-ghost !px-3 !text-[10px] !text-red-700/60 hover:!bg-red-50">
+            <button type="button" onClick={deleteExhibit} className="btn-ghost !px-3 !text-[12px] !text-red-700/65 hover:!bg-red-50">
               <Trash2 size={12} /> 删除展品
             </button>
             <button type="button" onClick={saveText} disabled={saving} className="btn-primary">
@@ -773,34 +742,34 @@ export default function ExhibitEditor({
 
       {tab === "model" && (
         <div className="space-y-5 px-5 py-5 md:px-7">
-          <div className="rounded-[22px] border border-black/[0.07] bg-white/45 p-4">
+          <div className="rounded-[18px] border border-black/[0.07] bg-white/60 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink/35"><Box size={12} /> 当前 3D 模型</p>
-                <p className="mt-1 text-[12px] text-ink/65">
-                  {currentModel ? currentModel.original_name : "尚未上传或生成 3D 模型；展厅将展示封面图片。"}
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-[13px] font-medium"><Box size={13} /> 当前模型</p>
+                <p className="mt-1.5 break-all text-[13px] text-ink/70">
+                  {currentModel ? currentModel.original_name : "尚未添加 3D 模型，展厅会展示封面图片"}
                 </p>
                 {currentModel && (
-                  <p className="mt-1 text-[9px] text-ink/35">
-                    {formatBytes(currentModel.size_bytes)} · {currentModel.is_ai_reconstruction ? "Tripo 推断重建，非实物扫描" : "用户上传模型"}
+                  <p className="mt-1 text-[12px] text-ink/40">
+                    {formatBytes(currentModel.size_bytes)} · {currentModel.is_ai_reconstruction ? "Tripo 推断重建" : "用户上传"}
                   </p>
                 )}
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {currentModel && (
-                  <button type="button" onClick={() => setResetKey((value) => value + 1)} className="btn-secondary !px-3 !py-2 !text-[10px]">
+                  <button type="button" onClick={() => setResetKey((value) => value + 1)} className="btn-secondary !px-3 !py-2 !text-[12px]">
                     复位视角
                   </button>
                 )}
-                <button type="button" onClick={() => modelInputRef.current?.click()} disabled={modelUploading} className="btn-secondary !px-3 !py-2 !text-[10px]">
+                <button type="button" onClick={() => modelInputRef.current?.click()} disabled={modelUploading} className="btn-secondary !px-3 !py-2 !text-[12px]">
                   {modelUploading ? <Loader2 size={12} className="animate-spin" /> : <UploadCloud size={12} />}
-                  {modelUploading ? `上传中 ${uploadProgress}%` : "上传 3D 模型"}
+                  {modelUploading ? `上传中 ${uploadProgress}%` : "上传模型"}
                 </button>
                 {currentModel && (
                   <button
                     type="button"
                     onClick={() => deleteModel(currentModel.id)}
-                    className="btn-ghost !px-3 !py-2 !text-[10px] !text-red-700/65 hover:!bg-red-50"
+                    className="btn-ghost !px-3 !py-2 !text-[12px] !text-red-700/65 hover:!bg-red-50"
                   >
                     <Trash2 size={12} /> 删除模型
                   </button>
@@ -816,9 +785,9 @@ export default function ExhibitEditor({
                 />
               </div>
             ) : (
-              <div className="mt-3 flex h-[180px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-black/10 bg-white/40 text-ink/30">
-                <Box size={30} />
-                <p className="text-[10px]">可选：上传 GLB / glTF / OBJ，或通过 Tripo API 图生 3D</p>
+              <div className="mt-3 flex h-[180px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-black/10 bg-white/45 text-ink/35">
+                <Box size={28} />
+                <p className="text-[12px]">上传 GLB / glTF / OBJ，或从图片生成</p>
               </div>
             )}
             <input
@@ -832,19 +801,13 @@ export default function ExhibitEditor({
                 event.target.value = "";
               }}
             />
-            <p className="mt-2 text-[9px] leading-5 text-ink/30">
-              单个模型最大 600MB；glTF / OBJ 请把 .bin、.mtl 与贴图一起选中上传。上传后展台会优先展示 3D 模型。
-            </p>
           </div>
 
-          <div className="rounded-[22px] border border-black/[0.07] bg-white/45 p-4">
-            <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink/35">
-              <Boxes size={12} /> 模型库 · 点击预览，勾选关联
-            </p>
-            <p className="mt-1 text-[10px] leading-5 text-ink/45">
-              这里列出本展览素材库的全部 3D 模型（{poolModels.length}/{exhibition.exhibits.length}）。
-              点击任意一条可 3D 预览；点「关联」绑定到这件展品，已关联其他展品的模型需先在那里解除。
-            </p>
+          <div className="rounded-[18px] border border-black/[0.07] bg-white/60 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 text-[13px] font-medium"><Boxes size={13} /> 模型库</p>
+              <span className="text-[12px] text-ink/40">{poolModels.length} / {exhibition.exhibits.length}</span>
+            </div>
             {poolModels.length ? (
               <div className="mt-3 space-y-1.5">
                 {poolModels.map((asset) => {
@@ -865,17 +828,17 @@ export default function ExhibitEditor({
                         onClick={() => setPoolPreview(asset)}
                         disabled={!asset.file_available}
                         className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
-                        title={asset.file_available ? "点击预览 3D 模型" : "模型文件暂不可用"}
+                        title={asset.file_available ? "点击预览" : "模型文件暂不可用"}
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#171410] text-white/80">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink text-white/80">
                           <Box size={14} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[11px] text-ink/80">{asset.original_name}</span>
-                          <span className="mt-0.5 block text-[9px] text-ink/35">
+                          <span className="block truncate text-[12px] text-ink/85">{asset.original_name}</span>
+                          <span className="mt-0.5 block truncate text-[11px] text-ink/40">
                             {formatBytes(asset.size_bytes)}
                             {asset.is_ai_reconstruction ? " · Tripo 推断" : ""}
-                            {isCurrent ? " · 当前关联" : takenByOther && bound ? ` · 已关联「${bound.title}」` : ""}
+                            {isCurrent ? " · 当前使用" : takenByOther && bound ? ` · 已关联「${bound.title}」` : ""}
                           </span>
                         </span>
                       </button>
@@ -884,7 +847,7 @@ export default function ExhibitEditor({
                           type="button"
                           onClick={unassignCurrentModel}
                           disabled={poolBusy}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] text-ink/55 transition-colors hover:bg-black/[0.04] hover:text-ink"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-[12px] text-ink/55 transition-colors hover:bg-black/[0.04] hover:text-ink"
                         >
                           {poolBusy ? <Loader2 size={11} className="animate-spin" /> : <Unlink size={11} />} 取消关联
                         </button>
@@ -893,8 +856,8 @@ export default function ExhibitEditor({
                           type="button"
                           onClick={() => assignPoolModel(asset.id)}
                           disabled={poolBusy || takenByOther}
-                          title={takenByOther ? "该模型已关联其他展品，先在那里取消关联" : "关联到这件展品"}
-                          className="btn-secondary shrink-0 !px-2.5 !py-1.5 !text-[10px] disabled:opacity-40"
+                          title={takenByOther ? "该模型已关联其他展品" : "关联到这件展品"}
+                          className="btn-secondary shrink-0 !px-2.5 !py-1.5 !text-[12px] disabled:opacity-40"
                         >
                           {poolBusy ? <Loader2 size={11} className="animate-spin" /> : <Link2 size={11} />} 关联
                         </button>
@@ -904,27 +867,22 @@ export default function ExhibitEditor({
                 })}
               </div>
             ) : (
-              <p className="mt-3 rounded-2xl border border-dashed border-black/10 bg-white/40 px-4 py-5 text-center text-[10px] text-ink/35">
-                模型库还没有模型：可在上方上传（自动关联本展品），或回到校对页批量上传后回到这里勾选关联。
+              <p className="mt-3 rounded-2xl border border-dashed border-black/10 bg-white/40 px-4 py-5 text-center text-[12px] text-ink/40">
+                模型库为空
               </p>
             )}
           </div>
 
-          <div className="rounded-[22px] border border-black/[0.07] bg-white/45 p-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink/35"><Wand2 size={12} /> 从图片生成 3D（Tripo API）</p>
-                <p className="mt-1 max-w-xl text-[10px] leading-5 text-ink/45">
-                  选择该展品图片集中的一张图，调用 Tripo 官方 API 生成带贴图的 GLB。结果是单视角推断，比例和不可见结构可能存在误差。
-                </p>
-              </div>
-              <span className={clsx("shrink-0 rounded-full px-2 py-1 text-[9px]", tripoReady ? "bg-jade/10 text-jade" : "bg-amber-500/10 text-amber-800")}>
-                {tripoReady ? "API 已接入" : "未接入 API"}
+          <div className="rounded-[18px] border border-black/[0.07] bg-white/60 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <p className="flex items-center gap-1.5 text-[13px] font-medium"><Wand2 size={13} /> 从图片生成 3D</p>
+              <span className={clsx("shrink-0 rounded-full px-2.5 py-1 text-[11px]", tripoReady ? "bg-jade/10 text-jade" : "bg-amber-500/10 text-amber-800")}>
+                {tripoReady ? "已接入" : "未接入"}
               </span>
             </div>
             {images.length ? (
               <>
-                <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
+                <div className="mt-3.5 grid grid-cols-4 gap-2 sm:grid-cols-6">
                   {images.map((image) => (
                     <button
                       key={image.id}
@@ -934,7 +892,7 @@ export default function ExhibitEditor({
                         "relative aspect-square overflow-hidden rounded-xl border-2 transition-all",
                         selectedImageId === image.id ? "border-bronze" : "border-transparent hover:border-black/20",
                       )}
-                      aria-label={`选择 ${image.original_name} 生成 3D`}
+                      aria-label={`选择 ${image.original_name}`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={assetUrl(image.file_url)} alt="" className="h-full w-full object-cover" />
@@ -945,22 +903,22 @@ export default function ExhibitEditor({
                   ))}
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[9px] text-ink/35">已选择：{images.find((item) => item.id === selectedImageId)?.original_name || "未选择"}</span>
+                  <span className="min-w-0 truncate text-[12px] text-ink/45">已选：{images.find((item) => item.id === selectedImageId)?.original_name || "未选择"}</span>
                   <button
                     type="button"
                     onClick={generateModel}
                     disabled={generatingModel || !selectedImageId || !tripoReady}
-                    title={tripoReady ? "用所选图片生成 3D" : "在 .env 填入 TRIPO_API_KEY 并重启后，才能使用图生 3D"}
-                    className="btn-primary !py-2.5 !text-[11px] disabled:cursor-not-allowed disabled:opacity-40"
+                    title={tripoReady ? "用所选图片生成 3D 模型" : "配置 Tripo API 后可用"}
+                    className="btn-primary !py-2.5 !px-5 !text-[12px] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {generatingModel ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} />}
-                    {generatingModel ? "推断中…" : tripoReady ? "用所选图片生成 3D" : "接入 Tripo API 后可用"}
+                    {generatingModel ? "正在生成…" : "生成模型"}
                   </button>
                 </div>
-                {busyMessage && <p className="mt-2 rounded-xl bg-bronze/[0.08] px-3 py-2 text-[10px] leading-5 text-bronzeDark">{busyMessage}</p>}
+                {busyMessage && <p className="mt-2 rounded-xl bg-bronze/[0.08] px-3 py-2 text-[12px] leading-5 text-bronzeDark">{busyMessage}</p>}
               </>
             ) : (
-              <p className="mt-3 flex items-center gap-2 text-[10px] text-ink/35"><AlertTriangle size={12} /> 先补充一张图片，才能进行图片转 3D。</p>
+              <p className="mt-3 flex items-center gap-2 text-[12px] text-ink/45"><AlertTriangle size={13} /> 先补充一张图片，才能生成 3D 模型。</p>
             )}
           </div>
 
@@ -974,7 +932,7 @@ export default function ExhibitEditor({
                     type="button"
                     onClick={unassignCurrentModel}
                     disabled={poolBusy}
-                    className="btn-ghost !px-3 !py-2 !text-[10px] !text-red-700/65 hover:!bg-red-50"
+                    className="btn-ghost !px-3 !py-2 !text-[12px] !text-red-700/65 hover:!bg-red-50"
                   >
                     <Unlink size={12} /> 取消关联
                   </button>
@@ -987,11 +945,11 @@ export default function ExhibitEditor({
                         type="button"
                         onClick={() => assignPoolModel(poolPreview.id)}
                         disabled={poolBusy || takenByOther}
-                        title={takenByOther ? "该模型已关联其他展品，先在那里取消关联" : "关联到这件展品"}
-                        className="btn-primary !py-2.5 !text-[11px]"
+                        title={takenByOther ? "该模型已关联其他展品" : "关联到这件展品"}
+                        className="btn-primary !py-2.5 !px-5 !text-[12px]"
                       >
                         {poolBusy ? <Loader2 size={13} className="animate-spin" /> : <Link2 size={13} />}
-                        {poolBusy ? "关联中…" : takenByOther ? "已被其他展品占用" : "关联到这件展品"}
+                        {poolBusy ? "关联中…" : takenByOther ? "已被其他展品占用" : "关联到展品"}
                       </button>
                     );
                   })()

@@ -181,20 +181,20 @@ export default function ExhibitDetailPanel({
           <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/35 via-transparent to-black/15" />
 
           <div className="absolute left-4 top-4 z-10 flex max-w-[calc(100%-5.5rem)] flex-wrap items-center gap-2">
-            <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-white/65 backdrop-blur">
+            <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[11px] tracking-[0.08em] text-white/65 backdrop-blur">
               {exhibit.category || "未分类"}
             </span>
             {viewMode === "image" && currentImage?.source_type === "web_image_search" && (
-              <span className="rounded-full border border-sky-300/30 bg-sky-600/70 px-2.5 py-1 text-[9px] text-white backdrop-blur">联网配图 · 非实物</span>
+              <span className="rounded-full border border-sky-300/30 bg-sky-600/70 px-2.5 py-1 text-[11px] text-white backdrop-blur">联网配图 · 非实物</span>
             )}
             {viewMode === "image" && currentImage?.is_ai_generated && (
-              <span className="rounded-full border border-violet-300/30 bg-violet-600/70 px-2.5 py-1 text-[9px] text-white backdrop-blur">AI 生成</span>
+              <span className="rounded-full border border-violet-300/30 bg-violet-600/70 px-2.5 py-1 text-[11px] text-white backdrop-blur">AI 生成</span>
             )}
             {viewMode === "image" && currentImage?.source_type === "concept_placeholder" && (
-              <span className="rounded-full border border-amber-300/30 bg-amber-600/80 px-2.5 py-1 text-[9px] text-white backdrop-blur">概念占位图</span>
+              <span className="rounded-full border border-amber-300/30 bg-amber-600/80 px-2.5 py-1 text-[11px] text-white backdrop-blur">概念占位图</span>
             )}
             {exhibit.model?.is_ai_reconstruction && (
-              <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[9px] text-white/65 backdrop-blur">AI 3D 推断</span>
+              <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[11px] text-white/65 backdrop-blur">AI 3D 推断</span>
             )}
           </div>
 
@@ -233,7 +233,7 @@ export default function ExhibitDetailPanel({
                   <img src={assetUrl(image.file_url)} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
-              {images.length > 6 && <span className="rounded-full bg-black/45 px-2 py-1 text-[9px] text-white/60">+{images.length - 6}</span>}
+              {images.length > 6 && <span className="rounded-full bg-black/45 px-2 py-1 text-[11px] text-white/60">+{images.length - 6}</span>}
             </div>
           )}
 
@@ -241,19 +241,19 @@ export default function ExhibitDetailPanel({
             {viewMode === "model" && (
               <button
                 onClick={() => setResetKey((value) => value + 1)}
-                className="flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 text-[9px] text-white/75 backdrop-blur transition-colors hover:bg-black/60"
+                className="flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 text-[11px] text-white/75 backdrop-blur transition-colors hover:bg-black/60"
               >
                 <RotateCcw size={11} /> 复位
               </button>
             )}
             {viewMode === "image" && images.length > 1 && (
-              <span className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[9px] text-white/65 backdrop-blur">
+              <span className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-[11px] text-white/65 backdrop-blur">
                 {imageIndex + 1} / {images.length}
               </span>
             )}
             <button
               onClick={() => setViewMode("image")}
-              className={clsx("flex h-8 items-center gap-1.5 rounded-full px-3 text-[9px] backdrop-blur transition-colors", viewMode === "image" ? "bg-white text-ink" : "bg-black/40 text-white/70 hover:bg-black/60")}
+              className={clsx("flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] backdrop-blur transition-colors", viewMode === "image" ? "bg-white text-ink" : "bg-black/40 text-white/70 hover:bg-black/60")}
             >
               <ImageIcon size={11} /> 图片
             </button>
@@ -267,7 +267,7 @@ export default function ExhibitDetailPanel({
                   setViewMode("image");
                 }
               }}
-              className={clsx("flex h-8 items-center gap-1.5 rounded-full px-3 text-[9px] backdrop-blur transition-colors disabled:cursor-not-allowed disabled:opacity-40", viewMode === "model" ? "bg-white text-ink" : modelAvailable ? "bg-black/40 text-white/70 hover:bg-black/60" : "bg-bronze/85 text-white hover:bg-bronze")}
+              className={clsx("flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] backdrop-blur transition-colors disabled:cursor-not-allowed disabled:opacity-40", viewMode === "model" ? "bg-white text-ink" : modelAvailable ? "bg-black/40 text-white/70 hover:bg-black/60" : "bg-bronze/85 text-white hover:bg-bronze")}
               title={modelAvailable ? "查看 3D 模型" : tripoReady ? "从这件展品的图片生成推断性 3D 模型" : "接入 Tripo API 后才能使用图生 3D"}
             >
               {modelAvailable ? <Box size={11} /> : <Wand2 size={11} />} {modelAvailable ? "3D" : "生成 3D"}
@@ -278,8 +278,8 @@ export default function ExhibitDetailPanel({
             <div className="absolute bottom-16 left-4 right-4 z-30 rounded-2xl border border-white/15 bg-[#1c1813]/95 p-3 text-white shadow-2xl backdrop-blur-xl sm:left-auto sm:w-[340px]">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-white/50"><Wand2 size={11} /> 从图片生成 3D</p>
-                  <p className="mt-1 text-[9px] leading-4 text-white/40">选择该展品的一张图片，调用 Tripo 官方 API 生成推断性 GLB。结果不是实物扫描。</p>
+                  <p className="flex items-center gap-1.5 text-[13px] font-medium text-white/85"><Wand2 size={12} /> 从图片生成 3D</p>
+                  <p className="mt-1 text-[12px] leading-5 text-white/45">选择一张图片生成推断性模型，结果不是实物扫描。</p>
                 </div>
                 <button onClick={() => setGenerateOpen(false)} className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white/45 hover:bg-white/10" aria-label="关闭 3D 生成面板"><X size={12} /></button>
               </div>
@@ -296,15 +296,15 @@ export default function ExhibitDetailPanel({
                   </button>
                 ))}
               </div>
-              {modelError && <p className="mt-2 rounded-lg bg-red-500/15 px-2 py-1.5 text-[9px] leading-4 text-red-200">{modelError}</p>}
+              {modelError && <p className="mt-2 rounded-lg bg-red-500/15 px-2 py-1.5 text-[11px] leading-4 text-red-200">{modelError}</p>}
               <button
                 onClick={generateModel}
                 disabled={generatingModel || !generateImageId || !tripoReady}
-                title={tripoReady ? "用所选图片生成 3D" : "在 .env 填入 TRIPO_API_KEY 并重启后，才能使用图生 3D"}
-                className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-paper px-3 py-2 text-[10px] font-medium text-ink transition-colors hover:bg-white disabled:opacity-50"
+                title={tripoReady ? "用所选图片生成 3D 模型" : "配置 Tripo API 后可用"}
+                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-paper px-3 py-2 text-[12px] font-medium text-ink transition-colors hover:bg-white disabled:opacity-50"
               >
                 {generatingModel ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
-                {generatingModel ? "Tripo 推断中，可能需要 1–3 分钟" : tripoReady ? "用所选图片生成 3D" : "接入 Tripo API 后可用"}
+                {generatingModel ? "正在生成，约 1–3 分钟" : tripoReady ? "生成 3D 模型" : "接入 API 后可用"}
               </button>
             </div>
           )}
@@ -312,9 +312,9 @@ export default function ExhibitDetailPanel({
 
         <section className="flex min-h-0 flex-1 flex-col bg-[#f7f2e8] lg:w-[clamp(560px,40vw,760px)] lg:flex-none lg:border-l lg:border-black/[0.08]">
           <div className="flex flex-wrap items-center gap-2 border-b border-black/[0.08] px-5 py-3.5 pr-16 md:px-6 md:pr-16">
-            <span className="text-[9px] uppercase tracking-[0.22em] text-ink/35">Exhibit {String(exhibit.display_order + 1).padStart(2, "0")}</span>
+            <span className="text-[12px] text-ink/45">第 {exhibit.display_order + 1} 件展品</span>
             <span className="h-3 w-px bg-black/10" />
-            <span className="text-[9px] uppercase tracking-[0.18em] text-ink/35">{hall.name}</span>
+            <span className="text-[12px] text-ink/45">{hall.name}</span>
 
             {exhibit.cover?.is_ai_generated && <span className="badge bg-violet-500/10 text-violet-700">AI 图</span>}
           </div>
@@ -322,8 +322,8 @@ export default function ExhibitDetailPanel({
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <div className="flex flex-col gap-3 px-6 pt-5 sm:flex-row sm:items-start sm:justify-between md:px-8 md:pt-7">
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-ink/35">展签 · Label</p>
-                <h2 className="display mt-1.5 text-[28px] leading-tight sm:text-[32px] md:text-[36px]">{exhibit.title}</h2>
+                <p className="text-[12px] text-ink/40">展签</p>
+                <h2 className="display mt-1 text-[28px] leading-tight sm:text-[32px] md:text-[36px]">{exhibit.title}</h2>
               </div>
               <div className="flex shrink-0 flex-row items-center gap-1.5 sm:mt-2 sm:flex-col sm:items-end">
                 {modelAvailable ? (
@@ -358,7 +358,7 @@ export default function ExhibitDetailPanel({
               <button
                 onClick={() => setSourcesOpen((value) => !value)}
                 className={clsx(
-                  "ml-auto flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[10px] transition-colors",
+                  "ml-auto flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[12px] transition-colors",
                   sourcesOpen ? "border-ink text-ink" : "border-transparent text-ink/35 hover:text-ink/65",
                 )}
               >
@@ -376,28 +376,28 @@ export default function ExhibitDetailPanel({
               ) : (
                 <div className="space-y-4">
                   <div className="flex justify-end">
-                    <button onClick={() => setSourcesOpen(false)} className="text-[10px] text-ink/40 hover:text-ink">返回文案</button>
+                    <button onClick={() => setSourcesOpen(false)} className="text-[12px] text-ink/40 hover:text-ink">返回文案</button>
                   </div>
                   <div>
-                    <p className="mb-3 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink/35"><Info size={12} /> 素材来源</p>
+                    <p className="mb-3 flex items-center gap-1.5 text-[12px] tracking-[0.08em] text-ink/35"><Info size={12} /> 素材来源</p>
                     <div className="space-y-2">
                       {officialSources.length ? officialSources.map((source) => <SourceCard key={source.id} source={source} />) : (
-                        <p className="rounded-2xl border border-dashed border-black/10 p-4 text-[11px] leading-6 text-ink/35">该展品当前使用用户上传素材或本地概念占位图，没有其他外部资料来源。</p>
+                        <p className="rounded-2xl border border-dashed border-black/10 p-4 text-[12px] leading-6 text-ink/40">暂无其他外部资料来源。</p>
                       )}
                       {exhibit.cover?.attribution && (
-                        <p className="rounded-2xl bg-black/[0.025] p-3 text-[10px] leading-5 text-ink/40">图片署名：{exhibit.cover.attribution}<br />权利说明：{exhibit.cover.license || "—"}</p>
+                        <p className="rounded-2xl bg-black/[0.025] p-3 text-[12px] leading-5 text-ink/40">图片署名：{exhibit.cover.attribution}<br />权利说明：{exhibit.cover.license || "—"}</p>
                       )}
                       {exhibit.model?.attribution && (
-                        <p className="rounded-2xl bg-black/[0.025] p-3 text-[10px] leading-5 text-ink/40">模型署名：{exhibit.model.attribution}<br />权利说明：{exhibit.model.license || "—"}</p>
+                        <p className="rounded-2xl bg-black/[0.025] p-3 text-[12px] leading-5 text-ink/40">模型署名：{exhibit.model.attribution}<br />权利说明：{exhibit.model.license || "—"}</p>
                       )}
                       {exhibit.images.some((image) => image.source_type !== "user_upload") && (
                         <div className="space-y-1.5 rounded-2xl border border-black/[0.06] bg-white/45 p-3">
-                          <p className="text-[9px] uppercase tracking-[0.14em] text-ink/35">图片素材来源</p>
+                          <p className="text-[11px] tracking-[0.08em] text-ink/35">图片素材来源</p>
                           {exhibit.images
                             .filter((image) => image.source_type !== "user_upload")
                             .slice(0, 6)
                             .map((image) => (
-                              <p key={image.id} className="text-[9px] leading-4 text-ink/40">
+                              <p key={image.id} className="text-[11px] leading-4 text-ink/40">
                                 <span className="text-ink/60">{imageSourceName(image.source_type)}</span>
                                 {image.attribution ? ` · ${image.attribution}` : ""}
                                 {image.license ? ` · ${image.license}` : ""}
@@ -408,17 +408,14 @@ export default function ExhibitDetailPanel({
                     </div>
                   </div>
                   <div>
-                    <p className="mb-3 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink/35"><Globe2 size={12} /> 参考资料</p>
+                    <p className="mb-3 flex items-center gap-1.5 text-[12px] tracking-[0.08em] text-ink/35"><Globe2 size={12} /> 参考资料</p>
                     {webSources.length ? (
                       <div className="space-y-2">
                         {webSources.map((source) => <SourceCard key={source.id} source={source} web />)}
-                        <p className="rounded-2xl border border-sky-200/50 bg-sky-50/50 p-3 text-[9px] leading-5 text-sky-900/55">
-                          公开网页内容仅作参考。
-                        </p>
                       </div>
                     ) : (
-                      <p className="rounded-2xl border border-dashed border-black/10 p-4 text-[11px] leading-6 text-ink/35">
-                        暂时没有补充的参考资料；展签内容来自上传素材与图像观察。
+                      <p className="rounded-2xl border border-dashed border-black/10 p-4 text-[12px] leading-6 text-ink/40">
+                        暂无参考资料
                       </p>
                     )}
                   </div>
@@ -450,7 +447,6 @@ export default function ExhibitDetailPanel({
                   aria-label={`跳到${item.label}`}
                 />
               ))}
-              <span className="ml-2 hidden text-[9px] text-ink/25 sm:inline">← → 翻页 · Esc 关闭</span>
             </div>
             <button
               disabled={!sourcesOpen && page === pages.length - 1}
@@ -484,11 +480,11 @@ function SourceCard({ source, web = false }: { source: SourceItem; web?: boolean
         <p className="text-[11px] font-medium leading-5">{source.title || "未命名来源"}</p>
         {source.url && <a href={source.url} target="_blank" rel="noreferrer" className="shrink-0 text-ink/35 hover:text-ink"><ExternalLink size={13} /></a>}
       </div>
-      <p className="mt-1 text-[9px] text-ink/35">
+      <p className="mt-1 text-[11px] text-ink/35">
         {source.institution || (source.source_type === "web_search" ? "公开网页" : source.source_type === "user_upload" ? "用户上传素材" : "素材来源")}
       </p>
       {source.excerpt && (
-        <p className="mt-1.5 line-clamp-3 text-[9px] leading-4 text-ink/40">{source.excerpt.replace(/\s+/g, " ").slice(0, 220)}</p>
+        <p className="mt-1.5 line-clamp-3 text-[11px] leading-4 text-ink/40">{source.excerpt.replace(/\s+/g, " ").slice(0, 220)}</p>
       )}
     </div>
   );

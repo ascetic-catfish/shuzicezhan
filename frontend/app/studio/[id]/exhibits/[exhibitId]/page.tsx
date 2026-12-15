@@ -74,25 +74,22 @@ export default function ExhibitEditorPage() {
   return (
     <main className="pb-20">
       <div className="mx-auto max-w-[1000px] px-5 pt-8 md:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href={`/studio/${params.id}`} className="inline-flex items-center gap-1.5 text-[11px] text-ink/40 hover:text-ink">
-            <ArrowLeft size={13} /> 返回「{exhibition.title}」
-          </Link>
-          <span className="text-[10px] text-ink/30">与创建流程的展品编辑是同一界面</span>
-        </div>
+        <Link href={`/studio/${params.id}`} className="inline-flex items-center gap-1.5 text-[13px] text-ink/50 transition-colors hover:text-ink">
+          <ArrowLeft size={14} /> 返回「{exhibition.title}」
+        </Link>
 
-        <header className="mt-7">
+        <header className="mt-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-ink/35">Exhibit {String(exhibit.display_order + 1).padStart(2, "0")}</span>
+            <span className="text-[12px] text-ink/45">第 {exhibit.display_order + 1} 件展品</span>
             <AiBadge mode={exhibition.ai_mode} />
           </div>
-          <h1 className="display mt-2 text-[38px] leading-tight md:text-[46px]">{exhibit.title}</h1>
-          <p className="mt-2 text-[11px] text-ink/35">
-            更新于 {exhibit.updated_at ? new Date(exhibit.updated_at).toLocaleString("zh-CN") : "—"} · 素材只作用于这件展品，不会影响其他展品的图片与模型
-          </p>
+          <h1 className="display mt-1.5 text-[34px] leading-tight md:text-[42px]">{exhibit.title}</h1>
+          {exhibit.updated_at && (
+            <p className="mt-2 text-[12px] text-ink/40">更新于 {new Date(exhibit.updated_at).toLocaleString("zh-CN")}</p>
+          )}
         </header>
 
-        <div className="mt-6 overflow-hidden rounded-[24px] border border-black/[0.07] bg-[#f7f2e8] shadow-soft">
+        <div className="mt-6 overflow-hidden rounded-[22px] border border-black/[0.07] bg-[#f7f2e8] shadow-card">
           <ExhibitEditor
             exhibition={exhibition}
             exhibit={exhibit}

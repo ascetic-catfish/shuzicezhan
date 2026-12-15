@@ -26,14 +26,14 @@ export function formatBytes(bytes: number): string {
 export function statusLabel(status: string): { label: string; className: string } {
   switch (status) {
     case "published":
-      return { label: "已生成", className: "bg-jade/10 text-jade" };
+      return { label: "已发布", className: "bg-white/85 text-ink" };
     case "analyzing":
-      return { label: "识别中", className: "bg-bronze/10 text-bronze" };
+      return { label: "识别中", className: "bg-white/85 text-bronzeDark" };
     case "review_ready":
-      return { label: "待确认", className: "bg-bronze/10 text-bronzeDark" };
+      return { label: "待确认", className: "bg-white/85 text-bronzeDark" };
     case "failed":
-      return { label: "失败", className: "bg-red-500/10 text-red-700" };
+      return { label: "失败", className: "bg-white/85 text-red-700" };
     default:
-      return { label: "草稿", className: "bg-black/[0.06] text-ink/55" };
+      return { label: "草稿", className: "bg-white/85 text-ink/60" };
   }
 }

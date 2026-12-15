@@ -134,25 +134,22 @@ export default function ModelPoolSection({
 
   return (
     <>
-      <section className="mt-6 rounded-[24px] border border-black/[0.07] bg-white/55 p-4 md:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink/35">
-              <Box size={12} /> 3D 模型库 · 批量上传
-            </p>
-            <p className="mt-1 max-w-[720px] text-[10px] leading-5 text-ink/45">
-              在这里批量上传模型（总数不能超过展品总数，当前 {poolModels.length}/{exhibits.length}）；
-              点击模型卡片可 3D 预览。关联请点开下方任意展品，在其「3D 模型」页勾选。
-            </p>
+      <section className="mt-6 rounded-[20px] border border-black/[0.07] bg-white/55 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white/70 text-ink/65"><Box size={15} /></span>
+            <h2 className="display text-[22px]">3D 模型库</h2>
+            <span className="text-[12px] text-ink/40">{poolModels.length} / {exhibits.length}</span>
           </div>
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="btn-secondary shrink-0 !px-3 !py-2 !text-[10px]"
+            title="支持 GLB / glTF / OBJ，.bin、.mtl 请与主模型同批上传"
+            className="btn-secondary !px-3.5 !py-2 !text-[12px]"
           >
-            {uploading ? <Loader2 size={12} className="animate-spin" /> : <UploadCloud size={12} />}
-            {uploading ? `上传中 ${uploadProgress}%` : "批量上传模型"}
+            {uploading ? <Loader2 size={13} className="animate-spin" /> : <UploadCloud size={13} />}
+            {uploading ? `上传中 ${uploadProgress}%` : "上传模型"}
           </button>
         </div>
 
@@ -163,7 +160,7 @@ export default function ModelPoolSection({
               return (
                 <div
                   key={asset.id}
-                  className="group flex flex-col rounded-2xl border border-black/[0.07] bg-white/70 transition-shadow hover:shadow-soft"
+                  className="group flex flex-col rounded-[16px] border border-black/[0.07] bg-white/70 transition-shadow hover:shadow-card"
                 >
                   <button
                     type="button"
@@ -174,48 +171,46 @@ export default function ModelPoolSection({
                     className="flex flex-1 items-center gap-3 px-3.5 py-3 text-left"
                     title={asset.file_available ? "点击预览 3D 模型" : "模型文件暂不可用"}
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#171410] text-white/80">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white/80">
                       <Box size={18} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[11px] text-ink/80">{asset.original_name}</span>
-                      <span className="mt-0.5 block text-[9px] text-ink/35">
+                      <span className="block truncate text-[12px] text-ink/85">{asset.original_name}</span>
+                      <span className="mt-0.5 block text-[11px] text-ink/40">
                         {formatBytes(asset.size_bytes)}
                         {asset.is_ai_reconstruction ? " · Tripo 推断" : ""}
                       </span>
                       {bound ? (
-                        <span className="mt-1 inline-block rounded-full bg-jade/10 px-1.5 py-0.5 text-[8px] text-jade">
-                          已关联：{bound.title}
+                        <span className="mt-1.5 inline-block max-w-full truncate rounded-full bg-jade/10 px-2 py-0.5 text-[11px] text-jade">
+                          已关联 · {bound.title}
                         </span>
                       ) : (
-                        <span className="mt-1 inline-block rounded-full bg-black/[0.05] px-1.5 py-0.5 text-[8px] text-ink/40">
+                        <span className="mt-1.5 inline-block rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] text-ink/45">
                           未关联
                         </span>
                       )}
                     </span>
                   </button>
-                  <div className="flex items-center gap-1.5 border-t border-black/[0.06] px-2.5 py-1.5">
+                  <div className="flex items-center justify-between gap-1.5 border-t border-black/[0.06] px-2.5 py-1.5">
                     {bound ? (
                       <button
                         type="button"
                         onClick={() => unassignExhibit(bound.id)}
                         disabled={saving}
-                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[9px] text-ink/55 transition-colors hover:bg-black/[0.04] hover:text-ink"
+                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11px] text-ink/55 transition-colors hover:bg-black/[0.04] hover:text-ink"
                       >
                         <Unlink size={11} /> 取消关联
                       </button>
                     ) : (
-                      <span className="min-w-0 flex-1 truncate px-1.5 text-[8px] text-ink/30">
-                        在展品的「3D 模型」页关联
-                      </span>
+                      <span className="flex-1 px-1.5 text-[11px] text-ink/30">点击卡片预览</span>
                     )}
                     <button
                       type="button"
                       onClick={() => deletePoolModel(asset)}
-                      className="inline-flex shrink-0 items-center justify-center rounded-lg px-1.5 py-1 text-[9px] text-red-700/55 transition-colors hover:bg-red-50 hover:text-red-700"
+                      className="inline-flex shrink-0 items-center justify-center rounded-lg p-1.5 text-red-700/55 transition-colors hover:bg-red-50 hover:text-red-700"
                       aria-label="删除模型"
                     >
-                      <Trash2 size={11} />
+                      <Trash2 size={12} />
                     </button>
                   </div>
                 </div>
@@ -223,8 +218,8 @@ export default function ModelPoolSection({
             })}
           </div>
         ) : (
-          <p className="mt-4 rounded-2xl border border-dashed border-black/12 bg-white/40 px-4 py-6 text-center text-[10px] text-ink/35">
-            还没有上传 3D 模型。点右上角「批量上传模型」，上传后点开展品进行关联；不上传也不影响图片展示。
+          <p className="mt-4 rounded-2xl border border-dashed border-black/12 bg-white/40 px-4 py-6 text-center text-[13px] text-ink/40">
+            尚未上传 3D 模型
           </p>
         )}
 
@@ -239,9 +234,6 @@ export default function ModelPoolSection({
             event.target.value = "";
           }}
         />
-        <p className="mt-2.5 text-[9px] leading-5 text-ink/30">
-          glTF / OBJ 请把 .bin、.mtl 与贴图同批选中上传；单个模型最大 600MB。
-        </p>
       </section>
 
       {previewAsset && (

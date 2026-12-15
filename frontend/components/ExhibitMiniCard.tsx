@@ -19,29 +19,29 @@ export default function ExhibitMiniCard({
   const cover = [exhibit.cover, ...exhibit.images].find(isDisplayableImage);
   const hasBadges = Boolean(exhibit.displayable.has_model || cover?.is_ai_generated || !exhibit.displayable.ok);
   const className =
-    "group flex w-full gap-4 rounded-[22px] border border-black/[0.07] bg-white/45 p-3 text-left transition-all hover:border-black/15 hover:bg-white/80 hover:shadow-card";
+    "group flex w-full gap-4 rounded-[18px] border border-black/[0.07] bg-white/55 p-3 text-left transition-all hover:border-black/[0.14] hover:bg-white/85 hover:shadow-card";
   const content = (
     <>
-      <div className="relative h-[104px] w-[84px] shrink-0 overflow-hidden rounded-[16px] bg-white">
+      <div className="relative h-[104px] w-[84px] shrink-0 overflow-hidden rounded-[12px] bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={cover ? assetUrl(cover.file_url) : MISSING_PLACEHOLDER}
           alt={exhibit.title}
           className="h-full w-full bg-white object-contain transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[9px] text-white backdrop-blur">
+        <span className="absolute left-1.5 top-1.5 rounded-full bg-black/50 px-1.5 py-0.5 text-[11px] text-white backdrop-blur">
           {String(exhibit.display_order + 1).padStart(2, "0")}
         </span>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col py-1">
+      <div className="flex min-w-0 flex-1 flex-col py-0.5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-ink/35">{exhibit.category}</p>
-            <h3 className="mt-1 truncate text-[15px] font-medium">{exhibit.title}</h3>
+            {exhibit.category && <p className="text-[12px] text-ink/40">{exhibit.category}</p>}
+            <h3 className="mt-0.5 truncate text-[15px] font-medium">{exhibit.title}</h3>
           </div>
           <Pencil size={13} className="mt-1 shrink-0 text-ink/25 group-hover:text-ink/60" />
         </div>
-        <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-ink/40">{exhibit.introduction || "尚无概览"}</p>
+        <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-ink/45">{exhibit.introduction || "暂无概览"}</p>
         {hasBadges && (
           <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2">
             {exhibit.displayable.has_model && <span className="badge bg-bronze/10 text-bronzeDark"><Box size={10} /> {exhibit.model?.is_ai_reconstruction ? "AI 3D 推断" : "3D 模型"}</span>}

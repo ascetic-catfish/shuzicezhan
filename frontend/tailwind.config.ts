@@ -5,12 +5,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#171512",
+        ink: "#191612",
         paper: "#f4efe5",
-        porcelain: "#ece5d8",
-        bronze: "#b06c3c",
-        bronzeDark: "#84502f",
-        jade: "#617f72",
+        porcelain: "#ebe4d6",
+        bronze: "#a5612f",
+        bronzeDark: "#7f4824",
+        jade: "#5d7a6d",
         mist: "#b9b0a1",
       },
       fontFamily: {
@@ -18,17 +18,17 @@ const config: Config = {
         display: ["Songti SC", "STSong", "SimSun", "serif"],
       },
       boxShadow: {
-        soft: "0 20px 60px rgba(34, 27, 20, 0.10)",
-        card: "0 8px 30px rgba(34, 27, 20, 0.08)",
+        soft: "0 24px 70px rgba(34, 27, 20, 0.12)",
+        card: "0 10px 34px rgba(34, 27, 20, 0.08)",
       },
       animation: {
-        float: "float 7s ease-in-out infinite",
+        float: "float 8s ease-in-out infinite",
         shimmer: "shimmer 2.2s linear infinite",
       },
       keyframes: {
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
+          "50%": { transform: "translateY(-8px)" },
         },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
