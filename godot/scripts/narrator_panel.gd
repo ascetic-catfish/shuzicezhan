@@ -283,6 +283,9 @@ func _apply_mode(mode: String, note: String) -> void:
 func _set_busy(busy: bool) -> void:
 	_send_button.disabled = busy
 	_input.editable = not busy
+	if not busy and visible:
+		# 等待回复期间输入框被禁用会丢焦点，恢复后补回，避免后续打字落到全局快捷键。
+		_input.grab_focus()
 	_hint.text = "讲解员正在想……" if busy else "Enter 发送  ·  ESC 关闭"
 
 

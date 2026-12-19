@@ -197,8 +197,9 @@ func _draw_header() -> void:
 		SIGN_FONT, Vector2(PAD, 18), "展 厅 位 置",
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, MUTED
 	)
+	# 右端 40 px（局部 170–210）留给 story_overlay 的"收起"按钮，楼层号左移让位。
 	draw_string(
-		SIGN_FONT, Vector2(size.x - PAD - 28, 18), "%dF" % (_floor + 1),
+		SIGN_FONT, Vector2(size.x - PAD - 28.0 - 50.0, 18), "%dF" % (_floor + 1),
 		HORIZONTAL_ALIGNMENT_RIGHT, 28, 11, BRASS
 	)
 

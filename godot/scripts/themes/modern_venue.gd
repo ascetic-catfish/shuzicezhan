@@ -3,12 +3,13 @@ extends "res://scripts/venue_base.gd"
 ##
 ## Plan: two staggered white volumes hold a double-height atrium between them.
 ## The west bar (A) is the low two-storey gallery with a double-height north
-## hall; the east bar (B) is taller and its upper hall rises to 10.8 m. A
-## floating oak ramp climbs the atrium from the entrance, turns into a landing
-## on the east wall, and a sky bridge crosses the void back into the west
-## mezzanine, where a concrete stair drops into the tall north hall. Linear
-## skylights run the length of the atrium roof and two more slot the east hall.
-## A tiny courtyard with a single tree closes the north end of the axis.
+## hall; the east bar (B) is taller and its upper hall rises to 10.8 m. A sky
+## bridge crosses the atrium between the east upper floor and the west
+## mezzanine, where a stair drops into the tall north hall. Linear skylights
+## run the length of the atrium roof and two more slot the east hall.
+## A tiny courtyard closes the north end of the axis. Every room is a display
+## room, so the halls carry no benches, planters or planting: only the volumes,
+## the circulation, the display fixtures and the lighting are built.
 ##
 ## This builder is composed from VenueBuildKit primitives only; it does not
 ## reuse another venue's layout, colours or furniture.
@@ -34,6 +35,19 @@ const LEAF_CARD := "leaf_card"
 const LEAF_CARD_LIGHT := "leaf_card_light"
 const SOIL := "soil"
 const SOIL_LIGHT := "soil_light"
+
+# Site / street context around the forecourt (the museum stands on a street
+# block instead of floating over the skybox).
+const SITE_PAVE := "modern_site_pave"
+const SITE_ROAD := "modern_site_road"
+const SITE_GROUND := "modern_site_ground"
+const SITE_PAINT := "modern_site_paint"
+const CONTEXT_WHITE := "modern_context_white"
+const CONTEXT_GRAY := "modern_context_gray"
+const CONTEXT_WARM := "modern_context_warm"
+const CONTEXT_GLASS := "modern_context_glass"
+const SOFFIT_LIT := "modern_soffit_lit"
+const SOFFIT_EMISSION := 1.95
 
 # Gate 7 shared detail palette. Resolved through the material library so a
 # missing key degrades to the theme's own plaster instead of a pink error slab.
@@ -70,11 +84,6 @@ const AT_Z0 := -12.0
 const AT_Z1 := 8.0
 const BRIDGE_Z0 := 3.8
 const BRIDGE_Z1 := 7.0
-const RAMP_X := 3.8
-const RAMP_WIDTH := 2.9
-const RAMP_Z_BOTTOM := 7.0
-const RAMP_Z_TOP := -3.0
-const RAMP_RISE := 4.0
 
 
 func _init() -> void:
@@ -120,6 +129,27 @@ func _theme_materials(library: Dictionary) -> void:
 	library[CONCRETE] = Materials.with_tint(library[CONCRETE], Color(0.70, 0.69, 0.66), 0.88)
 	_panel_grid(library[WHITE], 1.6, 1.5, 0.008, 0.12, 0.14, 0.06, 0.11)
 	_panel_grid(library[CONCRETE], 1.6, 1.5, 0.008, 0.12, 0.14, 0.06, 0.10)
+	# Site and street-context materials: paving a touch greyer than the plaza
+	# stone, dark asphalt, and soft off-white / grey / warm neighbours.
+	library[SITE_PAVE] = Materials.with_tint(library["limestone_light"], Color(0.765, 0.755, 0.732), 0.78)
+	library[SITE_ROAD] = Materials.with_tint(library["microcement"], Color(0.240, 0.247, 0.262), 0.90)
+	library[SITE_GROUND] = Materials.with_tint(library["microcement"], Color(0.550, 0.545, 0.530), 0.92)
+	library[SITE_PAINT] = Materials.with_tint(library["plaster"], Color(0.850, 0.842, 0.815), 0.84)
+	library[CONTEXT_WHITE] = Materials.with_tint(library["bright_concrete"], Color(0.885, 0.878, 0.860), 0.90)
+	library[CONTEXT_GRAY] = Materials.with_tint(library["gallery_concrete"], Color(0.640, 0.632, 0.615), 0.90)
+	library[CONTEXT_WARM] = Materials.with_tint(library["limestone_light"], Color(0.790, 0.755, 0.700), 0.80)
+	library[CONTEXT_GLASS] = Materials.with_tint(library["black_metal"], Color(0.205, 0.235, 0.285), 0.14, 0.35)
+	# Evenly lit soffit for the two low ground-floor halls (east gallery 3.66 m and
+	# the west mezzanine underside): low diffuse albedo + a warm self-lit term.
+	# The Web renderer limits each mesh to 8 lights, so the old pure-lit soffit
+	# showed bright pools under the fills and went black between them; the
+	# emission floor plus the dimmed albedo keeps the whole ceiling within a
+	# narrow brightness band while still letting nearby lamps add soft gradients.
+	library[SOFFIT_LIT] = Materials.with_tint(library[WHITE], Color(0.42, 0.415, 0.40), 0.88)
+	if library[SOFFIT_LIT] is ShaderMaterial:
+		var soffit_mat := library[SOFFIT_LIT] as ShaderMaterial
+		soffit_mat.set_shader_parameter("emission_energy", SOFFIT_EMISSION)
+		soffit_mat.set_shader_parameter("emission_tint", Color(1.0, 0.955, 0.90))
 
 
 func _panel_grid(
@@ -147,12 +177,13 @@ func _panel_grid(
 
 
 func _build_theme() -> void:
+	_build_site()
 	_build_ground()
 	_build_volume_a()
 	_build_volume_b()
 	_build_atrium()
 	_build_north_court()
-	_build_ramp_and_bridge()
+	_build_bridge()
 	_build_roofs_and_skylights()
 	_build_entry()
 	_build_details()
@@ -598,7 +629,7 @@ func _multimesh_props(
 
 # ---------------------------------------------------------------------------
 # Gate 7 detail helpers: opening linings, paving inlays, round-tube rails,
-# visible luminaires, wall-art dressing and planting.
+# visible luminaires and wall-art dressing.
 # ---------------------------------------------------------------------------
 
 
@@ -802,37 +833,6 @@ func _suspended_linear(
 
 ## Track run with aimed visible heads. The heads share the spot lights' aim so
 ## the fixture geometry always points where the light actually goes.
-func _track_run(
-	node_name: String,
-	start: Vector3,
-	end: Vector3,
-	targets: Array[Vector3],
-	track_material: String = DARK_STEEL
-) -> void:
-	var horizontal := Vector3(end.x - start.x, 0.0, end.z - start.z)
-	var length := horizontal.length()
-	if length < 0.3:
-		return
-	kit.beam_between(node_name + "_track", start, end, 0.038, track_material, false, 0.045)
-	var count := maxi(1, targets.size())
-	for index in range(count):
-		var t := (float(index) + 0.5) / float(count)
-		var point := start.lerp(end, t)
-		var target: Vector3 = targets[clampi(index, 0, targets.size() - 1)]
-		_aimed_track_head(node_name + "_head", point, target)
-
-
-## One visible track head aimed from `position` at `target`.
-func _aimed_track_head(node_name: String, position: Vector3, target: Vector3) -> void:
-	var direction := (target - position)
-	if direction.length() < 0.05:
-		direction = Vector3.DOWN
-	direction = direction.normalized()
-	var head: Node3D = kit.light_fixture(theme_props, node_name, position, "track_spot", DARK_STEEL, LENS, 0.0, 1.0)
-	head.transform = Transform3D(
-		Basis.looking_at(direction, Vector3.UP) * Basis(Vector3.RIGHT, PI * 0.5), position)
-
-
 ## Ceiling grille / louvre: batched slats under a soffit (bridge underside).
 func _ceiling_grille(
 	node_name: String,
@@ -853,128 +853,6 @@ func _ceiling_grille(
 		transforms.append(Transform3D(Basis.IDENTITY,
 			Vector3(rect.position.x + size_x * 0.5, underside_y - 0.012, z)))
 	_multimesh_props(node_name, mesh, material_key, transforms)
-
-
-## Rectangular stone planter: chamfered body, shadow-gap base, stone cap, soil
-## and sparse leaf-card planting. Replaces the plain white box.
-func _rect_planter(
-	node_name: String,
-	base: Vector3,
-	size: Vector2,
-	seed: int,
-	pot_material: String = WHITE,
-	cap_material: String = STONE_TRIM
-) -> void:
-	var height := 0.46
-	# Body sits on a 30 mm recessed base, so the planter never meets the floor
-	# with a raw edge.
-	_chamfer(node_name + "_plinth", base + Vector3(0.0, 0.02, 0.0),
-		Vector3(size.x - 0.10, 0.04, size.y - 0.10), STONE_BASE, 0.008)
-	_chamfer(node_name + "_body", base + Vector3(0.0, height * 0.5 + 0.03, 0.0),
-		Vector3(size.x, height - 0.06, size.y), pot_material, 0.012)
-	# Cap is a rim, not a lid: four stone bands leave the soil recessed 40 mm, so
-# the planter reads as a vessel and the planting can spill over the edge.
-	var rim_w := 0.09
-	for face: float in [-1.0, 1.0]:
-		_chamfer(node_name + "_rim", base + Vector3(face * (size.x * 0.5 - rim_w * 0.5 + 0.03), height + 0.02, 0.0),
-			Vector3(rim_w, 0.05, size.y + 0.06), cap_material, 0.006)
-		_chamfer(node_name + "_rim", base + Vector3(0.0, height + 0.02, face * (size.y * 0.5 - rim_w * 0.5 + 0.03)),
-			Vector3(size.x - rim_w * 2.0 + 0.06, 0.05, rim_w), cap_material, 0.006)
-	_detail(node_name + "_soil", base + Vector3(0.0, height - 0.015, 0.0),
-		Vector3(size.x - 0.20, 0.02, size.y - 0.20), SOIL)
-	# Recessed warm LED slot under the rim: the mass reads as a lit planter
-	# instead of a dark box standing in the tree's own shadow.
-	for face: float in [-1.0, 1.0]:
-		_detail(node_name + "_led", base + Vector3(0.0, height - 0.008, face * (size.y * 0.5 - 0.005)),
-			Vector3(size.x - 0.08, 0.012, 0.012), LIGHT)
-		_detail(node_name + "_led", base + Vector3(face * (size.x * 0.5 - 0.005), height - 0.008, 0.0),
-			Vector3(0.012, 0.012, size.y - 0.08), DIFFUSER)
-	# Sparse tufts instead of dense green blobs: three or four shrubs read as a
-	# planted bed, one big sphere reads as a plastic bush.
-	var tuft_count := 4 if size.x * size.y > 1.4 else 3
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed
-	for index in range(tuft_count):
-		var angle := TAU * float(index) / float(tuft_count) + rng.randf_range(-0.35, 0.35)
-		var radius := minf(size.x, size.y) * 0.28
-		var tuft := Vector3(cos(angle) * radius, height + 0.03, sin(angle) * radius)
-		kit.shrub(node_name + "_tuft", base + tuft, minf(size.x, size.y) * 0.26,
-			0.42 + rng.randf_range(0.0, 0.16), 44,
-			LEAF_CARD if index % 2 == 0 else LEAF_CARD_LIGHT, seed + index * 7)
-	# Gate 9: authored stone planter replaces body/rim/soil/LED meshes; the
-	# sparse shrub tufts stay (planting is not part of the planter asset).
-	for suffix in ["_plinth", "_body", "_rim", "_soil", "_led"]:
-		_hide_by_prefix(node_name + suffix)
-	_spawn_hero_asset("planter_stone_01", base, 0.0, Vector3(size.x / 0.81, height / 0.53, size.y / 0.81))
-
-
-## Slim indoor tree: tapered trunk, three tiers of thin branches and a layered,
-## sparse leaf-card canopy. The shared `tree()` builds a round canopy on a bare
-## stick which read as a lollipop in the north court.
-func _slender_tree(node_name: String, base: Vector3, height: float, spread: float, seed: int) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed
-	var trunk_height := height * 0.58
-	kit.detail_cylinder(theme_props, node_name + "_trunk", base + Vector3(0.0, trunk_height * 0.5, 0.0),
-		0.045, 0.10, trunk_height, BARK, Vector3.ZERO, true, 10)
-	# Root flare: three short angled stems keep the base from looking cut off.
-	for index in range(3):
-		var angle := TAU * float(index) / 3.0 + rng.randf_range(-0.4, 0.4)
-		var root_mid := base + Vector3(cos(angle) * 0.10, 0.045, sin(angle) * 0.10)
-		_tube_between(node_name + "_root", root_mid,
-			base + Vector3(cos(angle) * 0.24, 0.22, sin(angle) * 0.24), 0.032, BARK)
-	# Branches in three tiers: lower/wide, middle, top/narrow.
-	var cluster_centers: Array[Vector3] = []
-	var tiers: Array[Dictionary] = [
-		{"y": 0.60, "radius": 1.0, "count": 4, "lift": 0.10},
-		{"y": 0.76, "radius": 0.78, "count": 4, "lift": 0.12},
-		{"y": 0.91, "radius": 0.42, "count": 3, "lift": 0.06},
-	]
-	for tier in tiers:
-		var tier_y := float(tier["y"])
-		var tier_radius := float(tier["radius"])
-		var tier_count := int(tier["count"])
-		for index in range(tier_count):
-			var angle := TAU * float(index) / float(tier_count) + rng.randf_range(-0.45, 0.45) + tier_y * 3.1
-			var reach := spread * tier_radius * (0.72 + rng.randf_range(-0.10, 0.12))
-			var tip := base + Vector3(cos(angle) * reach,
-				height * (tier_y + float(tier["lift"]) + rng.randf_range(-0.03, 0.03)),
-				sin(angle) * reach)
-			var fork := base + Vector3(cos(angle) * reach * 0.18, height * (tier_y - 0.16), sin(angle) * reach * 0.18)
-			_tube_between(node_name + "_branch", fork, tip, 0.022, BARK)
-			cluster_centers.append(tip)
-	# Leaf cards: two greens, size 0.20 x 0.28, hung sparsely around every branch
-	# tip plus a soft interior fill so the crown has depth without a solid ball.
-	var dark_transforms: Array[Transform3D] = []
-	var light_transforms: Array[Transform3D] = []
-	var leaf_count := 190
-	for index in range(leaf_count):
-		var center := cluster_centers[index % cluster_centers.size()]
-		var local := Vector3(rng.randf_range(-0.36, 0.36), rng.randf_range(-0.26, 0.28), rng.randf_range(-0.36, 0.36))
-		var scale := rng.randf_range(0.62, 1.12)
-		var basis := Basis.from_euler(Vector3(
-			rng.randf_range(-1.2, 1.2), rng.randf_range(0.0, TAU), rng.randf_range(-0.9, 0.9)
-		)).scaled(Vector3(scale, scale, scale))
-		var transform := Transform3D(basis, center + local)
-		if rng.randf() < 0.38:
-			light_transforms.append(transform)
-		else:
-			dark_transforms.append(transform)
-	var leaf_mesh := QuadMesh.new()
-	leaf_mesh.size = Vector2(0.20, 0.28)
-	if not dark_transforms.is_empty():
-		_multimesh_props(node_name + "_leaves", leaf_mesh, LEAF_CARD, dark_transforms)
-	if not light_transforms.is_empty():
-		_multimesh_props(node_name + "_leaves_light", leaf_mesh, LEAF_CARD_LIGHT, light_transforms)
-
-
-## Ground uplight fixture: visible body plus the warm wash light it feeds.
-func _uplit_fixture(node_name: String, base: Vector3, energy: float, range_m: float, accent: bool = true) -> void:
-	kit.light_fixture(theme_props, node_name, base, "uplight", DARK_STEEL, LENS, 0.0, 1.0)
-	# Slight lean keeps look_at away from the degenerate straight-up axis.
-	add_spot(node_name + "_wash", base + Vector3(0.0, 0.19, 0.0),
-		base + Vector3(0.16, 3.6, -0.10), energy, range_m, 42.0,
-		Color(1.0, 0.86, 0.66), false, accent)
 
 
 ## Deferred pass that dresses the shared exhibit displays: hide the thick walnut
@@ -1085,7 +963,7 @@ func _build_ground() -> void:
 	for x: float in [-4.0, 0.0, 4.0]:
 		_paving_joint("court_paving_joint", Vector3(x, 0.012, -15.0), Vector3(0.018, 0.0, 5.9))
 	# Brass axis inlays: two long lines down the atrium, a stone border around the
-	# entry plaza and a dark inlay frame around the court tree bed.
+	# entry plaza, plus the two long brass axis inlays down the atrium.
 	kit.floor_inset(architecture, "atrium_floor_border", Rect2(-5.86, -11.86, 11.72, 19.72), 0.0, 0.10, 0.012, STONE_TRIM)
 	kit.floor_inset(architecture, "plaza_floor_border", Rect2(-5.86, 8.06, 11.72, 9.0), 0.0, 0.09, 0.012, STONE_TRIM)
 	for x: float in [-3.0, 3.0]:
@@ -1173,6 +1051,27 @@ func _build_volume_a() -> void:
 	var stair_tread := 5.2 / 20.0
 	var stair_riser := 4.0 / 20.0
 	kit.stair("a_mezz_stair", stair_bottom, Vector3(0.0, 0.0, 1.0), 2.2, 5.2, 4.0, 20, WHITE, true, "")
+	# 2026-12-19：楼梯实体侧向碰撞。可见台阶侧面是一整块白色实体（二十级落地
+	# 台阶堆叠 + 斜向踢面收边），但 kit.stair 只给了一块贴坡度的 0.36 m 薄坡板
+	# 碰撞（行走面）和两侧栏杆；从大厅地面横着撞进楼梯侧面会直接穿进楼梯肚子
+	# 和楼梯下方。这里补一个与可见实心三角体完全重合的静态凸棱柱（x ±1.1，
+	# 底边 z=-5.2→0 @ y=0，顶边 y=L1 @ z=0），只当静止障碍物，行走面仍是上面
+	# 的坡板。静态凸体只在宽相位参与一次 AABB 相交测试，不增加逐帧开销。
+	var stair_half := 1.1
+	var stair_mass := ConvexPolygonShape3D.new()
+	stair_mass.points = PackedVector3Array([
+		Vector3(stair_bottom.x - stair_half, 0.0, stair_bottom.z),
+		Vector3(stair_bottom.x - stair_half, 0.0, 0.0),
+		Vector3(stair_bottom.x - stair_half, L1, 0.0),
+		Vector3(stair_bottom.x + stair_half, 0.0, stair_bottom.z),
+		Vector3(stair_bottom.x + stair_half, 0.0, 0.0),
+		Vector3(stair_bottom.x + stair_half, L1, 0.0),
+	])
+	var stair_mass_shape := CollisionShape3D.new()
+	stair_mass_shape.name = "col_a_mezz_stair_body"
+	stair_mass_shape.shape = stair_mass
+	collision_body.add_child(stair_mass_shape)
+	kit.collision_count += 1
 	for index in range(20):
 		var tread_y: float = stair_bottom.y + stair_riser * float(index + 1)
 		# Oak tread cap stops 40 mm short of the riser so the kit's 12 mm dark
@@ -1259,20 +1158,20 @@ func _build_volume_b() -> void:
 	for x: float in [9.2, 14.6]:
 		_box("b_south_fin", Vector3(x, B_ROOF * 0.5, B_Z1 + 0.48), Vector3(0.4, B_ROOF, 0.9), WHITE, false)
 	# West facade, atrium side: low wall with three openings, glazed upper band.
+	# 钢板通道口只保留两处：地面门厅门与空中连桥口；原坡道平台那个
+	# 1.8×2.8 m 的楼上门洞已封成整面白墙（坡道已拆，蓝框出口封堵）。
 	kit.wall_with_openings(
 		"b_west_low", Vector3(B_X0, 0.0, B_Z0), Vector3(B_X0, 0.0, AT_Z1), 7.0, 0.32, WHITE,
 		[
-			{"offset": 7.0, "width": 1.8, "bottom": 4.0, "top": 6.8},
 			{"offset": 10.0, "width": 3.0, "bottom": 0.0, "top": 3.2},
-			# Ramp landing portal: sill lowered under the landing slab so the oak
-			# deck never shares a plane with the wall.
+			# Sky bridge portal: sill lowered under the deck so the oak bridge
+			# never shares a plane with the wall.
 			{"offset": 16.0, "width": 2.8, "bottom": 3.88, "top": 6.8},
 		],
 		true, "stone_base", ""
 	)
-	_line_opening("b_west_window_trim", Vector3(B_X0, 0.0, B_Z0), Vector3(B_X0, 0.0, AT_Z1), 7.0, 1.8, 4.0, 6.8, 0.32)
 	_line_opening("b_west_door_trim", Vector3(B_X0, 0.0, B_Z0), Vector3(B_X0, 0.0, AT_Z1), 10.0, 3.0, 0.0, 3.2, 0.32)
-	_line_opening("b_west_ramp_trim", Vector3(B_X0, 0.0, B_Z0), Vector3(B_X0, 0.0, AT_Z1), 16.0, 2.8, 3.88, 6.8, 0.32)
+	_line_opening("b_west_bridge_trim", Vector3(B_X0, 0.0, B_Z0), Vector3(B_X0, 0.0, AT_Z1), 16.0, 2.8, 3.88, 6.8, 0.32)
 	kit.wall_with_openings(
 		"b_west_upper", Vector3(B_X0, 7.0, B_Z0), Vector3(B_X0, 7.0, AT_Z1), 3.8, 0.32, WHITE,
 		[{"offset": 0.5, "width": 17.5, "bottom": 0.3, "top": 3.5}]
@@ -1301,7 +1200,7 @@ func _build_volume_b() -> void:
 
 
 func _build_atrium() -> void:
-	# North end: two white piers frame a 5 m picture opening to the tree court.
+	# North end: two white piers frame a 5 m picture opening to the north court.
 	_box("atrium_north_pier_w", Vector3(-5.25, ATRIUM_ROOF * 0.5, AT_Z0), Vector3(1.5, ATRIUM_ROOF, 0.4), WHITE, true)
 	kit.wall_with_openings(
 		"atrium_north_pier_e", Vector3(0.5, 0.0, AT_Z0), Vector3(AT_X1, 0.0, AT_Z0), ATRIUM_ROOF, 0.4, WHITE,
@@ -1336,7 +1235,7 @@ func _build_atrium() -> void:
 
 
 # ---------------------------------------------------------------------------
-# The tiny north court: 12 x 6 m of gravel, low white walls and one tree.
+# The tiny north court: 12 x 6 m of paving, low white walls, a relief back wall.
 # ---------------------------------------------------------------------------
 
 
@@ -1357,39 +1256,17 @@ func _build_north_court() -> void:
 	_recess_line("court_wall_joint_e", Vector3(AT_X1 - 0.156, 0.0, z0), Vector3(AT_X1 - 0.156, 0.0, A_Z0), 1.1)
 	_recess_line("court_wall_joint_e", Vector3(AT_X1 - 0.156, 0.0, z0), Vector3(AT_X1 - 0.156, 0.0, A_Z0), 2.2)
 	# The courtyard back wall gets a cast-concrete relief of staggered fins, so
-	# the single tree stands in front of architecture instead of a blank field.
+	# the wall reads as architecture instead of a blank field.
 	var relief_x0 := -4.6
 	for index in range(9):
 		var x := relief_x0 + float(index) * 0.62
 		var fin_height := 2.2 + 0.55 * absf(sin(float(index) * 1.1))
 		_champher_relief_fin(x, fin_height, index)
 	_detail("court_relief_shadow", Vector3(-2.2, 0.035, z0 + 0.17), Vector3(5.4, 0.02, 0.05), JOINT)
-	# A small planting ring grounds the tree; the rest of the court is pale
-	# gravel so the enclosed court does not read as a black pit from the atrium.
-	kit.floor_rect("court_tree_bed", Rect2(-1.85, -16.15, 1.9, 1.9), 0.05, 0.06, GRAVEL)
-	for spec: Array in [
-		[Vector3(-0.9, 0.06, -16.18), Vector3(2.06, 0.12, 0.12)],
-		[Vector3(-0.9, 0.06, -14.22), Vector3(2.06, 0.12, 0.12)],
-		[Vector3(-1.88, 0.06, -15.2), Vector3(0.12, 0.12, 2.06)],
-		[Vector3(0.08, 0.06, -15.2), Vector3(0.12, 0.12, 2.06)],
-	]:
-		_chamfer("court_bed_kerb", spec[0], spec[1], STONE_BASE, 0.018)
-	# Warm LED slot set into the kerb top: the court is a deep shaded court, so
-	# the tree bed needs its own light source to read at all.
-	_detail("court_bed_led_n", Vector3(-0.9, 0.125, -16.17), Vector3(1.9, 0.012, 0.018), DIFFUSER)
-	_detail("court_bed_led_s", Vector3(-0.9, 0.125, -14.23), Vector3(1.9, 0.012, 0.018), DIFFUSER)
-	# Tree: slender three-tier canopy instead of the shared lollipop tree().
-	_slender_tree("court_tree", Vector3(-0.9, 0.06, -15.2), 5.6, 1.35, 17)
-	# Two uplights in the tree bed light the trunk; the fixtures are visible.
-	_uplit_fixture("court_tree_uplight", Vector3(-1.45, 0.12, -15.6), 2.4, 7.5)
-	_uplit_fixture("court_tree_uplight", Vector3(-0.35, 0.12, -14.8), 2.2, 7.0)
-	kit.shrub("court_shrub_w", Vector3(-2.35, 0.06, -14.15), 0.58, 0.66, 70, LEAF_CARD, 21)
-	kit.shrub("court_shrub_e", Vector3(0.55, 0.06, -16.05), 0.46, 0.54, 58, LEAF_CARD_LIGHT, 22)
-	# A slim slatted bench sits against the east wall of the court.
-	_bench(Vector3(4.9, 0.02, -15.0), 90.0, 2.4)
-	_bench(Vector3(-4.6, 0.02, -14.4), 0.0, 1.9)
-	# Low concrete seats keep the gravel field from reading as an empty tray.
-	_box_prop("court_seat_b", Vector3(-4.4, 0.21, -16.4), Vector3(0.52, 0.42, 1.5), CONCRETE)
+	# This court is a display room as well, so the planting ring, the tree, the
+	# shrubs, the kerb uplights, the benches and the concrete seats that used to
+	# dress the gravel are all gone. The relief wall, the low white walls, the
+	# paving and the court fill light are what remains.
 
 
 ## One staggered relief fin on the courtyard back wall.
@@ -1400,75 +1277,19 @@ func _champher_relief_fin(x: float, height: float, index: int) -> void:
 
 
 # ---------------------------------------------------------------------------
-# Ramp, landing and sky bridge.
+# Sky bridge. The oak ramp, its landing, guard rails and support columns that
+# used to climb the atrium were removed: the landing's upper doorway in the
+# east wall is now a solid wall, so the bridge is reached through the west
+# mezzanine stair instead.
 # ---------------------------------------------------------------------------
 
 
-func _build_ramp_and_bridge() -> void:
-	var ramp_bottom := Vector3(RAMP_X, -0.045, RAMP_Z_BOTTOM)
-	# -0.045 keeps the *collision* deck exactly level with the 4.0 m landing; the
-	# ramp deck is then finished with a nosing plate instead of an open lip.
-	var ramp_top := Vector3(RAMP_X, RAMP_RISE - 0.045, RAMP_Z_TOP - 0.02)
-	kit.ramp("atrium_ramp", ramp_bottom, ramp_top, RAMP_WIDTH, 0.16, OAK, true)
-	kit.floor_rect("ramp_landing", Rect2(2.35, -5.2, 3.65, 2.2), L1, 0.22, OAK)
+func _build_bridge() -> void:
 	# Bridge deck stops at the two wall faces (no 5 cm coplanar overlap with the
 	# mezzanine slab) and gets a steel nosing at each end to hide the joint.
 	kit.floor_rect("sky_bridge", Rect2(-6.0, BRIDGE_Z0, 12.0, BRIDGE_Z1 - BRIDGE_Z0), L1, 0.22, OAK)
 	for x_end: float in [-6.0, 6.0]:
 		_box("bridge_nosing", Vector3(x_end, L1 + 0.012, (BRIDGE_Z0 + BRIDGE_Z1) * 0.5), Vector3(0.24, 0.024, BRIDGE_Z1 - BRIDGE_Z0 + 0.06), METAL)
-	# Ramp nose plate bridges the ramp/landing joint. Visual only: the ramp's own
-	# slope collider already ends level with the landing at 4.0 m, and giving the
-	# 3 cm nosing its own box would block the player at the top of the ramp.
-	_box("ramp_landing_nose", Vector3(RAMP_X, 3.995, -3.1), Vector3(RAMP_WIDTH + 0.06, 0.07, 0.26), OAK)
-	var left_bottom := Vector3(RAMP_X - RAMP_WIDTH * 0.5, 0.0, RAMP_Z_BOTTOM)
-	var left_top := Vector3(RAMP_X - RAMP_WIDTH * 0.5, RAMP_RISE, RAMP_Z_TOP)
-	var right_bottom := Vector3(RAMP_X + RAMP_WIDTH * 0.5, 0.0, RAMP_Z_BOTTOM)
-	var right_top := Vector3(RAMP_X + RAMP_WIDTH * 0.5, RAMP_RISE, RAMP_Z_TOP)
-	_sloped_railing("ramp_rail_w", left_bottom, left_top, 1.04, 1.5, true)
-	_sloped_railing("ramp_rail_e", right_bottom, right_top, 1.04, 1.5, true)
-	# Oak fascia closes the deck edge so the soffit is not a floating black band
-	# when seen from underneath. A dark steel trim + warm LED slot run under it.
-	_sloped_panel("ramp_fascia_w", left_bottom + Vector3(-0.02, 0.0, 0.0), left_top + Vector3(-0.02, 0.0, 0.0), 0.06, 0.34, OAK, 0.08)
-	_sloped_panel("ramp_fascia_e", right_bottom + Vector3(0.02, 0.0, 0.0), right_top + Vector3(0.02, 0.0, 0.0), 0.06, 0.34, OAK, 0.08)
-	_sloped_panel("ramp_fascia_trim_w", left_bottom + Vector3(-0.052, 0.0, 0.0), left_top + Vector3(-0.052, 0.0, 0.0), 0.012, 0.05, DARK_STEEL, -0.33, false)
-	_sloped_panel("ramp_fascia_trim_e", right_bottom + Vector3(0.052, 0.0, 0.0), right_top + Vector3(0.052, 0.0, 0.0), 0.012, 0.05, DARK_STEEL, -0.33, false)
-	_sloped_panel("ramp_led", left_bottom + Vector3(0.07, 0.0, 0.0), left_top + Vector3(0.07, 0.0, 0.0), 0.018, 0.012, DIFFUSER, -0.26, false)
-	# Slender black columns and cross ties keep the ramp reading as a floating
-	# oak ribbon rather than a solid mass.
-	for z: float in [4.9, 1.1, -2.5]:
-		var t := (RAMP_Z_BOTTOM - z) / (RAMP_Z_BOTTOM - RAMP_Z_TOP)
-		var surface: float = RAMP_RISE * t
-		var column_height: float = maxf(0.22, surface - 0.18)
-		for side: float in [-1.0, 1.0]:
-			kit.cylinder(
-				architecture, "ramp_column",
-				Vector3(RAMP_X + side * (RAMP_WIDTH * 0.5 - 0.24), column_height * 0.5, z),
-				0.075, column_height, DARK_STEEL, false, Vector3.ZERO, true, 12
-			)
-			# Cast steel shoe plate under each column, so no column grows out of
-			# the floor without a base.
-			_detail("ramp_column_base", Vector3(RAMP_X + side * (RAMP_WIDTH * 0.5 - 0.24), 0.012, z),
-				Vector3(0.24, 0.024, 0.24), DARK_STEEL)
-		kit.beam_between(
-			"ramp_tie",
-			Vector3(RAMP_X - RAMP_WIDTH * 0.5 + 0.2, column_height - 0.12, z),
-			Vector3(RAMP_X + RAMP_WIDTH * 0.5 - 0.2, column_height - 0.12, z),
-			0.06, DARK_STEEL, false
-		)
-	# The landing used to float with no visible support; two slim columns and a
-	# perimeter fascia give it a legible edge.
-	for x: float in [2.62, 5.66]:
-		kit.cylinder(architecture, "landing_column", Vector3(x, 1.89, -4.86), 0.07, 3.78, DARK_STEEL, false, Vector3.ZERO, true, 12)
-		_detail("landing_column_base", Vector3(x, 0.012, -4.86), Vector3(0.22, 0.024, 0.22), DARK_STEEL)
-	_box("landing_fascia_n", Vector3(4.15, L1 - 0.10, -5.16), Vector3(3.72, 0.20, 0.075), OAK)
-	_box("landing_fascia_w", Vector3(2.375, L1 - 0.10, -4.1), Vector3(0.075, 0.20, 2.26), OAK)
-	_light_line("landing_fascia_light", Vector3(2.42, L1 - 0.215, -5.0), Vector3(2.42, L1 - 0.215, -3.2), 0.03)
-	# Landing guardrails. Gate 9: authored steel railing, except the 0.65 m
-	# return rail (landing_rail_s), which is too short for a 2.14 m segment and
-	# stays procedural (see _hero_level_railing guard).
-	_level_rail("landing_rail_w", Vector3(2.4, 0.0, -5.1), Vector3(2.4, 0.0, -3.05), L1, 1.04, 1.3, true, true)
-	_level_rail("landing_rail_n", Vector3(2.4, 0.0, -5.1), Vector3(5.95, 0.0, -5.1), L1, 1.04, 1.3, true, true)
-	_level_rail("landing_rail_s", Vector3(5.3, 0.0, -3.05), Vector3(5.95, 0.0, -3.05), L1, 1.04, 0.8, true, true)
 	# Sky bridge railings and fascia: the old 22 cm black bands became a slim oak
 	# fascia with a recessed LED slot and a steel shadow line. Gate 9: both bridge
 	# rails are authored steel segments.
@@ -1548,7 +1369,7 @@ func _skylight_strip(node_name: String, center: Vector3, length: float, width: f
 
 
 # ---------------------------------------------------------------------------
-# Entrance: floating canopy, paved forecourt, planters.
+# Entrance: floating canopy and paved forecourt.
 # ---------------------------------------------------------------------------
 
 
@@ -1563,19 +1384,224 @@ func _build_entry() -> void:
 	# Recessed downlights in the canopy soffit, matching the fill light.
 	for x: float in [-4.6, -1.7, 1.2, 4.1]:
 		kit.light_fixture(theme_props, "canopy_downlight", Vector3(x, 3.655, 10.35), "downlight", DARK_STEEL, LENS, 0.0, 1.0)
-	# Low benches along the canopy edge, pulled south of the planter pair.
-	_bench(Vector3(-4.6, 0.0, 13.9), 0.0, 2.6)
-	_bench(Vector3(3.6, 0.0, 13.9), 0.0, 2.2)
-	# Two stone planters with slender multi-stem trees frame the entrance.
-	_rect_planter("entry_planter_w", Vector3(-4.55, 0.0, 12.2), Vector2(1.7, 1.5), 31)
-	_slender_tree("entry_tree_w", Vector3(-4.55, 0.48, 12.2), 2.6, 0.62, 41)
-	_rect_planter("entry_planter_e", Vector3(4.55, 0.0, 12.2), Vector2(1.7, 1.5), 32)
-	_slender_tree("entry_tree_e", Vector3(4.55, 0.48, 12.2), 2.4, 0.58, 42)
-	# Tree-pit uplights: the entrance planters sit in the tree's own shadow, so
-	# a warm wash from inside the bed lifts the canopy and the planter face.
-	for spec: Array in [[Vector3(-4.55, 0.5, 12.2), 1.5], [Vector3(4.55, 0.5, 12.2), 1.5]]:
-		add_spot("entry_planter_uplight", spec[0], spec[0] + Vector3(0.0, 3.0, 0.35),
-			float(spec[1]), 4.0, 62.0, Color(1.0, 0.86, 0.66), false, false)
+	# The entrance plaza is a display room too, so the benches along the canopy
+	# edge, the two stone planters with their multi-stem trees and the tree-pit
+	# uplights that only served that planting were removed. The canopy, its
+	# columns, the soffit downlights and the paved forecourt stay.
+
+
+# ---------------------------------------------------------------------------
+# Site: the museum stands on a street block. A large ground plane replaces
+# the void around the floating slabs; in front (south) a flush sidewalk, a
+# shared-surface street and the opposite building row close the view in every
+# direction. Every walking surface is exactly y = 0.0 so the visitor never
+# meets a step.
+# ---------------------------------------------------------------------------
+
+
+func _build_site() -> void:
+	var half := 26.0
+	var front_z := 31.6
+	var road_z0 := 20.6
+	var road_z1 := 28.4
+	# Street-plane ground continues to the horizon under everything.
+	_box("site_base_ground", Vector3(0.0, -0.20, 22.0), Vector3(240.0, 0.30, 220.0), SITE_GROUND, false, 0.0, false)
+	# Sidewalk / shared-surface street / opposite sidewalk (all flush, y=0).
+	kit.floor_rect("site_sidewalk_south", Rect2(-59.0, 17.2, 118.0, road_z0 - 17.2), 0.0, 0.3, SITE_PAVE)
+	kit.floor_rect("site_road", Rect2(-59.0, road_z0, 118.0, road_z1 - road_z0), 0.0, 0.3, SITE_ROAD)
+	kit.floor_rect("site_sidewalk_north", Rect2(-59.0, road_z1, 118.0, 33.42 - road_z1), 0.0, 0.3, SITE_PAVE)
+	# Gravel side courts beside the forecourt and the south terrace: a stone
+	# apron against the slabs, then gravel out to the boundary walls.
+	kit.floor_rect("site_court_west_path", Rect2(-7.8, 8.2, 1.8, 9.0), 0.0, 0.3, STONE)
+	kit.floor_rect("site_court_west", Rect2(-half, 8.2, half - 7.8, 9.0), 0.0, 0.3, GRAVEL)
+	kit.floor_rect("site_court_east_path", Rect2(19.0, 14.2, 1.2, 3.0), 0.0, 0.3, STONE)
+	kit.floor_rect("site_court_east", Rect2(20.2, 14.2, half - 20.2, 3.0), 0.0, 0.3, GRAVEL)
+	# Flush gutter slots separate paving from asphalt (no raised kerb).
+	_paving_joint("site_gutter_south", Vector3(0.0, 0.0, road_z0), Vector3(118.0, 0.0, 0.24), DARK_STEEL)
+	_paving_joint("site_gutter_north", Vector3(0.0, 0.0, road_z1), Vector3(118.0, 0.0, 0.24), DARK_STEEL)
+	# Paving joints on the two sidewalks.
+	for z: float in [18.9, 30.9]:
+		_paving_joint("site_pave_joint", Vector3(0.0, 0.0, z), Vector3(118.0, 0.0, 0.024))
+	for x: float in [-56.0, -52.0, -48.0, -44.0, -40.0, -36.0, -32.0, -28.0, -24.0, -20.0, -16.0, -12.0, -8.0, -4.0, 0.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0, 40.0, 44.0, 48.0, 52.0, 56.0]:
+		_paving_joint("site_pave_joint", Vector3(x, 0.0, 18.9), Vector3(0.024, 0.0, 3.4))
+	# Zebra crossing on the forecourt axis: seven horizontal bars 3.6 m long
+	# (east-west across the 3.6 m crossing band) and 0.45 m deep, stepping
+	# across the road from z = 21.3 to 27.3 so the crossing reads as a ladder
+	# laid from the forecourt to the opposite building.
+	for z: float in [21.3, 22.3, 23.3, 24.3, 25.3, 26.3, 27.3]:
+		_detail("site_crosswalk", Vector3(0.0, 0.003, z), Vector3(3.6, 0.007, 0.45), SITE_PAINT)
+	for x: float in [-57.9, -51.9, -45.9, -39.9, -33.9, -27.9, -21.9, -15.9, -9.9, -3.9, 3.9, 9.9, 15.9, 21.9, 27.9, 33.9, 39.9, 45.9, 51.9, 57.9]:
+		_detail("site_lane_dash", Vector3(x, 0.003, 24.5), Vector3(2.6, 0.007, 0.14), SITE_PAINT)
+	# Gravel-court edging.
+	_paving_joint("site_court_edge_w", Vector3(-7.8, 0.0, 12.7), Vector3(0.03, 0.0, 9.0), DARK_STEEL)
+	_paving_joint("site_court_edge_e", Vector3(20.2, 0.0, 15.7), Vector3(0.03, 0.0, 3.0), DARK_STEEL)
+	# Boundary walls: white site walls with a dark metal coping close both
+	# side courts and return to the two museum volumes.
+	_site_wall("site_wall_west", Vector3(-half, 0.0, 8.05), Vector3(-half, 0.0, front_z), 2.6, true)
+	_site_wall("site_wall_west_return", Vector3(-half, 0.0, 8.05), Vector3(A_X0, 0.0, 8.05), 2.6, false)
+	_site_wall("site_wall_east", Vector3(half, 0.0, 14.05), Vector3(half, 0.0, front_z), 2.6, true)
+	_site_wall("site_wall_east_return", Vector3(B_X1, 0.0, 14.05), Vector3(half, 0.0, 14.05), 2.6, false)
+	_recess_line("site_wall_west_joint", Vector3(-half + 0.156, 0.0, 8.05), Vector3(-half + 0.156, 0.0, front_z), 1.2)
+	_recess_line("site_wall_east_joint", Vector3(half - 0.156, 0.0, 14.05), Vector3(half - 0.156, 0.0, front_z), 1.2)
+	_recess_line("site_wall_west_return_joint", Vector3(-half + 0.2, 0.0, 8.206), Vector3(A_X0 + 0.1, 0.0, 8.206), 1.2)
+	_recess_line("site_wall_east_return_joint", Vector3(B_X1 + 0.1, 0.0, 13.894), Vector3(half - 0.2, 0.0, 13.894), 1.2)
+	# Glass balustrade on the south terrace, now that paving lies outside it.
+	_level_rail("terrace_rail_south", Vector3(6.08, 0.0, 17.12), Vector3(18.9, 0.0, 17.12), 0.0, 1.04, 1.55, true, false, true)
+	_level_rail("terrace_rail_east", Vector3(18.9, 0.0, 14.3), Vector3(18.9, 0.0, 17.12), 0.0, 1.04, 1.5, true, false, true)
+	# Street trees: a row in the west gravel court, one in the east court and
+	# a loose row along the sidewalk (also beyond the walls for continuity).
+	_site_tree("site_tree_w1", Vector3(-9.1, 0.0, 10.6), 6.2, 1.9, 311)
+	_site_tree("site_tree_w2", Vector3(-9.1, 0.0, 13.2), 6.9, 2.05, 312)
+	_site_tree("site_tree_w3", Vector3(-9.1, 0.0, 15.8), 6.3, 1.85, 313)
+	_site_tree("site_tree_e1", Vector3(22.6, 0.0, 15.7), 6.4, 1.95, 321)
+	_site_tree("site_tree_s1", Vector3(-30.5, 0.0, 19.3), 6.8, 2.1, 331)
+	_site_tree("site_tree_s2", Vector3(-13.6, 0.0, 19.3), 6.5, 1.95, 332)
+	_site_tree("site_tree_s3", Vector3(13.6, 0.0, 19.3), 6.9, 2.1, 333)
+	_site_tree("site_tree_s4", Vector3(30.5, 0.0, 19.3), 6.6, 2.0, 334)
+	# Two street lamps on the sidewalk edge.
+	for x: float in [-9.5, 9.5]:
+		kit.cylinder(architecture, "site_lamp_post", Vector3(x, 2.6, 20.15), 0.065, 5.2, DARK_STEEL, true, Vector3.ZERO, true, 12)
+		kit.cylinder(architecture, "site_lamp_base", Vector3(x, 0.22, 20.15), 0.12, 0.44, DARK_STEEL, false, Vector3.ZERO, true, 12)
+		_box("site_lamp_arm", Vector3(x, 5.16, 20.75), Vector3(0.07, 0.07, 1.2), DARK_STEEL)
+		_box("site_lamp_head", Vector3(x, 5.12, 21.32), Vector3(0.34, 0.07, 0.62), DARK_STEEL)
+		_box("site_lamp_lens", Vector3(x, 5.078, 21.32), Vector3(0.26, 0.024, 0.5), LENS, false, 0.0, false)
+	# Opposite building row and distant skyline.
+	_build_context_row()
+
+
+func _site_wall(node_name: String, start: Vector3, end: Vector3, height: float, trim: bool) -> void:
+	kit.wall_segment(node_name, start, end, height, 0.3, WHITE, true, trim)
+	var dx := end.x - start.x
+	var dz := end.z - start.z
+	var length := sqrt(dx * dx + dz * dz)
+	var yaw := rad_to_deg(atan2(-dz, dx))
+	_box(node_name + "_cap", Vector3((start.x + end.x) * 0.5, height + 0.05, (start.z + end.z) * 0.5),
+		Vector3(length + 0.14, 0.10, 0.42), JOINT, false, yaw)
+
+
+func _site_tree(tag: String, base: Vector3, height: float, crown_radius: float, seed: int) -> void:
+	# Square tree pit: soil field, dark-steel edging, a leaf-card tree (same
+	# family as the planting in the other themed venues) and a trunk collider.
+	_detail(tag + "_pit_soil", base + Vector3(0.0, 0.012, 0.0), Vector3(1.25, 0.024, 1.25), SOIL)
+	for offset: Vector3 in [Vector3(0.0, 0.0, -0.66), Vector3(0.0, 0.0, 0.66), Vector3(-0.66, 0.0, 0.0), Vector3(0.66, 0.0, 0.0)]:
+		var along_x := absf(offset.x) > 0.01
+		_detail(tag + "_pit_edge", base + Vector3(offset.x, 0.006, offset.z),
+			Vector3(0.05 if along_x else 1.42, 0.012, 1.42 if along_x else 0.05), DARK_STEEL)
+	kit.tree(tag, base, height, crown_radius, 170, LEAF_CARD, LEAF_CARD_LIGHT, BARK, seed)
+	kit.add_collision_cylinder(base + Vector3(0.0, 1.2, 0.0), 0.2, 2.4, Vector3.ZERO, tag + "_trunk")
+
+
+func _context_block(
+	tag: String,
+	x0: float,
+	x1: float,
+	front_z: float,
+	back_z: float,
+	height: float,
+	material_key: String,
+	collision: bool = true
+) -> void:
+	var cx := (x0 + x1) * 0.5
+	var cz := (front_z + back_z) * 0.5
+	var w := x1 - x0
+	var d := back_z - front_z
+	_box(tag, Vector3(cx, height * 0.5, cz), Vector3(w, height, d), material_key, collision)
+	# Parapet cap and a shadow reveal under it give the mass a clear cornice.
+	_box(tag + "_cap", Vector3(cx, height + 0.11, cz), Vector3(w + 0.22, 0.22, d + 0.22), material_key)
+	_detail(tag + "_reveal", Vector3(cx, height - 0.38, front_z - 0.01), Vector3(w, 0.035, 0.02), JOINT)
+
+
+func _context_band(
+	tag: String,
+	cx: float,
+	y0: float,
+	y1: float,
+	width: float,
+	z_front: float,
+	bays: int,
+	with_sill: bool = true
+) -> void:
+	# Dark glazing panel 6 cm proud of the facade, with metal mullions and
+	# slim top/bottom frame lines. Purely decorative, never adds collision.
+	var cy := (y0 + y1) * 0.5
+	var h := y1 - y0
+	_box(tag + "_glass", Vector3(cx, cy, z_front - 0.03), Vector3(width - 0.06, h - 0.04, 0.06), CONTEXT_GLASS, false, 0.0, false)
+	for index in range(bays + 1):
+		var x := cx - width * 0.5 + width * float(index) / float(bays)
+		_box(tag + "_mullion", Vector3(x, cy, z_front - 0.045), Vector3(0.07, h, 0.09), METAL, false, 0.0, false)
+	if with_sill:
+		for y: float in [y0, y1]:
+			_detail(tag + "_frame", Vector3(cx, y, z_front - 0.05), Vector3(width + 0.14, 0.09, 0.1), METAL)
+
+
+func _build_context_row() -> void:
+	var front := 31.6
+	# C1: long grey concrete block west of the axis.
+	_context_block("context_c1", -38.0, -10.6, front, 43.0, 8.6, CONTEXT_GRAY)
+	_context_band("context_c1_shop", -25.2, 0.45, 2.95, 20.8, front, 8)
+	_box("context_c1_shop_canopy", Vector3(-25.2, 3.22, 30.92), Vector3(13.6, 0.14, 1.36), DARK_STEEL)
+	_context_band("context_c1_ribbon_a", -25.2, 5.0, 6.1, 21.6, front, 8)
+	_context_band("context_c1_ribbon_b", -25.2, 6.9, 7.4, 21.6, front, 8, false)
+	_box("context_c1_bulkhead", Vector3(-29.5, 9.82, 37.4), Vector3(4.2, 2.0, 3.4), CONTEXT_GRAY)
+	_box("context_c1_bulkhead_b", Vector3(-15.5, 9.42, 36.8), Vector3(3.0, 1.4, 2.8), CONTEXT_GRAY)
+	# C2: white civic block set back on the axis, tall glazed slot + canopy.
+	_context_block("context_c2", -10.2, 6.6, 33.4, 46.0, 11.2, CONTEXT_WHITE)
+	_box("context_c2_slot", Vector3(-1.3, 3.9, 33.37), Vector3(3.6, 7.6, 0.06), CONTEXT_GLASS, false, 0.0, false)
+	_box("context_c2_slot_jamb_w", Vector3(-3.32, 4.0, 33.32), Vector3(0.24, 7.9, 0.22), CONTEXT_GRAY)
+	_box("context_c2_slot_jamb_e", Vector3(0.72, 4.0, 33.32), Vector3(0.24, 7.9, 0.22), CONTEXT_GRAY)
+	_box("context_c2_slot_lintel", Vector3(-1.3, 7.82, 33.32), Vector3(4.28, 0.24, 0.22), CONTEXT_GRAY)
+	_box("context_c2_canopy", Vector3(-1.3, 3.42, 32.48), Vector3(6.0, 0.16, 1.84), CONTEXT_GRAY)
+	for x: float in [-2.4, -0.2]:
+		_box("context_c2_slot_mullion", Vector3(x, 3.9, 33.32), Vector3(0.08, 7.6, 0.12), METAL, false, 0.0, false)
+	for y: float in [2.55, 5.15]:
+		_box("context_c2_slot_transom", Vector3(-1.3, y, 33.32), Vector3(3.6, 0.08, 0.12), METAL, false, 0.0, false)
+	_context_band("context_c2_ribbon_a", -1.8, 8.4, 9.1, 13.2, 33.4, 6)
+	_context_band("context_c2_ribbon_b", -1.8, 9.7, 10.2, 13.2, 33.4, 6, false)
+	for index in range(6):
+		_box("context_c2_fin", Vector3(1.5 + float(index) * 1.0, 9.6, 33.15), Vector3(0.16, 2.6, 0.5), CONTEXT_WHITE)
+	_box("context_c2_bulkhead", Vector3(-6.2, 12.52, 40.5), Vector3(3.8, 2.2, 4.2), CONTEXT_WHITE)
+	# C3: warm stone block east of the axis, pilasters over a glazed ground floor.
+	_context_block("context_c3", 9.2, 27.0, front, 42.5, 7.2, CONTEXT_WARM)
+	_context_band("context_c3_shop", 18.1, 0.45, 2.85, 14.2, front, 6)
+	_context_band("context_c3_ribbon", 18.1, 4.6, 5.8, 14.2, front, 6)
+	_box("context_c3_canopy", Vector3(18.1, 3.18, 30.95), Vector3(4.4, 0.14, 1.3), DARK_STEEL)
+	for x: float in [12.4, 18.1, 23.8]:
+		_box("context_c3_pilaster", Vector3(x, 3.6, 31.54), Vector3(0.42, 7.2, 0.2), CONTEXT_WARM)
+	_box("context_c3_bulkhead", Vector3(13.0, 8.22, 37.2), Vector3(3.4, 1.8, 3.0), CONTEXT_WARM)
+	# Flanking far blocks + end-of-street backdrop volumes.
+	_context_block("context_c0", -48.0, -40.4, 30.6, 41.0, 10.2, CONTEXT_WHITE, false)
+	_context_band("context_c0_ribbon_a", -44.2, 4.8, 5.8, 6.4, 30.6, 3)
+	_context_band("context_c0_ribbon_b", -44.2, 7.3, 8.2, 6.4, 30.6, 3, false)
+	_context_block("context_c4", 29.4, 40.5, 32.4, 43.0, 11.8, CONTEXT_GRAY, false)
+	_context_band("context_c4_ribbon_a", 34.9, 5.6, 6.8, 9.6, 32.4, 4)
+	_context_band("context_c4_ribbon_b", 34.9, 8.4, 9.4, 9.6, 32.4, 4, false)
+	_context_block("context_end_w", -58.0, -47.4, 15.0, 27.0, 9.6, CONTEXT_WARM, false)
+	_box("context_end_w_band_a", Vector3(-47.37, 5.6, 21.0), Vector3(0.06, 1.2, 8.8), CONTEXT_GLASS, false, 0.0, false)
+	_box("context_end_w_band_b", Vector3(-47.37, 7.9, 21.0), Vector3(0.06, 0.7, 8.8), CONTEXT_GLASS, false, 0.0, false)
+	_context_block("context_end_e", 45.0, 56.0, 16.0, 28.5, 8.6, CONTEXT_WHITE, false)
+	_box("context_end_e_band_a", Vector3(44.97, 5.0, 22.2), Vector3(0.06, 1.1, 9.4), CONTEXT_GLASS, false, 0.0, false)
+	_box("context_end_e_band_b", Vector3(44.97, 7.0, 22.2), Vector3(0.06, 0.7, 9.4), CONTEXT_GLASS, false, 0.0, false)
+	# Alleys between the blocks are closed with 3 m gate walls (plus a darker
+	# volume behind so nothing shows sky through the slot).
+	_box("context_reveal_w", Vector3(-10.4, 4.3, 32.5), Vector3(0.6, 8.6, 1.8), CONTEXT_GRAY)
+	kit.wall_segment("context_alley_e_wall", Vector3(6.6, -0.05, 32.6), Vector3(9.2, -0.05, 32.6), 3.05, 0.3, CONTEXT_GRAY, true, false)
+	_box("context_alley_e_cap", Vector3(7.9, 3.05, 32.6), Vector3(2.74, 0.12, 0.42), JOINT)
+	_detail("context_alley_e_gate", Vector3(7.9, 1.34, 32.43), Vector3(1.9, 2.5, 0.04), DARK_STEEL)
+	_box("context_alley_e_back", Vector3(7.9, 4.6, 38.2), Vector3(2.2, 9.2, 8.4), CONTEXT_WHITE)
+	kit.wall_segment("context_alley_ee_wall", Vector3(27.0, -0.05, 32.2), Vector3(29.4, -0.05, 32.2), 3.15, 0.3, CONTEXT_GRAY, true, false)
+	_box("context_alley_ee_cap", Vector3(28.2, 3.15, 32.2), Vector3(2.54, 0.12, 0.42), JOINT)
+	_detail("context_alley_ee_gate", Vector3(28.2, 1.4, 32.03), Vector3(1.8, 2.6, 0.04), DARK_STEEL)
+	_box("context_alley_ee_back", Vector3(28.2, 5.6, 38.2), Vector3(2.2, 11.2, 8.4), CONTEXT_GRAY)
+	kit.wall_segment("context_alley_ww_wall", Vector3(-40.4, -0.05, 31.1), Vector3(-38.0, -0.05, 31.1), 3.05, 0.3, CONTEXT_GRAY, true, false)
+	_box("context_alley_ww_cap", Vector3(-39.2, 3.05, 31.1), Vector3(2.54, 0.12, 0.42), JOINT)
+	_box("context_alley_ww_back", Vector3(-39.2, 4.2, 37.0), Vector3(2.2, 8.4, 8.0), CONTEXT_WHITE)
+	# Distant skyline blocks north and north-west / north-east so the horizon
+	# behind the museum is never a bare plane either.
+	_context_block("context_n_back", -18.0, 18.0, -45.0, -33.0, 13.6, CONTEXT_WHITE, false)
+	_box("context_n_back_band_a", Vector3(0.0, 9.4, -32.96), Vector3(30.0, 1.2, 0.06), CONTEXT_GLASS, false, 0.0, false)
+	_box("context_n_back_band_b", Vector3(0.0, 11.4, -32.96), Vector3(30.0, 0.7, 0.06), CONTEXT_GLASS, false, 0.0, false)
+	_context_block("context_nw", -54.0, -38.0, -28.0, -12.0, 11.2, CONTEXT_GRAY, false)
+	_context_block("context_ne", 36.0, 50.0, -24.0, -8.0, 9.8, CONTEXT_WARM, false)
 
 
 # ---------------------------------------------------------------------------
@@ -1625,8 +1651,9 @@ func _build_details() -> void:
 	_add_wall_mouldings(STONE_TRIM)
 	# White soffits hide the raw concrete slab undersides that used to read as
 	# dead black ceilings over the east gallery and under the mezzanine.
-	_soffit("b_ground_soffit", Rect2(6.1, -11.85, 12.7, 19.75), 3.66)
-	_soffit("a_mezz_soffit", Rect2(-19.25, 0.22, 13.05, 7.62), 3.66)
+	# 低矮厅的吊顶用带均匀底光的专用材质（见 _theme_materials 的 SOFFIT_LIT）
+	_soffit("b_ground_soffit", Rect2(6.1, -11.85, 12.7, 19.75), 3.66, SOFFIT_LIT)
+	_soffit("a_mezz_soffit", Rect2(-19.25, 0.22, 13.05, 7.62), 3.66, SOFFIT_LIT)
 	# Soffit panel joints: shallow 12 mm recessed lines on the white ceiling,
 	# aligned to the wall panel grid.
 	for x: float in [-17.5, -14.5, -11.5, -8.7]:
@@ -1681,65 +1708,28 @@ func _build_details() -> void:
 	for z: float in [-9.6, -4.4, 0.8]:
 		kit.light_fixture(theme_props, "b_upper_highbay", Vector3(9.4, 10.0, z), "downlight", DARK_STEEL, LENS, 0.0, 1.9)
 		kit.light_fixture(theme_props, "b_upper_highbay", Vector3(16.0, 10.0, z), "downlight", DARK_STEEL, LENS, 0.0, 1.9)
-	# Lobby downlights over the reception desk and the seating group.
+	# Lobby downlights over the reception desk.
 	for x: float in [7.4, 10.4, 13.4, 16.4]:
 		kit.light_fixture(theme_props, "lobby_downlight", Vector3(x, 10.55, 11.0), "downlight", DARK_STEEL, LENS, 0.0, 1.4)
 
 
 # ---------------------------------------------------------------------------
-# Furniture and planting (all under ThemeProps so graybox studies hide it).
+# Reception furniture (all under ThemeProps so graybox studies hide it).
 # ---------------------------------------------------------------------------
 
 
 func _build_props() -> void:
-	# Slatted benches on steel frames with brass feet, not solid oak boxes.
-	_bench(Vector3(-4.55, 0.0, 0.4), 90.0, 3.2)
-	_bench(Vector3(-17.9, 4.0, 4.0), 90.0, 2.8)
-	_bench(Vector3(16.6, 4.0, -1.6), 90.0, 3.2)
-	_bench(Vector3(12.2, 0.0, 9.0), 0.0, 2.6)
-	_bench(Vector3(-12.6, 0.0, -13.9), 180.0, 2.8)
-	# Stone planters with chamfered bodies, caps and sparse planting.
-	_rect_planter("atrium_planter_n", Vector3(4.5, 0.0, -9.7), Vector2(1.7, 1.0), 11)
-	# The mezzanine planter sits against the north balustrade with clear gaps.
-	_rect_planter("mezz_planter", Vector3(-17.9, 4.0, 1.1), Vector2(1.4, 1.0), 14)
-	_rect_planter("lobby_planter", Vector3(8.2, 0.0, 12.6), Vector2(1.6, 1.1), 15)
-	for spec: Array in [
-		[Vector3(-17.9, 4.48, 1.1), 1.2, 0.48, 63],
-	]:
-		_slender_tree("planter_tree", spec[0], float(spec[1]), float(spec[2]), int(spec[3]))
-	# Reception desk in the south lobby: chamfered body, stone plinth, oak top,
-	# brass toe kick and a light slot washing the front panel.
-	_chamfer("desk_body", Vector3(12.2, 0.47, 11.7), Vector3(3.0, 0.92, 0.68), WHITE, 0.012, 0.0, theme_props)
-	_chamfer("desk_plinth", Vector3(12.2, 0.035, 11.7), Vector3(2.86, 0.07, 0.56), DARK_STEEL, 0.006, 0.0, theme_props, false)
-	_chamfer("desk_top", Vector3(12.2, 0.945, 11.7), Vector3(3.3, 0.05, 0.86), OAK, 0.008, 0.0, theme_props)
-	_detail("desk_light", Vector3(12.2, 0.83, 11.375), Vector3(2.8, 0.014, 0.03), DIFFUSER)
-	_detail("desk_wall_panel", Vector3(12.2, 1.85, 12.02), Vector3(3.4, 2.6, 0.06), STONE_BASE)
-	# Behind-desk display shelf: two oak boards on a dark steel frame.
-	_chamfer("desk_shelf_a", Vector3(12.2, 1.72, 12.0), Vector3(3.2, 0.04, 0.3), OAK, 0.006, 0.0, theme_props)
-	_chamfer("desk_shelf_b", Vector3(12.2, 2.22, 12.0), Vector3(3.2, 0.04, 0.3), OAK, 0.006, 0.0, theme_props)
-	# Two stools and a monitor-free small task light keep the desk human scale.
-	kit.stool_detailed(theme_props, "desk_stool", Vector3(10.4, 0.0, 11.1), 0.20, 0.45, FELT, DARK_STEEL)
-	kit.stool_detailed(theme_props, "desk_stool", Vector3(11.3, 0.0, 11.1), 0.20, 0.45, FELT, DARK_STEEL)
-	# Lobby lounge group: a low table and two chairs on the existing carpet area.
-	kit.table_detailed(theme_props, "lobby_table", Vector3(15.6, 0.0, 9.2), 1.5, 0.85, 0.40, OAK, DARK_STEEL, 0.0)
-	kit.chair_detailed(theme_props, "lobby_chair", Vector3(14.35, 0.0, 9.2), FELT, DARK_STEEL, 90.0)
-	kit.chair_detailed(theme_props, "lobby_chair", Vector3(16.85, 0.0, 9.2), FELT, DARK_STEEL, -90.0)
+	# Every room in this venue is an exhibition room: the loose furniture that
+	# used to dress the halls is gone (five benches, three stone planters with
+	# their slender trees, the lobby table-and-chairs group), and the south
+	# lobby reception desk (chamfered body, oak top, wall panel with two oak
+	# shelves and two stools) has been removed as well, leaving the lobby clear.
+	pass
 
 
-func _box_prop(node_name: String, position: Vector3, size: Vector3, material_key: String) -> MeshInstance3D:
-	return kit.box(theme_props, node_name, position, size, material_key, false, Vector3.ZERO, true)
-
-
-func _bench(position: Vector3, yaw_deg: float, length: float) -> void:
-	# Gate 9: authored steel/wood bench replaces the procedural slatted bench.
-	# The procedural group stays in the tree (hidden) so its baked user paths /
-	# material wiring stay intact; collision is handled by the kit below.
-	var group = kit.bench_detailed(theme_props, "bench", position, length, 0.54, 0.455, OAK, DARK_STEEL, yaw_deg)
-	if group != null:
-		group.visible = false
-	_spawn_hero_asset("bench_steel_wood_01", position, yaw_deg, Vector3(length / 1.6, 0.99, 1.04))
-
-
+## Spawns an authored module under Architecture. The guardrails in
+## _hero_level_railing are its only caller since the benches and stone planters
+## left the halls; the venue no longer places any furniture hero asset.
 func _spawn_hero_asset(
 	asset_id: String,
 	position: Vector3,
@@ -1753,13 +1743,6 @@ func _spawn_hero_asset(
 	if node != null:
 		node.set_meta("gate9_hero_asset", true)
 	return node
-
-
-func _hide_by_prefix(prefix: String) -> void:
-	for raw in architecture.find_children("*", "MeshInstance3D", true, false):
-		var mesh_instance := raw as MeshInstance3D
-		if String(mesh_instance.name).begins_with(prefix):
-			mesh_instance.visible = false
 
 
 # ---------------------------------------------------------------------------
@@ -1778,8 +1761,17 @@ func _build_lighting() -> void:
 	var lamp_warm := Color(1.0, 0.885, 0.755)
 	add_omni("atrium_sky_fill", Vector3(0.0, 7.6, -2.0), 5.4, 22.0, sky_cool, true)
 	add_omni("under_bridge_fill", Vector3(0.0, 2.4, 5.4), 2.6, 10.0, lamp_warm, false)
-	add_omni("under_ramp_fill", Vector3(3.8, 1.6, 2.0), 1.7, 9.0, lamp_warm, false)
+	# Formerly under_ramp_fill: the ramp is gone, the fill stays to keep the
+	# east half of the atrium floor as bright as the rest of the hall.
+	add_omni("atrium_floor_fill_e", Vector3(3.8, 1.6, 2.0), 1.7, 9.0, lamp_warm, false)
 	add_omni("north_court_fill", Vector3(0.0, 3.4, -15.0), 1.7, 11.0, sky_cool, false)
+	# Street fill: the opposite row faces north and never sees the sun, so
+	# shadowless fills over the road lift its facades out of the navy ambient.
+	add_omni("site_street_fill_w", Vector3(-19.0, 7.6, 26.4), 3.2, 22.0, sky_warm, false)
+	add_omni("site_street_fill_c", Vector3(0.0, 8.0, 27.2), 3.6, 23.0, sky_warm, false)
+	add_omni("site_street_fill_e", Vector3(19.5, 7.6, 26.4), 3.2, 22.0, sky_warm, false)
+	add_omni("site_court_fill_w", Vector3(-15.0, 3.6, 13.0), 1.5, 15.0, sky_cool, false)
+	add_omni("site_court_fill_e", Vector3(22.6, 3.2, 15.6), 1.2, 10.0, sky_cool, false)
 	add_omni("a_hall_fill", Vector3(-12.6, 5.6, -7.5), 4.2, 19.0, sky_warm, true)
 	add_omni("a_hall_ceiling_wash", Vector3(-12.6, 6.9, -9.0), 2.8, 14.0, lamp_warm, false)
 	add_omni("a_south_fill", Vector3(-13.0, 2.9, 4.0), 1.5, 12.0, sky_warm, false)
@@ -1795,17 +1787,17 @@ func _build_lighting() -> void:
 	add_omni("b_lobby_ceiling_wash", Vector3(12.6, 9.9, 11.0), 2.2, 13.0, lamp_warm, false)
 	add_omni("stair_fill", Vector3(-9.5, 2.6, -2.6), 1.9, 9.0, lamp_warm, false)
 	add_spot("stair_spot", Vector3(-9.4, 6.6, 0.4), Vector3(-9.5, 2.4, -2.8), 2.2, 13.0, 42.0, Color(0.94, 0.96, 1.0), false, true)
-	# One accent per exhibit. Wall items get a visible track above the painting
-	# and the spot is aimed at the canvas centre instead of the wall around it.
+	# One accent per exhibit. Wall items get a shadowed spot aimed at the
+	# canvas centre. The visible track bar / track-head meshes that used to
+	# accompany it were removed: they read as black sticks on the white walls
+	# and on the exterior glass, and carried no light of their own (the
+	# SpotLight below is the only emitter, so the illumination is unchanged).
 	for marker in anchors:
 		var forward := -marker.global_transform.basis.z
-		var right := marker.global_transform.basis.x
 		var base := marker.global_position
 		if String(marker.get_meta("kind", "")) == "wall":
 			var art_center := base + Vector3(0.0, 2.17, 0.0) + forward * 0.12
 			var head := base + Vector3(0.0, 3.52, 0.0) + forward * 0.16
-			_track_run("wall_art_track", base + Vector3(0.0, 3.52, 0.0) + forward * 0.10 - right * 1.0,
-				base + Vector3(0.0, 3.52, 0.0) + forward * 0.10 + right * 1.0, [head])
 			add_spot("exhibit_spot", head, art_center, 2.3, 4.6, 30.0, Color(1.0, 0.945, 0.855), false, true)
 			continue
 		var light_position := base + Vector3(0.0, 3.0, 0.0) + forward * 1.4

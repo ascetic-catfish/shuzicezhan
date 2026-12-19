@@ -8,205 +8,53 @@ import {
   ArrowLeft,
   ArrowRight,
   Box,
-  CheckCircle2,
-  Download,
   Loader2,
   MonitorPlay,
   Play,
-  RefreshCw,
 } from "lucide-react";
 import { StatusBadge } from "@/components/Badges";
 import { api, assetUrl } from "@/lib/api";
-import { formatBytes } from "@/lib/format";
 import { MISSING_PLACEHOLDER, isDisplayableImage } from "@/lib/media";
 import { hallInfo } from "@/lib/halls";
-import type { Exhibition, GodotBundleState, GodotClientInfo, GodotLaunchResult, GodotStatus } from "@/lib/types";
-
-function formatTimestamp(value: string | null | undefined): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("zh-CN", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
-}
+import type { Exhibition } from "@/lib/types";
 
 function errorText(error: unknown): string {
   if (error instanceof Error && error.message) return error.message;
   return "未知错误";
 }
 
-function buildReportTimestamp(report: GodotClientInfo["build_report"]): string {
-  if (!report || typeof report !== "object") return "";
-  for (const key of ["exported_at", "generated_at", "built_at", "finished_at", "started_at"]) {
-    const value = report[key];
-    if (typeof value === "string" && value) return formatTimestamp(value);
-  }
-  return "";
-}
-
-function StatePill({ tone, children }: { tone: "ok" | "warn" | "muted"; children: React.ReactNode }) {
-  const toneClass =
-    tone === "ok"
-      ? "bg-jade/20 text-emerald-100"
-      : tone === "warn"
-        ? "bg-amber-400/15 text-amber-100"
-        : "bg-white/[0.07] text-white/55";
-  return <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] ${toneClass}`}>{children}</span>;
-}
-
 export default function ViewExhibitionPage() {
   const params = useParams<{ id: string }>();
   const [exhibition, setExhibition] = useState<Exhibition | null>(null);
-  const [bundleState, setBundleState] = useState<GodotBundleState | null>(null);
-  const [godotStatus, setGodotStatus] = useState<GodotStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [fatalError, setFatalError] = useState("");
-  const [bundleError, setBundleError] = useState("");
-  const [statusError, setStatusError] = useState("");
-  const [exporting, setExporting] = useState(false);
-  const [launching, setLaunching] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
-  const [actionError, setActionError] = useState("");
-  const [exportNotice, setExportNotice] = useState("");
-  const [launchResult, setLaunchResult] = useState<GodotLaunchResult | null>(null);
-
-  const loadGodotState = useCallback(async (): Promise<{ bundle: GodotBundleState | null; status: GodotStatus | null }> => {
-    const [bundleAttempt, statusAttempt] = await Promise.allSettled([api.godotBundle(params.id), api.godotStatus()]);
-    let nextBundle: GodotBundleState | null = null;
-    let nextStatus: GodotStatus | null = null;
-    if (bundleAttempt.status === "fulfilled") {
-      nextBundle = bundleAttempt.value;
-      setBundleState(nextBundle);
-      setBundleError("");
-    } else {
-      setBundleError(errorText(bundleAttempt.reason));
-    }
-    if (statusAttempt.status === "fulfilled") {
-      nextStatus = statusAttempt.value;
-      setGodotStatus(nextStatus);
-      setStatusError("");
-    } else {
-      setStatusError(errorText(statusAttempt.reason));
-    }
-    return { bundle: nextBundle, status: nextStatus };
-  }, [params.id]);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       setLoading(true);
       setFatalError("");
-      const [exhibitionAttempt] = await Promise.allSettled([api.getExhibition(params.id)]);
-      if (!alive) return;
-      if (exhibitionAttempt.status === "fulfilled") {
-        setExhibition(exhibitionAttempt.value);
-      } else {
-        setFatalError(errorText(exhibitionAttempt.reason));
-        setLoading(false);
-        return;
+      try {
+        const value = await api.getExhibition(params.id);
+        if (alive) setExhibition(value);
+      } catch (error) {
+        if (alive) setFatalError(errorText(error));
+      } finally {
+        if (alive) setLoading(false);
       }
-      await loadGodotState();
-      if (!alive) return;
-      setLoading(false);
     })();
     return () => {
       alive = false;
     };
-  }, [params.id, loadGodotState]);
+  }, [params.id]);
 
   const exhibits = useMemo(() => exhibition?.exhibits || [], [exhibition]);
-  const roomStyle = bundleState?.room_style || exhibition?.room_style || exhibition?.visual_style || "museum";
+  const roomStyle = exhibition?.room_style || exhibition?.visual_style || "museum";
   const hall = hallInfo(roomStyle);
-  const published = bundleState?.published ?? (exhibition?.status === "published");
-  const client = godotStatus?.client || null;
-  const clientExists = Boolean(client?.exists) || Boolean(bundleState?.client_ready);
-  const bundle = bundleState?.bundle || null;
-  const bundleReady = Boolean(bundle?.exists);
-  const bundleStale = Boolean(bundle?.stale);
+  const published = exhibition?.status === "published";
   const modelCount = exhibits.filter((item) => item.model?.file_available).length;
   const imageCount = exhibits.reduce((sum, item) => sum + item.images.length, 0);
-  const anchorCount =
-    bundleState?.venue?.anchor_count ??
-    godotStatus?.venues?.find((venue) => venue.room_style === roomStyle)?.anchor_count ??
-    null;
   const venueName = hall.name;
-  const godotVenueName = bundleState?.venue?.name || "";
-
-  const exportBlockedReason = !published
-    ? "展览尚未发布，请先发布。"
-    : bundleError && !bundleState
-      ? "交接服务暂不可用，无法导出。"
-      : bundleState && !bundleState.can_export
-        ? "当前展览状态不允许导出展览包。"
-        : "";
-
-  const launchBlockedReason = !published
-    ? "展览尚未发布，无法启动客户端。"
-    : bundleError && !bundleState
-      ? "交接服务暂不可用，无法启动客户端。"
-      : !bundleReady
-        ? "请先导出展览包。"
-        : bundleStale
-          ? "展览内容已更新，请重新导出后再打开。"
-          : !clientExists
-            ? "未检测到 Godot Windows 客户端。"
-            : bundleState && !bundleState.can_launch
-              ? "客户端当前不可启动。"
-              : "";
-
-  async function exportBundle() {
-    if (!exhibition) return;
-    setExporting(true);
-    setActionError("");
-    setExportNotice("");
-    try {
-      const result = await api.exportGodotBundle(exhibition.id);
-      setBundleState(result);
-      setBundleError("");
-      const nextBundle = result.bundle;
-      if (nextBundle) {
-        setExportNotice(
-          `导出完成：${nextBundle.exhibit_count ?? 0} 件展品 · ${nextBundle.media?.image_count ?? 0} 张图片 · ${nextBundle.media?.model_count ?? 0} 个模型${nextBundle.warnings_count ? ` · ${nextBundle.warnings_count} 条提示` : ""}`,
-        );
-      } else {
-        setExportNotice("导出完成。");
-      }
-    } catch (error) {
-      setActionError(`导出失败：${errorText(error)}`);
-    } finally {
-      setExporting(false);
-    }
-  }
-
-  async function launchClient() {
-    if (!exhibition) return;
-    setLaunching(true);
-    setActionError("");
-    setLaunchResult(null);
-    try {
-      const result = await api.launchGodot(exhibition.id);
-      setLaunchResult(result);
-      if (result.exported) {
-        await loadGodotState();
-      }
-    } catch (error) {
-      setActionError(`启动客户端失败：${errorText(error)}`);
-    } finally {
-      setLaunching(false);
-    }
-  }
-
-  async function refreshGodot() {
-    setRefreshing(true);
-    setActionError("");
-    await loadGodotState();
-    setRefreshing(false);
-  }
 
   if (loading) {
     return (
@@ -266,6 +114,13 @@ export default function ViewExhibitionPage() {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
+            <Link
+              href={`/exhibitions/${exhibition.id}/tour`}
+              className="btn-primary"
+              data-testid="web-tour-entry"
+            >
+              <Play size={14} /> 在网页中参观
+            </Link>
             <Link href={`/create/review/${exhibition.id}`} className="btn-secondary">编辑展品</Link>
             <Link href={`/create/hall/${exhibition.id}`} className="btn-secondary">更换展厅</Link>
           </div>
@@ -280,7 +135,7 @@ export default function ViewExhibitionPage() {
               <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber-700" />
               <div>
                 <p className="text-[13px] font-medium text-amber-900">展览尚未发布</p>
-                <p className="mt-0.5 text-[12px] leading-5 text-amber-900/70">发布后才能导出展览包并启动桌面客户端。</p>
+                <p className="mt-0.5 text-[12px] leading-5 text-amber-900/70">发布后观众才能通过链接进入参观。</p>
               </div>
             </div>
             <Link href={`/create/hall/${params.id}`} className="btn-primary shrink-0 !py-2.5 !text-[12px]">
@@ -364,159 +219,48 @@ export default function ViewExhibitionPage() {
           <aside className="space-y-4 lg:sticky lg:top-24">
             <section
               className="overflow-hidden rounded-[24px] bg-[#1b1713] p-5 text-paper shadow-soft md:p-6"
-              aria-label="Godot 桌面客户端交接"
-              data-testid="godot-panel"
+              aria-label="网页参观"
+              data-testid="web-tour-panel"
             >
               <div className="flex items-start justify-between gap-3">
-                <h2 className="display text-[24px] leading-tight">Godot 桌面客户端交接</h2>
+                <h2 className="display text-[24px] leading-tight">网页参观</h2>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-white/70">
                   <MonitorPlay size={16} />
                 </span>
               </div>
-              <p className="mt-2 text-[12px] leading-6 text-white/45">导出展览包，在 Windows 桌面客户端中参观。</p>
+              <p className="mt-2 text-[12px] leading-6 text-white/45">
+                用浏览器直接走进展厅：第一人称行走、馆内小地图、展品清单与 AI 讲解员都在，和桌面端同一套场馆与展品数据，不需要安装任何客户端。
+              </p>
+
+              <Link
+                href={`/exhibitions/${exhibition.id}/tour`}
+                className="btn-primary mt-5 w-full !bg-paper !py-3 !text-ink hover:!bg-white"
+                data-testid="web-tour-panel-entry"
+              >
+                <Play size={15} /> 开始参观
+              </Link>
+              {!published && (
+                <p className="mt-2 text-center text-[11px] leading-5 text-white/40">
+                  展览尚未发布：现在可以自己进去看，发布后观众也能通过链接进入。
+                </p>
+              )}
 
               <div className="mt-5 rounded-2xl bg-white/[0.05] p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] text-white/45">客户端</span>
-                  {client ? (
-                    client.exists ? (
-                      <StatePill tone="ok"><CheckCircle2 size={11} /> 已就绪</StatePill>
-                    ) : (
-                      <StatePill tone="warn"><AlertTriangle size={11} /> 未找到</StatePill>
-                    )
-                  ) : (
-                    <StatePill tone="warn"><AlertTriangle size={11} /> 状态不可用</StatePill>
-                  )}
-                </div>
-                {client ? (
-                  <>
-                    <p className="mt-2 break-all font-mono text-[11px] leading-5 text-white/60" data-testid="godot-client-executable">
-                      {client.executable || "—"}
-                    </p>
-                    <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] leading-5 text-white/40">
-                      <span>体积 {client.size_bytes ? formatBytes(client.size_bytes) : "—"}</span>
-                      <span>构建于 {formatTimestamp(client.modified_at)}</span>
-                      {buildReportTimestamp(client.build_report) && <span>导出于 {buildReportTimestamp(client.build_report)}</span>}
-                    </div>
-                  </>
-                ) : (
-                  <p className="mt-2 text-[12px] leading-5 text-amber-200/80">{statusError || "无法读取客户端状态。"}</p>
-                )}
-              </div>
-
-              <div className="mt-3 rounded-2xl bg-white/[0.05] p-4" data-testid="godot-bundle-state">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] text-white/45">展览包</span>
-                  {bundle ? (
-                    !bundle.exists ? (
-                      <StatePill tone="muted">尚未导出</StatePill>
-                    ) : bundle.stale ? (
-                      <StatePill tone="warn"><AlertTriangle size={11} /> 已过期</StatePill>
-                    ) : (
-                      <StatePill tone="ok"><CheckCircle2 size={11} /> 已导出</StatePill>
-                    )
-                  ) : (
-                    <StatePill tone="warn"><AlertTriangle size={11} /> 接口不可用</StatePill>
-                  )}
-                </div>
-
-                {bundle ? (
-                  bundle.exists ? (
-                    <>
-                      <p className="mt-2 break-all font-mono text-[11px] leading-5 text-white/60" data-testid="godot-bundle-path">
-                        {bundle.path}
-                      </p>
-                      <p className="mt-1 text-[11px] leading-5 text-white/40">导出时间 {formatTimestamp(bundle.generated_at)}</p>
-                      <p className="mt-1.5 text-[12px] leading-5 text-white/60" data-testid="godot-bundle-media">
-                        展品 {bundle.exhibit_count ?? "—"} 件 · 展台 {bundle.placement_count ?? "—"} 个 · 图片 {bundle.media?.image_count ?? 0} 张 · 模型 {bundle.media?.model_count ?? 0} 个 · 音频 {bundle.media?.audio_count ?? 0} 段
-                      </p>
-                      {(bundle.warnings_count ?? 0) > 0 && (
-                        <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-amber-400/10 px-2.5 py-2 text-[11px] leading-5 text-amber-100/85">
-                          <AlertTriangle size={12} className="mt-0.5 shrink-0" /> 导出时有 {bundle.warnings_count} 条提示
-                        </p>
-                      )}
-                      {(bundle.missing_count ?? 0) > 0 && (
-                        <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-red-500/10 px-2.5 py-2 text-[11px] leading-5 text-red-100/85">
-                          <AlertTriangle size={12} className="mt-0.5 shrink-0" /> {bundle.missing_count} 件素材缺失，客户端会以占位方式展示
-                        </p>
-                      )}
-                      {bundleStale && (
-                        <p className="mt-2 flex items-start gap-1.5 rounded-xl bg-amber-400/10 px-2.5 py-2 text-[11px] leading-5 text-amber-100/85">
-                          <AlertTriangle size={12} className="mt-0.5 shrink-0" /> 展览有更新，请重新导出
-                        </p>
-                      )}
-                    </>
-                  ) : (
-                    <p className="mt-2 text-[12px] leading-6 text-white/45">尚未导出展览包。</p>
-                  )
-                ) : (
-                  <div className="mt-2 rounded-xl bg-red-500/10 px-3 py-2.5 text-[12px] leading-5 text-red-100/80">
-                    <p className="flex items-center gap-1.5 font-medium"><AlertTriangle size={12} /> 无法读取展览包状态</p>
-                    <p className="mt-1 break-all text-red-100/60">{bundleError || "请稍后刷新"}</p>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-4 space-y-2">
-                <button
-                  type="button"
-                  onClick={exportBundle}
-                  disabled={exporting || Boolean(exportBlockedReason)}
-                  className="btn-primary w-full !bg-paper !py-3 !text-ink hover:!bg-white"
-                >
-                  {exporting ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
-                  {exporting ? "正在导出…" : "导出 Godot 展览包"}
-                </button>
-                {exporting && (
-                  <p className="text-center text-[11px] leading-5 text-white/40">正在复制模型与图片，请勿关闭页面</p>
-                )}
-                {!exporting && exportBlockedReason && (
-                  <p className="text-center text-[11px] leading-5 text-white/40" data-testid="godot-export-reason">{exportBlockedReason}</p>
-                )}
-
-                <button
-                  type="button"
-                  onClick={launchClient}
-                  disabled={launching || Boolean(launchBlockedReason)}
-                  className="btn-secondary w-full !border-white/20 !bg-white/[0.06] !py-3 !text-paper hover:!border-white/35 hover:!bg-white/[0.12] disabled:!opacity-40"
-                >
-                  {launching ? <Loader2 size={15} className="animate-spin" /> : <Play size={15} />}
-                  {launching ? "正在启动…" : "在 Godot 客户端中打开"}
-                </button>
-                {!launching && launchBlockedReason && (
-                  <p className="text-center text-[11px] leading-5 text-white/40" data-testid="godot-launch-reason">{launchBlockedReason}</p>
-                )}
-
-                {exportNotice && (
-                  <p className="rounded-xl bg-jade/20 px-3 py-2.5 text-[12px] leading-5 text-emerald-100" data-testid="godot-export-result">
-                    <CheckCircle2 size={12} className="mr-1 inline" /> {exportNotice}
-                  </p>
-                )}
-
-                {launchResult && (
-                  <div className="rounded-xl bg-jade/20 px-3 py-2.5 text-[12px] leading-5 text-emerald-100" data-testid="godot-launch-result">
-                    <p className="flex items-center gap-1.5 font-medium">
-                      <CheckCircle2 size={12} /> 客户端已启动
-                    </p>
-                    <p className="mt-1 text-white/55">启动时间 {formatTimestamp(launchResult.started_at)}</p>
-                    {launchResult.exported && <p className="mt-0.5 text-white/55">启动前已自动重新导出展览包</p>}
-                  </div>
-                )}
-
-                {actionError && (
-                  <p className="rounded-xl bg-red-500/15 px-3 py-2.5 text-[12px] leading-5 text-red-100/85" data-testid="godot-action-error">
-                    <AlertTriangle size={12} className="mr-1 inline" /> {actionError}
-                  </p>
-                )}
-
-                <button
-                  type="button"
-                  onClick={refreshGodot}
-                  disabled={refreshing}
-                  className="flex w-full items-center justify-center gap-1.5 pt-1.5 text-[12px] text-white/40 transition-colors hover:text-white/70 disabled:opacity-50"
-                >
-                  <RefreshCw size={11} className={refreshing ? "animate-spin" : ""} /> 刷新状态
-                </button>
+                <p className="flex items-center justify-between gap-2 text-[12px] text-white/45">
+                  <span>展厅</span>
+                  <span className="text-white/70">{venueName}</span>
+                </p>
+                <p className="mt-1.5 flex items-center justify-between gap-2 text-[12px] text-white/45">
+                  <span>展品</span>
+                  <span className="text-white/70">{exhibits.length} 件 · {modelCount} 件 3D 模型</span>
+                </p>
+                <p className="mt-1.5 flex items-center justify-between gap-2 text-[12px] text-white/45">
+                  <span>图片</span>
+                  <span className="text-white/70">{imageCount} 张</span>
+                </p>
+                <p className="mt-3 rounded-xl bg-white/[0.04] px-3 py-2 text-[11px] leading-5 text-white/40">
+                  进馆后按 F 呼叫讲解员，点击展品查看展签；左上角随时退出回到这页。
+                </p>
               </div>
             </section>
 
@@ -536,15 +280,12 @@ export default function ViewExhibitionPage() {
                 <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2 text-white">
                   <p className="display text-[22px] leading-none">{venueName}</p>
                   <span className="rounded-full bg-black/30 px-2.5 py-1 text-[11px] text-white/75 backdrop-blur">
-                    {anchorCount !== null ? `${anchorCount} 个展陈位` : "Godot 场馆"}
+                    {`${exhibits.length} 件展品`}
                   </span>
                 </div>
               </div>
               <div className="p-4">
                 <p className="text-[13px] text-ink/55">{hall.tagline}</p>
-                {godotVenueName && godotVenueName !== hall.name && (
-                  <p className="mt-1.5 break-all text-[11px] text-ink/35">场馆：{godotVenueName}</p>
-                )}
                 <Link href={`/create/hall/${params.id}`} className="btn-secondary mt-4 w-full !py-2.5 !text-[12px]">
                   更换展厅 <ArrowRight size={12} />
                 </Link>

@@ -22,7 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 InputSetup="*res://scripts/input_setup.gd"
-
+McpInteractionServer="*res://autoload/mcp_interaction_server.gd"
 [display]
 
 window/size/viewport_width=1600

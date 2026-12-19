@@ -14,6 +14,12 @@ extends "res://scripts/venue_base.gd"
 ##                plus an external courtyard stair up to the bridge deck.
 ##
 ## All architecture is composed from the shared venue_build_kit primitives.
+##
+## 展示策略：8 个可摆放展品的展厅（forecourt / entry_hall / courtyard /
+## honor_corridor / club_gallery / auditorium / honor_gallery / reading_gallery）
+## 内只保留建筑与构筑、展陈家具、灯具与导视——厅内不再摆放装饰（坐具、绿化、
+## 园林小品、休闲桌椅组一律不放），地面留白全部让给展台、展品与观众动线。
+## 例外：前庭旗杆/校旗属入口轴线地标构筑，不算装饰，保留不动。
 
 const BRICK := "brick_red"
 const PAVING := "courtyard"
@@ -24,6 +30,8 @@ const METAL := "black_metal"
 const GLASS := "glass"
 const CHALK := "chalkboard"
 const GREEN := "school_green"
+const CAMPUS_GROUND := "campus_ground"
+const CAMPUS_ROAD := "campus_road"
 const PLASTER := "plaster"
 const CEILING := "ceiling"
 const CEILING_DARK := "ceiling_dark"
@@ -38,13 +46,13 @@ const FOLIAGE_LIGHT := "leaf_card_light"
 const BARK := "tree_bark"
 const PAPER := "paper"
 const CANVAS := "canvas_light"
+## 前庭校旗布面（与砖红同色，单独命名以便旗面换料）。
+const RED_CLOTH := "campus_red_cloth"
 const SEAT := "theater_seat"
 const SEAT_LIGHT := "theater_seat_light"
 const SEAT_SHELL := "aud_seat_shell"
 ## 礼堂观众席从第几排开始（0 = 原第一排）。7 之后舞台前留出 8 m 展区。
 const SEAT_ROW_FIRST := 7
-const SOIL := "soil"
-const RED_CLOTH := "brick_red"
 
 # Floor elevations and storey heights.
 const L1 := 3.8
@@ -70,19 +78,29 @@ func _init() -> void:
 
 
 func _theme_materials(library: Dictionary) -> void:
-	# Gate 8: every override below duplicates a shared material into this venue
-	# only (Materials.with_tint returns a copy); the shared library used by the
-	# other five venues is never mutated.
-	# * Brick: a touch more macro variation so the coursed brick field stops
-	#   reading as the same 1 m tile repeated across every wall.
-	# * Timber: roughness up / specular down, because the bridge and gallery
-	#   decks were blowing out into white specular patches under the fill lights.
-	# * Seat shell: a very dark glossy near-black read as one continuous wall of
-	#   black behind each row; a slightly lighter, matte shell keeps the seat
-	#   silhouette readable instead of absorbing all detail.
-	library["brick_red"] = Materials.with_tint(library["brick_red"], Color(0.46, 0.19, 0.13), 0.88)
-	library["school_wood"] = Materials.with_tint(library["school_wood"], Color(0.52, 0.36, 0.23), 0.76)
-	library["oak"] = Materials.with_tint(library["oak"], Color(0.64, 0.48, 0.32), 0.64)
+	# Campus uses the authored Gate 9 material sets for actual brick, paving,
+	# timber and roof tile. These are venue-local resources, so the museum and
+	# other halls retain their existing calibrated palettes.
+	library["brick_red"] = Materials.library_pbr("wall_brick_red", 1.85, Color(0.84, 0.76, 0.70), 0.90, 0.0, true, 0.62, 0.15)
+	library["courtyard"] = Materials.library_pbr("floor_stone_paving", 2.5, Color(0.88, 0.84, 0.77), 0.92, 0.0, true, 0.62, 0.08)
+	library["terrazzo_warm"] = Materials.library_pbr("floor_terrazzo_speckle", 2.2, Color(0.82, 0.75, 0.65), 0.76, 0.0, true, 0.55, 0.08)
+	library["school_wood"] = Materials.library_pbr("wood_oak_plank", 1.35, Color(0.67, 0.48, 0.31), 0.78, 0.0, true, 0.58, 0.08)
+	library["oak"] = Materials.library_pbr("wood_oak_plank", 0.95, Color(0.76, 0.60, 0.41), 0.72, 0.0, true, 0.50, 0.05)
+	library["charcoal_tile"] = Materials.library_pbr("roof_clay_tile", 2.0, Color(0.66, 0.47, 0.34), 0.84, 0.0, true, 0.60, 0.10)
+	library["red_lacquer"] = Materials.with_tint(library["red_lacquer"], Color(0.30, 0.085, 0.055), 0.56, 0.0)
+	library[CAMPUS_GROUND] = Materials.pbr_from_texture_root(
+		"campus_grass", "res://assets/gate3/materials/campus_grass/",
+		4.6, Color(0.92, 0.95, 0.88), 0.98, 0.0, true, 0.74, 0.10
+	)
+	library[CAMPUS_ROAD] = Materials.library_pbr("floor_granite_dark", 3.2, Color(0.56, 0.53, 0.48), 0.94, 0.0, true, 0.42, 0.06)
+	# The generated lawn shader is intentionally rough and low-sheen; its hue is
+	# carried by the texture so wide shots keep natural variation rather than a
+	# single saturated green block.
+	_set_shader_params(library[CAMPUS_GROUND], {
+		"macro_variation": 0.14,
+		"macro_scale": 0.075,
+		"specular_base": 0.12,
+	})
 	library["theater_seat"] = Materials.with_tint(library["theater_seat"], Color(0.34, 0.075, 0.055), 0.78)
 	library["theater_seat_light"] = Materials.with_tint(library["theater_seat_light"], Color(0.46, 0.12, 0.085), 0.82)
 	library[SEAT_SHELL] = Materials.with_tint(library["black_metal"], Color(0.10, 0.10, 0.11), 0.56, 0.32)
@@ -100,19 +118,21 @@ func _theme_materials(library: Dictionary) -> void:
 	_set_shader_params(library[SEAT_SHELL], {
 		"specular_base": 0.30,
 	})
-	# The shared PBR sets are world-space triplanar; their world size decides the
-	# apparent brick / plank size. The campus venue tightens the red brick and
-	# timber so walls read at a human brick scale instead of huge stone blocks.
-	_set_world_size(library, "brick_red", 1.15)
-	_set_world_size(library, "school_wood", 0.95)
-	_set_world_size(library, "oak", 0.85)
-	_set_world_size(library, "courtyard", 2.0)
-	_set_world_size(library, "terrazzo_warm", 1.3)
+	# World-space texel density is authored per venue: brick courses resolve at a
+	# real brick scale, paving slabs stay broad, and timber grain does not stripe.
+	_set_world_size(library, "brick_red", 1.85)
+	_set_world_size(library, "school_wood", 1.35)
+	_set_world_size(library, "oak", 0.95)
+	_set_world_size(library, "courtyard", 2.5)
+	_set_world_size(library, "terrazzo_warm", 2.2)
+	_set_world_size(library, CAMPUS_GROUND, 4.6)
+	_set_world_size(library, CAMPUS_ROAD, 3.2)
 	_set_world_size(library, "stone_dark", 1.1)
 	_set_world_size(library, "ceiling", 3.0)
 	_set_world_size(library, "ceiling_dark", 2.2)
 	_set_world_size(library, "theater_seat", 0.62)
 	_set_world_size(library, "theater_seat_light", 0.58)
+	library["campus_red_cloth"] = Materials.with_tint(library["canvas_light"], Color(0.50, 0.08, 0.055), 0.94)
 
 
 func _set_shader_params(material: Material, values: Dictionary) -> void:
@@ -141,6 +161,7 @@ func _build_theme() -> void:
 	_build_bridge()
 	_build_stairs()
 	_build_courtyard_hardscape()
+	_build_campus_context()
 
 
 # ---------------------------------------------------------------------------
@@ -166,9 +187,18 @@ func _build_ground() -> void:
 	kit.floor_rect("east_wing_floor", Rect2(9.0, -2.0, 9.0, 14.0), 0.0, 0.4, STONE)
 	kit.floor_rect("auditorium_floor", Rect2(-18.0, -17.0, 36.0, 15.0), 0.0, 0.4, STONE)
 	kit.floor_rect("entry_floor", Rect2(-6.0, 12.0, 12.0, 7.0), 0.0, 0.4, STONE)
-	# Campus lawns beyond the wall, two centimetres below the paving so the
-	# ground plane reads through the gate without z-fighting.
-	kit.box(architecture, "campus_grounds", Vector3(0.0, -0.17, 4.0), Vector3(150.0, 0.3, 150.0), GREEN, false)
+	# Continuous campus terrain under the hall and the distant approach. Its PBR
+	# grass breakup keeps the view through the entry from collapsing into a flat
+	# green plane.
+	kit.box(architecture, "campus_grounds", Vector3(0.0, -0.17, 62.0), Vector3(420.0, 0.3, 420.0), CAMPUS_GROUND, true)
+	# The path beyond the gate widens into a forecourt and then meets the campus
+	# avenue. Slab borders make the approach legible at a distance.
+	kit.box(architecture, "campus_approach_walk", Vector3(0.0, 0.012, 36.0), Vector3(4.2, 0.04, 17.8), PAVING, false)
+	kit.box(architecture, "campus_forecourt_paving", Vector3(0.0, 0.012, 53.0), Vector3(34.0, 0.04, 15.0), PAVING, false)
+	kit.box(architecture, "campus_avenue", Vector3(0.0, 0.008, 69.0), Vector3(128.0, 0.035, 8.0), CAMPUS_ROAD, false)
+	for side: float in [-1.0, 1.0]:
+		kit.box(architecture, "campus_walkway", Vector3(side * 7.0, 0.01, 93.0), Vector3(2.4, 0.035, 39.0), PAVING, false)
+		kit.box(architecture, "campus_avenue_edge", Vector3(side * 7.2, 0.01, 69.0), Vector3(0.12, 0.04, 8.2), "stone_trim", false)
 	# Courtyard paving threshold bands (kept light for the frame budget).
 	for x in [-8.2, -2.2, 2.2, 8.2]:
 		kit.box(architecture, "courtyard_joint", Vector3(x, 0.0015, 5.0), Vector3(0.06, 0.003, 13.6), DARK, false)
@@ -643,20 +673,8 @@ func _build_upper_levels() -> void:
 		kit.box(architecture, "east_gallery_rail_endplate", Vector3(9.12, L1 + 0.55, z), Vector3(0.05, 1.1, 0.07), METAL, false)
 	# Bookshelves along the reading gallery's outer wall (two multimeshes).
 	_build_library_shelves()
-	# Reading tables, stools and lamps.
-	for z: float in [3.2, 10.2]:
-		kit.box(architecture, "reading_table_top", Vector3(13.2, L1 + 0.72, z), Vector3(0.95, 0.08, 2.2), OAK, false)
-		for side: float in [-1.0, 1.0]:
-			kit.box(architecture, "reading_table_leg", Vector3(13.2 + side * 0.36, L1 + 0.36, z - 0.85), Vector3(0.1, 0.72, 0.1), METAL, false)
-			kit.box(architecture, "reading_table_leg", Vector3(13.2 + side * 0.36, L1 + 0.36, z + 0.85), Vector3(0.1, 0.72, 0.1), METAL, false)
-		kit.cylinder(architecture, "reading_table_lamp", Vector3(13.2, L1 + 0.88, z - 0.6), 0.09, 0.2, GLOW, false, Vector3.ZERO, false, 10)
-		kit.cylinder(architecture, "reading_table_lamp_stem", Vector3(13.2, L1 + 0.8, z - 0.6), 0.03, 0.16, METAL, false, Vector3.ZERO, false, 6)
-		for side: float in [-1.0, 1.0]:
-			kit.cylinder(architecture, "reading_stool", Vector3(13.2, L1 + 0.23, z + side * 1.55), 0.18, 0.46, WOOD, false, Vector3.ZERO, true, 12)
-	# A low display bench under the south-wall exhibit.
-	kit.box(architecture, "reading_bench_seat", Vector3(15.9, L1 + 0.42, 10.9), Vector3(2.6, 0.12, 0.5), WOOD, false)
-	for side: float in [-1.0, 1.0]:
-		kit.box(architecture, "reading_bench_leg", Vector3(15.9 + side * 1.1, L1 + 0.21, 10.9), Vector3(0.12, 0.42, 0.42), METAL, false)
+	# 展厅内不再摆放装饰：阅览桌（含绑在桌面的台灯）与配套圆凳、靠南墙的矮长凳
+	# 全部移除；阅读画廊只留书架、书与阅览架，厅内地面不再有坐具与桌组占位。
 
 
 func _build_library_shelves() -> void:
@@ -818,44 +836,25 @@ func _build_stairs() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Courtyard: lawn, campus stone, notices, benches, lights.
+# Courtyard: notices, bollard lights, bin and threshold bands.
+# 展厅内不再摆放装饰：草坪/花池/校训石碑/树池/园凳已全部移除。
 # ---------------------------------------------------------------------------
 
 
 func _build_courtyard_hardscape() -> void:
-	# Raised lawn bed with a limestone kerb, soil and low hedges.
-	kit.box(architecture, "lawn_kerb_n", Vector3(0.0, 0.17, 6.4), Vector3(7.0, 0.34, 0.28), "stone_limestone", true)
-	kit.box(architecture, "lawn_kerb_s", Vector3(0.0, 0.17, 10.4), Vector3(7.0, 0.34, 0.28), "stone_limestone", true)
-	kit.box(architecture, "lawn_kerb_w", Vector3(-3.4, 0.17, 8.4), Vector3(0.28, 0.34, 3.72), "stone_limestone", true)
-	kit.box(architecture, "lawn_kerb_e", Vector3(3.4, 0.17, 8.4), Vector3(0.28, 0.34, 3.72), "stone_limestone", true)
-	kit.box(architecture, "lawn_soil", Vector3(0.0, 0.2, 8.4), Vector3(6.6, 0.24, 3.7), SOIL, false)
-	# Gate 8: the lawn top used to sit exactly on the soil top (both y=0.32) and
-	# z-fought across the whole bed; the turf is now 1 cm proud of the soil.
-	kit.box(architecture, "courtyard_lawn", Vector3(0.0, 0.28, 8.4), Vector3(6.4, 0.1, 3.5), GREEN, false)
-	for x: float in [-2.0, 0.0, 2.0]:
-		kit.shrub("lawn_hedge_north", Vector3(x, 0.33, 6.85), 0.55, 0.6, 60, FOLIAGE, int(31 + x * 10.0))
-		kit.shrub("lawn_hedge_south", Vector3(x, 0.33, 9.95), 0.55, 0.6, 60, FOLIAGE, int(41 + x * 10.0))
-	# Campus motto stone on the lawn, facing the entrance hall. Gate 8 text
-	# whitelist: the stone body stays, the carved motto lettering is removed.
-	kit.box(architecture, "campus_stone", Vector3(0.0, 0.7, 8.4), Vector3(2.1, 0.74, 0.6), "stone_limestone", true, Vector3(0.0, 0.05, 0.0))
-	kit.box(architecture, "campus_stone_base", Vector3(0.0, 0.36, 8.4), Vector3(2.5, 0.16, 0.9), DARK, true)
-	# Tree pits for the two courtyard trees. Both trees sit south of the bridge
-	# (z >= 5.3) so no crown can intersect the bridge deck, railings or stair.
-	_tree_pit(Vector3(-6.8, 0.0, 6.9), 0.72)
-	_tree_pit(Vector3(-6.8, 0.0, 9.6), 0.72)
+	# 展厅内不再摆放装饰（D3/D4）：抬升草坪、石砌花池与土壤、两排绿篱、校训石碑
+	# 及其基座、两个树池全部移除。庭院铺装本身是完整的 courtyard_paving 地坪，
+	# 拆除后不出现空洞，厅内地面整片留白给展台、展品与动线。
 	# Two notices on the auditorium facade flanking the main entrance. Only the
 	# pinned paper notices remain; decorative titles were removed (Gate 6).
 	_bulletin_board(Vector3(-10.6, 0.95, -1.72), 0.0, "", "", 2.2, 1.25)
 	_bulletin_board(Vector3(10.6, 0.95, -1.72), 0.0, "", "", 2.2, 1.25)
-	# Benches face each other across the courtyard's north band, clear of the
-	# bridge, stair, tree pits and bollards.
-	_bench(Vector3(-8.0, 0.0, 1.0), -90.0, WOOD, METAL)
-	_bench(Vector3(8.0, 0.0, 0.9), 90.0, WOOD, METAL)
-	# Two bollard lights flank the portal; kept clear of trees, stair and lawn.
+	# 展厅内不再摆放坐具：庭院南北对望的两张园凳已移除（详见 _build_props）。
+	# Two bollard lights flank the portal; kept clear of the stair and paving.
 	for position: Vector3 in [Vector3(-8.5, 0.0, 11.35), Vector3(8.5, 0.0, 11.35)]:
 		kit.cylinder(architecture, "courtyard_bollard", position + Vector3(0.0, 0.42, 0.0), 0.09, 0.84, METAL, false, Vector3.ZERO, true, 10)
 		kit.box(architecture, "courtyard_bollard_light", position + Vector3(0.0, 0.87, 0.0), Vector3(0.18, 0.14, 0.18), GLOW, false, Vector3.ZERO, false)
-	# One bin, in the shadow of the east colonnade away from seating.
+	# One bin, tucked in the shadow of the east colonnade, clear of the exhibit floor.
 	for position: Vector3 in [Vector3(8.45, 0.0, -1.3)]:
 		kit.cylinder(architecture, "bin", position + Vector3(0.0, 0.42, 0.0), 0.21, 0.8, METAL, false, Vector3.ZERO, true, 12)
 		kit.cylinder(architecture, "bin_lid", position + Vector3(0.0, 0.86, 0.0), 0.23, 0.06, DARK, false, Vector3.ZERO, true, 12)
@@ -863,6 +862,98 @@ func _build_courtyard_hardscape() -> void:
 	for side: float in [-1.0, 1.0]:
 		kit.box(architecture, "colonnade_threshold", Vector3(side * 8.72, 0.0015, 5.0), Vector3(0.5, 0.003, 13.6), DARK, false)
 	kit.box(architecture, "aud_threshold", Vector3(0.0, 0.0015, -1.68), Vector3(36.0, 0.003, 0.22), DARK, false)
+
+
+# ---------------------------------------------------------------------------
+# Beyond the gate: a small but legible campus, not an empty green horizon.
+# ---------------------------------------------------------------------------
+
+
+func _build_campus_context() -> void:
+	# A red-brick library with a clock tower carries the eye beyond the forecourt;
+	# two classroom wings and a deeper academic block build a real campus skyline.
+	_context_building("campus_library", 0.0, 101.0, 48.0, 16.0, 10.0, 2, BRICK, ROOF, 1.9)
+	_context_building("campus_west_classroom", -51.0, 108.0, 28.0, 14.0, 8.4, 2, PLASTER, ROOF, 1.4)
+	_context_building("campus_east_classroom", 51.0, 108.0, 28.0, 14.0, 8.4, 2, BRICK, ROOF, 1.4)
+	_context_building("campus_north_academy", 0.0, 164.0, 74.0, 18.0, 13.0, 3, PLASTER, ROOF, 2.3)
+	_build_context_clock_tower(Vector3(0.0, 10.0, 101.0))
+	# The trees sit in lawn pockets beside the walk and frame the buildings. Their
+	# spacing leaves the central sightline and the approach completely open.
+	for side: float in [-1.0, 1.0]:
+		for index in range(4):
+			var z := 35.0 + float(index) * 11.0
+			_hero_tree("approach_tree", Vector3(side * (10.4 + float(index % 2) * 1.2), 0.0, z),
+				7.1 + float(index % 3) * 0.4, 2.8 + float(index % 2) * 0.35, 150, 210 + index + int(side * 20.0))
+		for index in range(3):
+			var z := 82.0 + float(index) * 13.0
+			_hero_tree("campus_tree", Vector3(side * 18.0, 0.0, z),
+				7.4 + float(index % 2) * 0.5, 3.0, 170, 240 + index + int(side * 20.0))
+
+
+func _context_building(
+	node_name: String,
+	center_x: float,
+	center_z: float,
+	width: float,
+	depth: float,
+	wall_height: float,
+	floors: int,
+	wall_material: String,
+	roof_material: String,
+	roof_height: float
+) -> void:
+	var center := Vector3(center_x, wall_height * 0.5, center_z)
+	var front_z := center_z - depth * 0.5
+	kit.box(architecture, node_name + "_shell", center, Vector3(width, wall_height, depth), wall_material, false)
+	kit.box(architecture, node_name + "_stone_base", Vector3(center_x, 0.28, center_z), Vector3(width + 0.5, 0.56, depth + 0.36), "stone_base", false)
+	kit.box(architecture, node_name + "_lower_string", Vector3(center_x, wall_height * 0.49, front_z - 0.10), Vector3(width + 0.18, 0.18, 0.24), "stone_trim", false)
+	kit.box(architecture, node_name + "_cornice", Vector3(center_x, wall_height - 0.1, center_z), Vector3(width + 0.72, 0.26, depth + 0.45), "stone_trim", false)
+	var floor_height := wall_height / float(maxi(floors, 1))
+	var bay_count := maxi(5, int(round(width / 4.0)))
+	var bay_step := width / float(bay_count)
+	var window_width := minf(1.9, bay_step * 0.58)
+	var window_height := minf(2.0, floor_height * 0.52)
+	for floor_index in range(floors):
+		var window_y := floor_height * (float(floor_index) + 0.54)
+		for bay in range(bay_count):
+			var x := center_x - width * 0.5 + bay_step * (float(bay) + 0.5)
+			_context_window(node_name + "_window", x, window_y, front_z, window_width, window_height)
+		# Slim vertical piers give the long facade a campus-era rhythm.
+		for bay in range(bay_count + 1):
+			var x := center_x - width * 0.5 + bay_step * float(bay)
+			kit.box(architecture, node_name + "_pier", Vector3(x, floor_height * (float(floor_index) + 0.5), front_z - 0.11),
+				Vector3(0.14, floor_height - 0.2, 0.22), "stone_trim", false)
+	# Recessed main entry with a stone portal and a compact timber canopy.
+	kit.box(architecture, node_name + "_entry_recess", Vector3(center_x, 1.62, front_z - 0.13), Vector3(3.6, 3.2, 0.12), "stone_dark", false)
+	kit.box(architecture, node_name + "_entry_glass", Vector3(center_x, 1.62, front_z - 0.22), Vector3(2.75, 2.65, 0.06), GLASS, false)
+	kit.box(architecture, node_name + "_entry_lintel", Vector3(center_x, 3.35, front_z - 0.28), Vector3(4.0, 0.28, 0.42), "stone_trim", false)
+	for side: float in [-1.0, 1.0]:
+		kit.box(architecture, node_name + "_entry_jamb", Vector3(center_x + side * 1.78, 1.72, front_z - 0.24), Vector3(0.24, 3.0, 0.42), "stone_trim", false)
+	kit.gable_roof(node_name + "_roof", Vector3(center_x, wall_height + 0.06, center_z), width + 1.6, depth + 1.4, roof_height, 0.25, roof_material)
+
+
+func _context_window(node_name: String, x: float, y: float, front_z: float, width: float, height: float) -> void:
+	# Dark reveals sit behind glass; pale stone casings and a central mullion keep
+	# the repeated windows readable instead of letting the brick show through.
+	kit.box(architecture, node_name + "_reveal", Vector3(x, y, front_z - 0.045), Vector3(width + 0.12, height + 0.12, 0.08), DARK, false)
+	kit.box(architecture, node_name + "_glass", Vector3(x, y, front_z - 0.11), Vector3(width, height, 0.035), GLASS, false)
+	for side: float in [-1.0, 1.0]:
+		kit.box(architecture, node_name + "_jamb", Vector3(x + side * (width * 0.5 + 0.075), y, front_z - 0.15), Vector3(0.12, height + 0.24, 0.22), "stone_trim", false)
+	kit.box(architecture, node_name + "_mullion", Vector3(x, y, front_z - 0.17), Vector3(0.055, height, 0.23), METAL, false)
+	kit.box(architecture, node_name + "_transom", Vector3(x, y, front_z - 0.17), Vector3(width, 0.055, 0.23), METAL, false)
+	kit.box(architecture, node_name + "_sill", Vector3(x, y - height * 0.5 - 0.10, front_z - 0.17), Vector3(width + 0.34, 0.15, 0.34), "stone_trim", false)
+	kit.box(architecture, node_name + "_lintel", Vector3(x, y + height * 0.5 + 0.10, front_z - 0.13), Vector3(width + 0.28, 0.12, 0.30), "stone_trim", false)
+
+
+func _build_context_clock_tower(base: Vector3) -> void:
+	var center := base + Vector3(0.0, 4.0, 0.0)
+	kit.box(architecture, "campus_clock_tower", center, Vector3(5.2, 8.0, 5.2), BRICK, false)
+	kit.box(architecture, "campus_clock_band", base + Vector3(0.0, 7.5, 0.0), Vector3(5.8, 0.34, 5.8), "stone_trim", false)
+	kit.box(architecture, "campus_clock_face_back", base + Vector3(0.0, 7.7, -2.72), Vector3(2.0, 2.0, 0.12), "stone_dark", false)
+	kit.cylinder(architecture, "campus_clock_face", base + Vector3(0.0, 7.7, -2.82), 0.78, 0.08, "limestone_light", false, Vector3(-PI * 0.5, 0.0, 0.0), false, 32)
+	kit.beam_between("campus_clock_hand", base + Vector3(0.0, 7.7, -2.88), base + Vector3(0.0, 8.22, -2.88), 0.055, METAL, false, 0.06)
+	kit.beam_between("campus_clock_hand", base + Vector3(0.0, 7.7, -2.88), base + Vector3(0.38, 7.95, -2.88), 0.04, METAL, false, 0.05)
+	kit.gable_roof("campus_clock_roof", base + Vector3(0.0, 8.2, 0.0), 6.4, 6.2, 2.4, 0.24, ROOF)
 
 
 # ---------------------------------------------------------------------------
@@ -931,7 +1022,9 @@ func _build_lighting() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Props: forecourt, entrance hall, corridors, trees and signage.
+# Props: signage, reception/library fit-out and the boundary tree line.
+# 展厅内不再摆放装饰：前庭/门厅/走廊/两座画廊里的园凳、盆栽灌木、休闲桌椅组与
+# 乔木全部移除，只留导视、展陈家具、灯具，以及馆墙之外的行道树。
 # ---------------------------------------------------------------------------
 
 
@@ -942,32 +1035,15 @@ func _build_props() -> void:
 
 
 func _build_forecourt_props() -> void:
-	# Flagpole with the campus flag (no decorative text banners: Gate 6).
+	# 前庭地标：旗杆与校旗保留；园凳、花池、花槽等坐具与绿化撤除。
+	# （旗杆是入口轴线的地标构筑，不属 D1 坐具 / D2 桌椅组 / D3 绿化 / D4 园林小品；
+	#  D4 的"幡旗"指中式馆那种立幡布幔，不是旗杆。）
 	kit.cylinder(theme_props, "flagpole", Vector3(-8.2, 4.5, 22.4), 0.09, 9.0, METAL, false, Vector3.ZERO, true, 12)
 	kit.sphere(theme_props, "flagpole_top", Vector3(-8.2, 9.05, 22.4), 0.14, BRASS)
 	kit.box(theme_props, "campus_flag", Vector3(-7.3, 8.35, 22.4), Vector3(1.8, 1.1, 0.04), RED_CLOTH, false)
-	# Benches flanking the central path, facing each other.
-	_bench(Vector3(-6.2, 0.0, 20.3), -90.0, WOOD, METAL)
-	_bench(Vector3(6.2, 0.0, 20.3), 90.0, WOOD, METAL)
-	_bench(Vector3(-13.4, 0.0, 19.6), 0.0, WOOD, METAL)
-	_bench(Vector3(13.4, 0.0, 19.6), 180.0, WOOD, METAL)
-	# Brick planters with shrubs along the forecourt side walls.
-	for position: Vector3 in [
-		Vector3(-17.6, 0.0, 20.0), Vector3(-17.6, 0.0, 24.0),
-		Vector3(17.6, 0.0, 20.0), Vector3(17.6, 0.0, 24.0),
-	]:
-		kit.box(theme_props, "forecourt_planter", position + Vector3(0.0, 0.32, 0.0), Vector3(1.8, 0.64, 1.8), DARK, false)
-		kit.shrub("forecourt_planter_shrub", position + Vector3(0.0, 0.6, 0.0), 0.62, 0.8, 70, FOLIAGE, int(position.x * 3.0 + position.z))
-	# Flower beds flanking the path.
-	for side: float in [-1.0, 1.0]:
-		var bed := Vector3(side * 5.4, 0.0, 23.2)
-		kit.box(theme_props, "forecourt_bed", bed + Vector3(0.0, 0.18, 0.0), Vector3(2.6, 0.36, 1.7), DARK, false)
-		kit.box(theme_props, "forecourt_bed_soil", bed + Vector3(0.0, 0.32, 0.0), Vector3(2.4, 0.14, 1.5), SOIL, false)
-		for index in range(3):
-			kit.shrub(
-				"bed_shrub", bed + Vector3(-0.8 + float(index) * 0.8, 0.36, 0.0),
-				0.4, 0.45, 48, FOLIAGE if index % 2 == 0 else FOLIAGE_LIGHT, int(61 + index + side)
-			)
+	# 展厅内不再摆放装饰：前庭四张园凳（D1）、沿侧墙的四个砖砌花池与两处花槽
+	# （D3，含池内土壤与灌木）全部移除；前庭只留铺装、告示牌与路边砖收边，
+	# 中央通道整段留白给展台与动线。
 	# Standing notice board (pinned notices only, no decorative title).
 	_bulletin_board(Vector3(-9.0, 0.0, 20.8), 90.0, "", "", 2.0, 1.15)
 	# Low brick edging along the forecourt path.
@@ -976,27 +1052,22 @@ func _build_forecourt_props() -> void:
 
 
 func _build_building_props() -> void:
-	# Entrance hall: reception desk, cabinets, benches, sconces, pendants.
+	# Entrance hall: reception desk, cabinets, sconces, pendants.
+	# 展厅内不再摆放装饰：门厅两侧园凳已移除，接待台与吊灯保持原位。
 	kit.box(theme_props, "reception_body", Vector3(-2.6, 0.48, 17.9), Vector3(3.2, 0.96, 0.85), WOOD, false)
 	kit.box(theme_props, "reception_top", Vector3(-2.6, 1.0, 17.9), Vector3(3.45, 0.08, 1.0), STONE, false)
 	kit.box(theme_props, "reception_plinth", Vector3(-2.6, 0.09, 17.9), Vector3(3.3, 0.18, 0.9), DARK, false)
 	kit.box(theme_props, "reception_screen", Vector3(-3.4, 1.24, 17.9), Vector3(0.7, 0.42, 0.06), DARK, false)
 	kit.box(theme_props, "reception_cabinet", Vector3(-5.45, 1.15, 17.85), Vector3(0.45, 2.3, 1.6), WOOD, false)
-	_bench(Vector3(5.15, 0.0, 14.9), 90.0, WOOD, METAL)
-	_bench(Vector3(-5.15, 0.0, 14.9), -90.0, WOOD, METAL)
 	for side: float in [-1.0, 1.0]:
 		kit.box(theme_props, "sconce_arm", Vector3(side * 5.6, 4.6, 15.4), Vector3(0.24, 0.06, 0.06), METAL, false)
 		kit.box(theme_props, "sconce_shade", Vector3(side * 5.44, 4.68, 15.4), Vector3(0.16, 0.34, 0.24), GLOW, false, Vector3.ZERO, false)
 		kit.cylinder(theme_props, "lobby_pendant_cord", Vector3(side * 2.4, 7.3, 15.6), 0.018, 2.2, METAL, false, Vector3.ZERO, false, 6)
 		kit.cylinder(theme_props, "lobby_pendant_shade", Vector3(side * 2.4, 6.1, 15.6), 0.34, 0.22, WARM, false, Vector3.ZERO, false, 16)
 		kit.cylinder(theme_props, "lobby_pendant_cap", Vector3(side * 2.4, 6.28, 15.6), 0.14, 0.1, METAL, false, Vector3.ZERO, false, 12)
-		# Potted shrubs in the portal corners, 0.7 m clear of the benches.
-		kit.cylinder(theme_props, "lobby_planter", Vector3(side * 5.35, 0.28, 12.7), 0.28, 0.56, STONE, false, Vector3.ZERO, true, 14)
-		kit.shrub("lobby_shrub", Vector3(side * 5.35, 0.56, 12.7), 0.34, 0.66, 56, FOLIAGE, int(71 + side))
-	# Honor corridor: trophy case, honor frames, benches, low spotlights.
+	# 展厅内不再摆放装饰：门洞两角的盆栽（盆 + 灌木）已移除，门厅保持净空。
+	# Honor corridor: trophy case, honor frames and low spotlights.
 	_trophy_case(Vector3(-15.7, 0.0, 2.6), 0.0)
-	_bench(Vector3(-17.25, 0.0, 4.8), 90.0, WOOD, METAL)
-	_bench(Vector3(-17.25, 0.0, 8.6), 90.0, WOOD, METAL)
 	_wall_frame(Vector3(-17.7, 1.85, -0.6), 90.0, Vector2(1.9, 1.2))
 	_wall_frame(Vector3(-16.2, 1.85, 11.7), 180.0, Vector2(1.9, 1.2))
 	_wall_frame(Vector3(-10.4, 1.85, 11.7), 180.0, Vector2(1.9, 1.2))
@@ -1005,21 +1076,14 @@ func _build_building_props() -> void:
 	_chalkboard(Vector3(17.7, 1.7, 0.2), 270.0, 3.0, 1.7)
 	_wall_frame(Vector3(10.2, 1.85, 11.7), 180.0, Vector2(1.7, 1.15))
 	_wall_frame(Vector3(16.4, 1.85, 11.7), 180.0, Vector2(1.7, 1.15))
-	for z: float in [3.0, 8.2]:
-		kit.box(theme_props, "club_table_top", Vector3(13.5, 0.74, z), Vector3(1.1, 0.08, 2.4), OAK, false)
-		for side: float in [-1.0, 1.0]:
-			kit.box(theme_props, "club_table_leg", Vector3(13.5 + side * 0.42, 0.36, z - 0.95), Vector3(0.1, 0.72, 0.1), METAL, false)
-			kit.box(theme_props, "club_table_leg", Vector3(13.5 + side * 0.42, 0.36, z + 0.95), Vector3(0.1, 0.72, 0.1), METAL, false)
-			kit.cylinder(theme_props, "club_stool", Vector3(13.5 + side * 0.85, 0.23, z), 0.18, 0.46, WOOD, false, Vector3.ZERO, true, 12)
-	# Upper honor gallery: display cases, a bench and a floor lamp.
+	# 展厅内不再摆放装饰（D2）：社团画廊的两张休闲桌（桌面 + 四条桌腿）与四条
+	# 圆凳整组移除，厅内地面只留告示板、黑板与展台。
+	# Upper honor gallery: display cases and a floor lamp（厅内不再摆长凳）.
 	_showcase(Vector3(-17.15, L1, 3.9), 0.0)
 	_showcase(Vector3(-17.15, L1, 10.2), 0.0)
-	_bench(Vector3(-17.0, L1, 7.0), 270.0, WOOD, METAL)
 	_floor_lamp(Vector3(-11.6, L1, 5.0))
-	# Reading gallery: armchairs and a floor lamp.
-	for position: Vector3 in [Vector3(10.4, L1, 6.4), Vector3(10.4, L1, 7.9)]:
-		kit.box(theme_props, "reading_chair", position + Vector3(0.0, 0.4, 0.0), Vector3(0.7, 0.5, 0.7), WOOD, false)
-		kit.box(theme_props, "reading_chair_back", position + Vector3(0.32, 0.85, 0.0), Vector3(0.12, 0.6, 0.7), WOOD, false)
+	# Reading gallery: one floor lamp only —— 展厅内不再摆放装饰（D1/D2）：
+	# 两张扶手椅（椅座 + 椅背）已移除，地面只留书架、阅览架与落地灯。
 	_floor_lamp(Vector3(11.2, L1, 9.0))
 	# Auditorium props: program stand and wall frames.
 	kit.box(theme_props, "program_stand_base", Vector3(-3.6, 0.5, -2.6), Vector3(0.8, 1.0, 0.4), METAL, false)
@@ -1028,39 +1092,27 @@ func _build_building_props() -> void:
 	_wall_frame(Vector3(17.7, 2.4, -15.5), 270.0, Vector2(1.8, 1.1))
 
 
-## Gate 9 阶段 2 hero 树：authored 低模树（tree_lowpoly_01，2.58 m 高、pivot 在
-## 树干根部中心）按原树高整体缩放替换程序化 kit.tree。kit.tree 刚创建的 trunk/
-## roots/branches/leaf MultiMesh 节点全部 visible=false（不删除：便于回滚、静态
-## 合批跳过不可见 mesh、Gate 8 节点路径仍可解析）；树无碰撞体，锚点/动线不变。
+## Shared campus tree placement. Prefer the authored hero tree and build the
+## leaf-card version only if that asset is unavailable; avoid constructing a
+## hidden procedural duplicate for every tree in the distance.
 func _hero_tree(node_name: String, base: Vector3, height: float, crown_radius: float, leaf_count: int, seed: int) -> void:
-	var before := architecture.get_child_count()
-	kit.tree(node_name, base, height, crown_radius, leaf_count, FOLIAGE, FOLIAGE_LIGHT, BARK, seed)
-	var procedural_end := architecture.get_child_count()
-	var hero := add_hero_asset("tree_lowpoly_01", base, 0.0, {"name": "hero_tree_lowpoly"})
+	var hero := add_hero_asset("tree_lowpoly_01", base, 0.0, {"name": "hero_tree_%s_%d" % [node_name, seed]})
 	if hero == null:
+		kit.tree(node_name, base, height, crown_radius, leaf_count, FOLIAGE, FOLIAGE_LIGHT, BARK, seed)
 		return
 	var hero_scale := height / 2.58
 	hero.scale = Vector3(hero_scale, hero_scale, hero_scale)
-	for index in range(before, procedural_end):
-		var child := architecture.get_child(index)
-		if child is Node3D:
-			(child as Node3D).visible = false
+	hero.rotation.y = fposmod(float(seed) * 1.618, TAU)
 
 
 func _build_trees() -> void:
-	# Two courtyard trees on the west side only: the central axis and both
-	# acceptance camera sight lines stay clear of foreground foliage.
-	# Two courtyard trees only, on the west side and clear of the bridge, stair,
-	# railings and colonnade (leaf extents ~1.7 m for the 1.3-1.4 m crowns).
-	_hero_tree("courtyard_tree_w1", Vector3(-6.8, 0.0, 6.9), 4.6, 1.3, 240, 11)
-	_hero_tree("courtyard_tree_w2", Vector3(-6.8, 0.0, 9.6), 5.0, 1.4, 260, 12)
-	# Forecourt campus trees (clear of the entrance facade and flower beds).
-	# One pair only: the block used to be declared twice 1.2 m apart, so two
-	# identical authored trees interpenetrated at each side of the forecourt.
-	_hero_tree("forecourt_tree_w", Vector3(-12.6, 0.0, 21.6), 6.4, 2.5, 340, 21)
-	_hero_tree("forecourt_tree_e", Vector3(12.6, 0.0, 21.6), 6.4, 2.5, 340, 22)
-	# Tree-line outside the campus wall: only the four most visible corners are
-	# kept so the venue stays inside the Gate 3 frame budget.
+	# 展厅内不再摆放装饰（D3）：庭院西侧两株乔木（_hero_tree courtyard_tree_w1/w2）
+	# 与前庭两株校园树（forecourt_tree_w/e）连同树池、树冠一起移除，两个厅的地面
+	# 不再有绿化占位。下面只剩馆墙外的行道树：它们全部在 8 个展厅之外（x = ±24
+	# 以上、z = 32 一带），不参与厅内布展，因此按任务要求保持原样。
+	# Mature trees at the wall and gate corners frame the building without
+	# filling the exhibit floors. The longer approach rows are authored by
+	# _build_campus_context above.
 	var boundary := [
 		Vector3(-24.0, 0.0, 22.0), Vector3(24.0, 0.0, 22.0),
 		Vector3(14.0, 0.0, 32.0), Vector3(-14.0, 0.0, 32.0),
@@ -1172,31 +1224,6 @@ func _balustrade(
 			(child as Node3D).visible = false
 
 
-func _bench(position: Vector3, yaw: float, seat_material: String, frame_material: String) -> void:
-	# Gate 9 阶段 2 hero 替换：authored 钢木长凳（bench_steel_wood_01，1.6 m）替换
-	# 程序化木板长凳，按原长 2.2 m 沿 X 缩放（Y/Z 保持 1.0）；旧 group 只
-	# visible=false 不删除（静态合批跳过不可见 mesh，回滚只需改回 true）。长凳
-	# 是装饰道具、无碰撞体，锚点/动线/碰撞边界不变。注：authored 长凳无靠背，
-	# 原带靠背的程序化长凳改为无靠背（见汇报偏差）。
-	var group := Node3D.new()
-	group.name = "bench"
-	group.position = position
-	group.rotation.y = deg_to_rad(yaw)
-	theme_props.add_child(group)
-	for index in range(3):
-		kit.box(group, "seat_slat", Vector3(0.0, 0.47, -0.19 + float(index) * 0.19), Vector3(2.2, 0.07, 0.15), seat_material, false)
-	for index in range(2):
-		kit.box(group, "back_slat", Vector3(0.0, 0.72 + float(index) * 0.16, 0.3), Vector3(2.2, 0.13, 0.06), seat_material, false)
-	for side: float in [-1.0, 1.0]:
-		kit.box(group, "frame_leg", Vector3(side * 0.95, 0.24, 0.0), Vector3(0.08, 0.48, 0.5), frame_material, false)
-		kit.box(group, "frame_back", Vector3(side * 0.95, 0.55, 0.3), Vector3(0.08, 0.62, 0.06), frame_material, false)
-	kit.box(group, "brace", Vector3(0.0, 0.14, 0.0), Vector3(2.0, 0.07, 0.1), frame_material, false)
-	var hero := add_hero_asset("bench_steel_wood_01", position, yaw, {"name": "hero_bench_steel_wood"})
-	if hero != null:
-		hero.scale = Vector3(2.2 / 1.6, 1.0, 1.0)
-		group.visible = false
-
-
 func _trophy_case(position: Vector3, yaw: float) -> void:
 	var group := Node3D.new()
 	group.name = "trophy_case"
@@ -1277,8 +1304,3 @@ func _wall_frame(position: Vector3, face_yaw: float, size: Vector2) -> void:
 	kit.box(group, "frame", Vector3.ZERO, Vector3(size.x, size.y, 0.08), WOOD, false)
 	kit.box(group, "panel", Vector3(0.0, 0.0, 0.05), Vector3(size.x - 0.14, size.y - 0.14, 0.02), CANVAS, false)
 	kit.box(group, "plaque", Vector3(0.0, -size.y * 0.5 - 0.1, 0.03), Vector3(size.x * 0.6, 0.22, 0.03), BRASS, false)
-
-
-func _tree_pit(position: Vector3, radius: float) -> void:
-	kit.cylinder(architecture, "tree_pit_kerb", position + Vector3(0.0, 0.14, 0.0), radius, 0.28, "stone_limestone", false, Vector3.ZERO, true, 20)
-	kit.cylinder(architecture, "tree_pit_soil", position + Vector3(0.0, 0.29, 0.0), radius - 0.14, 0.02, SOIL, false, Vector3.ZERO, false, 20)

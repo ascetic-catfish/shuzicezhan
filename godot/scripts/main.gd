@@ -22,6 +22,8 @@ const ExhibitLayoutStoreScript = preload("res://scripts/exhibit_layout_store.gd"
 const MaterialsScript = preload("res://scripts/materials.gd")
 const AssetLibraryScript = preload("res://scripts/asset_library.gd")
 const ModelOrientationScript = preload("res://scripts/model_orientation.gd")
+const RemoteBundle = preload("res://scripts/remote_bundle.gd")
+const ExhibitAssetsScript = preload("res://scripts/exhibit_assets.gd")
 const LENS_SHADER_PATH := "res://shaders/lens.gdshader"
 
 @onready var world_environment: WorldEnvironment = $WorldEnvironment
@@ -34,11 +36,33 @@ const LENS_SHADER_PATH := "res://shaders/lens.gdshader"
 @onready var exhibit_panel: MuseumExhibitPanel = $PanelLayer/ExhibitPanel
 @onready var narrator: MuseumNarratorPanel = $PanelLayer/NarratorPanel
 
-var museum: Node3D
+## Untyped on purpose: the active venue is either MuseumVenue or a themed
+## VenueBase, and both satisfy the same duck-typed runtime contract.
+var museum = null
 var bundle_loader: MuseumBundleLoader
 var bundle_path := ""
 var load_error := ""
 var automation := false
+## Web builds get no command line, so the venue (and later the exhibition pack)
+## is selected through the page URL: index.html?venue=gallery
+var _venue_override := ""
+
+const VENUE_SCENES := {
+	"museum": "res://Museum.tscn",
+	"gallery": "res://venues/gallery/GalleryVenue.tscn",
+	"modern": "res://venues/modern/ModernVenue.tscn",
+	"tech": "res://venues/tech/TechVenue.tscn",
+	"chinese": "res://venues/chinese/ChineseVenue.tscn",
+	"campus": "res://venues/campus/CampusVenue.tscn",
+}
+## Per-venue resource packs built by scripts/build_web_packs.py. The Web page
+## ships only the base pack; the selected venue's pack is downloaded on demand
+## and mounted with ProjectSettings.load_resource_pack().
+const VENUE_PACK_DIR := "packs"
+
+var _loading_layer: CanvasLayer
+var _loading_label: Label
+var _pack_http: HTTPRequest
 
 var _exhibit_root: Node3D
 var _exhibit_by_id: Dictionary = {}
@@ -47,6 +71,7 @@ var _placement_by_exhibit: Dictionary = {}
 var _panel_open := false
 var _active_exhibit_id := ""
 var _hovered_exhibit_id := ""
+var _hovered_elevator_stop := -1
 var _hover_poll := 0.0
 var _help_visible := true
 var _room_poll := 0.0
@@ -107,6 +132,11 @@ func _ready() -> void:
 		or "--capture-gate2" in OS.get_cmdline_user_args() \
 		or "--capture-gate3" in OS.get_cmdline_user_args()
 	_quality_level = _requested_quality_level()
+	_venue_override = _requested_venue_id()
+	# Mount the venue pack before the environment is built: the selected HDRI
+	# and the hero asset textures live in that pack, not in the base bundle.
+	if not _venue_override.is_empty():
+		await _mount_venue_pack(_venue_override)
 	_setup_environment()
 	_setup_sun()
 	_setup_lens()
@@ -131,7 +161,11 @@ func _ready() -> void:
 
 	var skip_bundle := "--no-bundle" in OS.get_cmdline_user_args()
 	var requested := "" if skip_bundle else _requested_bundle_path()
-	if not skip_bundle and requested.is_empty():
+	if not skip_bundle:
+		var remote_url := _requested_bundle_url()
+		if not remote_url.is_empty():
+			requested = await _prepare_remote_bundle(remote_url)
+	if requested.is_empty() and not skip_bundle:
 		requested = MuseumBundleLoader.find_latest_bundle()
 	if not requested.is_empty():
 		var loaded := load_bundle(requested)
@@ -143,6 +177,7 @@ func _ready() -> void:
 		_load_fallback_venue("未指定展览包。可通过 --bundle=<path> 或导出目录指定。")
 
 	_after_initial_load()
+	_install_web_exit_link()
 	_maybe_start_export_verification()
 
 
@@ -173,6 +208,17 @@ func _maybe_start_export_verification() -> void:
 
 func _process(delta: float) -> void:
 	_lens_time += delta
+	if _pack_http != null and _loading_label != null:
+		var got := _pack_http.get_downloaded_bytes()
+		var total := _pack_http.get_body_size()
+		if total > 0:
+			_loading_label.text = "正在加载场馆资源 %d / %d MB（%d%%）" % [
+				got / 1048576,
+				total / 1048576,
+				int(float(got) / float(total) * 100.0),
+			]
+		elif got > 0:
+			_loading_label.text = "正在加载场馆资源 %d MB" % (got / 1048576)
 	if _lens_material != null:
 		_lens_material.set_shader_parameter("time", _lens_time)
 	if not _first_frame_seen:
@@ -195,6 +241,18 @@ func _process(delta: float) -> void:
 		if room_id != _last_room_id:
 			_last_room_id = room_id
 			hud.set_story_room(room_id, room_name)
+			# 走进新的一厅：把这一厅（半径内）还没补的模型补上。
+			_start_model_stream()
+		_update_exhibit_visibility()
+		_perf_log_timer += delta
+		if _perf_log_timer >= 2.0:
+			_perf_log_timer = 0.0
+			print("[Perf] fps=%d draws=%d prims=%d stream=%d" % [
+				Engine.get_frames_per_second(),
+				int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+				int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+				_streamed_groups.size(),
+			])
 		if hud.is_performance_visible():
 			hud.update_performance({
 				"fps": Engine.get_frames_per_second(),
@@ -207,6 +265,40 @@ func _process(delta: float) -> void:
 		_update_story_navigation(_last_room_id)
 	_update_hover_prompt(delta)
 	_update_story_card_dismiss()
+
+
+func _update_exhibit_visibility() -> void:
+	## 只渲染附近的展品：25 件文物合计 368 万个三角形，全开时兼容渲染器根本
+	## 追不上。隐藏的展品仍保留在内存里，走近立即显示，不需要重新下载。
+	if _streamed_groups.is_empty() or player == null:
+		return
+	var origin := player.global_position
+	for raw in _streamed_groups:
+		var group = raw
+		if group == null or not is_instance_valid(group):
+			continue
+		var node := group as Node3D
+		var distance := node.global_position.distance_to(origin)
+		if node.visible:
+			if distance > EXHIBIT_HIDE_RADIUS:
+				node.visible = false
+		elif distance <= EXHIBIT_SHOW_RADIUS:
+			node.visible = true
+	# 灯同样按距离 + 迟滞开关：89 盏灯在 GLES3 下对每个受影响的网格都要算
+	# 一遍，超过 58 m 的灯对当前视野没有贡献，关掉能直接省下逐帧光照。
+	if museum != null:
+		var lighting_root: Node = museum.get_node_or_null("Lighting")
+		if lighting_root != null:
+			for raw_light in lighting_root.get_children():
+				var light_node := raw_light as Light3D
+				if light_node == null:
+					continue
+				var light_distance := light_node.global_position.distance_to(origin)
+				if light_node.visible:
+					if light_distance > LIGHT_HIDE_RADIUS:
+						light_node.visible = false
+				elif light_distance <= LIGHT_SHOW_RADIUS:
+					light_node.visible = true
 
 
 ## 章节卡只在“刚进厅、还没走动”时停留；观众一向里走就淡出，免得挡住前言墙和展品。
@@ -312,7 +404,29 @@ func _exhibit_target_position(exhibit_id: String) -> Vector3:
 	return EXHIBIT_TARGET_MISSING
 
 
+func _text_entry_active() -> bool:
+	## 讲解员侧栏打开、或任意文本输入控件持有焦点时，键盘输入属于文本，
+	## 不能落进下面的全局单键快捷键（G 编辑展台 / F 讲解员 / E 交互 / R 复位…）。
+	if narrator != null and narrator.is_open():
+		return true
+	var viewport := get_viewport()
+	if viewport == null:
+		return false
+	var focus := viewport.gui_get_focus_owner()
+	return focus is LineEdit or focus is TextEdit
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _text_entry_active():
+		# 文本输入期间只保留 Esc 关闭讲解员/展签，其余按键全部让给输入框。
+		if event.is_action_pressed("release_mouse") or event.is_action_pressed("ui_cancel"):
+			if narrator.is_open():
+				close_narrator()
+				get_viewport().set_input_as_handled()
+			elif _panel_open:
+				close_exhibit_panel()
+				get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("edit_stands"):
 		toggle_edit_mode()
 		get_viewport().set_input_as_handled()
@@ -341,7 +455,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _panel_open:
 		return
 	if event.is_action_pressed("interact"):
-		if player.started and _try_open_exhibit_in_view():
+		if player.started and (_try_use_elevator_in_view() or _try_open_exhibit_in_view()):
 			get_viewport().set_input_as_handled()
 			return
 	if event.is_action_pressed("toggle_anchors"):
@@ -373,6 +487,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func load_bundle(path: String) -> bool:
 	## Load a bundle into the active app. Replaces the venue instance and exits
 	## any open label. Called both at startup and by the two-bundle verifier.
+	##
+	## 建馆阶段先拦住模型解析：台座先建，首帧立刻出来，模型交给
+	## _stream_models 在首帧之后并发补上。
+	RemoteBundle.defer_parse = true
 	if path.strip_edges().is_empty():
 		load_error = "展览包路径为空"
 		return false
@@ -386,7 +504,7 @@ func load_bundle(path: String) -> bool:
 		exhibit_panel.close_panel()
 	if narrator.is_open():
 		narrator.close_panel()
-	var previous_museum := museum
+	var previous_museum = museum
 	var new_museum := next.instantiate_venue(museum_root)
 	if new_museum == null:
 		load_error = "场馆加载失败：" + "；".join(next.errors)
@@ -405,6 +523,14 @@ func load_bundle(path: String) -> bool:
 	bundle_path = next.bundle_path
 	load_error = ""
 	_exhibit_root = new_exhibit_root
+	# 展品在自己构建时就把模型解析好了（模型字节在加载阶段已预取），所以这里
+	# 直接把展示组登记进按距离控制的可见性列表，否则 25 件模型永远全渲染。
+	_streamed_groups.clear()
+	if _exhibit_root != null:
+		for child in _exhibit_root.get_children():
+			if child is Node3D:
+				_streamed_groups.append(child)
+	print("[Bundle] visibility groups=%d" % _streamed_groups.size())
 	museum = new_museum
 	_exhibit_by_id.clear()
 	_exhibit_order.clear()
@@ -464,6 +590,8 @@ func load_bundle(path: String) -> bool:
 		next.warnings.size(),
 		next.bundle_path,
 	])
+	# Web：模型是延后流式装载的，大厅先出画面再逐件补。
+	_start_model_stream()
 	return true
 
 
@@ -477,11 +605,20 @@ func _load_fallback_venue(error_message: String) -> void:
 	_exhibit_by_id.clear()
 	_exhibit_order.clear()
 	_placement_by_exhibit.clear()
-	var packed := load("res://Museum.tscn") as PackedScene
+	var packed := load(String(VENUE_SCENES.get(_venue_override, VENUE_SCENES["museum"]))) as PackedScene
 	if packed == null:
-		load_error = "无法加载内置 Museum.tscn"
+		packed = load("res://Museum.tscn") as PackedScene
+	if packed == null:
+		load_error = "无法加载内置场馆场景"
 		return
-	museum = packed.instantiate() as MuseumVenue
+	# Both MuseumVenue (res://Museum.tscn) and the themed VenueBase scenes are
+	# valid here; both expose the same runtime contract, so no single concrete
+	# type may be assumed.
+	var instance := packed.instantiate()
+	museum = instance
+	if museum == null:
+		load_error = "场馆场景实例化失败"
+		return
 	museum_root.add_child(museum)
 	_configure_venue_context(museum)
 	player.reset_to_spawn()
@@ -520,6 +657,426 @@ func _after_initial_load() -> void:
 		])
 
 
+func _requested_venue_id() -> String:
+	## Web builds have no command line, so the venue comes from the page URL:
+	##   index.html?venue=gallery
+	## The desktop client keeps using --venue=<id> for capture runs.
+	var raw := ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--venue="):
+			raw = arg.trim_prefix("--venue=")
+			break
+	if raw.is_empty() and OS.has_feature("web"):
+		var query := String(JavaScriptBridge.eval("window.location.search || ''", true))
+		var marker := query.find("venue=")
+		if marker >= 0:
+			raw = query.substr(marker + 6)
+			var amp := raw.find("&")
+			if amp >= 0:
+				raw = raw.substr(0, amp)
+	var venue := raw.strip_edges().to_lower()
+	if venue.is_empty() or not VENUE_SCENES.has(venue):
+		return ""
+	return venue
+
+
+func _prepare_loading_layer() -> void:
+	if _loading_layer != null:
+		return
+	_loading_layer = CanvasLayer.new()
+	_loading_layer.name = "VenuePackLoading"
+	_loading_layer.layer = 120
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.035, 0.033, 0.031, 0.96)
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_loading_layer.add_child(backdrop)
+	_loading_label = Label.new()
+	_loading_label.position = Vector2(540, 430)
+	_loading_label.size = Vector2(520, 120)
+	_loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_loading_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_loading_label.add_theme_font_size_override("font_size", 22)
+	_loading_label.add_theme_color_override("font_color", Color(0.93, 0.88, 0.78))
+	_loading_label.text = "正在加载场馆资源…"
+	_loading_layer.add_child(_loading_label)
+	add_child(_loading_layer)
+
+
+func _hide_loading_layer() -> void:
+	if _loading_layer == null:
+		return
+	_loading_layer.queue_free()
+	_loading_layer = null
+	_loading_label = null
+
+
+func _mount_venue_pack(venue_id: String) -> bool:
+	## Desktop: mount res://packs/<pack>.pck when it exists (build_web_packs.py
+	## writes them next to the Web build).
+	##
+	## Web: every venue ships as its own Godot build (build/web/<venue>/), so the
+	## selected venue's textures are already inside that build's index.pck. The
+	## runtime download path below is kept for a future single-build deployment
+	## but is not used by the per-venue builds.
+	var pack_name := "venue_%s.pck" % venue_id
+	if OS.has_feature("web"):
+		return true
+	var local := "res://%s/%s" % [VENUE_PACK_DIR, pack_name]
+	if FileAccess.file_exists(local):
+		return ProjectSettings.load_resource_pack(local, true)
+	return false
+
+
+func _download_pack(pack_name: String, target: String) -> bool:
+	_prepare_loading_layer()
+	var base_url := ""
+	if OS.has_feature("web"):
+		base_url = String(JavaScriptBridge.eval("window.location.href.replace(/[^/]*$/, '')", true))
+	if base_url.is_empty():
+		base_url = "./"
+	var url := base_url + VENUE_PACK_DIR + "/" + pack_name
+	_pack_http = HTTPRequest.new()
+	# Web's HTTPClient only supports the async path; enabling threads makes it
+	# try to switch to blocking mode, which fails there.
+	_pack_http.use_threads = false
+	_pack_http.timeout = 300.0
+	_pack_http.download_file = target
+	add_child(_pack_http)
+	print("[Pack] downloading %s -> %s" % [url, target])
+	var err := _pack_http.request(url)
+	if err != OK:
+		print("[Pack] request failed err=%d" % err)
+		_hide_loading_layer()
+		return false
+	var result: Array = await _pack_http.request_completed
+	var code := int(result[1])
+	print("[Pack] http=%d target_exists=%s" % [code, FileAccess.file_exists(target)])
+	_pack_http.queue_free()
+	_pack_http = null
+	_hide_loading_layer()
+	if code != 200 or not FileAccess.file_exists(target):
+		return false
+	return true
+
+
+func _requested_bundle_url() -> String:
+	## Web builds read the bundle address from the page URL:
+	##   ?bundle=/bundles/<exhibition_id>
+	## (a trailing /exhibition.json is optional).
+	if not OS.has_feature("web"):
+		return ""
+	var query := String(JavaScriptBridge.eval("window.location.search || ''", true))
+	var marker := query.find("bundle=")
+	if marker < 0:
+		return ""
+	var raw := query.substr(marker + 7)
+	var amp := raw.find("&")
+	if amp >= 0:
+		raw = raw.substr(0, amp)
+	var decoded := raw.uri_decode().strip_edges()
+	# A path-absolute bundle address ("/bundles/<id>") must become an absolute
+	# URL before it reaches HTTPRequest.
+	if decoded.begins_with("/"):
+		var origin := String(JavaScriptBridge.eval("window.location.origin || ''", true))
+		if not origin.is_empty():
+			decoded = origin + decoded
+	return decoded
+
+
+func _prepare_remote_bundle(url: String) -> String:
+	## Fetch the two manifests and the light media (images, audio), then return
+	## the manifest URL that load_bundle() can consume through the RemoteBundle
+	## caches.
+	##
+	## Models are NOT fetched here any more. A 25-exhibit bundle carries ~265 MB
+	## of GLBs; downloading them before the hall exists kept the visitor on a
+	## black loading screen for minutes and then blew the browser heap. They are
+	## streamed in after the first frame by _stream_models(), parsed in parallel
+	## and released as soon as the scene exists.
+	## Each exhibition reload starts from an empty transport cache: nothing from
+	## the previous bundle is addressable any more, and leaving 265 MB of GLB
+	## buffers alive behind a venue switch is what kept the tab swapping.
+	RemoteBundle.clear()
+	var manifest_url := url.trim_suffix("/")
+	if not manifest_url.ends_with(".json"):
+		manifest_url += "/exhibition.json"
+	_prepare_loading_layer()
+	_loading_label.text = "正在读取展览清单…"
+	var manifest := await RemoteBundle.fetch_json(manifest_url)
+	if manifest.is_empty():
+		print("[Bundle] manifest fetch failed: %s (%s)" % [manifest_url, RemoteBundle.last_error])
+		_hide_loading_layer()
+		return ""
+	var base_url := manifest_url.rsplit("/", true, 1)[0]
+	var venue_rel := String((manifest.get("venue", {}) as Dictionary).get("manifest", "venue.json"))
+	var venue_url := base_url + "/" + venue_rel
+	if (await RemoteBundle.fetch_json(venue_url)).is_empty():
+		print("[Bundle] venue fetch failed: %s (%s)" % [venue_url, RemoteBundle.last_error])
+		_hide_loading_layer()
+		return ""
+	var light_media: Array[String] = []
+	var model_count := 0
+	_deferred_model_urls.clear()
+	for raw in manifest.get("exhibits", []):
+		if not raw is Dictionary:
+			continue
+		var block: Dictionary = (raw as Dictionary).get("media", {})
+		for group in ["images", "audio"]:
+			for entry in (block.get(group, []) as Array):
+				if not entry is Dictionary:
+					continue
+				var file := String((entry as Dictionary).get("file", ""))
+				if file.is_empty():
+					continue
+				light_media.append(ExhibitAssetsScript.safe_join(base_url, file))
+		for entry in (block.get("models", []) as Array):
+			if not entry is Dictionary:
+				continue
+			var model_file := String((entry as Dictionary).get("file", ""))
+			if model_file.is_empty():
+				continue
+			_deferred_model_urls.append(ExhibitAssetsScript.safe_join(base_url, model_file))
+			model_count += 1
+	print("[Bundle] remote base=%s light_media=%d models_deferred=%d" % [base_url, light_media.size(), model_count])
+	_loading_label.text = "正在下载展览图片 0/%d…" % light_media.size()
+	var ok := await RemoteBundle.prefetch(light_media, func(done: int, total: int, _url: String) -> void:
+		if _loading_label != null:
+			_loading_label.text = "正在下载展览图片 %d/%d…" % [done, total]
+	)
+	print("[Bundle] remote light media ready=%d/%d" % [ok, light_media.size()])
+	# 展品模型在加载阶段一次性拉取。减面 + 贴图 1536 之后 25 件合计约 43 MB，
+	# 一次性下完再进场，观众看到的是"进门即有模型"，而不是台座空等十几秒。
+	if not _deferred_model_urls.is_empty():
+		_loading_label.text = "正在下载展品模型 0/%d…" % _deferred_model_urls.size()
+		var model_ok := await RemoteBundle.prefetch(
+			_deferred_model_urls,
+			func(done: int, total: int, _url: String) -> void:
+				if _loading_label != null:
+					_loading_label.text = "正在下载展品模型 %d/%d…" % [done, total]
+		)
+		print("[Bundle] remote models ready=%d/%d" % [model_ok, _deferred_model_urls.size()])
+	_hide_loading_layer()
+	if ok == 0 and not light_media.is_empty():
+		return ""
+	return manifest_url
+
+
+## Progressive model streaming (Web).
+##
+## A 25-exhibit bundle ships ~265 MB of GLB. Waiting for that before the hall is
+## even instantiated is what made "进入展馆" look frozen, and parsing all 25 on
+## the main thread afterwards made it look hung. So the pedestals are built with
+## no model at all (MuseumExhibitBuilder.deferred_models), the first frame paints
+## immediately, and this streamer then downloads + parses + attaches one model at
+## a time. Each GLB's source bytes are released as soon as its scene exists.
+var _model_stream_token := 0
+## 加载阶段就预取的展品模型地址（顺序与 manifest 一致），进场后直接解析。
+var _deferred_model_urls: Array[String] = []
+
+
+func _start_model_stream() -> void:
+	if bundle_loader == null or bundle_loader.exhibit_builder == null:
+		return
+	if _stream_active:
+		return
+	var builder = bundle_loader.exhibit_builder
+	if builder.deferred_models.is_empty():
+		return
+	_stream_active = true
+	_model_stream_token += 1
+	# 从这里开始允许真正解析（建馆阶段被 defer_parse 拦住）。
+	RemoteBundle.defer_parse = false
+	var entries: Array = builder.deferred_models.duplicate()
+	builder.deferred_models.clear()
+	# 离出生点近的台座先补：观众一进厅，本厅的展品就是齐的。
+	var origin: Vector3 = player.global_position if player != null else Vector3.ZERO
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var group_a = a.get("group", null)
+		var group_b = b.get("group", null)
+		var dist_a := INF
+		var dist_b := INF
+		if group_a != null and is_instance_valid(group_a):
+			dist_a = (group_a as Node3D).global_position.distance_squared_to(origin)
+		if group_b != null and is_instance_valid(group_b):
+			dist_b = (group_b as Node3D).global_position.distance_squared_to(origin)
+		return dist_a < dist_b
+	)
+	# 只补观众附近的展品：其余留在队列里，等走到那一厅再补。25 件全塞进
+	# 场景会同时占用上千 MB 显存，并让每帧多处理两百多万个三角形。
+	var near: Array = []
+	var far: Array = []
+	for entry in entries:
+		if not entry is Dictionary:
+			continue
+		var group = (entry as Dictionary).get("group", null)
+		var distance := 0.0
+		if group != null and is_instance_valid(group):
+			distance = (group as Node3D).global_position.distance_to(origin)
+		if distance <= MODEL_STREAM_RADIUS:
+			near.append(entry)
+		else:
+			far.append(entry)
+	for entry in far:
+		builder.deferred_models.append(entry)
+	if near.is_empty():
+		_stream_active = false
+		return
+	print("[Stream] near=%d deferred=%d radius=%.0f" % [near.size(), far.size(), MODEL_STREAM_RADIUS])
+	_stream_models(near, _model_stream_token, builder)
+
+
+## 4 = 并发下载窗口。浏览器对同一主机的连接上限是 6，但每件模型解析完还要
+## 在主线程上传纹理，窗口开太大只会把内存峰值堆高。
+const MODEL_STREAM_WINDOW := 12
+## 只补这个半径内的展品（米）。museum 一厅约 12–20 m，34 m 覆盖本厅与相邻
+## 门洞；更远的展品留在 builder.deferred_models，等观众走过去再补。
+const MODEL_STREAM_RADIUS := 34.0
+## 超过这个距离的展品隐藏（不渲染）。纹理与显存保留，只跳过绘制。
+## 18 m 大致等于"本厅 + 门洞对面"：入口门厅能看到中央大厅的楼梯口，但看不
+## 到东西两翼；21 件同时绘制是 300 万个三角形，6–8 件大约 80 万。
+## 展品显示/隐藏半径（迟滞）：进入 30 m 显示，走出 42 m 才隐藏。两个阈值
+## 之间的死区消除边界抖动 —— 之前单阈值 9 m，观众站定微微转身就会让展台和
+## 它的补光在"亮/灭"之间来回跳。
+const EXHIBIT_SHOW_RADIUS := 16.0
+const EXHIBIT_HIDE_RADIUS := 25.0
+## 灯光同样带迟滞，且范围更大：一盏灯的光斑能照到 20 m 外的墙。
+const LIGHT_SHOW_RADIUS := 34.0
+const LIGHT_HIDE_RADIUS := 46.0
+
+var _streamed_groups: Array = []
+## A streamer run is in flight. Room changes fire _start_model_stream() again;
+## without this guard a second run bumps the token, cancels the first one and
+## silently drops the models it had not reached yet.
+var _stream_active := false
+## 两秒一次的性能采样，便于在浏览器控制台核对帧率与绘制量。
+var _perf_log_timer := 0.0
+
+
+func _stream_models(entries: Array, token: int, builder) -> void:
+	var total := entries.size()
+	var attached := 0
+	var failed := 0
+	var tree := get_tree()
+	var started_usec := Time.get_ticks_usec()
+	print("[Stream] models queued=%d window=%d" % [total, MODEL_STREAM_WINDOW])
+	var index := 0
+	while index < total:
+		if tree == null or not is_inside_tree() or token != _model_stream_token:
+			print("[Stream] cancelled after %d/%d" % [attached + failed, total])
+			return
+		var slice: Array = entries.slice(index, mini(index + MODEL_STREAM_WINDOW, total))
+		var next_index := index + MODEL_STREAM_WINDOW
+		# Fetch the whole slice concurrently first: the per-model `ensure_bytes`
+		# below then hits the cache. Sequential fetches made a 21-model bundle
+		# take 154 s; six in flight brings it under a minute.
+		var slice_urls: Array[String] = []
+		for raw in slice:
+			if raw is Dictionary:
+				var candidate := String((raw as Dictionary).get("path", ""))
+				if not candidate.is_empty():
+					slice_urls.append(candidate)
+		if not slice_urls.is_empty():
+			await RemoteBundle.prefetch(slice_urls, Callable(), MODEL_STREAM_WINDOW)
+		# 这一窗口的解析任务先全部提交给 WorkerThreadPool，再逐个收结果：
+		# 单件解析约 200 ms，6 件并发约 400 ms，而不是排队 1.2 s。
+		for entry in slice:
+			if not entry is Dictionary:
+				continue
+			var pre_url := String((entry as Dictionary).get("path", ""))
+			if not pre_url.is_empty():
+				# 无条件提交：request_glb 自己会跳过已缓存的，这样整窗模型在
+				# WorkerThreadPool 里并行解析，主线程只等结果。
+				ExhibitAssetsScript.request_glb(pre_url)
+		for entry in slice:
+			if tree == null or not is_inside_tree() or token != _model_stream_token:
+				return
+			if not entry is Dictionary:
+				continue
+			var group = (entry as Dictionary).get("group", null)
+			if group == null or not is_instance_valid(group):
+				continue
+			var url := String((entry as Dictionary).get("path", ""))
+			if url.is_empty():
+				continue
+			var model_usec := Time.get_ticks_usec()
+			if not RemoteBundle.has_bytes(url) and not (await RemoteBundle.ensure_bytes(url)):
+				failed += 1
+				print("[Stream] fetch failed %s (%s)" % [url, RemoteBundle.last_error])
+				continue
+			var fetch_done_usec := Time.get_ticks_usec()
+			print("[Stream] fetched %s bytes=%d fetch=%dms" % [
+				url.get_file(), RemoteBundle.cached_bytes(url).size(), (fetch_done_usec - model_usec) / 1000,
+			])
+			# 解析丢进 WorkerThreadPool：单个 GLB 5–25 MB，主线程解析就是一整帧卡死。
+			ExhibitAssetsScript.request_glb(url)
+			print("[Stream] parse queued %s pending=%s" % [url.get_file(), str(ExhibitAssetsScript.is_glb_pending(url))])
+			await ExhibitAssetsScript.await_glb_ready(url)
+			if tree == null or not is_inside_tree() or token != _model_stream_token:
+				return
+			var parsed_usec := Time.get_ticks_usec()
+			print("[Stream] parsed %s parse=%dms" % [url.get_file(), (parsed_usec - fetch_done_usec) / 1000])
+			var ok: bool = builder.attach_deferred_model(entry)
+			var attach_usec := Time.get_ticks_usec()
+			if ok:
+				attached += 1
+			else:
+				failed += 1
+			RemoteBundle.drop(url)
+			print("[Stream] %d/%d %s fetch=%dms parse=%dms attach=%dms" % [
+				attached + failed,
+				total,
+				"ok" if ok else "FAIL",
+				(fetch_done_usec - model_usec) / 1000,
+				(parsed_usec - fetch_done_usec) / 1000,
+				(attach_usec - parsed_usec) / 1000,
+			])
+			await tree.process_frame
+		index = next_index
+	print("[Stream] models attached=%d failed=%d total_ms=%d" % [
+		attached,
+		failed,
+		(Time.get_ticks_usec() - started_usec) / 1000,
+	])
+	_stream_active = false
+
+
+func _query_param(param_name: String) -> String:
+	## Web builds take their knobs from the page query string.
+	if not OS.has_feature("web"):
+		return ""
+	var query := String(JavaScriptBridge.eval("window.location.search || ''", true))
+	var marker := query.find(param_name + "=")
+	if marker < 0:
+		return ""
+	var raw := query.substr(marker + param_name.length() + 1)
+	var amp := raw.find("&")
+	if amp >= 0:
+		raw = raw.substr(0, amp)
+	return raw.uri_decode().strip_edges()
+
+
+func _install_web_exit_link() -> void:
+	## The tour opens as its own top-level page (cross-origin isolation needs
+	## that), so it carries a plain DOM link back to the exhibition page.
+	if not OS.has_feature("web"):
+		return
+	var back := _query_param("return")
+	if back.is_empty():
+		return
+	var script := (
+		"(function(){var a=document.createElement('a');a.href="
+		+ JSON.stringify(back)
+		+ ";a.textContent='← 退出参观';"
+		+ "a.style.cssText='position:fixed;top:14px;left:16px;z-index:2147483647;"
+		+ "padding:8px 14px;border-radius:999px;background:rgba(10,9,7,.62);"
+		+ "color:#f3ecdd;font:13px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;"
+		+ "text-decoration:none;backdrop-filter:blur(8px);"
+		+ "border:1px solid rgba(255,255,255,.16)';document.body.appendChild(a);})()"
+	)
+	JavaScriptBridge.eval(script, true)
+
+
 func _requested_bundle_path() -> String:
 	var args := OS.get_cmdline_user_args()
 	for index in range(args.size()):
@@ -540,6 +1097,10 @@ func _requested_quality_level() -> String:
 			var requested := Gate3Quality.normalize(arg.trim_prefix("--quality="))
 			if not requested.is_empty():
 				return requested
+	# Web 版没有命令行，档位从页面 URL 来：index.html?quality=low
+	var from_url := Gate3Quality.normalize(_query_param("quality"))
+	if not from_url.is_empty():
+		return from_url
 	return Gate3Quality.auto_level()
 
 
@@ -642,7 +1203,8 @@ func _on_primary_clicked() -> void:
 		return
 	if _panel_open or narrator.is_open() or not player.started:
 		return
-	_try_open_exhibit_in_view()
+	if not _try_use_elevator_in_view():
+		_try_open_exhibit_in_view()
 
 
 func _on_player_fell(from_y: float) -> void:
@@ -701,7 +1263,15 @@ func _layout_context() -> Dictionary:
 		return {}
 	var venue_block: Dictionary = bundle_loader.manifest.get("venue", {})
 	var venue_id := String(venue_block.get("id", ""))
-	return {"venue_id": venue_id} if not venue_id.is_empty() else {}
+	if venue_id.is_empty():
+		return {}
+	# A hall can keep the same id while its rooms and anchor grid are rebuilt.
+	# Revision changes discard old hall-local edits instead of laying them over
+	# the newly curated default arrangement.
+	return {
+		"venue_id": venue_id,
+		"layout_revision": int(venue_block.get("layout_revision", 1)),
+	}
 
 
 func _on_layout_changed(exhibit_id: String, position: Vector3, yaw_degrees: float) -> void:
@@ -816,13 +1386,15 @@ func refocus_if_started() -> void:
 
 func _update_hover_prompt(delta: float) -> void:
 	if edit_mode != null and edit_mode.is_active:
-		if not _hovered_exhibit_id.is_empty():
+		if not _hovered_exhibit_id.is_empty() or _hovered_elevator_stop >= 0:
 			_hovered_exhibit_id = ""
+			_hovered_elevator_stop = -1
 			hud.set_interact_prompt("")
 		return
 	if not player.started or _panel_open or narrator.is_open() or not _help_visible or not player.is_pointer_active():
-		if not _hovered_exhibit_id.is_empty():
+		if not _hovered_exhibit_id.is_empty() or _hovered_elevator_stop >= 0:
 			_hovered_exhibit_id = ""
+			_hovered_elevator_stop = -1
 			hud.set_interact_prompt("")
 		return
 	_hover_poll += delta
@@ -830,11 +1402,19 @@ func _update_hover_prompt(delta: float) -> void:
 		return
 	_hover_poll = 0.0
 	var exhibit_id := find_exhibit_in_view()
-	if exhibit_id == _hovered_exhibit_id:
+	var elevator_stop := -1 if not exhibit_id.is_empty() else _elevator_stop_in_view()
+	if exhibit_id == _hovered_exhibit_id and elevator_stop == _hovered_elevator_stop:
 		return
 	_hovered_exhibit_id = exhibit_id
+	_hovered_elevator_stop = elevator_stop
 	if exhibit_id.is_empty():
-		hud.set_interact_prompt("")
+		if elevator_stop >= 0:
+			if _elevator_is_station_button_in_view():
+				hud.set_interact_prompt("乘梯前往第 %d 层" % (elevator_stop + 1), "乘坐")
+			else:
+				hud.set_interact_prompt("电梯舱内按钮 · %d 层" % (elevator_stop + 1), "前往")
+		else:
+			hud.set_interact_prompt("")
 	else:
 		var exhibit: Dictionary = _exhibit_by_id.get(exhibit_id, {})
 		hud.set_interact_prompt(String(exhibit.get("title", "展品")))
@@ -868,6 +1448,65 @@ func try_open_exhibit_in_view() -> bool:
 
 func _try_open_exhibit_in_view() -> bool:
 	return try_open_exhibit_in_view()
+
+
+func _try_use_elevator_in_view() -> bool:
+	var hit := _interaction_hit_in_view()
+	if hit.is_empty():
+		return false
+	var collider: Object = hit.get("collider")
+	if collider == null or not collider.has_meta("elevator_controller"):
+		return false
+	var controller: Object = collider.get_meta("elevator_controller")
+	if controller == null:
+		return false
+	if bool(collider.get_meta("elevator_platform", false)) and controller.has_method("ride_from_platform"):
+		controller.call("ride_from_platform", player)
+		return true
+	if not collider.has_meta("elevator_stop") or not controller.has_method("travel_to_stop"):
+		return false
+	var stop := int(collider.get_meta("elevator_stop"))
+	if bool(collider.get_meta("elevator_ride", false)) and controller.has_method("ride_to_stop"):
+		controller.call("ride_to_stop", stop, player)
+	else:
+		controller.call("travel_to_stop", stop, player)
+	return true
+
+
+func _elevator_stop_in_view() -> int:
+	var hit := _interaction_hit_in_view()
+	if hit.is_empty():
+		return -1
+	var collider: Object = hit.get("collider")
+	if collider == null:
+		return -1
+	if bool(collider.get_meta("elevator_platform", false)):
+		return 1 if player.global_position.y < 2.2 else 0
+	if not collider.has_meta("elevator_stop"):
+		return -1
+	return int(collider.get_meta("elevator_stop"))
+
+
+func _elevator_is_station_button_in_view() -> bool:
+	var hit := _interaction_hit_in_view()
+	if hit.is_empty():
+		return false
+	var collider: Object = hit.get("collider")
+	return collider != null and (
+		bool(collider.get_meta("elevator_ride", false))
+		or bool(collider.get_meta("elevator_platform", false))
+	)
+
+
+func _interaction_hit_in_view() -> Dictionary:
+	if player == null:
+		return {}
+	var from := player.camera.global_position
+	var to := from - player.camera.global_transform.basis.z * INTERACT_DISTANCE
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1 << 2)
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	return player.get_world_3d().direct_space_state.intersect_ray(query)
 
 
 func open_exhibit_by_id(exhibit_id: String) -> bool:
@@ -960,6 +1599,22 @@ func _narrator_api_base() -> String:
 	var from_env := OS.get_environment("DCP_API_BASE").strip_edges()
 	if not from_env.is_empty():
 		return from_env
+	if OS.has_feature("web"):
+		# Web builds talk to their own origin: the static host proxies /api to
+		# the FastAPI backend, so no CORS or absolute host is needed.
+		var query := String(JavaScriptBridge.eval("window.location.search || ''", true))
+		var marker := query.find("api=")
+		if marker >= 0:
+			var raw := query.substr(marker + 4)
+			var amp := raw.find("&")
+			if amp >= 0:
+				raw = raw.substr(0, amp)
+			var explicit := raw.uri_decode().strip_edges()
+			if not explicit.is_empty():
+				return explicit
+		var origin := String(JavaScriptBridge.eval("window.location.origin || ''", true))
+		if not origin.is_empty():
+			return origin
 	return "http://127.0.0.1:8000"
 
 
@@ -1035,7 +1690,7 @@ func get_load_count() -> int:
 func _count_displays() -> int:
 	if museum == null:
 		return 0
-	var root := museum.get_node_or_null("BoundExhibits")
+	var root = museum.get_node_or_null("BoundExhibits")
 	if root == null:
 		return 0
 	return root.get_child_count()
@@ -1044,7 +1699,7 @@ func _count_displays() -> int:
 func _count_label_3d() -> int:
 	if museum == null:
 		return 0
-	var root := museum.get_node_or_null("BoundExhibits")
+	var root = museum.get_node_or_null("BoundExhibits")
 	if root == null:
 		return 0
 	return root.find_children("*", "Label3D", true, false).size()

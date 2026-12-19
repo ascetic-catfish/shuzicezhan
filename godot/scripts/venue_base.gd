@@ -18,6 +18,7 @@ const Kit = preload("res://scripts/venue_build_kit.gd")
 const AssetLibraryScript = preload("res://scripts/asset_library.gd")
 const StaticBatcherScript = preload("res://scripts/static_batcher.gd")
 const GISupportsScript = preload("res://scripts/gi_supports.gd")
+const CompatWebLightingScript = preload("res://scripts/compat_web_lighting.gd")
 const FONT: FontVariation = preload("res://ui/font_signage.tres")
 const DEFAULT_HDRI := "res://assets/gate3/hdri/kloppenheim_06_puresky_2k.hdr"
 
@@ -52,6 +53,7 @@ var _graybox_applied := false
 var _hero_assets: Array = []
 var _batch_stats: Dictionary = {}
 var _gi_stats: Dictionary = {}
+var _compat_web_stats: Dictionary = {}
 
 
 func _ready() -> void:
@@ -73,16 +75,20 @@ func _ready() -> void:
 	# Runs after static batching so the merged static meshes are what the
 	# probes capture; the probes/omnis themselves are not batch candidates.
 	_gi_stats = GISupportsScript.build(self, venue, lighting)
+	_compat_web_stats = CompatWebLightingScript.apply(self, venue, lighting)
 	_validate_venue()
 	_mesh_metrics = _measure_meshes()
 	_build_time_ms = float(Time.get_ticks_usec() - started) / 1000.0
-	print("[Venue] %s built meshes=%d collisions=%d triangles=%d anchors=%d build_ms=%.2f" % [
+	print("[Venue] %s built meshes=%d collisions=%d triangles=%d anchors=%d build_ms=%.2f batches=%d placeholders=%d placeholder_meshes=%d" % [
 		venue_id,
 		_mesh_metrics.get("mesh_instances", 0),
 		_mesh_metrics.get("collision_shapes", 0),
 		_mesh_metrics.get("triangles", 0),
 		anchors.size(),
 		_build_time_ms,
+		int(_batch_stats.get("batches", 0)),
+		placeholders.get_child_count(),
+		placeholders.find_children("*", "MeshInstance3D", true, false).size(),
 	])
 	built.emit()
 
@@ -143,6 +149,13 @@ func get_display_vitrine() -> bool:
 	## not a per-anchor accident. The anchor kind still decides placement.
 	var display: Dictionary = venue.get("display", {})
 	return bool(display.get("vitrine", false))
+
+
+func get_display_style() -> String:
+	## Optional venue-specific display construction preset. It only changes the
+	## plinth / case craft; exhibit transforms and interactive IDs stay stable.
+	var display: Dictionary = venue.get("display", {})
+	return String(display.get("style", "standard"))
 
 
 func get_venue_name() -> String:
@@ -505,6 +518,9 @@ func _build_placeholders() -> void:
 	for marker in anchors:
 		var group := Node3D.new()
 		group.name = "Placeholder_" + String(marker.name)
+		# Static batting must never absorb the greybox: hide_all_placeholders()
+		# can only switch nodes that are still in this container.
+		group.set_meta("gate9_keep_separate", true)
 		group.position = marker.position
 		group.rotation = marker.rotation
 		placeholders.add_child(group)

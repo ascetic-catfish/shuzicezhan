@@ -7,8 +7,6 @@ import type {
   ExhibitionSummary,
   Exhibit,
   GodotBundleState,
-  GodotLaunchResult,
-  GodotStatus,
   ImageSearchBatch,
   Mode,
   PlazaResponse,
@@ -217,12 +215,9 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ room_style: roomStyle }),
     }),
-  godotStatus: () => request<GodotStatus>("/api/godot/status"),
   godotBundle: (id: string) => request<GodotBundleState>(`/api/exhibitions/${id}/godot`),
   exportGodotBundle: (id: string) =>
     request<GodotBundleState>(`/api/exhibitions/${id}/godot/export`, { method: "POST", body: JSON.stringify({}) }),
-  launchGodot: (id: string) =>
-    request<GodotLaunchResult>(`/api/exhibitions/${id}/godot/launch`, { method: "POST", body: JSON.stringify({}) }),
   reorder: (id: string, exhibitIds: string[]) =>
     request<{ count: number }>(`/api/exhibitions/${id}/reorder`, {
       method: "POST",

@@ -95,6 +95,11 @@ class Room:
     door_arcs: list[tuple[float, float]] = field(default_factory=list)
     capacity_hint: int = 0
     placement_radius: float = 0.0
+    # Room-level spacing/inset lets a large ceremonial hall keep generous
+    # viewing distance without changing the denser defaults in smaller venues.
+    placement_spacing: float = 0.0
+    placement_inset: float = 0.0
+    area_per_item: float = 0.0
     # 明确指定的"排位线"：广场、礼堂这类开放空间的家具把贴墙外圈占满了，
     # 沿墙一圈会把台座塞进座椅背后那种死胡同。这里直接给线，规划器沿线均匀取点。
     placement_lines: list[dict[str, Any]] = field(default_factory=list)
@@ -257,6 +262,9 @@ def load_venue(room_style: str = "museum") -> tuple[dict[str, Any], list[Room]]:
             door_arcs=door_arcs,
             capacity_hint=int(_as_float(raw.get("capacity_hint"))),
             placement_radius=_as_float(circle.get("placement_radius")),
+            placement_spacing=_as_float(raw.get("placement_spacing")),
+            placement_inset=_as_float(raw.get("placement_inset")),
+            area_per_item=_as_float(raw.get("area_per_item")),
             placement_lines=[
                 item for item in (raw.get("placement_lines") or []) if isinstance(item, dict)
             ],
@@ -436,7 +444,8 @@ def _usable_area(room: Room) -> float:
         high = 0.0
         # 窄条（走廊、环廊、礼堂两侧通道）放不下整圈 1.35 m 内缩，按短边收窄。
         short_side = min(abs(room.x2 - room.x1), abs(room.z2 - room.z1))
-        inset = min(FLOOR_INSET, max(0.45, short_side / 2.0 - 0.45))
+        configured_inset = room.placement_inset or FLOOR_INSET
+        inset = min(configured_inset, max(0.45, short_side / 2.0 - 0.45))
         x_low = min(room.x1, room.x2) + inset
         x_high = max(room.x1, room.x2) - inset
         z_low = min(room.z1, room.z2) + inset
@@ -470,14 +479,16 @@ def room_capacity(room: Room) -> int:
     以免台座吃掉通行与观演动线。只有 service（媒体隧道、连接廊、设备
     楼梯厅）任何体量都不布展。
     """
-    density = FLOOR_AREA_DENSITY.get(room.role)
+    density = room.area_per_item or FLOOR_AREA_DENSITY.get(room.role)
     if density is None or density <= 0:
         return 0
     if room.capacity_hint > 0:
         # 家具极复杂的厅（观众席、书架、环幕环廊）几何估不准，由场馆数据
         # 按真实家具坐标给出准确上限。
         return room.capacity_hint
-    ring = len(_floor_candidates(room, FLOOR_INSET, FLOOR_SPACING))
+    spacing = room.placement_spacing or FLOOR_SPACING
+    inset = room.placement_inset or FLOOR_INSET
+    ring = len(_floor_candidates(room, inset, spacing))
     by_area = int(_usable_area(room) / density)
     if room.placement_lines:
         # 排位线给几个位就是几个位，虚报容量会让展品在 _even_pick 里被丢掉。
@@ -1153,14 +1164,16 @@ def _floor_points(room: Room, count: int) -> list[WallPoint]:
         points = _line_layout(room, count)
         if points:
             return points
-    points = _floor_candidates(room, FLOOR_INSET, FLOOR_SPACING)
+    spacing = room.placement_spacing or FLOOR_SPACING
+    inset = room.placement_inset or FLOOR_INSET
+    points = _floor_candidates(room, inset, spacing)
     if room.placement_lines:
         # 排位线是人工钉死的整齐排布，缺位就空着，不许再补内环把排列打乱。
         return _even_pick(points, count)
     if len(points) < count:
-        points = _floor_candidates(room, FLOOR_INSET, max(1.5, FLOOR_SPACING / 2))
+        points = _floor_candidates(room, inset, max(1.5, spacing / 2))
     if len(points) < count:
-        points = points + _floor_candidates(room, FLOOR_INSET + 2.0, max(1.5, FLOOR_SPACING / 2))
+        points = points + _floor_candidates(room, inset + 2.0, max(1.5, spacing / 2))
     if not points:
         # 兜底：家具把整圈都占了，就试着往墙边靠，实在没有才用正中心。
         for fallback_inset in (1.0, 0.6):

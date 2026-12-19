@@ -1,12 +1,10 @@
 """Web→Godot 桥接 API 测试。
 
 覆盖：
-- ``GET /api/godot/status`` 的响应形状与真实场馆清单；
 - 未发布展览导出 → 400；
 - 已发布展览用临时 SQLite（``Base.metadata`` 建表 + seed）成功导出到临时 bundle 根目录；
 - 展览包状态字段与 stale 判断（篡改 generated_at 后变 stale，重导后恢复）；
-- 客户端 exe 不存在时 launch → 409（detail 含绝对路径与构建命令）；
-- launch 的导出 + Popen 参数（用假 Popen，不真启动 exe，也不联网）。
+- Web 侧 room_style=minimal 导出到 Godot 场馆 modern。
 
 测试不写 ``data/curation.db``，也不碰 8000 端口：数据库、uploads、bundle 根目录全部用
 pytest 的 ``tmp_path`` 并通过 monkeypatch 覆盖 Settings。
@@ -25,7 +23,6 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.database import Base, SessionLocal
 from app.models import Asset, Exhibit, Exhibition
-from app.services import godot_bridge
 
 
 FIXED_TIME = datetime(2026, 1, 2, 3, 4, 5)
@@ -38,9 +35,7 @@ EXHIBITION_STATUS_KEYS = {
     "updated_at",
     "venue",
     "bundle",
-    "client_ready",
     "can_export",
-    "can_launch",
 }
 BUNDLE_STATUS_KEYS = {
     "path",
@@ -55,7 +50,6 @@ BUNDLE_STATUS_KEYS = {
     "missing_count",
     "stale",
 }
-LAUNCH_KEYS = {"launched", "pid", "executable", "bundle_path", "exported", "started_at"}
 
 
 def _add_rows(
@@ -210,40 +204,6 @@ def godot_minimal_env(client, tmp_path, monkeypatch):
         _dispose_godot_env(env)
 
 
-def test_godot_client_status_endpoint_shape(client):
-    response = client.get("/api/godot/status")
-    assert response.status_code == 200, response.text
-    data = response.json()
-    assert set(data) == {"client", "templates_version", "project", "bundle_root", "venues"}
-
-    client_info = data["client"]
-    assert set(client_info) == {"executable", "exists", "size_bytes", "modified_at", "build_report"}
-    assert Path(client_info["executable"]).name == "MuseumWalk.exe"
-    assert isinstance(client_info["exists"], bool)
-    if client_info["exists"]:
-        assert client_info["size_bytes"] > 0
-        assert isinstance(client_info["modified_at"], str) and client_info["modified_at"].endswith("Z")
-    else:
-        assert client_info["size_bytes"] is None
-        assert client_info["modified_at"] is None
-    assert client_info["build_report"] is None or isinstance(client_info["build_report"], dict)
-    assert data["templates_version"] is None or isinstance(data["templates_version"], str)
-
-    project = Path(data["project"])
-    assert project.is_dir()
-    assert project.name == "godot"
-    assert Path(data["bundle_root"]).name == "exports"
-
-    venues = data["venues"]
-    assert isinstance(venues, list)
-    styles = {item["room_style"] for item in venues}
-    assert {"museum", "chinese", "modern", "tech", "gallery", "campus"} <= styles
-    for item in venues:
-        assert set(item) == {"room_style", "name", "anchor_count", "scene"}
-        assert item["anchor_count"] >= 1
-        assert item["scene"].startswith("res://")
-
-
 def test_godot_status_returns_404_for_missing_exhibition(client):
     response = client.get("/api/exhibitions/definitely-not-an-exhibition/godot")
     assert response.status_code == 404
@@ -327,9 +287,6 @@ def test_godot_export_published_exhibition_writes_bundle(client, godot_env):
     assert status_data["bundle"]["exhibit_count"] == 1
     assert status_data["bundle"]["stale"] is False
     assert status_data["can_export"] is True
-    assert status_data["can_launch"] == (
-        status_data["can_export"] and status_data["client_ready"]
-    )
 
 
 def test_godot_export_maps_minimal_room_style_to_modern_venue(client, godot_minimal_env):
@@ -381,80 +338,3 @@ def test_godot_bundle_status_detects_stale_and_export_refreshes(client, godot_en
     refreshed = client.post(f"/api/exhibitions/{exhibition_id}/godot/export")
     assert refreshed.status_code == 200, refreshed.text
     assert refreshed.json()["bundle"]["stale"] is False
-
-
-def test_godot_launch_requires_built_executable(client, godot_env, tmp_path, monkeypatch):
-    missing = tmp_path / "missing-build" / "windows" / "MuseumWalk.exe"
-    monkeypatch.setattr(settings, "godot_executable", str(missing))
-
-    exhibition_id = godot_env["exhibition_id"]
-    response = client.post(f"/api/exhibitions/{exhibition_id}/godot/launch")
-    assert response.status_code == 409, response.text
-    detail = response.json()["detail"]
-    assert "MuseumWalk.exe" in detail
-    assert str(missing) in detail
-    assert ".\\scripts\\build_godot_windows.ps1" in detail
-    # exe 缺失时不产生导出副作用。
-    assert not (godot_env["bundle_root"] / exhibition_id).exists()
-
-
-def test_godot_launch_exports_fresh_bundle_and_starts_client(
-    client, godot_env, tmp_path, monkeypatch
-):
-    executable = tmp_path / "fake-build" / "windows" / "MuseumWalk.exe"
-    executable.parent.mkdir(parents=True)
-    executable.write_bytes(b"MZ fake windows executable")
-    monkeypatch.setattr(settings, "godot_executable", str(executable))
-
-    calls: list[dict] = []
-
-    class FakeProcess:
-        pid = 4321
-
-    def fake_popen(args, **kwargs):
-        calls.append({"args": list(args), "kwargs": dict(kwargs)})
-        return FakeProcess()
-
-    # 假 Popen：验证启动参数，不真正拉起任何进程。
-    monkeypatch.setattr(godot_bridge.subprocess, "Popen", fake_popen)
-
-    exhibition_id = godot_env["exhibition_id"]
-    expected_executable = str(executable.resolve())
-    expected_bundle = godot_env["bundle_root"] / exhibition_id
-
-    response = client.post(f"/api/exhibitions/{exhibition_id}/godot/launch")
-    assert response.status_code == 200, response.text
-    data = response.json()
-    assert set(data) == LAUNCH_KEYS
-    assert data["launched"] is True
-    assert data["pid"] == 4321
-    assert data["executable"] == expected_executable
-    assert data["bundle_path"] == str(expected_bundle)
-    assert data["exported"] is True
-    assert data["started_at"].endswith("Z")
-    assert expected_bundle.is_dir()
-
-    assert len(calls) == 1
-    # 必须带 `--` 分隔符：Godot 的 OS.get_cmdline_user_args() 只返回 `--` 之后的
-    # 用户参数（godot/scripts/main.gd 正是用它解析 --bundle=）；漏掉 `--` 时客户端
-    # 会忽略展览包、回退到“未指定展览包”的无场馆启动页。
-    assert calls[0]["args"] == [
-        expected_executable,
-        "--",
-        f"--bundle={expected_bundle}",
-        f"--api-base=http://127.0.0.1:{settings.port}",
-    ]
-    assert calls[0]["kwargs"]["cwd"] == str(executable.resolve().parent)
-    assert calls[0]["kwargs"]["close_fds"] is True
-
-    # 第二次启动时 bundle 已新鲜，不应重复导出。
-    again = client.post(f"/api/exhibitions/{exhibition_id}/godot/launch")
-    assert again.status_code == 200, again.text
-    assert again.json()["exported"] is False
-    assert len(calls) == 2
-    assert calls[1]["args"] == [
-        expected_executable,
-        "--",
-        f"--bundle={expected_bundle}",
-        f"--api-base=http://127.0.0.1:{settings.port}",
-    ]

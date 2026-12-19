@@ -321,6 +321,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _manual_step(delta: float) -> void:
+	if not started:
+		# 开馆前（Web 版正在下载展览包）不做物理：否则观众会在展馆落地之前
+		# 一直自由落体到 FALL_GUARD_Y 以下，白白跑几十上百次重置。
+		velocity = Vector3.ZERO
+		return
 	var controls_active := started and not automation \
 			and (_edit_walk or (not _ui_locked and (_captured or _fallback_active)))
 	if not controls_active:
@@ -396,6 +401,13 @@ func _update_head_bob(delta: float, moving: bool) -> void:
 
 func _check_fall_guard() -> void:
 	if not _fall_guard_armed:
+		return
+	# 展馆还没建好（Web 版正在下载展览包）时 safe_bounds 还是空矩形，任何坐标
+	# 都不在其中；此时每帧都会"坠落到 -3.01 再重置"，白白跑上百次物理重置并把
+	# 日志刷满。参观真正开始、且有场馆边界之后才开始判定。
+	if not started:
+		return
+	if safe_bounds.size.x <= 0.0 or safe_bounds.size.y <= 0.0:
 		return
 	if global_position.y < FALL_GUARD_Y or not safe_bounds.has_point(Vector2(global_position.x, global_position.z)):
 		fell_from_height.emit(global_position.y)

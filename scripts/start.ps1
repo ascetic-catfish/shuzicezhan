@@ -76,12 +76,50 @@ function Get-EnvValue([string]$Name) {
 $Node = Find-NodeTool "node.exe"
 $Npm = Find-NodeTool "npm.cmd"
 
+# The tour page hands the visitor to a Godot Web build served by
+# scripts/serve_web.py (COOP/COEP + /bundles + /api proxy). Without it the
+# "enter the hall" button lands on ERR_CONNECTION_REFUSED, so it is part of the
+# start set, not an optional extra.
+$WebPort = 8130
+$WebUrl = "http://127.0.0.1:$WebPort/museum/index.html"
+$WebOut = Join-Path $DataDir "webserve.out.log"
+$WebErr = Join-Path $DataDir "webserve.err.log"
+$ServeScript = Join-Path $Root "scripts\serve_web.py"
+
+function Start-WebServe {
+    if (Test-Url $WebUrl) { return $null }
+    $WebPython = if (Test-Path -LiteralPath $Python) { $Python } else { "python" }
+    $process = Start-Process -FilePath $WebPython -ArgumentList @($ServeScript, "--port", "$WebPort") -WorkingDirectory $Root -WindowStyle Hidden -PassThru -RedirectStandardOutput $WebOut -RedirectStandardError $WebErr
+    Set-Content -LiteralPath (Join-Path $RunDir "webserve.pid") -Value $process.Id -Encoding ascii
+    return $process
+}
+
+function Wait-WebServe([int]$Seconds = 30) {
+    $deadline = (Get-Date).AddSeconds($Seconds)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-Url $WebUrl) { return $true }
+        Start-Sleep -Milliseconds 500
+    }
+    return $false
+}
+
 $backendUp = Test-Url "http://127.0.0.1:8000/api/health"
 $frontendUp = Test-Url "http://127.0.0.1:3000"
+$webUp = Test-Url $WebUrl
 if ($backendUp -and $frontendUp) {
+    if (-not $webUp) {
+        Write-Host "Starting the exhibition web server on port $WebPort..." -ForegroundColor Cyan
+        $started = Start-WebServe
+        if (-not (Wait-WebServe 30)) {
+            if ($started -and (Get-Process -Id $started.Id -ErrorAction SilentlyContinue)) { Stop-Process -Id $started.Id -Force }
+            Show-LogTail $WebErr
+            throw "The exhibition web server did not become ready within 30 seconds."
+        }
+    }
     Write-Host "Services are already running." -ForegroundColor Green
     Write-Host "Frontend: http://127.0.0.1:3000"
     Write-Host "API:  http://127.0.0.1:8000/docs"
+    Write-Host "Web hall: http://127.0.0.1:$WebPort/museum/index.html?venue=museum"
     if (-not $NoBrowser) { Start-Process "http://127.0.0.1:3000" }
     exit 0
 }
@@ -199,10 +237,19 @@ if (-not (Wait-Url "http://127.0.0.1:3000" 45)) {
     throw "Frontend did not become ready within 45 seconds."
 }
 
+Write-Host "Starting the exhibition web server..." -ForegroundColor Cyan
+$webServe = Start-WebServe
+if (-not (Wait-WebServe 30)) {
+    if ($webServe -and (Get-Process -Id $webServe.Id -ErrorAction SilentlyContinue)) { Stop-Process -Id $webServe.Id -Force }
+    Show-LogTail $WebErr
+    Write-Host "The halls are not playable without it; run scripts\build_web_packs.py --full to build them." -ForegroundColor Yellow
+}
+
 Write-Host ""
 Write-Host "Digital Curation Platform is running." -ForegroundColor Green
 Write-Host "  Frontend: http://127.0.0.1:3000"
 Write-Host "  API:  http://127.0.0.1:8000/docs"
+Write-Host "  Web hall: http://127.0.0.1:$WebPort/museum/index.html?venue=museum"
 $tripoKey = Get-EnvValue "TRIPO_API_KEY"
 if ($tripoKey) {
     Write-Host "  Tripo API: configured (image-to-3D enabled)" -ForegroundColor Green

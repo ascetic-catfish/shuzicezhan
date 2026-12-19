@@ -1,4 +1,4 @@
-extends RefCounted
+﻿extends RefCounted
 class_name AssetLibrary
 ## Gate 9 shared hero-asset runtime.
 ##
@@ -286,6 +286,13 @@ static func _apply_lod(root: Node3D, entry: Dictionary) -> void:
     var lod: Dictionary = entry.get("lod", {})
     var lod1_begin := float(lod.get("lod1_begin", 7.0))
     var lod2_begin := float(lod.get("lod2_begin", 16.0))
+    # Web (Compatibility): pull the LOD thresholds in. The hero assets are the
+    # bulk of the museum's triangles (165 GLBs of furniture, vitrines, railings),
+    # and keeping them on LOD0 across a whole room is what kept the Web build at
+    # ~30 fps. 4 m / 11 m keeps LOD0 for what the visitor is standing next to.
+    if String(RenderingServer.get_current_rendering_method()) == "gl_compatibility":
+        lod1_begin = minf(lod1_begin, 4.0)
+        lod2_begin = minf(lod2_begin, 11.0)
     for raw in root.find_children("*", "MeshInstance3D", true, false):
         var mesh_instance := raw as MeshInstance3D
         match _lod_group_name(mesh_instance):

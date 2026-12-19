@@ -1,22 +1,24 @@
 """Web→Godot 闭环桥接服务。
 
-本模块只做三件事：
+本模块只做两件事：
 
-1. 读取本机 Godot 客户端构建产物与场馆模板状态（``godot_client_status``）；
-2. 读取 / 导出 ``godot-bundle/2`` 展览包（``bundle_status`` / ``export_godot_bundle``），
+1. 读取 / 导出 ``godot-bundle/2`` 展览包（``bundle_status`` / ``export_godot_bundle``），
    导出逻辑完全复用根目录 ``scripts/export_godot_bundle.py``，不在此处重写；
-3. 用最新展览包启动本机 Godot Windows 客户端（``launch_godot_client``）。
+   展览包写入 ``godot_bundle_root``，由 ``scripts/serve_web.py`` 以 ``/bundles/<id>``
+   提供给浏览器端的 Godot Web 构建。
 
 错误统一抛 :class:`GodotBridgeError`（携带建议的 HTTP 状态码），由 API 层转成中文
 ``detail``。本模块不联网、不启动 uvicorn，也不会写入策展数据库：导出脚本始终以
 SQLite 只读模式读取数据库。
+
+（原 ``launch_godot_client`` 启动本机 Windows exe 的路径已随桌面客户端一起移除；
+参观统一走 ``godot/build/web/<venue>/`` 的浏览器 Web 构建。）
 """
 
 from __future__ import annotations
 
 import importlib.util
 import json
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,8 +30,6 @@ from ..models import Exhibition
 
 
 GODOT_EXPORT_SCRIPT = ROOT_DIR / "scripts" / "export_godot_bundle.py"
-GODOT_BUILD_COMMAND = ".\\scripts\\build_godot_windows.ps1"
-BUILD_REPORT_RELATIVE = Path("build") / "windows" / "build_report.json"
 
 # Web 馆名与 Godot 场馆目录名不完全一致：白盒展厅在 Web 侧叫 minimal，Godot 侧
 # 场馆资产叫 modern。导出脚本已有同名别名表（导出时 bundle 统一写 Godot 侧馆名），
@@ -112,10 +112,6 @@ def _align_exporter_project(exporter: ModuleType) -> None:
 
 def _project_dir() -> Path:
     return Path(settings.godot_project_dir).expanduser().resolve()
-
-
-def _executable_path() -> Path:
-    return Path(settings.godot_executable).expanduser().resolve()
 
 
 def _bundle_root() -> Path:
@@ -203,37 +199,8 @@ def _is_stale(generated_at: str | None, updated_at: datetime | None) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# 本机客户端 / 场馆模板状态
+# 场馆清单 / 别名解析
 # ---------------------------------------------------------------------------
-
-
-def _client_info() -> dict[str, Any]:
-    executable = _executable_path()
-    info: dict[str, Any] = {
-        "executable": str(executable),
-        "exists": False,
-        "size_bytes": None,
-        "modified_at": None,
-        "build_report": None,
-    }
-    try:
-        if executable.is_file():
-            stat = executable.stat()
-            info["exists"] = True
-            info["size_bytes"] = int(stat.st_size)
-            info["modified_at"] = _iso(datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc))
-    except OSError:
-        # 无权限或文件被锁时按“未就绪”上报，不让状态接口报错。
-        pass
-    build_report_path = _project_dir() / BUILD_REPORT_RELATIVE
-    if build_report_path.is_file():
-        payload = _read_json(build_report_path)
-        info["build_report"] = (
-            payload
-            if payload is not None
-            else {"error": f"build_report.json 无法解析：{build_report_path}"}
-        )
-    return info
 
 
 def _venue_manifest(room_style: str) -> dict[str, Any] | None:
@@ -297,41 +264,6 @@ def _venue_entry(room_style: str) -> dict[str, Any] | None:
                     "anchor_count": entry["anchor_count"],
                 }
     return None
-
-
-def _templates_version(client: dict[str, Any]) -> str | None:
-    """Godot 导出模板版本：优先取构建报告；否则回退到场馆契约版本（如 venue/1）。"""
-    build_report = client.get("build_report")
-    if isinstance(build_report, dict):
-        for key in ("template_version", "templates_version", "export_templates_version", "export_templates"):
-            value = build_report.get(key)
-            if isinstance(value, str) and value.strip():
-                return value.strip()
-    versions: set[str] = set()
-    try:
-        paths = sorted((_project_dir() / "venues").glob("*/venue.json"))
-    except OSError:
-        paths = []
-    for path in paths:
-        payload = _read_json(path)
-        if payload is None:
-            continue
-        version = payload.get("schema_version")
-        if isinstance(version, str) and version.strip():
-            versions.add(version.strip())
-    return versions.pop() if len(versions) == 1 else None
-
-
-def godot_client_status() -> dict[str, Any]:
-    """本机客户端 / 导出根目录 / 场馆模板状态（只读，不启动客户端）。"""
-    client = _client_info()
-    return {
-        "client": client,
-        "templates_version": _templates_version(client),
-        "project": str(_project_dir()),
-        "bundle_root": str(_bundle_root()),
-        "venues": _venue_entries(),
-    }
 
 
 # ---------------------------------------------------------------------------
@@ -399,7 +331,6 @@ def bundle_status(exhibition: Exhibition) -> dict[str, Any]:
 
 def exhibition_godot_status(exhibition: Exhibition) -> dict[str, Any]:
     """单个展览的 Godot 交接状态（GET 与 POST export 的公共响应形状）。"""
-    client = _client_info()
     room_style = _room_style(exhibition)
     venue = _venue_entry(room_style)
     published = str(exhibition.status or "").strip() == "published"
@@ -411,14 +342,12 @@ def exhibition_godot_status(exhibition: Exhibition) -> dict[str, Any]:
         "updated_at": _iso(exhibition.updated_at),
         "venue": venue,
         "bundle": bundle_status(exhibition),
-        "client_ready": bool(client["exists"]),
         "can_export": can_export,
-        "can_launch": bool(can_export and client["exists"]),
     }
 
 
 # ---------------------------------------------------------------------------
-# 导出 / 启动
+# 导出
 # ---------------------------------------------------------------------------
 
 
@@ -467,57 +396,3 @@ def export_godot_bundle(exhibition: Exhibition) -> dict[str, Any]:
     if not isinstance(result, dict):  # 防御：导出脚本约定返回 dict
         raise GodotBridgeError("Godot 导出脚本返回了非法结果。", 500)
     return result
-
-
-def launch_godot_client(exhibition: Exhibition) -> dict[str, Any]:
-    """确保展览包存在且最新，然后用它启动本机 Godot Windows 客户端。
-
-    真实启动使用 ``subprocess.Popen([exe, "--", f"--bundle={bundle_dir}"],
-    cwd=exe 目录, close_fds=True)``；不会等待客户端退出。
-
-    注意 ``--`` 分隔符不能省：Godot 的 ``OS.get_cmdline_user_args()`` 只返回 ``--``
-    之后的参数，``godot/scripts/main.gd`` 正是用它解析 ``--bundle=``。漏掉 ``--``
-    时客户端会忽略 bundle 参数、回退到无展览包场馆。
-    """
-    executable = _executable_path()
-    if not executable.is_file():
-        raise GodotBridgeError(
-            f"未找到已构建的 Godot 客户端：{executable}。"
-            f"请先运行 {GODOT_BUILD_COMMAND} 完成 Windows 客户端构建。",
-            409,
-        )
-
-    exported = False
-    bundle = bundle_status(exhibition)
-    if not bundle["exists"] or bundle["stale"]:
-        export_godot_bundle(exhibition)
-        exported = True
-        bundle = bundle_status(exhibition)
-        if not bundle["exists"]:
-            raise GodotBridgeError("Godot 展览包导出后仍然不存在，已中止启动。", 500)
-
-    bundle_dir = Path(str(bundle["path"]))
-    try:
-        # Godot 只把 `--` 之后的参数交给 OS.get_cmdline_user_args()；
-        # main.gd 用它读取 --bundle=，缺 `--` 客户端会显示“未指定展览包”。
-        # --api-base 指向本次启动客户端的后端，讲解员据此发起对话请求。
-        process = subprocess.Popen(
-            [
-                str(executable),
-                "--",
-                f"--bundle={bundle_dir}",
-                f"--api-base=http://127.0.0.1:{settings.port}",
-            ],
-            cwd=str(executable.parent),
-            close_fds=True,
-        )
-    except OSError as exc:
-        raise GodotBridgeError(f"启动 Godot 客户端失败：{exc}", 409) from exc
-    return {
-        "launched": True,
-        "pid": int(process.pid),
-        "executable": str(executable),
-        "bundle_path": str(bundle_dir),
-        "exported": exported,
-        "started_at": _utc_now(),
-    }

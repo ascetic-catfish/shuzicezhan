@@ -2482,6 +2482,89 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _optimize_bundle_images(bundle_dir: Path, max_side: int = 2048, quality: int = 88) -> dict:
+    """Cap exhibit images before they reach the venue.
+
+    A phone photo or a museum scan is routinely 4000-6000 px wide; the hall only
+    ever shows it on a 2 m label or a card, so 2048 px is generous. Files are
+    rewritten in place under the same name so `exhibition.json` stays valid.
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        return {"skipped": "Pillow missing"}
+    images = bundle_dir / "images"
+    if not images.is_dir():
+        return {"files": 0}
+    resized = 0
+    saved = 0
+    for path in sorted(images.iterdir()):
+        if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+            continue
+        try:
+            before = path.stat().st_size
+            with Image.open(path) as image:
+                if max(image.size) <= max_side:
+                    continue
+                fmt = "PNG" if path.suffix.lower() == ".png" else "JPEG"
+                scale = max_side / float(max(image.size))
+                target = (max(1, round(image.size[0] * scale)), max(1, round(image.size[1] * scale)))
+                mode = "RGBA" if fmt == "PNG" else "RGB"
+                converted = image.convert(mode).resize(target, Image.LANCZOS)
+                if fmt == "PNG":
+                    converted.save(path, format="PNG", optimize=True)
+                else:
+                    converted.save(path, format="JPEG", quality=quality, optimize=True, progressive=True)
+            resized += 1
+            saved += max(0, before - path.stat().st_size)
+        except Exception:  # noqa: BLE001
+            continue
+    return {"files": resized, "saved_mb": round(saved / 1e6, 1)}
+
+
+def _optimize_exported_bundle(bundle_dir: Path) -> None:
+    """Web asset pipeline: decimate models and cap their textures.
+
+    Every export goes through this, so a newly uploaded 300k-triangle scan with
+    4K maps lands in the bundle at ~20% of the triangles and 1536 px textures
+    without anyone remembering to run a second command. Failures are reported
+    but never abort the export: a heavy bundle still works, just slowly.
+    """
+    models = bundle_dir / "models"
+    if not models.is_dir() or not any(models.glob("*.glb")):
+        image_summary = _optimize_bundle_images(bundle_dir)
+        if image_summary.get("files"):
+            print(f"[资产管线] 图片 {image_summary['files']} 张已压制，节省 {image_summary['saved_mb']} MB")
+        return
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import repack_bundle_models as repack
+    except Exception as exc:  # noqa: BLE001
+        print(f"[资产管线] 跳过（{exc}）")
+        return
+    print("[资产管线] 减面 + 贴图压缩…")
+    try:
+        summary = repack.run(bundle_dir, ratio=0.2, max_side=1536, quality=90, verbose=False)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[资产管线] 失败，保留原始模型：{exc}")
+        return
+    print(
+        "[资产管线] 模型 %d 件，%.1f MB → %.1f MB（减面比 %.1f，贴图上限 %d）"
+        % (
+            summary["files"],
+            summary["src_mb"],
+            summary["dst_mb"],
+            summary["ratio"],
+            summary["max_side"],
+        )
+    )
+    if summary["failed"]:
+        print(f"[资产管线] {summary['failed']} 件失败，已保留原始文件")
+    image_summary = _optimize_bundle_images(bundle_dir)
+    if image_summary.get("files"):
+        print(f"[资产管线] 图片 {image_summary['files']} 张已压制，节省 {image_summary['saved_mb']} MB")
+
+
 def main(argv: list[str] | None = None) -> int:
     _configure_stdout()
     args = parse_args(argv)
@@ -2508,6 +2591,7 @@ def main(argv: list[str] | None = None) -> int:
             force=args.force,
         )
         _print_report(report)
+        _optimize_exported_bundle(Path(args.out) / args.exhibition_id)
         return 0
     except ExportError as exc:
         print(f"[导出失败] {exc}", file=sys.stderr)

@@ -423,11 +423,11 @@ func set_pointer_state(captured: bool, fallback: bool, panel_open: bool) -> void
 		interaction_hint.text = ""
 
 
-func set_interact_prompt(title: String) -> void:
+func set_interact_prompt(title: String, action: String = "查看展签") -> void:
 	if title.strip_edges().is_empty() or not started or release_hint.visible:
 		interact_prompt.hide()
 		return
-	interact_text.text = "点击 / E 查看展签  ·  " + title
+	interact_text.text = "点击 / E %s  ·  %s" % [action, title]
 	interact_prompt.show()
 
 

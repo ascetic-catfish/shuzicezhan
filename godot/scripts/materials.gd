@@ -221,6 +221,45 @@ static func _get_lens_shader() -> Shader:
 	return _lens_shader
 
 
+static func library_pbr(
+	set_name: String,
+	world_size: float,
+	tint: Color,
+	roughness: float,
+	metallic: float = 0.0,
+	use_albedo: bool = true,
+	normal_strength: float = 1.0,
+	macro_variation: float = 0.06
+) -> Material:
+	## Gate 9 material-library set using the same world-space shader as Gate 3.
+	## This keeps campus architecture on one PBR path while allowing the more
+	## specific brick / paving / timber sets already shipped under library/.
+	var base := "res://assets/library/materials/%s/" % set_name
+	return pbr_from_texture_root(
+		set_name, base, world_size, tint, roughness, metallic,
+		use_albedo, normal_strength, macro_variation
+	)
+
+
+static func pbr_from_texture_root(
+	set_name: String,
+	texture_root: String,
+	world_size: float,
+	tint: Color,
+	roughness: float,
+	metallic: float = 0.0,
+	use_albedo: bool = true,
+	normal_strength: float = 1.0,
+	macro_variation: float = 0.06
+) -> Material:
+	## Explicit source path for project-authored materials such as the campus
+	## lawn; the built-in shader, mipmaps, and material metadata stay consistent.
+	return _pbr(
+		set_name, world_size, tint, roughness, metallic, use_albedo,
+		normal_strength, 0.0, 0.0, 0.16, macro_variation, texture_root
+	)
+
+
 static func _pbr(
 	set_name: String,
 	world_size: float,
@@ -232,14 +271,15 @@ static func _pbr(
 	panel_size: float = 0.0,
 	grime: float = 0.0,
 	panel_darken: float = 0.16,
-	macro_variation: float = 0.06
+	macro_variation: float = 0.06,
+	texture_root_override: String = ""
 ) -> Material:
 	## World-space triplanar architecture material. Trailing arguments are the
 	## Gate 7 detail knobs: panel joints, wall-base grime, macro variation.
 	var shader := _get_architecture_shader()
 	if shader == null:
-		return _pbr_standard(set_name, world_size, tint, roughness, metallic, use_albedo, normal_strength)
-	var base := TEXTURE_ROOT + set_name + "/"
+		return _pbr_standard(set_name, world_size, tint, roughness, metallic, use_albedo, normal_strength, texture_root_override)
+	var base := texture_root_override if not texture_root_override.is_empty() else TEXTURE_ROOT + set_name + "/"
 	var material := ShaderMaterial.new()
 	material.shader = shader
 	var albedo := _load_texture(base + "albedo.jpg") if use_albedo else null
@@ -283,11 +323,12 @@ static func _pbr_standard(
 	roughness: float,
 	metallic: float,
 	use_albedo: bool = true,
-	normal_strength: float = 1.0
+	normal_strength: float = 1.0,
+	texture_root_override: String = ""
 ) -> StandardMaterial3D:
 	## Legacy StandardMaterial3D path: used by roof_tile (duplicated by
 	## venue_build_kit._roof_material) and as a fallback if the shader is missing.
-	var base := TEXTURE_ROOT + set_name + "/"
+	var base := texture_root_override if not texture_root_override.is_empty() else TEXTURE_ROOT + set_name + "/"
 	var material := StandardMaterial3D.new()
 	material.albedo_color = tint
 	var albedo := _load_texture(base + "albedo.jpg")

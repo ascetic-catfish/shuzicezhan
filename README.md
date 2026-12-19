@@ -42,15 +42,19 @@
 
    停止运行 `stop.bat`。日志在 `data/backend.err.log`、`data/frontend.err.log`。
 
-## 构建 3D 客户端（改了 Godot 场馆/代码后）
+## 构建 Web 展馆（改了 Godot 场馆/代码后）
 
-需要本机安装 Godot 4.7.2（控制台版二进制，可用 `-GodotBin` 指定路径）：
+参观走浏览器端的 Godot Web 构建（`godot/build/web/<venue>/`，由 `scripts/serve_web.py` 在 8130 端口提供，`start.bat` 会自动拉起）。需要本机有 Godot 4.7.2 与导出模板：
 
 ```
-powershell -ExecutionPolicy Bypass -File scripts\build_godot_windows.ps1 -Import
+:: 只重导某一个馆（例：museum）
+tools\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path godot --export-release "Web Full Museum" godot\build\web\museum\index.html
+
+:: 或重导全部六馆
+python scripts\build_web_packs.py --full
 ```
 
-产物为 `godot/build/windows/MuseumWalk.exe`（不入仓库）。
+产物为 `godot/build/web/<venue>/index.{html,pck,wasm,js}`（不入仓库）。旧的本机 Windows 客户端（`MuseumWalk.exe`）及其构建脚本已移除。
 
 ## 团队协作
 

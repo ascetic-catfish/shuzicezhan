@@ -2,10 +2,13 @@ extends Node3D
 class_name MuseumStorySignage
 ## 展厅里的策展叙事装置：门厅前言墙 + 每厅入口的章节导言板。
 ##
-## 只读 bundle 的 story 段：门厅放整场命题与章节目录，每个主题厅入口放一块
+## 只读 bundle 的 story 段：门厅放整场命题与章节目录，每个主题厅放一块
 ## 「第 N 厅 / 主题名 / 一句判断」的导言板。牌面一律端正挂在墙上（贴着墙面、
-## 水平、朝厅内），位置从场馆的 room.entry 推：入口所在墙不挂，选离入口最近
-## 的侧墙，避开所有门洞与展台正前方。换场馆只要有 entry 就能用。
+## 水平、朝厅内），**位置固定**：门厅前言墙读 venue.json 的
+## rooms[].signage_anchor，每厅章节牌读 rooms[].chapter_anchor（x/z/yaw，
+## 可选 bottom 抬高下沿、legs 立地支腿）；同一块牌在每场展览都挂同一位置，
+## 只换文字。改位置 = 改 venue.json 的挂点坐标（锚点须落在墙面内侧约 0.04 m：
+## 墙面内表面向厅内退 PANEL_DEPTH/2 + WALL_GAP），并重新导出展览包。
 
 const SIGNAGE_FONT: FontVariation = preload("res://ui/font_signage.tres")
 const Materials = preload("res://scripts/materials.gd")

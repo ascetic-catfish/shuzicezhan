@@ -5,6 +5,7 @@ class_name MuseumBundleLoader
 
 const Assets = preload("res://scripts/exhibit_assets.gd")
 const Builder = preload("res://scripts/exhibit_builder.gd")
+const RemoteBundle = preload("res://scripts/remote_bundle.gd")
 const SCHEMA_VERSION := "godot-bundle/2"
 const VENUE_SCHEMA := "venue/1"
 
@@ -80,11 +81,18 @@ func instantiate_venue(parent: Node3D) -> Node3D:
 	return venue_root
 
 
+## Web builds fetch bundle media over HTTP after the hall is already standing, so
+## the exhibit builder keeps a list of pedestals whose GLB has not arrived yet.
+## main.gd drains it through this handle.
+var exhibit_builder = null
+
+
 func build_exhibits(museum: Node3D) -> Node3D:
 	if not errors.is_empty():
 		return null
 	var builder = Builder.new(bundle_dir, museum.get_materials())
 	var root := builder.build(museum, placements, exhibits_by_id)
+	exhibit_builder = builder
 	for message in builder.errors:
 		errors.append(message)
 	for message in builder.warnings:
@@ -149,7 +157,7 @@ func _load(path_or_dir: String) -> void:
 	var venue_block: Dictionary = manifest.get("venue", {})
 	var venue_relative := String(venue_block.get("manifest", "venue.json"))
 	var venue_path := Assets.safe_join(bundle_dir, venue_relative)
-	if venue_path.is_empty() or not FileAccess.file_exists(venue_path):
+	if venue_path.is_empty() or not _json_available(venue_path):
 		errors.append("bundle 内缺少 venue.json")
 		return
 	venue = _read_json(venue_path)
@@ -189,6 +197,11 @@ func _resolve_manifest_path(path_or_dir: String) -> String:
 	var raw := path_or_dir.strip_edges()
 	if raw.is_empty():
 		return ""
+	if RemoteBundle.is_remote(raw):
+		var remote := raw.trim_suffix("/")
+		if remote.ends_with(".json"):
+			return remote
+		return remote + "/exhibition.json"
 	var candidates: Array[String] = []
 	var normalized := raw.replace("\\", "/")
 	if normalized.ends_with(".json"):
@@ -372,6 +385,12 @@ func _validate_media() -> void:
 					continue
 				var file := String(entry.get("file", ""))
 				var resolved := Assets.safe_join(bundle_dir, file)
+				if RemoteBundle.is_remote(resolved):
+					# Web: media is fetched on demand, so "not in the byte cache"
+					# is the normal state at load time (models are streamed in
+					# after the hall is standing). Download failures are reported
+					# by the streamer instead of flooding the warning list here.
+					continue
 				if resolved.is_empty() or not FileAccess.file_exists(resolved):
 					warnings.append("媒体文件缺失：%s/%s" % [exhibit.get("id", ""), file])
 
@@ -401,7 +420,19 @@ func _validate_venue_anchors(museum: Node3D, scene_path: String = "") -> void:
 			errors.append("场馆场景与 venue.json 的锚点旋转不一致：%s" % anchor_id)
 
 
+func _json_available(path: String) -> bool:
+	if RemoteBundle.is_remote(path):
+		return RemoteBundle.json_cache.has(path)
+	return FileAccess.file_exists(path)
+
+
 func _read_json(path: String) -> Dictionary:
+	if RemoteBundle.is_remote(path):
+		var cached: Dictionary = RemoteBundle.json_cache.get(path, {})
+		if cached.is_empty():
+			errors.append("远程 JSON 未预取：%s" % path)
+			return {}
+		return cached
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		errors.append("无法打开 JSON：%s" % path)

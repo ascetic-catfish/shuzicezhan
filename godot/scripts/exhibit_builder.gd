@@ -10,6 +10,7 @@ class_name MuseumExhibitBuilder
 
 const Assets = preload("res://scripts/exhibit_assets.gd")
 const GeometryKit = preload("res://scripts/geometry_kit.gd")
+const RemoteBundle = preload("res://scripts/remote_bundle.gd")
 const SIGNAGE_FONT: FontVariation = preload("res://ui/font_signage.tres")
 const INTERACT_LAYER := 1 << 2
 const WORLD_LAYER := 1
@@ -39,6 +40,10 @@ var materials: Dictionary
 var errors: Array[String] = []
 var warnings: Array[String] = []
 var built: Array[Dictionary] = []
+## Displays whose pedestal exists but whose GLB has not arrived yet (Web builds
+## download bundle media over HTTP after the hall is already standing). main.gd
+## drains this list as bytes land; see attach_deferred_model().
+var deferred_models: Array[Dictionary] = []
 
 var _museum: Node3D
 var _textures: Dictionary = {}
@@ -148,7 +153,10 @@ func _build_display(root: Node3D, marker: Marker3D, exhibit: Dictionary, placeme
 
 	if has_model:
 		var model_ready := _build_model_display(group, exhibit, title, category, kind, model_path, image_path)
-		if model_ready:
+		if bool(group.get_meta("model_pending", false)):
+			# 台座已建好、GLB 还在下载（Web）：这是正常中间态，不是缺失。
+			group.set_meta("display_state", "model_pending")
+		elif model_ready:
 			group.set_meta("display_state", "model")
 		else:
 			group.set_meta("display_state", "placeholder")
@@ -261,22 +269,43 @@ func _build_model_display(
 	# one hall read as an accident, so the venue-level art choice decides for
 	# every exhibit. Legacy venues without the venue flag keep the anchor rule.
 	var vitrine := _venue_display_vitrine(anchor_kind)
-	# 台座整体收窄（2026-12-05 第二轮）：0.90 m 方台，展签贴台身正面。
-	# 外接圆约 0.72 m，比上一版 1.32 m 宽的悬空展签省出 20 cm 通道。
-	_box(group, "model_base", Vector3(0, 0.43, 0), Vector3(0.90, 0.86, 0.90), "walnut", true)
-	_box(group, "model_foot", Vector3(0, 0.06, 0), Vector3(0.98, 0.12, 0.98), "stone_dark")
-	_box(group, "model_cap", Vector3(0, 0.88, 0), Vector3(0.95, 0.06, 0.95), "limestone_light")
-	_add_static_collision(group, Vector3(0, 0.81, 0), Vector3(1.00, 1.58, 1.00))
-	var top_y := 0.91
-	var target_height := 0.78 if vitrine else 1.06
-	var max_span := 0.74 if vitrine else 0.92
+	var chinese_style := _is_chinese_venue()
+	var campus_artifact := _venue_display_style() == "campus_artifact"
+	if chinese_style:
+		_build_chinese_model_pedestal(group)
+	elif campus_artifact:
+		_build_campus_model_pedestal(group)
+	else:
+		# Compact walnut and limestone stand used by the white-box venues.
+		_box(group, "model_base", Vector3(0, 0.43, 0), Vector3(0.90, 0.86, 0.90), "walnut", true)
+		_box(group, "model_foot", Vector3(0, 0.06, 0), Vector3(0.98, 0.12, 0.98), "stone_dark")
+		_box(group, "model_cap", Vector3(0, 0.88, 0), Vector3(0.95, 0.06, 0.95), "limestone_light")
+		_add_static_collision(group, Vector3(0, 0.81, 0), Vector3(1.00, 1.58, 1.00))
+	var top_y := 0.86 if chinese_style else (0.99 if campus_artifact else 0.91)
+	var target_height := 0.70 if campus_artifact else (0.78 if vitrine else (0.98 if chinese_style else 1.06))
+	var max_span := 0.72 if campus_artifact else (0.74 if vitrine else (0.98 if chinese_style else 0.92))
 
 	var loaded_model: Dictionary = Assets.load_glb(model_path)
 	var model_scene: Node3D = loaded_model.get("scene", null)
 	var model_error := String(loaded_model.get("error", ""))
 	var asset_id := _model_asset_id(exhibit)
 	var front_yaw_deg := Assets.model_orientation_yaw_deg(asset_id)
-	if model_scene != null:
+	if bool(loaded_model.get("deferred", false)):
+		# Web：GLB 还没下载完。台座、展签、交互区照常建好，把模型登记进
+		# deferred_models，字节到了再由 attach_deferred_model() 补上去。
+		group.set_meta("model_pending", true)
+		deferred_models.append({
+			"group": group,
+			"path": model_path,
+			"top_y": top_y,
+			"target_height": target_height,
+			"max_span": max_span,
+			"asset_id": asset_id,
+			"front_yaw_deg": front_yaw_deg,
+			"title": title,
+		})
+	elif model_scene != null:
+		Assets.cap_textures_for_web(model_scene)
 		var normaliser := Assets.attach_model(group, model_scene, top_y, target_height, max_span, asset_id)
 		if normaliser != null:
 			# The orientation audit points every corrected model front at +Z; the
@@ -285,41 +314,126 @@ func _build_model_display(
 			normaliser.rotation.y = deg_to_rad(front_yaw_deg + 180.0)
 		else:
 			model_error = "模型没有可渲染网格"
-	var loaded_ok := model_scene != null and model_error == ""
-	if not loaded_ok:
+	var pending: bool = bool(group.get_meta("model_pending", false))
+	var loaded_ok := pending or (model_scene != null and model_error == "")
+	if not pending and not loaded_ok:
 		warnings.append("模型展品 %s 使用占位：%s" % [title, model_error])
 		_add_missing_model_placeholder(group, top_y)
 		# Keep the cover image available in the panel but show a clear 3D
 		# placeholder in the room rather than pretending the GLB loaded.
 
 	if vitrine:
-		var glass := _box(group, "vitrine_glass", Vector3(0, 1.72, 0), Vector3(0.92, 1.64, 0.92), "display_glass", false, false)
-		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for sx in [-1.0, 1.0]:
+		if campus_artifact:
+			var case_bottom := top_y + 0.025
+			var case_top := 2.30
+			var case_height := case_top - case_bottom
+			var case_mid := (case_top + case_bottom) * 0.5
+			# Four thin low-iron glass leaves replace the old solid acrylic-looking
+			# box. Bronze uprights and top rails remain crisp without obscuring the
+			# model or its reflected room light.
+			_detail.detail_box(group, "vitrine_front_glass", Vector3(0, case_mid, -0.476), Vector3(0.92, case_height - 0.04, 0.012), "display_glass")
+			_detail.detail_box(group, "vitrine_back_glass", Vector3(0, case_mid, 0.476), Vector3(0.92, case_height - 0.04, 0.012), "display_glass")
+			_detail.detail_box(group, "vitrine_left_glass", Vector3(-0.476, case_mid, 0), Vector3(0.012, case_height - 0.04, 0.92), "display_glass")
+			_detail.detail_box(group, "vitrine_right_glass", Vector3(0.476, case_mid, 0), Vector3(0.012, case_height - 0.04, 0.92), "display_glass")
+			for sx in [-1.0, 1.0]:
+				for sz in [-1.0, 1.0]:
+					_detail.chamfer_box(group, "vitrine_post", Vector3(sx * 0.46, case_mid, sz * 0.46), Vector3(0.028, case_height, 0.028), "brushed_brass", 0.004, false, Vector3.ZERO, false)
 			for sz in [-1.0, 1.0]:
-				_box(group, "vitrine_post", Vector3(sx * 0.46, 1.72, sz * 0.46), Vector3(0.035, 1.64, 0.035), "brass_dark")
-		_box(group, "vitrine_top", Vector3(0, 2.55, 0), Vector3(1.0, 0.06, 1.0), "brass_dark")
-		_add_static_collision(group, Vector3(0, 1.70, 0), Vector3(1.06, 2.50, 1.06))
+				_detail.detail_box(group, "vitrine_top_rail", Vector3(0, case_top, sz * 0.48), Vector3(1.01, 0.035, 0.045), "brass_dark")
+			for sx in [-1.0, 1.0]:
+				_detail.detail_box(group, "vitrine_side_rail", Vector3(sx * 0.48, case_top, 0), Vector3(0.045, 0.035, 0.92), "brass_dark")
+			_detail.detail_box(group, "vitrine_top_glass", Vector3(0, case_top + 0.022, 0), Vector3(0.94, 0.008, 0.94), "display_glass")
+			_add_static_collision(group, Vector3(0, 1.18, 0), Vector3(1.13, 2.34, 1.13))
+		else:
+			var glass := _box(group, "vitrine_glass", Vector3(0, 1.72, 0), Vector3(0.92, 1.64, 0.92), "display_glass", false, false)
+			glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			for sx in [-1.0, 1.0]:
+				for sz in [-1.0, 1.0]:
+					_box(group, "vitrine_post", Vector3(sx * 0.46, 1.72, sz * 0.46), Vector3(0.035, 1.64, 0.035), "brass_dark")
+			_box(group, "vitrine_top", Vector3(0, 2.55, 0), Vector3(1.0, 0.06, 1.0), "brass_dark")
+			_add_static_collision(group, Vector3(0, 1.70, 0), Vector3(1.06, 2.50, 1.06))
+	elif campus_artifact:
+		_add_static_collision(group, Vector3(0, 0.52, 0), Vector3(1.13, 1.04, 1.13))
 	# Venue-level display style decides glass or open plinth for every exhibit in
 	# the hall; the anchor kind is only the placement slot. Keep the conservation
 	# light on loaded models either way.
 	if loaded_ok:
-		var model_light := OmniLight3D.new()
-		model_light.name = "model_conservation_light"
-		model_light.position = Vector3(0, 1.95, -0.64)
-		model_light.light_color = Color(1.0, 0.86, 0.68)
-		model_light.light_energy = 0.42
-		model_light.omni_range = 2.2
-		model_light.omni_attenuation = 1.5
-		model_light.shadow_enabled = false
-		model_light.add_to_group("gate3_accent_light")
-		group.add_child(model_light)
+		_add_model_conservation_light(group)
 
-	_add_plaque(group, Vector3(0, 0.66, -0.52), title, category, 1.10, 0.36, _chapter_eyebrow(exhibit))
+	_add_plaque(group, Vector3(0, 0.66, -0.56), title, category, 1.10, 0.36, _chapter_eyebrow(exhibit))
 	_add_interaction(group, Vector3(0, 1.32, 0), Vector3(1.66, 2.6, 1.66), exhibit)
 	if not cover_image_path.is_empty():
 		group.set_meta("cover_image", cover_image_path)
 	return loaded_ok
+
+
+## 补上一个「延后装载」的模型：main.gd 的流式装载器在字节到位后调用。
+## entry 就是 _build_model_display 里登记进 deferred_models 的那一条。
+func attach_deferred_model(entry: Dictionary) -> bool:
+	var group: Node3D = entry.get("group", null)
+	if group == null or not is_instance_valid(group):
+		return false
+	if not bool(group.get_meta("model_pending", false)):
+		# 已经处理过（或展馆被重新装载），不重复加模型。
+		return false
+	var title := String(entry.get("title", "展品"))
+	var loaded := Assets.load_glb(String(entry.get("path", "")))
+	var scene: Node3D = loaded.get("scene", null)
+	if scene == null:
+		# 字节到了但解析不出来：这时才允许退回明确的占位。
+		warnings.append("模型展品 %s 使用占位：%s" % [title, String(loaded.get("error", ""))])
+		_add_missing_model_placeholder(group, float(entry.get("top_y", 0.91)))
+		group.remove_meta("model_pending")
+		group.set_meta("display_state", "placeholder")
+		group.add_to_group("exhibit_placeholders")
+		return false
+	var asset_id := String(entry.get("asset_id", ""))
+	var capped := Assets.cap_textures_for_web(scene)
+	print("[Model] %s max_texture=%d capped=%d limit=%d" % [
+		title, Assets.max_model_texture_size(scene), capped, Assets.WEB_MODEL_TEXTURE_LIMIT,
+	])
+	var normaliser := Assets.attach_model(
+		group,
+		scene,
+		float(entry.get("top_y", 0.91)),
+		float(entry.get("target_height", 1.06)),
+		float(entry.get("max_span", 0.92)),
+		asset_id
+	)
+	if normaliser == null:
+		warnings.append("模型展品 %s 没有可渲染网格" % title)
+		_add_missing_model_placeholder(group, float(entry.get("top_y", 0.91)))
+		group.remove_meta("model_pending")
+		group.set_meta("display_state", "placeholder")
+		group.add_to_group("exhibit_placeholders")
+		return false
+	normaliser.rotation.y = deg_to_rad(float(entry.get("front_yaw_deg", 0.0)) + 180.0)
+	_add_model_conservation_light(group)
+	group.remove_meta("model_pending")
+	group.set_meta("display_state", "model")
+	return true
+
+
+func _add_model_conservation_light(group: Node3D) -> void:
+	## 每件模型展品的重点照明：放在这里，延后补模型时也要补同一盏灯。
+	##
+	## Web/Compatibility 上不建：25 件展品就是 25 盏额外灯，而 GL 前向渲染对每个
+	## 片段遍历受影响的灯，这一层的代价远大于它带来的 0.42 亮度；Web 的补光由
+	## compat_web_lighting 的房间补光统一承担。
+	if String(RenderingServer.get_current_rendering_method()) == "gl_compatibility":
+		return
+	if group.get_node_or_null("model_conservation_light") != null:
+		return
+	var model_light := OmniLight3D.new()
+	model_light.name = "model_conservation_light"
+	model_light.position = Vector3(0, 1.95, -0.64)
+	model_light.light_color = Color(1.0, 0.86, 0.68)
+	model_light.light_energy = 0.42
+	model_light.omni_range = 2.2
+	model_light.omni_attenuation = 1.5
+	model_light.shadow_enabled = false
+	model_light.add_to_group("gate3_accent_light")
+	group.add_child(model_light)
 
 
 func _build_placeholder_display(
@@ -395,8 +509,11 @@ func _add_plaque(
 	eyebrow: String = ""
 ) -> void:
 	var plaque_depth := 0.035
-	_box(parent, "specimen_plaque", position, Vector3(width, height, plaque_depth), "walnut")
-	_box(parent, "specimen_plaque_edge", position + Vector3(0, -height * 0.5, -0.002), Vector3(width + 0.04, 0.022, 0.045), "brass")
+	var palette := _chinese_display_palette() if _is_chinese_venue() else {}
+	var plaque_material := String(palette.get("plaque", "walnut"))
+	var metal_material := String(palette.get("metal", "brass"))
+	_box(parent, "specimen_plaque", position, Vector3(width, height, plaque_depth), plaque_material)
+	_box(parent, "specimen_plaque_edge", position + Vector3(0, -height * 0.5, -0.002), Vector3(width + 0.04, 0.022, 0.045), metal_material)
 	var short_title := _truncate(title, 18)
 	var label_text := "%s\n%s  ·  点击查看" % [short_title, _truncate(category, 8)]
 	if not eyebrow.is_empty():
@@ -513,6 +630,61 @@ func _material(key: String) -> Material:
 	return fallback
 
 
+func _is_chinese_venue() -> bool:
+	return _museum != null and _museum.has_method("get_venue_id") \
+		and String(_museum.call("get_venue_id")) == "chinese"
+
+
+func _chinese_display_palette() -> Dictionary:
+	var spec: Dictionary = _museum.get("venue") if _museum != null and _museum.get("venue") is Dictionary else {}
+	var display: Dictionary = spec.get("display", {})
+	return {
+		"body": String(display.get("pedestal_material", "dark_timber")),
+		"foot": String(display.get("pedestal_foot_material", "stone_base")),
+		"cap": String(display.get("pedestal_cap_material", "stone_trim")),
+		"plaque": String(display.get("plaque_material", "dark_timber")),
+		"metal": String(display.get("metal_detail_material", "brass_dark")),
+	}
+
+
+func _build_chinese_model_pedestal(group: Node3D) -> void:
+	# A carved stone foot, matte rosewood body and a pale stone cap give all
+	# 25 artifacts one quiet, period-appropriate display language. The two fine
+	# bronze reveals are flush inlays, not floating plastic trim.
+	var palette := _chinese_display_palette()
+	var foot := String(palette.get("foot", "stone_base"))
+	var body := String(palette.get("body", "dark_timber"))
+	var cap := String(palette.get("cap", "stone_trim"))
+	var metal := String(palette.get("metal", "brass_dark"))
+	_detail.chamfer_box(group, "chinese_pedestal_foot", Vector3(0.0, 0.075, 0.0),
+		Vector3(1.22, 0.15, 1.22), foot, 0.028, false, Vector3.ZERO, true)
+	_detail.chamfer_box(group, "chinese_pedestal_body", Vector3(0.0, 0.425, 0.0),
+		Vector3(1.04, 0.55, 1.04), body, 0.036, false, Vector3.ZERO, true)
+	_detail.chamfer_box(group, "chinese_pedestal_cap", Vector3(0.0, 0.735, 0.0),
+		Vector3(1.16, 0.07, 1.16), cap, 0.018, false, Vector3.ZERO, true)
+	_detail.detail_box(group, "chinese_pedestal_bronze_reveal", Vector3(0.0, 0.20, -0.526),
+		Vector3(0.80, 0.016, 0.014), metal)
+	_detail.detail_box(group, "chinese_pedestal_bronze_reveal", Vector3(0.0, 0.66, -0.526),
+		Vector3(0.80, 0.016, 0.014), metal)
+	_add_static_collision(group, Vector3(0.0, 0.83, 0.0), Vector3(1.24, 1.62, 1.24))
+
+
+func _build_campus_model_pedestal(group: Node3D) -> void:
+	# Campus exhibition objects sit on a compact satin-red oak plinth with a
+	# limestone shoe and flush bronze lines, leaving a broad clear path between
+	# neighboring cases.
+	_detail.chamfer_box(group, "campus_pedestal_foot", Vector3(0.0, 0.07, 0.0),
+		Vector3(1.08, 0.14, 1.08), "stone_base", 0.018, false, Vector3.ZERO, true)
+	_detail.chamfer_box(group, "campus_pedestal_body", Vector3(0.0, 0.48, 0.0),
+		Vector3(1.00, 0.68, 1.00), "red_lacquer", 0.026, false, Vector3.ZERO, true)
+	_detail.detail_box(group, "campus_pedestal_reveal", Vector3(0.0, 0.23, -0.506),
+		Vector3(0.82, 0.018, 0.016), "brushed_brass")
+	_detail.detail_box(group, "campus_pedestal_reveal", Vector3(0.0, 0.78, -0.506),
+		Vector3(0.82, 0.018, 0.016), "brushed_brass")
+	_detail.chamfer_box(group, "campus_pedestal_cap", Vector3(0.0, 0.87, 0.0),
+		Vector3(1.06, 0.08, 1.06), "plinth_white", 0.012, false, Vector3.ZERO, true)
+
+
 func _load_texture(path: String) -> ImageTexture:
 	## 走共享纹理缓存：启动预载已并行解码同一批图片，这里直接取。
 	var texture := Assets.load_shared_texture(path)
@@ -521,6 +693,14 @@ func _load_texture(path: String) -> ImageTexture:
 
 
 func _first_media_path(exhibit: Dictionary, media_group: String) -> String:
+	## Existence goes through MuseumExhibitAssets.exists(): the Web build serves
+	## the bundle over HTTP, where FileAccess.file_exists() answers false for
+	## every file — that alone turned the whole hall into 模型缺失 / 素材缺失.
+	##
+	## A remote path is "there" as soon as the manifest lists it, not when its
+	## bytes happen to be cached: the streamer drops each GLB's source buffer
+	## after parsing it (RemoteBundle.drop), and a bundle reload must not read
+	## that as "the model is missing" — it only means "fetch it again".
 	var media: Dictionary = exhibit.get("media", {})
 	var entries: Array = media.get(media_group, [])
 	for entry in entries:
@@ -530,7 +710,11 @@ func _first_media_path(exhibit: Dictionary, media_group: String) -> String:
 		if file.is_empty():
 			continue
 		var path := Assets.safe_join(bundle_dir, file)
-		if not path.is_empty() and FileAccess.file_exists(path):
+		if path.is_empty():
+			continue
+		if RemoteBundle.is_remote(path):
+			return path
+		if FileAccess.file_exists(path):
 			return path
 	return ""
 
@@ -557,6 +741,12 @@ func _venue_display_vitrine(anchor_kind: String) -> bool:
 	if _museum != null and _museum.has_method("get_display_vitrine"):
 		return bool(_museum.get_display_vitrine())
 	return anchor_kind == "vitrine"
+
+
+func _venue_display_style() -> String:
+	if _museum != null and _museum.has_method("get_display_style"):
+		return String(_museum.get_display_style())
+	return "standard"
 
 
 func _truncate(text: String, limit: int) -> String:

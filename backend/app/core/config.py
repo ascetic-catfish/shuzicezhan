@@ -27,11 +27,10 @@ class Settings(BaseSettings):
     upload_dir: str = str(UPLOAD_DIR)
     generated_dir: str = str(GENERATED_DIR)
     backup_dir: str = str(BACKUP_DIR)
-    # Web→Godot 闭环：本机 Godot 项目、Windows 客户端可执行文件与展览包输出根目录。
-    # 客户端由 scripts/build_godot_windows.ps1 生成，展览包由
-    # scripts/export_godot_bundle.py 写入 godot_bundle_root。
+    # Web→Godot 闭环：Godot 项目目录与展览包输出根目录。参观走浏览器 Web 构建
+    # （godot/build/web/<venue>/），展览包由 scripts/export_godot_bundle.py 写入
+    # godot_bundle_root，由 scripts/serve_web.py 以 /bundles/<id> 提供。
     godot_project_dir: str = str(ROOT_DIR / "godot")
-    godot_executable: str = str(ROOT_DIR / "godot" / "build" / "windows" / "MuseumWalk.exe")
     godot_bundle_root: str = str(DATA_DIR / "exports")
     # Large single-file support. Values are megabytes; the upload path streams
     # to disk instead of keeping the whole file in memory.

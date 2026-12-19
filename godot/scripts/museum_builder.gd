@@ -21,6 +21,8 @@ const Materials = preload("res://scripts/materials.gd")
 const GeometryKit = preload("res://scripts/geometry_kit.gd")
 const LightmapUV = preload("res://scripts/gate3_lightmap_uv.gd")
 const AssetLibraryScript = preload("res://scripts/asset_library.gd")
+const CompatWebLightingScript = preload("res://scripts/compat_web_lighting.gd")
+const StaticBatcherScript = preload("res://scripts/static_batcher.gd")
 const GISupportsScript = preload("res://scripts/gi_supports.gd")
 const VENUE_PATH := "res://venues/museum/venue.json"
 const FONT: FontVariation = preload("res://ui/font_signage.tres")
@@ -81,6 +83,7 @@ var _lightmap_uv_meshes := 0
 var _lightmap_user_count := 0
 var _normalized_names := 0
 var _gi_stats: Dictionary = {}
+var _batch_stats: Dictionary = {}
 var _exhibit_placeholder_collisions: Array[CollisionShape3D] = []
 
 
@@ -119,15 +122,38 @@ func _ready() -> void:
 	# LightmapGI bounce; these fills only lift surfaces the bake left black
 	# (west wing, stair cheeks, under-gallery) without touching the lightmap.
 	_gi_stats = GISupportsScript.build(self, venue, lighting, {"probe_scale": 0.95})
+	_apply_compatibility_lighting()
+	# The museum is built from ~1250 individual MeshInstance3D nodes, and the
+	# Compatibility renderer submits one draw call per surface: 1548 in the Web
+	# build. The themed venues already batch their static architecture; the
+	# museum never did. Batch after the lights exist and before the metrics pass.
+	# 30 m cells instead of 14 m: batching groups are (material x cell), and the
+	# museum walks 30+ materials across ~20 cells, which left 800+ draw calls
+	# even after batching. Coarser cells cut the group count ~4x; indoor views
+	# do not lose much to per-cell culling.
+	#
+	# Batch the architecture subtree only. A whole-root bake (the pre-2026-12-16
+	# call) also swallowed Placeholders / Anchors / Lighting / RoomSigns: the
+	# batcher removes each source MeshInstance3D from its parent and bakes the
+	# vertices into StaticBatches, so the later hide_all_placeholders() only
+	# blanked empty group shells while the greybox frames and plinths kept
+	# rendering at every anchor. Themed venues never hit this because they always
+	# passed [architecture, theme_props]; the museum is the only venue that baked
+	# its whole root.
+	_batch_stats = StaticBatcherScript.bake(self, 30.0, [architecture])
 	_build_anchor_debug()
 	_validate_venue()
 	_mesh_metrics = _measure_meshes()
 	_build_time_ms = (Time.get_ticks_usec() - started) / 1000.0
-	print("[Venue] museum_built meshes=%d collisions=%d triangles=%d build_ms=%.2f" % [
+	print("[Venue] museum_built meshes=%d collisions=%d triangles=%d build_ms=%.2f batches=%d batch_tris=%d placeholders=%d placeholder_meshes=%d" % [
 		_mesh_metrics["mesh_instances"],
 		_mesh_metrics["collision_shapes"],
 		_mesh_metrics["triangles"],
 		_build_time_ms,
+		int(_batch_stats.get("batches", 0)),
+		int(_batch_stats.get("triangles", 0)),
+		placeholders.get_child_count(),
+		placeholders.find_children("*", "MeshInstance3D", true, false).size(),
 	])
 	built.emit()
 
@@ -188,7 +214,7 @@ func hide_all_placeholders() -> void:
 	## added to the shared collision body (not parented to the groups), so
 	## hiding the visuals alone used to leave invisible blockers at every
 	## unbound slot. Exhibit-placeholder collision is tracked and freed here;
-	## architecture pieces like benches keep their collision untouched.
+	## architecture pieces like plinths and vitrines keep their collision untouched.
 	for child in placeholders.get_children():
 		child.visible = false
 	for collider in _exhibit_placeholder_collisions:
@@ -406,7 +432,21 @@ func _normalize_unique_names(node: Node) -> int:
 	return renamed
 
 
+func _uses_gl_compatibility() -> bool:
+	## The Compatibility renderer is what the Web export runs on.
+	return String(RenderingServer.get_current_rendering_method()) == "gl_compatibility"
+
+
 func _apply_baked_lightmap() -> void:
+	if _uses_gl_compatibility():
+		# Compatibility (Web) cannot use LightmapGI. Attaching the baked data
+		# there did not just fail silently: the GLES3 path sampled the atlas
+		# wrongly and painted bright noise patches on the stairs and gallery,
+		# while the bounce light it is meant to provide never appeared. Skip the
+		# node entirely and let _apply_compatibility_lighting() stand in for it.
+		_lightmap_applied = false
+		print("[Venue] lightmap_skipped renderer=gl_compatibility")
+		return
 	if not FileAccess.file_exists(LIGHTMAP_DATA_PATH):
 		return
 	var data := load(LIGHTMAP_DATA_PATH) as LightmapGIData
@@ -424,6 +464,43 @@ func _apply_baked_lightmap() -> void:
 	_lightmap_user_count = data.get_user_count()
 	_lightmap_applied = true
 	print("[Venue] lightmap_applied users=%d uv2_meshes=%d" % [_lightmap_user_count, _lightmap_uv_meshes])
+
+
+#: Compatibility (Web) fallback: the baked bounce is unavailable there, so the
+#: shadowless fill lights carry the room and a low "floor bounce" omni per space
+#: restores the ambient gradient the lightmap used to provide. No shadow maps.
+const COMPAT_FILL_GAIN := 1.85
+const COMPAT_BOUNCE_LIGHTS := [
+	{"name": "compat_bounce_foyer", "pos": Vector3(0.0, 1.7, 22.0), "energy": 2.1, "range": 13.5, "color": Color(1.0, 0.88, 0.72)},
+	{"name": "compat_bounce_central_w", "pos": Vector3(-5.5, 1.8, 8.0), "energy": 2.6, "range": 15.5, "color": Color(1.0, 0.89, 0.75)},
+	{"name": "compat_bounce_central_e", "pos": Vector3(5.5, 1.8, 8.0), "energy": 2.6, "range": 15.5, "color": Color(1.0, 0.89, 0.75)},
+	{"name": "compat_bounce_courtyard", "pos": Vector3(0.0, 2.2, 29.0), "energy": 2.4, "range": 24.0, "color": Color(0.94, 0.97, 1.0)},
+	{"name": "compat_bounce_west", "pos": Vector3(-21.0, 1.8, 9.0), "energy": 2.2, "range": 14.0, "color": Color(1.0, 0.89, 0.75)},
+	{"name": "compat_bounce_east", "pos": Vector3(21.0, 1.8, 9.0), "energy": 2.2, "range": 14.0, "color": Color(1.0, 0.89, 0.75)},
+	{"name": "compat_bounce_rear", "pos": Vector3(0.0, 1.7, -9.0), "energy": 1.9, "range": 13.5, "color": Color(1.0, 0.87, 0.71)},
+	{"name": "compat_bounce_special", "pos": Vector3(0.0, 8.4, -9.0), "energy": 2.0, "range": 13.5, "color": Color(1.0, 0.88, 0.72)},
+]
+
+
+func _apply_compatibility_lighting() -> void:
+	## Web / Compatibility replacement for the baked LightmapGI bounce.
+	##
+	## The shared helper owns the probe removal, the fill boost and the bounce
+	## lights; the museum hands it the per-room bounce positions that were tuned
+	## against the Forward+ baseline (the courtyard bounce is museum-specific).
+	var stats: Dictionary = CompatWebLightingScript.apply(
+		self,
+		venue,
+		lighting,
+		{"bounce_points": COMPAT_BOUNCE_LIGHTS, "fill_groups": ["gate3_fill_light"]}
+	)
+	if int(stats.get("bounces", 0)) == 0 and int(stats.get("fills_boosted", 0)) == 0:
+		return
+	print("[Venue] compatibility_lighting fills=%d bounces=%d probes_removed=%d" % [
+		int(stats.get("fills_boosted", 0)),
+		int(stats.get("bounces", 0)),
+		int(stats.get("probes_removed", 0)),
+	])
 
 
 func get_lightmap_info() -> Dictionary:
@@ -509,71 +586,17 @@ func _build_exterior() -> void:
 		kit.box(architecture, "courtyard_paving_z", Vector3(0, -0.044, z), Vector3(88.0, 0.02, 0.08), "stone_dark", false)
 	kit.box(architecture, "courtyard_far_wall", Vector3(0, 1.15, 38.5), Vector3(92.0, 2.5, 0.55), "stone_limestone", false)
 	kit.box(architecture, "courtyard_far_cap", Vector3(0, 2.42, 38.5), Vector3(92.2, 0.1, 0.7), "stone_dark", false)
-	var tree_positions := [
-		Vector3(-36.0, 0.0, 29.5), Vector3(-29.0, 0.0, 27.5), Vector3(-22.0, 0.0, 30.0),
-		Vector3(22.0, 0.0, 30.0), Vector3(29.0, 0.0, 27.5), Vector3(36.0, 0.0, 29.5),
-		Vector3(-38.0, 0.0, 35.5), Vector3(38.0, 0.0, 35.5),
-	]
-	var canopy_transforms: Array[Transform3D] = []
-	var canopy_light_transforms: Array[Transform3D] = []
-	var tree_rng := RandomNumberGenerator.new()
-	tree_rng.seed = 20261115
-	var tree_canopy := SphereMesh.new()
-	tree_canopy.radius = 1.0
-	tree_canopy.height = 1.55
-	tree_canopy.radial_segments = 8
-	tree_canopy.rings = 4
-	for tree in tree_positions:
-		var trunk_height := 2.25
-		kit.cylinder(architecture, "courtyard_tree_trunk", tree + Vector3(0, trunk_height * 0.5 - 0.05, 0), 0.19, trunk_height, "bark", false)
-		for index in range(14):
-			var angle := tree_rng.randf_range(0.0, TAU)
-			var radius := tree_rng.randf_range(0.05, 1.45)
-			var center: Vector3 = tree + Vector3(
-				cos(angle) * radius,
-				trunk_height + tree_rng.randf_range(0.0, 2.2),
-				sin(angle) * radius
-			)
-			var scale := Vector3(
-				tree_rng.randf_range(0.52, 0.95),
-				tree_rng.randf_range(0.40, 0.78),
-				tree_rng.randf_range(0.52, 0.95)
-			)
-			var xform := Transform3D(
-				Basis(Vector3.UP, tree_rng.randf_range(0.0, TAU)) * Basis.from_scale(scale),
-				center
-			)
-			if index % 3 == 0:
-				canopy_light_transforms.append(xform)
-			else:
-				canopy_transforms.append(xform)
-	_courtyard_canopies("courtyard_tree_canopy", tree_canopy, materials["foliage"], canopy_transforms)
-	_courtyard_canopies("courtyard_tree_canopy_light", tree_canopy, materials["foliage_light"], canopy_light_transforms)
-	# Low clipped hedge right outside the south windows.
-	for x in [-31.0, -24.0, -17.5, 17.5, 24.0, 31.0]:
-		kit.box(architecture, "courtyard_hedge", Vector3(x, 0.45, 18.4), Vector3(5.4, 0.9, 0.85), "foliage", false)
+	# 装饰削减（2026-12-17）：室外前庭的 4 棵程序化球形树（每棵 = 1 根圆柱树干
+	# + 14 个 8 段球体冠层）和南窗外 6 段纯色绿篱方块全部删除。它们在门厅任何
+	# 正常视点都看不全（树在 x=±29 之外，门洞视野只覆盖前庭中部），却是建筑
+	# 子树里最显眼的"低模玩具"资产；前庭只保留铺地、铜条与远处围墙，靠太阳
+	# 投影和天空建立纵深。相关材质键（foliage/foliage_light/bark）仍留在
+	# materials.gd，供其它场馆继续使用。
 	# Floor inlays in the foyer guide the eye from the doors to the hall.
 	kit.box(architecture, "foyer_inlay_w", Vector3(-4.3, 0.014, 22.0), Vector3(0.13, 0.022, 7.4), "brass_dark", false, Vector3.ZERO, false)
 	kit.box(architecture, "foyer_inlay_e", Vector3(4.3, 0.014, 22.0), Vector3(0.13, 0.022, 7.4), "brass_dark", false, Vector3.ZERO, false)
 	kit.box(architecture, "foyer_inlay_border_w", Vector3(-6.45, 0.012, 22.0), Vector3(0.45, 0.02, 7.7), "stone_dark", false, Vector3.ZERO, false)
 	kit.box(architecture, "foyer_inlay_border_e", Vector3(6.45, 0.012, 22.0), Vector3(0.45, 0.02, 7.7), "stone_dark", false, Vector3.ZERO, false)
-
-
-func _courtyard_canopies(node_name: String, mesh: Mesh, material: Material, transforms: Array[Transform3D]) -> void:
-	if transforms.is_empty():
-		return
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.mesh = mesh
-	multi.instance_count = transforms.size()
-	for index in range(transforms.size()):
-		multi.set_instance_transform(index, transforms[index])
-	var instance := MultiMeshInstance3D.new()
-	instance.name = node_name
-	instance.multimesh = multi
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	architecture.add_child(instance)
 
 
 func _build_walls() -> void:
@@ -696,6 +719,28 @@ func _build_staircase() -> void:
 	# floor top exactly at z = STAIR_TOP_Z instead.
 	kit.add_collision_box(Vector3(0, -0.04, STAIR_BOTTOM_Z + 0.12), Vector3(STAIR_WIDTH, 0.08, 0.5), Vector3.ZERO, "stair_bottom")
 
+	# 2026-12-18：楼梯实体侧向碰撞。可见台阶每一级都是落地实体（侧面是一整块
+	# 石墙），但原有碰撞只有贴坡度的一块 0.4 m 薄坡板 + 两侧护栏，从大厅地面
+	# 横着撞进楼梯侧面会直接穿进楼梯肚子里。这里补一个与可见石材三角体完全
+	# 重合的静态凸棱柱（6 个顶点：底边 z=2→12、y=0，顶边 y=6.6@z=2），只当
+	# 静止障碍物，行走面仍是上面的坡板。静态凸体只在宽相位参与一次 AABB
+	# 相交测试，不增加逐帧脚本或片元开销，对 60fps 没有影响。
+	var half_stair := STAIR_WIDTH * 0.5
+	var stair_mass := ConvexPolygonShape3D.new()
+	stair_mass.points = PackedVector3Array([
+		Vector3(-half_stair, 0.0, STAIR_TOP_Z),
+		Vector3(half_stair, 0.0, STAIR_TOP_Z),
+		Vector3(-half_stair, 0.0, STAIR_BOTTOM_Z),
+		Vector3(half_stair, 0.0, STAIR_BOTTOM_Z),
+		Vector3(-half_stair, STAIR_RISE, STAIR_TOP_Z),
+		Vector3(half_stair, STAIR_RISE, STAIR_TOP_Z),
+	])
+	var stair_mass_shape := CollisionShape3D.new()
+	stair_mass_shape.name = "col_stair_body"
+	stair_mass_shape.shape = stair_mass
+	collision_body.add_child(stair_mass_shape)
+	kit.collision_count += 1
+
 	for side: float in [-1.0, 1.0]:
 		var x: float = side * (STAIR_WIDTH * 0.5 + 0.13)
 		var base_center := midpoint + slope_normal * 0.58
@@ -728,10 +773,11 @@ func _build_staircase() -> void:
 		kit.box(architecture, "stair_stringer", center, Vector3(0.28, 0.36, ramp_length), "limestone", false, Vector3(slope, 0, 0))
 
 	# Wall-mounted sconces reinforce the ascent without putting props in the
-	# accessible stair width.
-	for z in [4.2, 8.1]:
-		for wall_x in [-12.78, 12.78]:
-			_add_sconce(Vector3(wall_x, 3.1, z), 0.8)
+	# accessible stair width. Only the pier between the two east/west doorways
+	# (z=8.1) carries a pair; the old z=4.2 pair sat inside the door opening
+	# (3.5–6.5) so it floated in mid-air and was deleted.
+	for wall_x in [-12.82, 12.82]:
+		_add_sconce(Vector3(wall_x, 3.1, 8.1), 90.0 if wall_x < 0.0 else -90.0)
 
 
 func _build_gallery_rails() -> void:
@@ -820,12 +866,40 @@ func _replace_gallery_guards_with_hero_rail() -> void:
 			# depth instead of its run on the north-south guards.
 			rail.scale = Vector3(segment_scale, 1.0, 1.0)
 			rail.name = "hero_gallery_rail_%s_%d" % [tag, index]
+			_lock_gallery_rail_lod0(rail)
 			spawned.append(rail)
 		hidden_tags.append(tag)
 	_hide_legacy_meshes(hidden_tags)
 	print("[Museum] gallery_rail_hero runs=%d segments=%d hidden=%s" % [
 		hidden_tags.size(), spawned.size(), ", ".join(PackedStringArray(hidden_tags))
 	])
+
+
+func _lock_gallery_rail_lod0(root: Node3D) -> void:
+	## 石栏杆锁定 LOD0（2026-12-18）：Web 下资源库把 LOD 阈值压到 4 m / 11 m，
+	## 走过阈值时雕花宝瓶（LOD0 1096 面）瞬间换成 396 / 114 面的白疙瘩，在地面
+	## 仰视与回廊上走近走远来回切换，看着就是"远看一个样、近看一个样、闪来闪去"。
+	## 全馆 4 段共 20 节 ×1096 面 ≈ 2.2 万面，锁 LOD0 的代价可忽略；LOD1/2 隐藏。
+	for raw in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := raw as MeshInstance3D
+		if mesh_instance == null:
+			continue
+		var group_name := ""
+		var parent := mesh_instance.get_parent()
+		while parent != null and parent != root:
+			var name_text := String(parent.name)
+			if name_text == "LOD0" or name_text == "LOD1" or name_text == "LOD2":
+				group_name = name_text
+				break
+			parent = parent.get_parent()
+		match group_name:
+			"LOD0":
+				mesh_instance.visibility_range_begin = 0.0
+				mesh_instance.visibility_range_end = 0.0
+				mesh_instance.visibility_range_end_margin = 0.0
+				mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			"LOD1", "LOD2":
+				mesh_instance.visible = false
 
 
 func _build_architectural_trim() -> void:
@@ -886,30 +960,34 @@ func _build_architectural_trim() -> void:
 	# not anchors: a large blank field, brass reveals and the room name.
 	_add_wing_end_panel(-29.8, 9.2, true)
 	_add_wing_end_panel(29.8, 9.2, false)
-	# Foyer sconces wash the entrance walls.
-	for x in [-6.78, 6.78]:
+	# Foyer sconces wash the entrance walls. Flush on the wall face (x=±6.82)
+	# and aimed into the room (yaw ±90), flanking the preface wall.
+	for x in [-6.82, 6.82]:
 		for z in [20.4, 23.7]:
-			_add_sconce(Vector3(x, 2.65, z), 0.35)
+			_add_sconce(Vector3(x, 2.65, z), 90.0 if x < 0.0 else -90.0)
 	# Gallery sconces define the long museum corridor and give the balcony
 	# a second layer of scale beyond the guard rail.
-	for x in [-12.76, 12.76]:
+	for x in [-12.82, 12.82]:
 		for z in [4.2, 10.4, 16.3]:
 			_add_sconce_shell(Vector3(x, 8.35, z), 90.0 if x < 0 else -90.0)
 	_add_omni("gallery_corridor_light_w", Vector3(-11.5, 9.7, 12.0), 0.65, 7.0, WARM_SOFT)
 	_add_omni("gallery_corridor_light_e", Vector3(11.5, 9.7, 12.0), 0.65, 7.0, WARM_SOFT)
 	# A small luminous pendant inside the special hall makes the upper portal
-	# read as an invitation from the central hall below.
-	kit.cylinder(architecture, "special_portal_pendant_rod", Vector3(0, 12.2, -3.6), 0.014, 2.0, "brass_dark", false)
+	# read as an invitation from the central hall below. Rod length reaches the
+	# disc top (10.99) so the shade no longer floats below a stub rod.
+	kit.cylinder(architecture, "special_portal_pendant_rod", Vector3(0, 12.105, -3.6), 0.014, 2.21, "brass_dark", false)
 	kit.cylinder(architecture, "special_portal_pendant_disc", Vector3(0, 10.95, -3.6), 0.42, 0.08, "brass", false)
 	for offset in [Vector3(-0.24, 0, 0), Vector3(0.24, 0, 0)]:
 		kit.sphere(architecture, "special_portal_bulb", Vector3(0, 10.82, -3.6) + offset, 0.1, "emissive_warm")
 
 
 func _build_furniture() -> void:
-	# Foyer information desk, deliberately off-axis.
-	kit.box(architecture, "info_desk_body", Vector3(-4.2, 0.5, 21.2), Vector3(3.0, 1.0, 0.82), "walnut", true)
-	kit.box(architecture, "info_desk_top", Vector3(-4.2, 1.03, 21.2), Vector3(3.2, 0.08, 0.95), "limestone_light", false)
-	kit.box(architecture, "info_desk_plinth", Vector3(-4.2, 0.06, 21.2), Vector3(3.08, 0.12, 0.9), "stone_dark", false)
+	# 展厅装饰削减：厅内不再摆放坐具、桌椅组或园林小品。六个厅全部是"可摆放
+	# 展品的展厅"，家具会与展台争夺动线与视线，因此本函数现在只剩导视骨架和
+	# 灯具；真正的椅子要等策展方按动线自行安排。
+	# Web 验收：门厅信息台整组删除。桌面版它在屏幕左侧形成一块浅色台面，
+	# 观众反馈"多余结构"；展品台座优先，服务台不参与策展叙事。
+	# (原 info_desk_body / info_desk_top / info_desk_plinth 三块)
 	# Gate 8: the "问询 / INFORMATION" text and its board are deleted. The empty
 	# "Sign" group skeleton stays because museum.lmbake bakes both the kit name
 	# serials and the RoomSigns child order: the identity plate's baked node path
@@ -919,24 +997,16 @@ func _build_furniture() -> void:
 	for info_child in info_plate.get_children():
 		info_child.free()
 
-	# Benches use real colliders; the museum has no decorative props to walk through.
-	_add_bench(Vector3(8.0, 0.0, 16.5), 0.0, 3.6, "bench_central")
-	_add_bench(Vector3(-23.0, 0.0, 15.3), 0.0, 3.2, "bench_west")
-	_add_bench(Vector3(23.0, 0.0, 15.3), 0.0, 3.2, "bench_east")
-	_add_bench(Vector3(0.0, 0.0, -6.2), 180.0, 3.4, "bench_rear")
-	_add_bench(Vector3(0.0, UPPER, -8.6), 180.0, 3.2, "bench_special")
-	_add_bench(Vector3(-12.25, UPPER, 12.9), 90.0, 2.4, "bench_gallery_w")
-	_add_bench(Vector3(12.25, UPPER, 12.9), -90.0, 2.4, "bench_gallery_e")
+	# 已删：bench_central / bench_west / bench_east / bench_rear 四张长凳，含
+	# Gate 9 的 bench_walnut_01 hero 长凳，以及它们的座板/皮垫/支脚碰撞盒。
 
 	# Chandeliers and pendant fixtures.
 	_add_central_chandelier()
 	_add_foyer_pendant()
-	for x in [-26.0, -21.0, -16.0]:
-		_add_wing_pendant(Vector3(x, 0.0, 9.0), "west")
-	for x in [16.0, 21.0, 26.0]:
-		_add_wing_pendant(Vector3(x, 0.0, 9.0), "east")
-	for z in [-13.0, -8.0, -3.0]:
-		_add_rear_linear_light(z)
+	# 2026-12-18：东西两翼的吊灯（wing_pendant 程序化底灯 + hero pendant_museum_01）
+	# 按要求整组删除。翼厅已有天窗、木梁与补光，那两盏小吊灯在天花下只是一团
+	# 暗色剪影，删掉后 `_add_wing_pendant` 也一并移除。后厅线性灯保留 1 道。
+	_add_rear_linear_light(-8.0)
 	_add_special_track()
 
 
@@ -955,6 +1025,10 @@ func _build_placeholders() -> void:
 		var kind := String(spec.get("kind", "plinth"))
 		var group := Node3D.new()
 		group.name = "Exhibit_" + String(marker.name)
+		# Keep the greybox out of any future static batch: StaticBatcher honours
+		# this meta on the node and on every ancestor, so hide_all_placeholders()
+		# can always take the whole display out of the frame in bundle mode.
+		group.set_meta("gate9_keep_separate", true)
 		group.position = marker.position
 		group.rotation.y = marker.rotation.y
 		placeholders.add_child(group)
@@ -1103,8 +1177,8 @@ func _placeholder_collision(group: Node3D, local_position: Vector3, size: Vector
 
 func _exhibit_placeholder_collision(group: Node3D, local_position: Vector3, size: Vector3) -> void:
 	## Same as _placeholder_collision, but tracked so hide_all_placeholders()
-	## can free the box when a real exhibition replaces the greybox. Benches
-	## and other permanent architecture must NOT use this variant.
+	## can free the box when a real exhibition replaces the greybox. Plinths,
+	## vitrines and other permanent architecture must NOT use this variant.
 	var collider := _placeholder_collision(group, local_position, size)
 	_exhibit_placeholder_collisions.append(collider)
 
@@ -1141,9 +1215,9 @@ func _build_lighting() -> void:
 	_add_omni("special_portal_fill", Vector3(0, 9.4, -3.3), 1.8, 6.0, WARM_SOFT)
 	_add_omni("special_entry_fill", Vector3(0, 8.0, -5.0), 1.6, 7.0, WARM)
 
-	# Gate 9 hero fills: the authored benches/pendants are dynamic meshes and do
-	# not receive the baked LightmapGI, so three shadowless low-energy fills keep
-	# them from reading black in the shaded parts of the rooms.
+	# Gate 9 hero fills: the authored pendants and vitrines are dynamic meshes and
+	# do not receive the baked LightmapGI, so three shadowless low-energy fills
+	# keep them from reading black in the shaded parts of the rooms.
 	_add_omni("hero_fill_central", Vector3(0, 11.2, 8.0), 0.55, 5.0, WARM_SOFT)
 	_add_omni("hero_fill_wing_w", Vector3(-21.0, 5.2, 9.0), 0.8, 9.0, WARM_SOFT)
 	_add_omni("hero_fill_wing_e", Vector3(21.0, 5.2, 9.0), 0.8, 9.0, WARM_SOFT)
@@ -1246,22 +1320,27 @@ func _add_spot(
 	return light
 
 
-func _add_sconce(position: Vector3, _energy: float) -> void:
+func _add_sconce(position: Vector3, yaw_degrees: float) -> void:
 	# The fixture itself is emissive. Do not add an extra omni per sconce in
 	# Gate 3; the HDRI/room lights carry the wall wash and this removes 14
-	# dynamic lights from the fragment budget.
-	_add_sconce_shell(position, 0.0)
+	# dynamic lights from the fragment budget. `position` is the point on the
+	# wall face; yaw turns local +Z (the glowing side) into the room.
+	_add_sconce_shell(position, yaw_degrees)
 
 
 func _add_sconce_shell(position: Vector3, yaw_degrees: float) -> void:
+	## 壁灯：局部 +Z 垂直墙面指向厅内，z=0 贴墙面。旧实现把薄/厚轴写反（背板
+	## 7 cm 宽 20 cm 厚），且楼梯/门厅的调用都传 yaw=0，导致发光面顺墙而不是
+	## 朝厅内，看起来像斜插在墙上的金块；此处统一按"背板贴墙(22×74×6 cm) +
+	## 灯体前伸 18 cm + 发光条朝外"重建。
 	var group := Node3D.new()
 	group.name = "Sconce"
 	group.position = position
 	group.rotation.y = deg_to_rad(yaw_degrees)
 	architecture.add_child(group)
-	kit.box(group, "sconce_backplate", Vector3.ZERO, Vector3(0.07, 0.72, 0.2), "brass_dark", false)
-	kit.box(group, "sconce_body", Vector3(0, 0.04, 0.08), Vector3(0.12, 0.5, 0.14), "brass", false)
-	kit.box(group, "sconce_glow", Vector3(0, 0.16, 0.16), Vector3(0.08, 0.26, 0.05), "emissive_warm", false, Vector3.ZERO, false)
+	kit.box(group, "sconce_backplate", Vector3(0.0, 0.0, 0.03), Vector3(0.22, 0.74, 0.06), "brass_dark", false)
+	kit.box(group, "sconce_body", Vector3(0.0, 0.04, 0.11), Vector3(0.12, 0.5, 0.14), "brass", false)
+	kit.box(group, "sconce_glow", Vector3(0.0, 0.16, 0.2), Vector3(0.08, 0.26, 0.05), "emissive_warm", false, Vector3.ZERO, false)
 
 
 func _add_central_chandelier() -> void:
@@ -1300,7 +1379,7 @@ func _add_central_chandelier() -> void:
 		kit.box(architecture, "chandelier_cable", center + Vector3(corner.x, 1.95, corner.z), Vector3(0.018, 3.8, 0.018), "black_steel", false)
 	kit.sphere(architecture, "chandelier_center_globe", center + Vector3(0, 0.3, 0), 0.24, "emissive_soft")
 	_hide_legacy_meshes(["central_chandelier_", "chandelier_"])
-	_spawn_hero_asset("pendant_museum_01", Vector3(0.0, CENTRAL_CEILING - 0.06, 8.0), 0.0, Vector3(2.1, 2.1, 2.1))
+	_spawn_hero_asset("pendant_museum_01", Vector3(0.0, CENTRAL_CEILING + 0.16, 7.5), 0.0, Vector3(2.1, 2.1, 2.1))
 
 
 func _add_foyer_pendant() -> void:
@@ -1310,16 +1389,9 @@ func _add_foyer_pendant() -> void:
 	for offset in [Vector3(-0.3, 0, 0), Vector3(0.3, 0, 0), Vector3(0, 0, 0.3)]:
 		kit.sphere(architecture, "foyer_pendant_globe", top + Vector3(0, -1.94, 0) + offset, 0.12, "emissive_warm")
 	_hide_legacy_meshes(["foyer_pendant_"])
-	_spawn_hero_asset("pendant_museum_01", top + Vector3(0, -0.02, 0), 0.0, Vector3(1.0, 1.0, 1.0))
-
-
-func _add_wing_pendant(base: Vector3, side: String) -> void:
-	var top := Vector3(base.x, WING_CEILING, base.z)
-	kit.box(architecture, "wing_pendant_rod", top + Vector3(0, -1.0, 0), Vector3(0.025, 2.0, 0.025), "brass_dark", false)
-	kit.cylinder(architecture, "wing_pendant_shade", top + Vector3(0, -2.05, 0), 0.3, 0.16, "brass_dark", false)
-	kit.sphere(architecture, "wing_pendant_bulb", top + Vector3(0, -2.22, 0), 0.1, "emissive_warm")
-	_hide_legacy_meshes(["wing_pendant_"])
-	_spawn_hero_asset("pendant_museum_01", top + Vector3(0, -0.02, 0), 0.0, Vector3(0.62, 0.62, 0.62))
+	# 天窗中梃（foyer 天窗中心 z=22.3，横档底面 y=6.76）下方挂装：旧位置 (0,6.6,22.0)
+	# 落在天窗洞口中间，吊点悬空且偏离中梃 0.3 m。
+	_spawn_hero_asset("pendant_museum_01", Vector3(0.0, FOYER_CEILING + 0.16, 22.3), 0.0, Vector3(1.0, 1.0, 1.0))
 
 
 func _hide_legacy_meshes(prefixes: Array) -> void:
@@ -1350,12 +1422,12 @@ func _add_special_track() -> void:
 
 
 func _build_signage() -> void:
-	# Gate 8 whitelist: exactly one in-world identity plate stays, suspended
-	# above the foyer-to-hall threshold. It is visible from the entrance but
-	# does not block the sightline to the stair. The Gate 3 room/exit plates
-	# (西翼/东翼/后厅×2/特展厅/出口/二层回廊) were removed in Gate 8 together
-	# with the plate geometry that only existed to carry their text.
-	_sign_plate(Vector3(4.25, 4.55, 19.9), 0.0, 2.9, 0.82, "博物馆纪实", "MUSEUM OF MEMORY", 78, 0.0038)
+	# 2026-12-18：门厅上方悬吊的"博物馆纪实 / MUSEUM OF MEMORY"馆名吊牌按要求
+	# 删除（原调用：_sign_plate(Vector3(4.25, 4.55, 19.9), 0.0, 2.9, 0.82, ...)）。
+	# 它位于 _build_furniture 之后、_build_gate3_props 之前，后面没有任何 kit.box
+	# 调用，删掉不会改变其它节点的序号；RoomSigns 只保留 _build_furniture 里那个
+	# 空 "Sign" 骨架。_sign_plate 函数本身保留（空"问询"骨架仍用它创建）。
+	pass
 
 
 func _build_gate3_props() -> void:
@@ -1627,27 +1699,6 @@ func _add_parapet(center: Vector3, size: Vector3, collision: bool, tag: String) 
 func _add_newel(position: Vector3) -> void:
 	kit.box(architecture, "gallery_newel", position + Vector3(0, 0.6, 0), Vector3(0.34, 1.2, 0.34), "stone_dark", true)
 	kit.sphere(architecture, "gallery_newel_cap", position + Vector3(0, 1.24, 0), 0.18, "brass_dark")
-
-
-func _add_bench(position: Vector3, rotation_y: float, length: float, tag: String) -> void:
-	var group := Node3D.new()
-	group.name = tag
-	group.position = position
-	group.rotation.y = deg_to_rad(rotation_y)
-	architecture.add_child(group)
-	kit.box(group, tag + "_seat", Vector3(0, 0.47, 0), Vector3(length, 0.14, 0.72), "walnut_light", false)
-	kit.box(group, tag + "_cushion", Vector3(0, 0.57, 0), Vector3(length - 0.18, 0.09, 0.6), "leather", false)
-	kit.box(group, tag + "_cushion_piping", Vector3(0, 0.615, 0), Vector3(length - 0.28, 0.012, 0.52), "brass_dark", false)
-	for x in [-length * 0.37, length * 0.37]:
-		kit.box(group, tag + "_leg", Vector3(x, 0.23, 0), Vector3(0.14, 0.46, 0.56), "brass_dark", false)
-		kit.box(group, tag + "_foot", Vector3(x, 0.035, 0), Vector3(0.18, 0.07, 0.62), "black_steel", false)
-	_placeholder_collision(group, Vector3(0, 0.36, 0), Vector3(length, 0.72, 0.82))
-	# Gate 9 hero replacement: the authored bench replaces the visible box
-	# assembly; the original group stays in the tree (invisible) so the Gate 3
-	# LightmapGI user paths keep resolving, and its collision body is untouched.
-	var hero := _spawn_hero_asset("bench_walnut_01", position, rotation_y, Vector3(length / 1.8, 1.0, 1.12))
-	if hero != null:
-		group.visible = false
 
 
 func _spawn_hero_asset(

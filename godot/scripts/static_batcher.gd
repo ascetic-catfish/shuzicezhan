@@ -132,10 +132,18 @@ static func _is_batchable(mesh_instance: MeshInstance3D) -> bool:
         return false
     var node: Node = mesh_instance
     while node != null:
-        var node_name := String(node.name)
-        if node_name.begins_with("-col") or node_name.begins_with("anchors") or node_name.begins_with("placeholders"):
+        # Compare lowercased: the authored containers are Placeholders /
+        # Anchors / RoomSigns / Lighting (capitalised), and the old lowercase
+        # literals matched none of them, so a whole-root bake quietly consumed
+        # the greybox placeholder geometry it was supposed to leave alone.
+        var node_name := String(node.name).to_lower()
+        if node_name.begins_with("-col") \
+                or node_name.begins_with("anchor") \
+                or node_name.begins_with("placeholder") \
+                or node_name.begins_with("exhibit") \
+                or node_name.begins_with("staticbatches"):
             return false
-        if node_name in ["anchors_root", "placeholders", "venue_signs", "lighting", "exhibits", "anchor_debug"]:
+        if node_name in ["venue_signs", "roomsigns", "lighting", "anchor_debug"]:
             return false
         node = node.get_parent()
     return true

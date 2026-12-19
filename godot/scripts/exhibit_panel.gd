@@ -19,6 +19,7 @@ signal narrator_requested
 
 const Assets = preload("res://scripts/exhibit_assets.gd")
 const Orientation = preload("res://scripts/model_orientation.gd")
+const RemoteBundle = preload("res://scripts/remote_bundle.gd")
 const DRAG_RADIANS_PER_PIXEL := 0.01
 const PITCH_LIMIT := 0.9
 const ZOOM_MIN := 0.6
@@ -67,6 +68,8 @@ var _model_path := ""
 var _model_asset_id := ""
 var _model_meta: Dictionary = {}
 var _model_ready := false
+## Web：模型字节按需重取的进行标记（展签「3D」页第一次打开时）。
+var _model_fetching := false
 var _model_adjust: Node3D = null
 var _model_orientation_deg := 0.0
 var _model_yaw := 0.0
@@ -314,7 +317,7 @@ func _collect_media() -> void:
 			continue
 		var relative := String((entry as Dictionary).get("file", ""))
 		var path := Assets.safe_join(_bundle_dir, relative)
-		if path.is_empty() or not FileAccess.file_exists(path):
+		if path.is_empty() or not Assets.exists(path):
 			continue
 		_image_paths.append(path)
 		_image_meta.append(entry as Dictionary)
@@ -325,7 +328,10 @@ func _collect_media() -> void:
 		if not relative.to_lower().ends_with(".glb"):
 			continue
 		var path := Assets.safe_join(_bundle_dir, relative)
-		if path.is_empty() or not FileAccess.file_exists(path):
+		if path.is_empty():
+			continue
+		# Web：模型字节可能是按需的（进馆后已释放），以清单为准，不按缓存判存在。
+		if not Assets.exists(path) and not RemoteBundle.is_remote(path):
 			continue
 		_model_path = path
 		_model_meta = entry as Dictionary
@@ -526,6 +532,11 @@ func _ensure_model_loaded() -> bool:
 		return true
 	if _model_path.is_empty():
 		return false
+	if RemoteBundle.is_remote(_model_path) and not RemoteBundle.has_bytes(_model_path):
+		# Web：进馆时模型字节解析完就释放了（见 MuseumExhibitAssets / RemoteBundle.drop），
+		# 展签里再要模型就按需重下一次，不为此常驻几十 MB 内存。
+		_fetch_model_bytes()
+		return false
 	var loaded: Dictionary = Assets.load_glb(_model_path)
 	var scene: Node3D = loaded.get("scene", null)
 	var error := String(loaded.get("error", ""))
@@ -547,6 +558,22 @@ func _ensure_model_loaded() -> bool:
 	_model_zoom = 1.0
 	_apply_model_transform()
 	return true
+
+
+func _fetch_model_bytes() -> void:
+	## 按需重取一个模型的文件字节（只在展签的「3D」页触发）。
+	if _model_fetching:
+		return
+	_model_fetching = true
+	_show_placeholder("正在载入 3D 模型…")
+	var ok := await RemoteBundle.ensure_bytes(_model_path)
+	_model_fetching = false
+	if not is_inside_tree() or _model_path.is_empty():
+		return
+	if not ok:
+		_model_load_error_cleanup("模型下载失败")
+		return
+	_show_model_mode()
 
 
 func _model_load_error_cleanup(reason: String) -> void:

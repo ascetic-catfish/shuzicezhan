@@ -52,6 +52,10 @@ uniform float panel_darken : hint_range(0.0, 0.8) = 0.16;
 uniform float panel_roughness : hint_range(0.0, 0.5) = 0.10;
 uniform float panel_normal = 0.22;
 uniform float panel_wall_aspect = 2.0;
+// Opt-in self-illumination (default 0 = off): ceiling soffits use it to keep an
+// even base brightness under the per-object light limits of the Web renderer.
+uniform float emission_energy = 0.0;
+uniform vec4 emission_tint : source_color = vec4(1.0);
 
 float hash13(vec3 p3) {
 	p3 = fract(p3 * 0.1031);
@@ -201,6 +205,7 @@ void fragment() {
 	}
 
 	ALBEDO = clamp(albedo, 0.0, 1.0);
+	EMISSION = clamp(albedo, 0.0, 1.0) * emission_tint.rgb * emission_energy;
 	ROUGHNESS = clamp(roughness_value, 0.03, 1.0);
 	METALLIC = clamp(metallic_base, 0.0, 1.0);
 	SPECULAR = clamp(specular_base, 0.0, 1.0);

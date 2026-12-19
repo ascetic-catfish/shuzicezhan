@@ -77,6 +77,22 @@ var _has_pick := false
 var _player_position := Vector3.ZERO
 
 var _minimap: Control
+## 折叠功能（2026-12-18）：小地图与右侧动线栏都可以收起来。
+## 收起后原位置留一枚小按钮（"展开"），再点一次恢复；状态跨展厅切换保留。
+var _map_toggle: Button
+var _map_collapsed := false
+var _rail_tab: Button
+var _rail_collapsed := false
+## show_all() / hide_all() 的整体显隐（编辑模式、开始遮罩等会整体收掉两块面板），
+## 与折叠状态分开记，避免互相覆盖。
+var _panels_visible := false
+
+const MAP_POS := Vector2(28, 116)
+const MAP_SIZE := Vector2(220, 238)
+const MAP_TOGGLE_SIZE := Vector2(40, 20)
+const MAP_TAB_SIZE := Vector2(128, 30)
+const RAIL_TOP := 148.0
+const RAIL_TAB_SIZE := Vector2(138, 36)
 
 
 func _ready() -> void:
@@ -109,13 +125,15 @@ func set_story(story: Dictionary, fallback_title: String = "") -> void:
 	_silent_clear_pick()
 	_collapse_drawer(true)
 	_drawer_room = ""
+	_panels_visible = visible
 	_rebuild_rail()
 	if _minimap != null:
 		_minimap.set_chapters(_chapters)
 		_minimap.reset_progress()
 		if _minimap.has_method("clear_exhibit_marker"):
 			_minimap.clear_exhibit_marker()
-		_minimap.visible = visible
+	_apply_map_visibility()
+	_apply_rail_visibility()
 	if not _chapters.is_empty():
 		_last_chapter = -1
 		_current_room = ""
@@ -362,20 +380,34 @@ func is_card_showing() -> bool:
 
 func hide_all() -> void:
 	_hide_card()
-	if _rail_panel != null:
-		_rail_panel.visible = false
+	_set_panels_visible(false)
 	_collapse_drawer(true)
-	if _minimap != null:
-		_minimap.visible = false
 
 
 func show_all() -> void:
 	if not has_story():
 		return
-	if _rail_panel != null:
-		_rail_panel.visible = true
-	if _minimap != null:
-		_minimap.visible = true
+	_set_panels_visible(true)
+
+
+func is_map_collapsed() -> bool:
+	return _map_collapsed
+
+
+func is_rail_collapsed() -> bool:
+	return _rail_collapsed
+
+
+func toggle_map_collapsed() -> void:
+	_map_collapsed = not _map_collapsed
+	_apply_map_visibility()
+
+
+func toggle_rail_collapsed() -> void:
+	_rail_collapsed = not _rail_collapsed
+	if _rail_collapsed:
+		_collapse_drawer(true)
+	_apply_rail_visibility()
 
 
 func _process(delta: float) -> void:
@@ -529,6 +561,26 @@ func _build_rail() -> void:
 	_rail_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rail_panel.add_child(_rail_box)
 
+	# 收起后的"展开"小标签：贴在右缘原顶边位置，点一下整栏回来。
+	_rail_tab = Button.new()
+	_rail_tab.name = "StoryRailTab"
+	_rail_tab.focus_mode = Control.FOCUS_NONE
+	_rail_tab.anchor_left = 1.0
+	_rail_tab.anchor_right = 1.0
+	_rail_tab.anchor_top = 0.0
+	_rail_tab.anchor_bottom = 0.0
+	_rail_tab.offset_left = -30.0 - RAIL_TAB_SIZE.x
+	_rail_tab.offset_right = -30.0
+	_rail_tab.offset_top = RAIL_TOP
+	_rail_tab.offset_bottom = RAIL_TOP + RAIL_TAB_SIZE.y
+	_rail_tab.text = "展 览 动 线  ·  展开"
+	_rail_tab.tooltip_text = "展开展览动线栏"
+	_rail_tab.add_theme_font_size_override("font_size", 11)
+	_style_list_button(_rail_tab)
+	_rail_tab.pressed.connect(toggle_rail_collapsed)
+	_rail_tab.visible = false
+	add_child(_rail_tab)
+
 
 func _rebuild_rail() -> void:
 	if _rail_box == null:
@@ -537,19 +589,36 @@ func _rebuild_rail() -> void:
 		child.queue_free()
 	_rail_items.clear()
 	if _chapters.is_empty():
-		_rail_panel.visible = false
+		_apply_rail_visibility()
 		return
 
-	var head_row := VBoxContainer.new()
-	head_row.add_theme_constant_override("separation", 2)
+	var head_row := HBoxContainer.new()
+	head_row.add_theme_constant_override("separation", 6)
 	head_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rail_box.add_child(head_row)
+	var head_text := VBoxContainer.new()
+	head_text.add_theme_constant_override("separation", 2)
+	head_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head_row.add_child(head_text)
 	var title := _make_label("展 览 动 线   ·   %d 厅" % _chapters.size(), 12, BRASS)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	head_row.add_child(title)
+	head_text.add_child(title)
 	var hint := _make_label("到达展厅解锁清单 · 点击条目可在地图定位", 10, Color(0.74, 0.67, 0.56, 1.0))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	head_row.add_child(hint)
+	head_text.add_child(hint)
+	# 折叠按钮：收掉整条动线栏，右缘只留"展 览 动 线 · 展开"小标签。
+	var collapse := Button.new()
+	collapse.name = "RailCollapseButton"
+	collapse.text = "收起"
+	collapse.focus_mode = Control.FOCUS_NONE
+	collapse.custom_minimum_size = Vector2(42, 22)
+	collapse.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	collapse.tooltip_text = "收起展览动线栏"
+	collapse.add_theme_font_size_override("font_size", 10)
+	_style_list_button(collapse)
+	collapse.pressed.connect(toggle_rail_collapsed)
+	head_row.add_child(collapse)
 
 	var rule := ColorRect.new()
 	rule.custom_minimum_size = Vector2(0, 1)
@@ -633,7 +702,7 @@ func _rebuild_rail() -> void:
 			"button": list_button,
 			"room_id": room_id,
 		})
-	_rail_panel.visible = visible
+	_apply_rail_visibility()
 	_highlight_rail()
 
 
@@ -943,11 +1012,63 @@ func _update_drawer_frame(delta: float) -> void:
 func _build_minimap() -> void:
 	_minimap = Minimap.new()
 	_minimap.name = "StoryMinimap"
-	_minimap.position = Vector2(28, 116)
-	_minimap.size = Vector2(220, 238)
+	_minimap.position = MAP_POS
+	_minimap.size = MAP_SIZE
 	_minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_minimap.visible = false
 	add_child(_minimap)
+
+	# 小地图折叠按钮：展开时压在小地图标题栏右端（"1F" 右侧），收起后变成
+	# 一枚"展厅位置 · 展开"小标签留在原位。
+	_map_toggle = Button.new()
+	_map_toggle.name = "StoryMinimapToggle"
+	_map_toggle.focus_mode = Control.FOCUS_NONE
+	_map_toggle.mouse_filter = Control.MOUSE_FILTER_STOP
+	_style_list_button(_map_toggle)
+	_map_toggle.pressed.connect(toggle_map_collapsed)
+	_map_toggle.visible = false
+	add_child(_map_toggle)
+	_layout_map_toggle()
+
+
+func _layout_map_toggle() -> void:
+	if _map_toggle == null:
+		return
+	if _map_collapsed:
+		_map_toggle.text = "展厅位置 · 展开"
+		_map_toggle.tooltip_text = "展开小地图"
+		_map_toggle.add_theme_font_size_override("font_size", 11)
+		_map_toggle.position = MAP_POS
+		_map_toggle.size = MAP_TAB_SIZE
+	else:
+		_map_toggle.text = "收起"
+		_map_toggle.tooltip_text = "收起小地图"
+		_map_toggle.add_theme_font_size_override("font_size", 10)
+		_map_toggle.position = MAP_POS + Vector2(MAP_SIZE.x - 10.0 - MAP_TOGGLE_SIZE.x, 4.0)
+		_map_toggle.size = MAP_TOGGLE_SIZE
+
+
+func _set_panels_visible(flag: bool) -> void:
+	_panels_visible = flag
+	_apply_map_visibility()
+	_apply_rail_visibility()
+
+
+func _apply_map_visibility() -> void:
+	var show_map := _panels_visible and has_story()
+	if _minimap != null:
+		_minimap.visible = show_map and not _map_collapsed
+	if _map_toggle != null:
+		_map_toggle.visible = show_map
+		_layout_map_toggle()
+
+
+func _apply_rail_visibility() -> void:
+	var show_rail := _panels_visible and has_story()
+	if _rail_panel != null:
+		_rail_panel.visible = show_rail and not _rail_collapsed
+	if _rail_tab != null:
+		_rail_tab.visible = show_rail and _rail_collapsed
 
 
 # ---------------------------------------------------------------------------

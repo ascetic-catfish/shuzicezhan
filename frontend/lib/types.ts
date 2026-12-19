@@ -350,39 +350,12 @@ export interface RoomTemplate {
   is_builtin: boolean;
 }
 
-/** Parsed build report emitted by the Godot Windows client build. */
-export interface GodotClientBuildReport {
-  path?: string;
-  exported_at?: string;
-  started_at?: string;
-  [key: string]: unknown;
-}
-
-export interface GodotClientInfo {
-  /** Absolute path of the built Windows client executable. */
-  executable: string;
-  exists: boolean;
-  size_bytes: number | null;
-  modified_at: string | null;
-  /** Parsed godot/build/windows/build_report.json payload (or a path string). */
-  build_report: string | GodotClientBuildReport | null;
-}
-
 export interface GodotVenueInfo {
   /** Godot venue directory name (e.g. museum, modern, chinese, tech, gallery, campus). */
   room_style: string;
   name: string;
   anchor_count: number;
   scene?: string;
-}
-
-/** GET /api/godot/status — local Godot project, client build and six venue scenes. */
-export interface GodotStatus {
-  client: GodotClientInfo;
-  templates_version: string | null;
-  project: string;
-  bundle_root: string;
-  venues: GodotVenueInfo[];
 }
 
 export interface GodotBundleMedia {
@@ -414,21 +387,9 @@ export interface GodotBundleState {
   updated_at: string | null;
   venue?: GodotVenueInfo | null;
   bundle?: GodotBundleInfo | null;
-  client_ready: boolean;
   can_export: boolean;
-  can_launch: boolean;
   /** Present (true) on POST /godot/export responses. */
   exported?: boolean;
-}
-
-/** POST /api/exhibitions/{id}/godot/launch — a new Godot client process. */
-export interface GodotLaunchResult {
-  launched: boolean;
-  pid: number;
-  executable: string;
-  bundle_path: string;
-  exported: boolean;
-  started_at: string;
 }
 
 export interface Stats {

@@ -69,6 +69,18 @@ search_thumbs = DATA_DIR / "image-search-thumbs"
 search_thumbs.mkdir(parents=True, exist_ok=True)
 app.mount("/search-thumbs", StaticFiles(directory=str(search_thumbs)), name="search-thumbs")
 
+# Web 版参观客户端（Godot Web 构建）通过 HTTP 读取展览包里的 exhibition.json
+# 与媒体文件；包目录由 export_godot_bundle.py 写入 godot_bundle_root。
+bundles = Path(settings.godot_bundle_root)
+bundles.mkdir(parents=True, exist_ok=True)
+app.mount("/bundles", StaticFiles(directory=str(bundles)), name="bundles")
+
+# 按馆分包的 Web 构建（build_web_packs.py 输出）。生产环境由 Nginx/CDN 直接
+# 托管这些静态文件，开发环境用这条挂载方便本机验证。
+web_builds = Path(settings.godot_project_dir) / "build" / "web"
+if web_builds.is_dir():
+    app.mount("/web", StaticFiles(directory=str(web_builds), html=True), name="web-builds")
+
 
 @app.get("/")
 def root():

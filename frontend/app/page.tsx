@@ -21,7 +21,7 @@ const workflow = [
   { icon: UploadCloud, title: "上传资料", text: "图片、文档与 3D 模型" },
   { icon: ScanSearch, title: "识别整理", text: "自动拆分展品并整理文案" },
   { icon: Layers3, title: "选馆布展", text: "选定展厅，生成主题与落位" },
-  { icon: Compass, title: "进入展厅", text: "在桌面客户端漫步参观" },
+  { icon: Compass, title: "进入展厅", text: "在浏览器里漫步参观" },
 ];
 
 export default function HomePage() {

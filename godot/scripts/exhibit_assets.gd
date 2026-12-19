@@ -5,7 +5,20 @@ class_name MuseumExhibitAssets
 ## GLBs are loaded directly from disk with Godot's runtime APIs.
 
 const MAX_IMAGE_PIXELS := 40_000_000
+## Web 版模型贴图上限。展览包里的 GLB 由图生 3D 导出，内嵌贴图实测 46 张是
+## 4096²（25 件展品合计 ~3.1 GB RGBA）：桌面显卡扛得住，浏览器标签页扛不住，
+## 会在流式装载到一半时直接崩掉。台面上的展品最大边只有 0.92 m，观众最近也就
+## 看到 1 m 左右，1024² 在这个观看尺度上无损。
+const WEB_MODEL_TEXTURE_LIMIT := 2048
+const _TEXTURE_PARAMS: Array[int] = [
+	BaseMaterial3D.TEXTURE_ALBEDO,
+	BaseMaterial3D.TEXTURE_NORMAL,
+	BaseMaterial3D.TEXTURE_METALLIC,
+	BaseMaterial3D.TEXTURE_ROUGHNESS,
+	BaseMaterial3D.TEXTURE_EMISSION,
+]
 const ModelOrientation = preload("res://scripts/model_orientation.gd")
+const RemoteBundle = preload("res://scripts/remote_bundle.gd")
 
 ## 并行预载缓存（2026-12-07 性能优化）：
 ## - 启动装载时图片解码与 GLB 解析全部丢进 WorkerThreadPool 并行跑
@@ -38,6 +51,12 @@ static var _glb_pending: Dictionary = {}    # path -> WorkerThreadPool 任务 id
 
 static func safe_join(base_dir: String, relative_path: String) -> String:
 	## Resolve a bundle-relative path and refuse traversal outside the bundle.
+	## Web builds address the same files through /bundles/<id>/ URLs.
+	if RemoteBundle.is_remote(base_dir):
+		var rel := relative_path.replace("\\", "/").strip_edges()
+		if rel.is_empty() or rel.begins_with("/") or rel.contains(".."):
+			return ""
+		return base_dir.trim_suffix("/") + "/" + rel
 	var base := base_dir.replace("\\", "/").trim_suffix("/")
 	var relative := relative_path.replace("\\", "/").strip_edges()
 	if relative.is_empty() or relative.is_absolute_path() or relative.contains(".."):
@@ -46,6 +65,19 @@ static func safe_join(base_dir: String, relative_path: String) -> String:
 	if not resolved.begins_with(base + "/"):
 		return ""
 	return resolved
+
+
+static func exists(path: String) -> bool:
+	## One existence predicate for both transports. Desktop bundles are files on
+	## disk; the Web build serves the same files over HTTP, where
+	## FileAccess.file_exists() is always false. Every "is this media usable"
+	## decision must go through here, otherwise the Web hall silently degrades to
+	## the 模型缺失 / 素材缺失 placeholders.
+	if path.is_empty():
+		return false
+	if RemoteBundle.is_remote(path):
+		return RemoteBundle.has_bytes(path)
+	return FileAccess.file_exists(path)
 
 
 static func load_image_texture(path: String) -> ImageTexture:
@@ -81,7 +113,23 @@ static func _fetch_image(path: String) -> Image:
 
 
 static func _decode_image(path: String) -> Image:
-	if path.is_empty() or not FileAccess.file_exists(path):
+	if path.is_empty():
+		return null
+	if RemoteBundle.is_remote(path):
+		var remote_buffer := RemoteBundle.cached_bytes(path)
+		if remote_buffer.is_empty():
+			return null
+		var remote_image := Image.new()
+		var remote_error := OK
+		if path.to_lower().ends_with(".png"):
+			remote_error = remote_image.load_png_from_buffer(remote_buffer)
+		else:
+			remote_error = remote_image.load_jpg_from_buffer(remote_buffer)
+		if remote_error != OK or remote_image.is_empty():
+			return null
+		remote_image.generate_mipmaps()
+		return remote_image
+	if not FileAccess.file_exists(path):
 		return null
 	var image := Image.new()
 	var error := image.load(path)
@@ -99,6 +147,11 @@ static func preload_image(path: String) -> void:
 	## 后台预载一张图片（解码 + mipmap 在工作线程，GPU 上传留在主线程）。
 	if path.is_empty() or _image_cache.has(path) or _image_pending.has(path):
 		return
+	if RemoteBundle.is_remote(path):
+		# The bytes are already in memory; decoding 25 JPEGs is fast enough on
+		# the main thread and WorkerThreadPool tasks cannot await the fetcher.
+		_image_cache[path] = _decode_image(path)
+		return
 	if not FileAccess.file_exists(path):
 		_image_cache[path] = null
 		return
@@ -111,10 +164,30 @@ static func preload_image(path: String) -> void:
 
 
 static func request_glb(path: String) -> void:
-	## 后台预解析一个 GLB（只做 append_from_file；generate_scene 留在主线程）。
+	## 后台预解析一个 GLB（只做 append_from_*；generate_scene 留在主线程）。
 	## 缓存 {document, state} 配对：generate_scene 必须用解析时同一个
 	## GLTFDocument 实例，换实例会生成空场景（实测验证过）。
+	##
+	## 远程（Web）GLB 只要字节已经下载好，走同一条后台解析路径：GLB 解析是
+	## 5–25 MB 文件的大头，放在主线程会让浏览器整帧卡死。
 	if path.is_empty() or _glb_cache.has(path) or _glb_pending.has(path):
+		return
+	if RemoteBundle.is_remote(path):
+		if not RemoteBundle.has_bytes(path):
+			# Nothing to parse yet: the streamer fetches first, then calls again.
+			return
+		# Capture the buffer now: worker threads must not read the shared
+		# dictionary while the main thread is filling it.
+		var buffer := RemoteBundle.cached_bytes(path)
+		_glb_pending[path] = WorkerThreadPool.add_task(func() -> void:
+			var document := GLTFDocument.new()
+			var state := GLTFState.new()
+			var error := document.append_from_buffer(buffer, "", state)
+			var result: Variant = {"document": document, "state": state} if error == OK else error
+			_media_mutex.lock()
+			_glb_cache[path] = result
+			_media_mutex.unlock()
+		)
 		return
 	if not FileAccess.file_exists(path):
 		_glb_cache[path] = ERR_FILE_NOT_FOUND
@@ -130,10 +203,37 @@ static func request_glb(path: String) -> void:
 	)
 
 
+static func is_glb_pending(path: String) -> bool:
+	return _glb_pending.has(path)
+
+
+static func await_glb_ready(path: String) -> void:
+	## Yield frames until a queued background parse finishes, instead of blocking
+	## the main thread inside wait_for_task_completion(). The parsed
+	## {document, state} pair stays in _glb_cache for load_glb() to consume, so
+	## the single-consumption contract is unchanged.
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or not _glb_pending.has(path):
+		return
+	var task: int = _glb_pending[path]
+	while not WorkerThreadPool.is_task_completed(task):
+		await tree.process_frame
+	WorkerThreadPool.wait_for_task_completion(task)
+	_glb_pending.erase(path)
+
+
 static func preload_bundle_media(exhibits: Array, bundle_dir: String) -> void:
 	## 装载展览包时一次性把全部图片与 GLB 丢进后台线程：场馆场景构建的
 	## 这段时间正好给它们跑并行解析。失败仍由 load_glb / _fetch_image 的
 	## 同步路径兜底，行为与串行版本完全一致。
+	##
+	## Web（远程包）不预解码任何图片：26 件展品的 50 张 JPEG 解到 RGBA 是
+	## 数百 MB，而展馆里没有一件展品用这些图（全是 display=="model"，图只
+	## 在展签面板和动线抽屉里出现，都是按需打开的）。预解码过一次就等于把
+	## 这份内存永久留给浏览器，正是"进去就卡"的一大来源。GLB 更不在这里
+	## 预取：model 由 main.gd 的流式装载器逐件下载 + 后台解析。
+	if RemoteBundle.is_remote(bundle_dir):
+		return
 	for exhibit in exhibits:
 		if not exhibit is Dictionary:
 			continue
@@ -190,7 +290,16 @@ static func load_glb(path: String) -> Dictionary:
 	## Returns {"scene": Node3D, "error": String}. The caller owns the scene.
 	## 已由 request_glb() 后台预解析的文件在这里直接收结果（解析是 GLB 装载
 	## 的大头，~30s/30 个）；没预载过的文件保持原同步路径。
-	if path.is_empty() or not FileAccess.file_exists(path):
+	##
+	## 远程（Web）GLB 还没下载时返回 deferred=true 而不是报错：调用方据此先
+	## 把台座建好，等字节到了再补模型（见 MuseumExhibitBuilder.attach_deferred_model）。
+	var remote := RemoteBundle.is_remote(path)
+	if remote:
+		if RemoteBundle.defer_parse:
+			return {"scene": null, "error": "模型延迟加载", "deferred": true}
+		if not RemoteBundle.has_bytes(path):
+			return {"scene": null, "error": "模型资源未下载", "deferred": true}
+	elif path.is_empty() or not FileAccess.file_exists(path):
 		return {"scene": null, "error": "模型文件不存在"}
 	var cached: Variant = null
 	if _glb_pending.has(path):
@@ -214,7 +323,11 @@ static func load_glb(path: String) -> Dictionary:
 		return {"scene": null, "error": "GLB 解析失败（错误码 %d）" % int(cached)}
 	var doc := GLTFDocument.new()
 	var sync_state := GLTFState.new()
-	var error := doc.append_from_file(path, sync_state)
+	var error := OK
+	if remote:
+		error = doc.append_from_buffer(RemoteBundle.cached_bytes(path), "", sync_state)
+	else:
+		error = doc.append_from_file(path, sync_state)
 	if error != OK:
 		return {"scene": null, "error": "GLB 解析失败（错误码 %d）" % error}
 	var scene := doc.generate_scene(sync_state)
@@ -233,6 +346,67 @@ static func release_exit_cache() -> void:
 	_texture_cache.clear()
 	_glb_cache.clear()
 	_glb_pending.clear()
+
+
+static func max_model_texture_size(root: Node3D) -> int:
+	## 诊断用：模型里最大的贴图边长（用来核对 cap_textures_for_web 是否真的命中）。
+	if root == null:
+		return 0
+	var largest := 0
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		if mesh_instance.mesh == null:
+			continue
+		for surface in range(mesh_instance.mesh.get_surface_count()):
+			var material := mesh_instance.get_surface_override_material(surface)
+			if material == null:
+				material = mesh_instance.mesh.surface_get_material(surface)
+			var base := material as BaseMaterial3D
+			if base == null:
+				continue
+			for param in _TEXTURE_PARAMS:
+				var texture := base.get_texture(param)
+				if texture == null:
+					continue
+				largest = maxi(largest, maxi(texture.get_width(), texture.get_height()))
+	return largest
+
+
+static func cap_textures_for_web(root: Node3D, limit: int = WEB_MODEL_TEXTURE_LIMIT) -> int:
+	## Web 专用：把模型内嵌贴图压到 limit 以内，返回被缩减的贴图张数。
+	## 桌面构建不走这里（显存够用，且缩图是有损的）。
+	if root == null or not (OS.has_feature("web") or String(RenderingServer.get_current_rendering_method()) == "gl_compatibility"):
+		return 0
+	var reduced := 0
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := node as MeshInstance3D
+		if mesh_instance.mesh == null:
+			continue
+		for surface in range(mesh_instance.mesh.get_surface_count()):
+			var material := mesh_instance.get_surface_override_material(surface)
+			if material == null:
+				material = mesh_instance.mesh.surface_get_material(surface)
+			var base := material as BaseMaterial3D
+			if base == null:
+				continue
+			for param in _TEXTURE_PARAMS:
+				var texture := base.get_texture(param)
+				if texture == null:
+					continue
+				var width := texture.get_width()
+				var height := texture.get_height()
+				if width <= limit and height <= limit:
+					continue
+				var image := texture.get_image()
+				if image == null or image.is_empty():
+					continue
+				var target_w := mini(width, limit)
+				var target_h := mini(height, limit)
+				image.resize(target_w, target_h, Image.INTERPOLATE_BILINEAR)
+				image.generate_mipmaps()
+				base.set_texture(param, ImageTexture.create_from_image(image))
+				reduced += 1
+	return reduced
 
 
 static func _tag_up_axis_fixed(root: Node3D, state: GLTFState) -> void:

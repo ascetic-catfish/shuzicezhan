@@ -79,8 +79,6 @@ from ..services.godot_bridge import (
     GodotBridgeError,
     export_godot_bundle,
     exhibition_godot_status,
-    godot_client_status,
-    launch_godot_client,
 )
 from ..services.model_generation import generate_model_for_exhibit, usable_model_source
 from ..services.narrator import narrator_reply
@@ -1138,14 +1136,8 @@ async def narrator_chat(
 
 
 # ---------------------------------------------------------------------------
-# Web→Godot 闭环：本机客户端状态、展览包导出与启动
+# Web→Godot 闭环：展览包状态与导出（浏览器端 Web 构建通过 /bundles/<id> 读取）
 # ---------------------------------------------------------------------------
-
-
-@router.get("/godot/status")
-def godot_status():
-    """本机 Godot 客户端构建产物、场馆模板与导出根目录（只读，不启动客户端）。"""
-    return godot_client_status()
 
 
 @router.get("/exhibitions/{exhibition_id}/godot")
@@ -1168,16 +1160,6 @@ def export_exhibition_godot(exhibition_id: str, db: Session = Depends(get_db)):
     payload = exhibition_godot_status(exhibition)
     payload["exported"] = True
     return payload
-
-
-@router.post("/exhibitions/{exhibition_id}/godot/launch")
-def launch_exhibition_godot(exhibition_id: str, db: Session = Depends(get_db)):
-    """导出最新展览包后启动本机 Godot Windows 客户端（不等待客户端退出）。"""
-    exhibition = _get_exhibition(db, exhibition_id)
-    try:
-        return launch_godot_client(exhibition)
-    except GodotBridgeError as exc:
-        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
 
 @router.post("/exhibitions/import", status_code=201)

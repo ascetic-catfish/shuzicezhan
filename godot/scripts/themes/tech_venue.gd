@@ -36,6 +36,7 @@ const FELT := "acoustic_felt"
 const SLAT := "acoustic_slat"
 const STONE_BASE := "stone_base"
 const STONE_TRIM := "stone_trim"
+const TechElevatorScript = preload("res://scripts/tech_elevator.gd")
 
 const FOYER := Vector3(0.0, 0.0, 12.0)
 const HALL := Vector3(0.0, 0.0, -8.5)
@@ -533,8 +534,14 @@ func _build_connector() -> void:
 	kit.chamfer_box(architecture, "connector_ceiling_coffer", Vector3(0.0, 6.34, 2.85), Vector3(1.45, 0.14, 2.0), DARKSTEEL, 0.008, false, Vector3.ZERO, false)
 	kit.box(theme_props, "connector_ceiling_light", Vector3(0.0, 6.262, 2.85), Vector3(1.16, 0.012, 1.7), DIFF, false, Vector3.ZERO, false)
 	# Steel door surrounds at both ends (the corridor reads as a real threshold).
-	kit.door_frame(architecture, "connector_door_north", Vector3(0.0, 0.0, BRIDGE_Z0 + 0.02), 3.4, 5.6, 0.3, DARKSTEEL, 0.0, DARKSTEEL)
-	kit.door_frame(architecture, "connector_door_south", Vector3(0.0, 0.0, BRIDGE_Z1 - 0.02), 3.4, 5.6, 0.3, DARKSTEEL, 180.0, DARKSTEEL)
+	# 2026-12-19: the frame height was 5.6 m, so its casing head sat at y≈5.6 —
+	# right across the 2F bridge deck (4.2 m) at 1.4 m above the floor and read
+	# as a black bar blocking the way into the hall / foyer. 6.32 m puts the
+	# head flush against the connector ceiling (6.4 m) and leaves 2.1 m of clear
+	# headroom over the bridge, while the ground-floor portal keeps its full-
+	# height steel surround.
+	kit.door_frame(architecture, "connector_door_north", Vector3(0.0, 0.0, BRIDGE_Z0 + 0.02), 3.4, 6.32, 0.3, DARKSTEEL, 0.0, DARKSTEEL)
+	kit.door_frame(architecture, "connector_door_south", Vector3(0.0, 0.0, BRIDGE_Z1 - 0.02), 3.4, 6.32, 0.3, DARKSTEEL, 180.0, DARKSTEEL)
 
 
 # ---------------------------------------------------------------------------
@@ -626,8 +633,11 @@ func _build_hall() -> void:
 		var slot: Vector3 = _ring_point(HALL, 8.42, angle)
 		kit.chamfer_box(architecture, "catwalk_column_tray", Vector3(slot.x, 1.95, slot.z), Vector3(0.06, 3.4, 0.10), DARKSTEEL, 0.005, false, Vector3(0.0, _tangent_yaw(angle), 0.0), false)
 		kit.chamfer_box(theme_props, "catwalk_column_light", Vector3(slot.x, 1.95, slot.z), Vector3(0.02, 3.2, 0.03), DIFF, 0.002, false, Vector3(0.0, _tangent_yaw(angle), 0.0), false)
-		var brace_top: Vector3 = _ring_point(Vector3(HALL.x, UPPER_Y - 0.24, HALL.z), 7.9, angle)
-		var brace_wall: Vector3 = _ring_point(Vector3(HALL.x, 2.4, HALL.z), HALL_WALL_R - 0.35, angle)
+		# 2026-12-19：`_ring_point` 的 y 参数默认 0，这两处漏传导致斜撑平躺在
+		# 沉浸厅地面（用户截图里贴地的黑色斜板）。补上 y 让斜撑回到
+		# 「墙根 2.4 m → 夹层底 3.96 m」的设计位置。
+		var brace_top: Vector3 = _ring_point(Vector3(HALL.x, UPPER_Y - 0.24, HALL.z), 7.9, angle, UPPER_Y - 0.24)
+		var brace_wall: Vector3 = _ring_point(Vector3(HALL.x, 2.4, HALL.z), HALL_WALL_R - 0.35, angle, 2.4)
 		kit.chamfer_beam_between(architecture, "catwalk_brace", brace_wall, brace_top, 0.11, 0.11, METAL, 0.008, false)
 	# Dome: light metal ring ceiling, radial beams, coffer grid and a glass
 	# oculus with its own frame (the stars stay but the opening is real).
@@ -678,9 +688,11 @@ func _build_hall() -> void:
 				var ring_light := child as OmniLight3D
 				ring_light.light_energy = 1.1
 				ring_light.omni_range = 5.5
+	# 2026-12-19：同样漏传 y，六个投影吊舱（含 0.9 m 吊臂）全部落在展厅地面，
+	# 吊臂成了用户截图里"突出地面的黑杆"。补 y=9.45 让吊舱挂回穹顶下方。
 	for index in range(6):
 		var angle: float = TAU * float(index) / 6.0 + PI / 6.0
-		var pod: Vector3 = _ring_point(Vector3(HALL.x, 9.45, HALL.z), 6.2, angle)
+		var pod: Vector3 = _ring_point(Vector3(HALL.x, 9.45, HALL.z), 6.2, angle, 9.45)
 		kit.chamfer_box(architecture, "projector_pod", pod, Vector3(0.58, 0.32, 0.58), METAL, 0.01, false, Vector3(0.0, _tangent_yaw(angle), 0.0), false)
 		kit.chamfer_box(architecture, "projector_hood", pod + Vector3(0.0, -0.21, 0.0), Vector3(0.34, 0.14, 0.34), DARKSTEEL, 0.006, false, Vector3(0.0, _tangent_yaw(angle), 0.0), false)
 		kit.cylinder(theme_props, "projector_lens", pod + Vector3(0.0, -0.29, 0.0), 0.11, 0.02, LENS, false, Vector3.ZERO, false, 14)
@@ -739,7 +751,7 @@ func _equipment_rack(base: Vector3, yaw_degrees: float) -> void:
 
 
 # ---------------------------------------------------------------------------
-# 5. 设备楼梯厅：直跑楼梯 + 上层平台 + 机柜阵列 + 东墙媒体墙# ---------------------------------------------------------------------------
+# 5. 设备升降厅：悬浮电梯 + 上层平台 + 机柜阵列 + 东墙媒体墙# ---------------------------------------------------------------------------
 
 
 func _build_annex() -> void:
@@ -771,17 +783,11 @@ func _build_annex() -> void:
 	_railing_segment("annex_landing_rail_s", Vector3(STAIR_TOP_X, UPPER_Y, STAIR_Z + STAIR_W * 0.5 + 0.05), Vector3(STAIR_TOP_X, UPPER_Y, ANNEX_IN_Z1), 1.1, METAL, true)
 	kit.chamfer_box(architecture, "landing_edge_trim", Vector3(STAIR_TOP_X + 0.02, UPPER_Y - 0.06, 12.0), Vector3(0.16, 0.12, 4.6), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
 	kit.box(theme_props, "landing_edge_light", Vector3(STAIR_TOP_X + 0.10, UPPER_Y - 0.13, 12.0), Vector3(0.012, 0.03, 4.4), DIFF, false, Vector3.ZERO, false)
-	# Straight stair: kit provides treads, nosings, handrails and the walk ramp.
-	kit.stair("annex_stair", Vector3(STAIR_BOTTOM_X, 0.0, STAIR_Z), Vector3(-1.0, 0.0, 0.0), STAIR_W, STAIR_BOTTOM_X - STAIR_TOP_X, UPPER_Y, 20, MICRO, true, METAL)
-	for side: float in [-1.0, 1.0]:
-		var rail_z: float = STAIR_Z + side * STAIR_W * 0.5
-		kit.chamfer_beam_between(architecture, "stair_light_tray",
-			Vector3(STAIR_BOTTOM_X, 0.92, rail_z), Vector3(STAIR_TOP_X, UPPER_Y + 0.92, rail_z),
-			0.10, 0.07, DARKSTEEL, 0.006, false)
-		kit.chamfer_beam_between(theme_props, "stair_light_line",
-			Vector3(STAIR_BOTTOM_X, 0.955, rail_z), Vector3(STAIR_TOP_X, UPPER_Y + 0.955, rail_z),
-			0.04, 0.014, DIFF, 0.003, false)
-	_stair_side_guards(Vector3(STAIR_BOTTOM_X, 0.0, STAIR_Z), Vector3(STAIR_TOP_X, UPPER_Y, STAIR_Z), [-STAIR_W * 0.5, STAIR_W * 0.5])
+	# A short floating bridge meets the upper landing; the elevator carries visitors
+	# across the remaining vertical distance.
+	kit.chamfer_box(architecture, "lift_upper_bridge", Vector3(10.88, UPPER_Y - 0.10, STAIR_Z), Vector3(1.42, 0.20, 1.72), DARKSTEEL, 0.018, true)
+	kit.box(theme_props, "lift_upper_bridge_light", Vector3(10.88, UPPER_Y + 0.006, STAIR_Z), Vector3(1.30, 0.018, 1.60), DIFF, false, Vector3.ZERO, false)
+	_build_suspended_elevator()
 	# Wall light coves in steel trays rather than bare strips.
 	for side: float in [-1.0, 1.0]:
 		var wall_z: float = 9.64 if side < 0.0 else 14.56
@@ -811,6 +817,149 @@ func _build_annex() -> void:
 		_equipment_rack(Vector3(x, 0.0, 14.20), 0.0)
 	# Gate 8 text whitelist: the 设备重地 / 安全出口 plates were removed with the
 	# other non-exhibit signage.
+
+
+func _build_suspended_elevator() -> void:
+	var lift := Node3D.new()
+	lift.name = "suspended_lift_controller"
+	lift.set_script(TechElevatorScript)
+	var lift_glass := StandardMaterial3D.new()
+	lift_glass.resource_name = "tech_lift_glass"
+	lift_glass.albedo_color = Color(0.10, 0.38, 0.62, 0.18)
+	lift_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	lift_glass.roughness = 0.12
+	lift_glass.metallic = 0.18
+	lift_glass.emission_enabled = true
+	lift_glass.emission = Color(0.025, 0.13, 0.28)
+	lift_glass.emission_energy_multiplier = 0.55
+	materials["tech_lift_glass"] = lift_glass
+	var car := Node3D.new()
+	car.name = "Car"
+	car.set_meta("gate9_keep_separate", true)
+	car.position = Vector3(12.8, 0.28, STAIR_Z)
+	lift.add_child(car)
+	# Layered levitation deck: visible separation, segmented inlays and a magnetic core.
+	kit.chamfer_box(car, "lift_car_deck", Vector3(0.0, 0.0, 0.0), Vector3(2.36, 0.16, 1.86), DARKSTEEL, 0.035, false)
+	kit.chamfer_box(car, "lift_car_lower_fascia", Vector3(0.0, -0.105, 0.0), Vector3(2.12, 0.07, 1.62), STEEL, 0.018, false)
+	kit.box(car, "lift_car_deck_inlay", Vector3(0.0, 0.084, 0.0), Vector3(2.12, 0.018, 1.62), TECH, false, Vector3.ZERO, false)
+	for index in range(5):
+		var panel_x: float = -0.78 + float(index) * 0.39
+		kit.box(car, "lift_deck_panel", Vector3(panel_x, 0.096, 0.0), Vector3(0.36, 0.008, 1.42), DARKSTEEL if index % 2 == 0 else TECH, false, Vector3.ZERO, false)
+	for side: float in [-1.0, 1.0]:
+		kit.box(car, "lift_car_edge_light", Vector3(side * 1.12, 0.015, 0.0), Vector3(0.035, 0.035, 1.64), DIFF, false, Vector3.ZERO, false)
+		kit.box(car, "lift_car_edge_light", Vector3(0.0, 0.015, side * 0.86), Vector3(2.16, 0.035, 0.035), LED_CYAN, false, Vector3.ZERO, false)
+		_torus_ring(car, "lift_levitation_coil", Vector3(0.0, -0.165, side * 0.56), 0.24, 0.045, LED_CYAN)
+		kit.box(car, "lift_car_side_rail", Vector3(side * 1.08, 1.16, 0.0), Vector3(0.07, 0.08, 1.72), DARKSTEEL, false, Vector3.ZERO, false)
+		kit.box(car, "lift_car_side_light", Vector3(side * 1.12, 1.16, 0.0), Vector3(0.016, 0.018, 1.42), DIFF, false, Vector3.ZERO, false)
+	# Transparent enclosure with a clear east-side entry. The glass tint and metal
+	# perimeter frame make the cabin read as a real elevator pod in the shaft.
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			kit.chamfer_box(car, "lift_shell_corner", Vector3(sx * 1.08, 1.20, sz * 0.82), Vector3(0.09, 2.34, 0.09), DARKSTEEL, 0.014, false)
+			kit.box(car, "lift_shell_corner_light", Vector3(sx * 1.08 - sx * 0.055, 1.20, sz * 0.82), Vector3(0.016, 2.12, 0.025), LED_CYAN, false, Vector3.ZERO, false)
+	kit.box(car, "lift_shell_glass_west", Vector3(-1.04, 1.20, 0.0), Vector3(0.026, 2.12, 1.55), "tech_lift_glass", false, Vector3.ZERO, false)
+	for side: float in [-1.0, 1.0]:
+		kit.box(car, "lift_shell_glass_side", Vector3(0.0, 1.20, side * 0.79), Vector3(2.02, 2.12, 0.026), "tech_lift_glass", false, Vector3.ZERO, false)
+		kit.box(car, "lift_shell_side_mullion", Vector3(0.0, 1.20, side * 0.81), Vector3(1.86, 0.035, 0.045), METAL, false, Vector3.ZERO, false)
+	# Split glass door leaves stay retracted at the east corners, leaving a broad entry.
+	for side: float in [-1.0, 1.0]:
+		kit.box(car, "lift_door_glass", Vector3(1.035, 1.20, side * 0.575), Vector3(0.026, 2.02, 0.42), "tech_lift_glass", false, Vector3.ZERO, false)
+		kit.chamfer_box(car, "lift_door_frame", Vector3(1.055, 1.20, side * 0.575), Vector3(0.055, 2.08, 0.47), DARKSTEEL, 0.008, false)
+		kit.box(car, "lift_door_light", Vector3(1.087, 1.20, side * 0.575), Vector3(0.012, 1.85, 0.018), DIFF, false, Vector3.ZERO, false)
+	# Crown rails and the inset overhead service canopy finish the glass pod.
+	kit.box(car, "lift_shell_crown_west", Vector3(-1.08, 2.36, 0.0), Vector3(0.10, 0.10, 1.70), DARKSTEEL, false, Vector3.ZERO, false)
+	kit.box(car, "lift_shell_crown_east", Vector3(1.08, 2.36, 0.0), Vector3(0.10, 0.10, 1.70), DARKSTEEL, false, Vector3.ZERO, false)
+	kit.box(car, "lift_shell_crown_north", Vector3(0.0, 2.36, -0.82), Vector3(2.18, 0.10, 0.10), DARKSTEEL, false, Vector3.ZERO, false)
+	kit.box(car, "lift_shell_crown_south", Vector3(0.0, 2.36, 0.82), Vector3(2.18, 0.10, 0.10), DARKSTEEL, false, Vector3.ZERO, false)
+	kit.box(car, "lift_shell_canopy", Vector3(-0.56, 2.30, 0.0), Vector3(0.86, 0.075, 1.40), METAL, false, Vector3.ZERO, false)
+	kit.box(car, "lift_shell_canopy_light", Vector3(-0.56, 2.255, 0.0), Vector3(0.62, 0.014, 1.12), DIFF, false, Vector3.ZERO, false)
+	kit.label(car, "lift_shell_brand", "MAGLEV  /  LIFT", FONT, Vector3(0.0, 2.07, 0.845), 0.0, 28, 0.0030, Color(0.72, 0.93, 1.0), Color(0.01, 0.04, 0.08, 0.92), 5)
+	# The moving platform has its own body; all fixed rails remain decorative.
+	var body := StaticBody3D.new()
+	body.name = "LiftPlatformCollision"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape_node := CollisionShape3D.new()
+	shape_node.name = "PlatformShape"
+	var platform_shape := BoxShape3D.new()
+	platform_shape.size = Vector3(2.28, 0.18, 1.78)
+	shape_node.shape = platform_shape
+	shape_node.position.y = -0.01
+	body.add_child(shape_node)
+	car.add_child(body)
+	_add_lift_platform_interaction(car, lift)
+	# Four magnetic guide rails and a ceiling anchor frame form a light shaft.
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			var rx: float = 12.8 + sx * 1.30
+			var rz: float = STAIR_Z + sz * 1.10
+			kit.chamfer_box(architecture, "lift_guide_housing", Vector3(rx, 4.12, rz), Vector3(0.20, 7.72, 0.20), DARKSTEEL, 0.02, false)
+			kit.chamfer_box(architecture, "lift_guide_rail", Vector3(rx - sx * 0.13, 4.12, rz - sz * 0.13), Vector3(0.055, 7.42, 0.055), METAL, 0.009, false)
+			kit.box(theme_props, "lift_guide_light", Vector3(rx - sx * 0.14, 4.12, rz - sz * 0.14), Vector3(0.018, 7.12, 0.018), LED_CYAN, false, Vector3.ZERO, false)
+			for relay: float in [0.8, 2.2, 3.6, 5.0, 6.4, 7.6]:
+				kit.chamfer_box(architecture, "lift_guide_relay", Vector3(rx, relay, rz), Vector3(0.28, 0.12, 0.28), STEEL, 0.015, false)
+				kit.box(theme_props, "lift_relay_lens", Vector3(rx - sx * 0.15, relay, rz - sz * 0.15), Vector3(0.022, 0.045, 0.022), DIFF, false, Vector3.ZERO, false)
+	for end_x: float in [11.50, 14.10]:
+		kit.chamfer_box(architecture, "lift_anchor_crossbeam", Vector3(end_x, 8.00, STAIR_Z), Vector3(0.12, 0.12, 2.20), METAL, 0.01, false)
+	kit.chamfer_box(architecture, "lift_anchor_header", Vector3(12.80, 8.00, STAIR_Z), Vector3(2.72, 0.18, 2.32), DARKSTEEL, 0.025, false)
+	kit.box(theme_props, "lift_anchor_light", Vector3(12.80, 7.89, STAIR_Z), Vector3(2.35, 0.018, 1.95), DIFF, false, Vector3.ZERO, false)
+	for floor_y: float in [0.02, UPPER_Y + 0.02]:
+		kit.chamfer_box(architecture, "lift_docking_frame_x", Vector3(12.8, floor_y, STAIR_Z - 1.14), Vector3(2.68, 0.045, 0.09), DARKSTEEL, 0.008, false)
+		kit.chamfer_box(architecture, "lift_docking_frame_x", Vector3(12.8, floor_y, STAIR_Z + 1.14), Vector3(2.68, 0.045, 0.09), DARKSTEEL, 0.008, false)
+		kit.box(theme_props, "lift_docking_light", Vector3(12.8, floor_y + 0.026, STAIR_Z - 1.14), Vector3(2.42, 0.012, 0.025), DIFF, false, Vector3.ZERO, false)
+		kit.box(theme_props, "lift_docking_light", Vector3(12.8, floor_y + 0.026, STAIR_Z + 1.14), Vector3(2.42, 0.012, 0.025), LED_CYAN, false, Vector3.ZERO, false)
+	# Approach panels at each floor and two compact in-car destination buttons.
+	_add_lift_interaction(lift, Vector3(14.55, 1.10, STAIR_Z), 1, lift, true)
+	_add_lift_interaction(lift, Vector3(14.55, UPPER_Y + 1.10, STAIR_Z), 0, lift, true)
+	_add_lift_interaction(car, Vector3(0.86, 0.78, -0.35), 0, lift)
+	_add_lift_interaction(car, Vector3(0.86, 0.78, 0.35), 1, lift)
+	kit.chamfer_box(car, "lift_inside_panel", Vector3(1.02, 0.78, 0.0), Vector3(0.07, 0.52, 0.62), DARKSTEEL, 0.012, false)
+	kit.box(car, "lift_inside_button", Vector3(0.975, 0.80, -0.17), Vector3(0.025, 0.12, 0.12), DIFF, false, Vector3.ZERO, false)
+	kit.box(car, "lift_inside_button", Vector3(0.975, 0.80, 0.17), Vector3(0.025, 0.12, 0.12), LED_CYAN, false, Vector3.ZERO, false)
+	for floor_y: float in [0.0, UPPER_Y]:
+		kit.chamfer_box(architecture, "lift_call_panel", Vector3(14.48, floor_y + 1.10, STAIR_Z), Vector3(0.10, 0.66, 0.46), DARKSTEEL, 0.016, false)
+		kit.chamfer_box(architecture, "lift_call_screen", Vector3(14.54, floor_y + 1.30, STAIR_Z), Vector3(0.018, 0.20, 0.31), SCREEN, 0.004, false)
+		kit.box(theme_props, "lift_call_button", Vector3(14.55, floor_y + 0.99, STAIR_Z), Vector3(0.025, 0.15, 0.15), DIFF, false, Vector3.ZERO, false)
+		var direction_text := "1  >  2" if floor_y < 1.0 else "2  >  1"
+		kit.label(theme_props, "lift_floor_display", direction_text, FONT, Vector3(14.56, floor_y + 1.32, STAIR_Z), 90.0, 28, 0.0025, Color(0.66, 0.92, 1.0), Color(0.0, 0.02, 0.05, 0.96), 4)
+	theme_props.add_child(lift)
+
+
+func _add_lift_platform_interaction(car: Node3D, controller: Node) -> void:
+	var area := Area3D.new()
+	area.name = "LiftCabinClickTarget"
+	area.collision_layer = 1 << 2
+	area.collision_mask = 0
+	area.monitoring = false
+	area.monitorable = true
+	area.set_meta("elevator_controller", controller)
+	area.set_meta("elevator_platform", true)
+	var shape_node := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(2.20, 2.26, 1.66)
+	shape_node.shape = shape
+	area.position = Vector3(0.0, 1.18, 0.0)
+	area.add_child(shape_node)
+	car.add_child(area)
+
+
+func _add_lift_interaction(parent: Node3D, position: Vector3, stop: int, controller: Node = null, ride: bool = false) -> void:
+	var area := Area3D.new()
+	area.name = "LiftControl_%d" % stop
+	area.collision_layer = 1 << 2
+	area.collision_mask = 0
+	area.monitoring = false
+	area.monitorable = true
+	area.set_meta("elevator_stop", stop)
+	area.set_meta("elevator_controller", controller if controller != null else parent)
+	area.set_meta("elevator_ride", ride)
+	var shape_node := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(0.42, 0.82, 0.62)
+	shape_node.shape = shape
+	area.position = position
+	area.add_child(shape_node)
+	parent.add_child(area)
 
 
 # ---------------------------------------------------------------------------
@@ -895,13 +1044,15 @@ func _build_lighting() -> void:
 	add_omni("under_catwalk", Vector3(6.6, 2.4, -8.5), 2.4, 9.5, warm_soft, false)
 	for index in range(2):
 		var angle: float = PI * 0.75 + PI * float(index)
-		var target: Vector3 = _ring_point(Vector3(HALL.x, 2.2, HALL.z), 8.7, angle)
+		# 同类 y 缺省 bug：洗幕灯的目标点本应在环幕 2.2 m 高度，漏传后照到地面。
+		var target: Vector3 = _ring_point(Vector3(HALL.x, 2.2, HALL.z), 8.7, angle, 2.2)
 		var inward: Vector3 = _ring_point(HALL, 7.0, angle)
 		add_spot("hall_screen_wash", Vector3(inward.x, 9.6, inward.z), target, 3.0, 17.0, 40.0, warm_white, false, true)
 	# (comment)
 	add_omni("annex_ground", Vector3(12.6, 3.4, 12.0), 4.2, 10.0, warm_white, true)
 	add_omni("annex_upper", Vector3(10.6, 6.2, 12.0), 2.2, 8.0, cyan, false)
-	add_spot("annex_stair_spot", Vector3(13.4, 7.6, 12.0), Vector3(12.7, 1.0, 12.6), 2.4, 12.0, 34.0, warm_white, false, true)
+	add_omni("annex_lift_glass_fill", Vector3(12.8, 3.6, 12.0), 1.8, 5.2, cyan, false)
+	add_spot("annex_lift_spot", Vector3(12.8, 7.6, 12.0), Vector3(12.8, 1.3, 12.0), 2.4, 12.0, 34.0, cool, false, true)
 	# (comment)
 	add_omni("bridge_fill", Vector3(0.0, 5.2, 2.85), 3.2, 6.0, warm_white, false)
 	add_omni("bridge_soffit", Vector3(0.0, 3.5, 2.7), 1.4, 5.0, cyan, false)
@@ -945,9 +1096,9 @@ func _build_props() -> void:
 	kit.chamfer_box(architecture, "facade_identity_plate", Vector3(0.0, 6.25, 26.37), Vector3(5.4, 2.1, 0.05), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
 	kit.label(theme_props, "facade_title", "科技沉浸馆", FONT, Vector3(0.0, 6.9, 26.405), 0.0, 128, 0.0052, Color(0.92, 0.96, 1.0), Color(0.0, 0.03, 0.07, 0.92), 18)
 	kit.label(theme_props, "facade_subtitle", "IMMERSIVE TECH PAVILION", FONT, Vector3(0.0, 5.6, 26.405), 0.0, 52, 0.0038, Color(0.78, 0.88, 1.0), Color(0.0, 0.03, 0.07, 0.92), 10)
-	# 三台科技导览台。
+	# 科技导览台。2026-12-19：环形门厅近媒体隧道口那台 (-2.4, 17.2) 按用户
+	# 要求删除（立式圆柱+斜屏，正好挡在门厅入口动线上）；另两台保留。
 	_kiosk(Vector3(2.6, 0.0, -0.9), -25.0)
-	_kiosk(Vector3(-2.4, 0.0, 17.2), 20.0)
 	_kiosk(Vector3(9.6, 0.0, 13.7), 90.0)
 
 

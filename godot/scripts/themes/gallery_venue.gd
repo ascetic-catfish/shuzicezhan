@@ -3,7 +3,7 @@ extends "res://scripts/venue_base.gd"
 ##
 ## 平面是一组沿 -Z 推进、尺度与天花高度各不相同的白盒展厅：
 ## 入口前庭 -> 低门厅 -> 白盒一（释放）-> 白盒二（压缩、方形光池）->
-## 高厅（条缝天光 + 西侧高窗）-> 偏东的雕塑内院（天窗格栅 + 单树）->
+## 高厅（条缝天光 + 西侧高窗）-> 偏东的雕塑内院（天窗格栅 + 石台）->
 ## 沿内院东墙的木楼梯 -> 夹层阅读廊（天窗光带，可俯瞰内院）。
 ##
 ## 结构与博物馆长廊、中华院落、现代白盒都不同：没有对称长轴，没有屋顶
@@ -39,7 +39,6 @@ const BRASS := "brushed_brass"
 const WHITE_PAINT := "white_paint"
 const WARM_PAINT := "warm_paint"
 const FELT := "acoustic_felt"
-const TERRAZZO_FINE := "terrazzo_fine"
 const CASE_GLASS := "display_glass"
 const LENS := "lens_warm"
 const DIFFUSER := "diffuser"
@@ -78,16 +77,13 @@ const MEZZ_N := -15.6
 const MEZZ_S := -10.4
 
 # Gate 5 整改：楼梯整体从东墙拉出 0.24 m 的暗缝，起步北移 1.4 m，
-# 让楼梯口不再贴住内院南墙；树改为共享 leaf-card 树并缩冠、偏移。
+# 让楼梯口不再贴住内院南墙。
 const STAIR_WEST := 18.2
 const STAIR_WIDTH := 1.4
 const STAIR_START_Z := -4.6
 const STAIR_RUN := 5.8
 const STAIR_STEPS := 21
 const STAIR_RISE := 3.9
-const TREE_BASE := Vector3(12.7, 0.14, -7.9)
-const TREE_HEIGHT := 5.5
-const TREE_CROWN := 1.55
 
 
 func _init() -> void:
@@ -285,7 +281,7 @@ func _aimed_track_head(node_name: String, position: Vector3, target: Vector3) ->
 		Basis.looking_at(direction, Vector3.UP) * Basis(Vector3.RIGHT, PI * 0.5), position)
 
 
-## 细长分层树：树干、三层细枝和稀疏叶卡。共享 tree() 的圆球树冠在内院里
+## 细长分层树：树干、三层细枝和稀疏叶卡。共享 tree() 的圆球树冠在入口花池里
 ## 像棒棒糖，这里用分层树冠替换。
 func _slender_tree(node_name: String, base: Vector3, height: float, spread: float, seed: int) -> void:
 	var rng := RandomNumberGenerator.new()
@@ -472,10 +468,10 @@ func _dress_wall_art() -> void:
 func _build_theme() -> void:
 	_build_ground()
 	_build_entry()
-	_build_seq1()
-	_build_seq2()
+	_build_grand_gallery()
 	_build_tall_room()
 	_build_courtyard()
+	_build_wing_gallery()
 	_build_mezzanine()
 	_build_displays()
 
@@ -488,33 +484,31 @@ func _build_theme() -> void:
 func _build_ground() -> void:
 	# 场地与铺装。场地面比室内低 16 cm，入口以一块浅石台阶过渡。
 	kit.floor_rect("site_ground", Rect2(-26.0, -20.0, 52.0, 44.0), -0.16, 0.3, STONE, false)
-	kit.floor_rect("forecourt_floor", Rect2(-9.5, 12.0, 19.0, 7.4), 0.0, T_FLOOR, STONE)
-	kit.box(architecture, "forecourt_inset", Vector3(0.0, 0.007, 15.6), Vector3(9.4, 0.01, 5.6), TERRACE, false)
+	kit.floor_rect("forecourt_floor", Rect2(-14.0, 12.0, 28.0, 11.0), 0.0, T_FLOOR, STONE)
+	kit.box(architecture, "forecourt_inset", Vector3(0.0, 0.007, 17.0), Vector3(18.8, 0.01, 8.0), TERRACE, false)
 	# 室内楼板（全部带碰撞）
 	kit.floor_rect("vestibule_floor", Rect2(SEQ1_W, SEQ1_S, SEQ1_E - SEQ1_W, 3.5), 0.0, T_FLOOR, FLOOR)
-	kit.floor_rect("seq1_floor", Rect2(SEQ1_W, SEQ1_N, SEQ1_E - SEQ1_W, SEQ1_S - SEQ1_N), 0.0, T_FLOOR, FLOOR)
-	kit.floor_rect("seq2_floor", Rect2(SEQ2_W, SEQ2_N, SEQ2_E - SEQ2_W, SEQ1_N - SEQ2_N), 0.0, T_FLOOR, FLOOR)
+	# 白盒一/二并成一座连续主展厅，地坪与铺装逻辑也随空间一起重构。
+	kit.floor_rect("grand_gallery_floor", Rect2(-10.0, -3.0, 20.0, 11.5), 0.0, T_FLOOR, FLOOR)
 	kit.floor_rect("tall_floor", Rect2(TALL_W, TALL_N, TALL_E - TALL_W, SEQ2_N - TALL_N), 0.0, T_FLOOR, FLOOR)
 	kit.floor_rect("court_floor", Rect2(COURT_W, TALL_N, COURT_E - COURT_W, COURT_S - TALL_N), 0.0, T_FLOOR, TERRACE)
 	# 室内外台阶与门槛。Gate 8：门槛与门套由红褐色橡木改为浅灰石材，白盒序列
 	# 里不再出现与白墙冲突的深暖色门洞边框；门槛底面离楼板 4 mm，避免共面闪烁。
 	kit.box(architecture, "entry_step", Vector3(0.0, 0.03, 12.55), Vector3(3.4, 0.06, 1.1), TERRACE, false)
 	kit.box(architecture, "vest_threshold", Vector3(0.0, 0.016, 12.02), Vector3(2.9, 0.024, 0.42), STONE_TRIM, false)
-	kit.box(architecture, "seq1_threshold", Vector3(0.0, 0.016, 8.5), Vector3(5.0, 0.024, 0.4), STONE_TRIM, false)
-	kit.box(architecture, "seq2_threshold", Vector3(1.6, 0.016, 2.5), Vector3(2.6, 0.024, 0.4), STONE_TRIM, false)
+	kit.box(architecture, "gallery_threshold", Vector3(0.0, 0.016, 8.5), Vector3(7.8, 0.024, 0.4), STONE_TRIM, false)
 	kit.box(architecture, "tall_threshold", Vector3(0.0, 0.016, -3.0), Vector3(3.6, 0.024, 0.45), STONE_TRIM, false)
 	kit.box(architecture, "court_threshold", Vector3(8.0, 0.016, -8.5), Vector3(0.45, 0.024, 4.0), STONE_TRIM, false)
 	# 黄铜门槛压条：把不同石材/木地板交接收边，也提供近景细节。
 	for spec: Array in [
-		[Vector3(0.0, 0.031, 8.5), Vector3(5.02, 0.01, 0.03)],
-		[Vector3(1.6, 0.031, 2.5), Vector3(2.62, 0.01, 0.03)],
+		[Vector3(0.0, 0.031, 8.5), Vector3(7.82, 0.01, 0.03)],
 		[Vector3(0.0, 0.031, -3.0), Vector3(3.62, 0.01, 0.03)],
 	]:
 		kit.box(architecture, "threshold_brass", spec[0], spec[1], "brass_dark", false)
 	# 水磨石地面分格：浅石收边 + 4 m 级黄铜分隔条。原来整片水磨石只有材质的
 	# 1.2 m 网格，近景缺少真正的金属分格线。
 	kit.floor_inset(architecture, "tall_floor_border", Rect2(-7.85, -11.85, 15.7, 8.7), 0.0, 0.10, 0.012, STONE_TRIM)
-	kit.floor_inset(architecture, "seq1_floor_border", Rect2(-6.35, 2.65, 12.7, 5.7), 0.0, 0.09, 0.012, STONE_TRIM)
+	kit.floor_inset(architecture, "grand_gallery_floor_border", Rect2(-9.8, -2.8, 19.6, 11.1), 0.0, 0.12, 0.014, STONE_TRIM)
 	kit.floor_inset(architecture, "court_floor_border", Rect2(COURT_W + 0.2, TALL_N + 0.2, COURT_E - COURT_W - 0.4, COURT_S - TALL_N - 0.4), 0.0, 0.12, 0.014, LIMESTONE)
 	for x: float in [-4.0, 0.0, 4.0]:
 		kit.detail_box(architecture, "tall_floor_brass", Vector3(x, 0.004, -7.5),
@@ -522,8 +516,8 @@ func _build_ground() -> void:
 	for z: float in [-9.5, -5.5]:
 		kit.detail_box(architecture, "court_floor_brass", Vector3(14.0, 0.004, z),
 			Vector3(11.6, 0.008, 0.016), BRASS, Vector3.ZERO, false, false)
-	kit.detail_box(architecture, "forecourt_brass", Vector3(0.0, 0.004, 15.6),
-		Vector3(9.4, 0.008, 0.016), BRASS, Vector3.ZERO, false, false)
+	kit.detail_box(architecture, "forecourt_brass", Vector3(0.0, 0.004, 17.0),
+		Vector3(18.8, 0.008, 0.016), BRASS, Vector3.ZERO, false, false)
 
 
 func _build_entry() -> void:
@@ -572,20 +566,27 @@ func _build_entry() -> void:
 		Vector3(3.2, 0.018, 0.06), DIFFUSER, Vector3.ZERO, false, false)
 	kit.chamfer_box(architecture, "facade_canopy_nose", Vector3(0.0, 3.035, 12.70),
 		Vector3(4.16, 0.055, 0.035), LIMESTONE, 0.008, false, Vector3.ZERO, false)
-	# 入口两侧低矮混凝土护墙把前庭框住（石质压顶 + 浅凹缝）。
+	# 入口两侧的实体廊墙收住街景视线；以内嵌青铜构架与香槟石压顶形成前庭序列。
 	for side: float in [-1.0, 1.0]:
-		kit.wall_z("forecourt_wall", side * 9.5, 12.0, 19.4, 0.0, 0.9, 0.3, CONCRETE, true)
-		kit.chamfer_box(architecture, "forecourt_wall_cap", Vector3(side * 9.5, 0.94, 15.7),
-			Vector3(0.42, 0.08, 7.4), LIMESTONE, 0.010, false, Vector3.ZERO, false)
-	kit.wall_x("forecourt_back_wall", 19.4, -9.5, 9.5, 0.0, 0.5, 0.3, CONCRETE, true)
+		kit.wall_z("forecourt_wall", side * 13.4, 12.0, 22.8, 0.0, 2.65, 0.3, CONCRETE, true)
+		kit.chamfer_box(architecture, "forecourt_wall_cap", Vector3(side * 13.4, 2.69, 17.4),
+			Vector3(0.44, 0.08, 10.8), LIMESTONE, 0.010, false, Vector3.ZERO, false)
+		for z: float in [13.0, 15.2, 17.4, 19.6, 21.8]:
+			kit.chamfer_box(architecture, "forecourt_bronze_fin", Vector3(side * 13.19, 2.15, z),
+				Vector3(0.10, 3.65, 0.075), BRASS, 0.012, false, Vector3.ZERO, false)
+			kit.detail_box(architecture, "forecourt_fin_shadow", Vector3(side * 13.15, 2.15, z + 0.10),
+				Vector3(0.025, 3.2, 0.018), JOINT, Vector3.ZERO, false, false)
+		# 墙前长花池与层叠植栽，和入口长凳共同围出可停留的到达空间。
+		_rect_planter("forecourt_long_planter", Vector3(side * 10.5, 0.0, 17.4), Vector2(1.0, 8.0), 430 + int(side + 1.0))
+		for z: float in [14.2, 17.4, 20.6]:
+			_slender_tree("forecourt_tree", Vector3(side * 10.5, 0.46, z), 3.2, 0.72, 900 + int(z * 10.0) + int(side * 2.0))
+	# 后方保持开放：以草坡、松林剪影和两层远山形成由近到远的室外背景。
+	kit.floor_rect("distant_garden_ground", Rect2(-180.0, 22.8, 360.0, 250.0), -0.18, 0.22, LEAF, false)
+	_build_distant_landscape()
 	# 门厅：低顶（3.0 m），宽 13 m，天花中央一条 55 cm 的条形天窗。
 	kit.wall_z("vest_wall_west", SEQ1_W, SEQ1_S, 12.0, 0.0, 5.0, T_WALL, WALL, true)
 	kit.wall_z("vest_wall_east", SEQ1_E, SEQ1_S, 12.0, 0.0, 5.0, T_WALL, WALL, true)
-	kit.wall_with_openings(
-		"seq1_south_wall", Vector3(SEQ1_W, 0.0, SEQ1_S), Vector3(SEQ1_E, 0.0, SEQ1_S),
-		4.4, T_WALL, WALL, [{"offset": 4.0, "width": 5.0, "bottom": 0.0, "top": 2.9}],
-		true, "white_paint", "stone_trim"
-	)
+	# 门厅朝向主展厅完全敞开；取消原 5 m 窄门洞，让入口一眼看到挑高展厅。
 	kit.ceiling_rect("vest_ceiling_s", Rect2(SEQ1_W, 10.55, 13.0, 1.45), 3.0, T_CEIL, CEIL)
 	kit.ceiling_rect("vest_ceiling_n", Rect2(SEQ1_W, SEQ1_S, 13.0, 1.5), 3.0, T_CEIL, CEIL)
 	kit.ceiling_rect("vest_ceiling_w", Rect2(SEQ1_W, 10.0, 1.9, 0.55), 3.0, T_CEIL, CEIL)
@@ -618,8 +619,167 @@ func _build_entry() -> void:
 
 
 # ---------------------------------------------------------------------------
-# 白盒一：13 x 6 m，4.4 m 高，西侧高窗带
+# 入口远景：开放的山水层次与松林剪影
 # ---------------------------------------------------------------------------
+
+
+func _build_distant_landscape() -> void:
+	var near_material := StandardMaterial3D.new()
+	near_material.albedo_color = Color(0.20, 0.30, 0.27)
+	near_material.roughness = 1.0
+	var far_material := StandardMaterial3D.new()
+	far_material.albedo_color = Color(0.26, 0.35, 0.39)
+	far_material.roughness = 1.0
+	var far_light_material := StandardMaterial3D.new()
+	far_light_material.albedo_color = Color(0.34, 0.42, 0.45)
+	far_light_material.roughness = 1.0
+	# 三道连续的折面山脊比孤立的山峰更自然，也能让入口轴保持有层次的远望。
+	_distant_ridge(58.0, 18.0, [Vector2(-190, 0), Vector2(-160, 14), Vector2(-134, 7), Vector2(-110, 30), Vector2(-82, 13), Vector2(-54, 25), Vector2(-25, 9), Vector2(0, 24), Vector2(24, 8), Vector2(52, 31), Vector2(78, 13), Vector2(106, 28), Vector2(136, 8), Vector2(162, 20), Vector2(190, 0)], near_material)
+	_distant_ridge(105.0, 22.0, [Vector2(-210, 0), Vector2(-175, 27), Vector2(-144, 16), Vector2(-112, 43), Vector2(-78, 20), Vector2(-43, 38), Vector2(-12, 14), Vector2(22, 46), Vector2(55, 22), Vector2(88, 42), Vector2(122, 18), Vector2(158, 36), Vector2(188, 12), Vector2(210, 0)], far_material)
+	_distant_ridge(162.0, 26.0, [Vector2(-220, 0), Vector2(-190, 37), Vector2(-160, 22), Vector2(-126, 54), Vector2(-89, 25), Vector2(-52, 47), Vector2(-18, 19), Vector2(18, 58), Vector2(54, 31), Vector2(92, 63), Vector2(128, 28), Vector2(164, 52), Vector2(196, 24), Vector2(220, 0)], far_light_material)
+	# 两侧成簇的松林剪影，中心谷口保持通透，庭院边缘到远山之间有尺度过渡。
+	var pine_positions: Array[Vector3] = []
+	for x: float in [-35.0, -30.0, -25.0, -20.0, -15.0, -10.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0]:
+		pine_positions.append(Vector3(x, 0.0, 28.0 + fmod(absf(x) * 1.7, 9.0)))
+	for x: float in [-78.0, -69.0, -60.0, -51.0, -42.0, -33.0, -24.0, 24.0, 33.0, 42.0, 51.0, 60.0, 69.0, 78.0]:
+		pine_positions.append(Vector3(x, 0.0, 61.0 + fmod(absf(x) * 0.8, 15.0)))
+	for index in range(pine_positions.size()):
+		var base: Vector3 = pine_positions[index]
+		var height := 4.0 + fmod(float(index) * 1.73, 4.8)
+		_distant_pine(base, height, 1.25 + height * 0.16, index % 3 == 0)
+
+
+func _distant_ridge(center_z: float, depth: float, profile: Array[Vector2], material: Material) -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for index in range(profile.size() - 1):
+		var left: Vector2 = profile[index]
+		var right: Vector2 = profile[index + 1]
+		var front_left := Vector3(left.x, -0.18, center_z)
+		var front_peak_left := Vector3(left.x, left.y, center_z)
+		var front_peak_right := Vector3(right.x, right.y, center_z)
+		var front_right := Vector3(right.x, -0.18, center_z)
+		var back_left := front_left + Vector3(0.0, 0.0, depth)
+		var back_peak_left := front_peak_left + Vector3(0.0, 0.0, depth)
+		var back_peak_right := front_peak_right + Vector3(0.0, 0.0, depth)
+		var back_right := front_right + Vector3(0.0, 0.0, depth)
+		# 前后两面与脊线斜面组成浅体量，天空不会透过折面消失。
+		for vertex: Vector3 in [front_left, front_peak_right, front_right, front_left, front_peak_left, front_peak_right,
+			back_left, back_right, back_peak_right, back_left, back_peak_right, back_peak_left,
+			front_peak_left, back_peak_left, back_peak_right, front_peak_left, back_peak_right, front_peak_right]:
+			surface.add_vertex(vertex)
+	surface.generate_normals()
+	var ridge := MeshInstance3D.new()
+	ridge.name = "distant_mountain_ridge"
+	ridge.mesh = surface.commit()
+	ridge.material_override = material
+	ridge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	architecture.add_child(ridge)
+
+
+func _distant_pine(base: Vector3, height: float, radius: float, lighter: bool) -> void:
+	var trunk := MeshInstance3D.new()
+	trunk.name = "distant_pine_trunk"
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.14
+	trunk_mesh.bottom_radius = 0.20
+	trunk_mesh.height = height * 0.42
+	trunk_mesh.radial_segments = 7
+	trunk.mesh = trunk_mesh
+	trunk.position = base + Vector3(0.0, height * 0.21, 0.0)
+	trunk.material_override = _material(BARK, OAK)
+	trunk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	architecture.add_child(trunk)
+	var crown := MeshInstance3D.new()
+	crown.name = "distant_pine_crown"
+	var crown_mesh := CylinderMesh.new()
+	crown_mesh.top_radius = 0.02
+	crown_mesh.bottom_radius = radius
+	crown_mesh.height = height * 0.82
+	crown_mesh.radial_segments = 8
+	crown.mesh = crown_mesh
+	crown.position = base + Vector3(0.0, height * 0.58, 0.0)
+	var foliage := StandardMaterial3D.new()
+	foliage.albedo_color = Color(0.34, 0.43, 0.32) if lighter else Color(0.15, 0.25, 0.21)
+	foliage.roughness = 1.0
+	crown.material_override = foliage
+	crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	architecture.add_child(crown)
+
+
+# ---------------------------------------------------------------------------
+# 主展厅：连续 20 x 11.5 m 挑高空间，环幕展墙 + 漂浮天窗格栅
+# ---------------------------------------------------------------------------
+
+
+func _build_grand_gallery() -> void:
+	const HALL_H := 7.6
+	# 一整座展厅的两面长墙取代白盒一、白盒二各自的封闭小房间。
+	kit.wall_with_openings("grand_gallery_west", Vector3(-10.0, 0.0, -3.0), Vector3(-10.0, 0.0, 8.5),
+		HALL_H, 0.32, WALL, [{"offset": 4.2, "width": 2.6, "bottom": 2.8, "top": 5.4}], true, "white_paint", "stone_trim")
+	kit.wall_with_openings("grand_gallery_east", Vector3(10.0, 0.0, 8.5), Vector3(10.0, 0.0, -3.0),
+		HALL_H, 0.32, CONCRETE, [{"offset": 4.0, "width": 3.2, "bottom": 2.5, "top": 5.8}], true, "stone_base", "stone_trim")
+	# 入口上方不封墙，展厅保持通透；顶棚由两翼厚檐与中央光廊组成。
+	kit.ceiling_rect("grand_gallery_ceiling_w", Rect2(-10.0, -3.0, 7.8, 11.5), HALL_H, 0.22, CEIL)
+	kit.ceiling_rect("grand_gallery_ceiling_e", Rect2(2.2, -3.0, 7.8, 11.5), HALL_H, 0.22, CEIL)
+	kit.ceiling_rect("grand_gallery_ceiling_n", Rect2(-2.2, -3.0, 4.4, 2.1), HALL_H, 0.22, CEIL)
+	kit.ceiling_rect("grand_gallery_ceiling_s", Rect2(-2.2, 6.6, 4.4, 1.9), HALL_H, 0.22, CEIL)
+	kit.skylight("grand_gallery_skylight", Vector3(0.0, HALL_H + 0.03, 2.35), Vector2(4.4, 7.5), GLASS, METAL, 4)
+	_skylight_curb("grand_gallery_skylight_curb", Vector3(0.0, HALL_H + 0.03, 2.35), Vector2(4.4, 7.5), HALL_H, -0.12)
+	_ceiling_cove("grand_gallery_cove", Vector2(4.4, 7.5), Vector3(0.0, HALL_H - 0.02, 2.35))
+	# 胡桃木与深钢交错的可见顶棚肋片，拉出横向尺度并显出天窗深度。
+	for x: float in [-8.7, -7.0, -5.3, -3.6, 3.6, 5.3, 7.0, 8.7]:
+		kit.beam_between("grand_gallery_ceiling_rib", Vector3(x, 7.42, -2.55), Vector3(x, 7.42, 8.05),
+			0.11, OAK if int(absf(x) * 10.0) % 2 == 0 else DARK_STEEL, false, 0.13)
+	for z: float in [-0.85, 0.25, 1.35, 2.45, 3.55, 4.65, 5.75]:
+		kit.chamfer_box(architecture, "gallery_skylight_crossbeam", Vector3(0.0, 7.48, z),
+			Vector3(4.48, 0.075, 0.075), BRASS, 0.008, false, Vector3.ZERO, false)
+	# 入口一侧的朱砂色展墙与另一侧的铜色展屏，把主题从白盒陈列转为材质展场。
+	kit.chamfer_box(architecture, "gallery_cinnabar_wall", Vector3(-9.78, 3.1, 0.15),
+		Vector3(0.12, 4.9, 6.6), "accent_rust", 0.025, false, Vector3.ZERO, false)
+	for z: float in [-2.7, -1.5, -0.3, 0.9, 2.1, 3.3]:
+		kit.detail_box(architecture, "gallery_cinnabar_groove", Vector3(-9.70, 3.1, z),
+			Vector3(0.035, 4.62, 0.045), BRASS, Vector3.ZERO, false, false)
+	kit.chamfer_box(architecture, "gallery_bronze_screen_header", Vector3(9.78, 5.0, 1.1),
+		Vector3(0.16, 0.24, 8.1), BRASS, 0.025, false, Vector3.ZERO, false)
+	# 26 根弧形竖肋围出可穿行的器物剧场，观众绕行时反复看到主厅和天窗。
+	for index in range(26):
+		var angle := deg_to_rad(-116.0 + 232.0 * float(index) / 25.0)
+		var radius := 4.15
+		var position := Vector3(sin(angle) * radius, 2.05, 2.15 + cos(angle) * radius)
+		var yaw := rad_to_deg(angle) + 90.0
+		var slat_height := 3.25 + 0.45 * cos(angle * 1.6)
+		_chamfer("gallery_crescent_slat", position, Vector3(0.095, slat_height, 0.16),
+			"patina_bronze" if index % 4 != 0 else OAK_LIGHT, 0.018, yaw)
+	# 地面以同心弧线指向主装置，作为章节点之间的导向，不再靠短门洞分房。
+	for radius: float in [1.45, 1.72, 4.25, 4.50]:
+		for index in range(48):
+			var angle := deg_to_rad(-128.0 + 256.0 * float(index) / 47.0)
+			var point := Vector3(sin(angle) * radius, 0.024, 2.15 + cos(angle) * radius)
+			_detail("gallery_floor_arc", point, Vector3(0.016, 0.012, 0.16), BRASS, -rad_to_deg(angle))
+	# 一组悬浮铜环占据挑高中心，形成入馆第一眼的立体焦点。
+	for spec: Array in [[1.45, 4.9, Vector3(90.0, 0.0, 0.0)], [1.9, 5.6, Vector3(0.0, 0.0, 0.0)], [1.15, 6.3, Vector3(90.0, 28.0, 0.0)]]:
+		var loop := MeshInstance3D.new()
+		loop.name = "gallery_suspended_ring"
+		var ring_mesh := TorusMesh.new()
+		ring_mesh.inner_radius = float(spec[0]) - 0.055
+		ring_mesh.outer_radius = float(spec[0])
+		ring_mesh.rings = 56
+		ring_mesh.ring_segments = 12
+		loop.mesh = ring_mesh
+		loop.material_override = _material(BRASS)
+		loop.position = Vector3(0.0, float(spec[1]), 2.15)
+		loop.rotation_degrees = spec[2]
+		loop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		theme_props.add_child(loop)
+	# 墙脚与顶口使用暖石/深钢收边，让长墙在近景仍有构造层次。
+	_reveal_z("grand_gallery_dado_w", -10.0, -2.9, 8.4, 1.0, 0.12, 0.0, 0.0, 0.35)
+	_reveal_z("grand_gallery_dado_e", 10.0, -2.9, 8.4, -1.0, 0.12, 0.0, 0.0, 0.35)
+	_reveal_z("grand_gallery_top_w", -10.0, -2.9, 8.4, 1.0, 0.08, HALL_H)
+	_reveal_z("grand_gallery_top_e", 10.0, -2.9, 8.4, -1.0, 0.08, HALL_H)
+	add_omni("grand_gallery_fill", Vector3(0.0, 6.4, 1.7), 3.4, 17.0, Color(1.0, 0.91, 0.77), true)
+	add_omni("grand_gallery_cinnabar_fill", Vector3(-7.3, 4.1, 0.0), 1.35, 8.5, Color(1.0, 0.68, 0.48), false)
+	add_spot("grand_gallery_skylight_shaft", Vector3(0.0, 7.2, 2.35), Vector3(0.6, 1.1, 2.35), 2.7, 9.0, 35.0, Color(0.93, 0.96, 1.0), false, true)
 
 
 func _build_seq1() -> void:
@@ -775,12 +935,44 @@ func _build_tall_room() -> void:
 	for z: float in [-4.8, -7.5, -10.2]:
 		_track_fixture(Vector3(-4.6, H_C - 0.15, z), Vector3(TALL_W + 0.6, 2.2, z))
 		_track_fixture(Vector3(4.6, H_C - 0.15, z), Vector3(2.0, 0.6, -7.5))
-	# 天窗光带下的长凳与地面收边
+	# 天窗光带下的地面收边
 	kit.box(architecture, "tall_floor_inlay", Vector3(0.0, 0.014, -7.5), Vector3(2.6, 0.02, 7.2), LIMESTONE, false)
+	# 高厅转为“器物剧场”：墨青主壁、金属月相浮雕和围绕中央展位的圆形台阶。
+	kit.chamfer_box(architecture, "artifact_theatre_backdrop", Vector3(0.0, 3.12, TALL_N + 0.26),
+		Vector3(11.6, 5.2, 0.14), "accent_blue", 0.035, false, Vector3.ZERO, false)
+	for x: float in [-5.25, 5.25]:
+		kit.chamfer_box(architecture, "artifact_theatre_pilaster", Vector3(x, 3.1, TALL_N + 0.36),
+			Vector3(0.14, 5.4, 0.24), BRASS, 0.015, false, Vector3.ZERO, false)
+	for radius: float in [1.35, 1.75, 2.15]:
+		var wall_ring := MeshInstance3D.new()
+		wall_ring.name = "artifact_theatre_halo"
+		var halo_mesh := TorusMesh.new()
+		halo_mesh.inner_radius = radius - 0.035
+		halo_mesh.outer_radius = radius
+		halo_mesh.rings = 48
+		halo_mesh.ring_segments = 10
+		wall_ring.mesh = halo_mesh
+		wall_ring.material_override = _material(BRASS)
+		wall_ring.position = Vector3(0.0, 3.0, TALL_N + 0.42)
+		wall_ring.rotation_degrees = Vector3(0.0, 0.0, 0.0)
+		theme_props.add_child(wall_ring)
+	# 低矮层台把高厅中心的展品抬进天窗光带，而观众仍可从四侧接近。
+	for spec: Array in [[2.85, 0.08, 0.10, STONE_BASE], [2.55, 0.18, 0.08, LIMESTONE], [2.25, 0.26, 0.05, BRASS]]:
+		var tier := MeshInstance3D.new()
+		tier.name = "artifact_theatre_tier"
+		var tier_mesh := CylinderMesh.new()
+		tier_mesh.top_radius = float(spec[0])
+		tier_mesh.bottom_radius = float(spec[0])
+		tier_mesh.height = float(spec[2])
+		tier_mesh.radial_segments = 64
+		tier.mesh = tier_mesh
+		tier.material_override = _material(str(spec[3]))
+		tier.position = Vector3(0.0, float(spec[1]) + float(spec[2]) * 0.5, -7.5)
+		theme_props.add_child(tier)
 
 
 # ---------------------------------------------------------------------------
-# 偏轴雕塑内院：12 x 9 m，7.4 m 混凝土墙，格栅天窗 + 高侧窗 + 单树
+# 偏轴雕塑内院：12 x 9 m，7.4 m 混凝土墙，格栅天窗 + 高侧窗 + 石台
 # ---------------------------------------------------------------------------
 
 
@@ -795,14 +987,6 @@ func _build_courtyard() -> void:
 		kit.box(architecture, "court_south_mullion", Vector3(x, 5.75, COURT_S), Vector3(0.07, 1.56, 0.14), METAL, false)
 	kit.box(architecture, "court_south_head", Vector3(14.0, 6.53, COURT_S), Vector3(8.1, 0.1, 0.44), METAL, false)
 	kit.box(architecture, "court_south_sill", Vector3(14.0, 4.96, COURT_S), Vector3(8.1, 0.1, 0.44), LIMESTONE, false)
-	# 东墙：高侧竖条窗
-	kit.wall_with_openings(
-		"court_east_wall", Vector3(COURT_E, 0.0, TALL_N), Vector3(COURT_E, 0.0, COURT_S),
-		H_COURT, 0.4, CONCRETE, [{"offset": 3.5, "width": 3.0, "bottom": 4.6, "top": 6.6}]
-	)
-	kit.box(architecture, "court_east_glass", Vector3(COURT_E, 5.6, -7.0), Vector3(0.05, 2.0, 3.0), GLASS, false)
-	for z: float in [-8.3, -7.0, -5.7]:
-		kit.box(architecture, "court_east_mullion", Vector3(COURT_E, 5.6, z), Vector3(0.14, 2.06, 0.07), METAL, false)
 	# 北侧：夹层楼板下 3.58 m 实墙，形成内院的取景底景
 	kit.wall_x("court_north_wall", TALL_N, COURT_W, COURT_E, 0.0, 3.58, T_WALL, CONCRETE, true)
 	kit.chamfer_box(architecture, "court_north_cap", Vector3(14.0, 3.52, TALL_N),
@@ -845,6 +1029,60 @@ func _build_courtyard() -> void:
 		Vector3(2.72, 0.025, 0.06), SOFT, Vector3.ZERO, false, false)
 	kit.chamfer_box(architecture, "niche_sill", Vector3(9.72, 0.12, TALL_N + 0.30),
 		Vector3(3.0, 0.24, 0.46), LIMESTONE, 0.010, false, Vector3.ZERO, false)
+	# 雕塑庭院加入浅水镜面、踏石与疏朗树阵，形成从高厅向外展翼的停留空间。
+	kit.box(architecture, "courtyard_reflecting_pool_bed", Vector3(14.1, 0.07, -10.45), Vector3(5.2, 0.14, 1.65), STONE_BASE, false)
+	kit.box(architecture, "courtyard_reflecting_water", Vector3(14.1, 0.145, -10.45), Vector3(4.86, 0.018, 1.31), "water", false, Vector3.ZERO, false)
+	for x: float in [11.65, 16.55]:
+		kit.chamfer_box(architecture, "courtyard_pool_edge", Vector3(x, 0.16, -10.45), Vector3(0.10, 0.14, 1.64), LIMESTONE, 0.02, false, Vector3.ZERO, false)
+	for x: float in [9.2, 18.6]:
+		_slender_tree("courtyard_pine", Vector3(x, 0.0, -4.7), 5.8, 1.25, int(x * 31.0))
+		_rect_planter("courtyard_tree_bed", Vector3(x, 0.0, -4.7), Vector2(1.7, 1.7), int(x * 67.0), CONCRETE, LIMESTONE)
+
+
+## 东侧展翼：把偏轴内院扩展成可真正布展的第二个空间，保留天窗序列，
+## 以石灰石长墙、凹龛和较低的木顶形成与主高厅不同的观看尺度。
+func _build_wing_gallery() -> void:
+	kit.floor_rect("wing_gallery_floor", Rect2(20.0, -12.0, 10.0, 9.0), 0.0, T_FLOOR, TERRACE)
+	# 与内院共用的西墙在中段开出宽门洞；高位横窗仍可把天光送入内院。
+	kit.wall_with_openings(
+		"court_east_wall", Vector3(COURT_E, 0.0, TALL_N), Vector3(COURT_E, 0.0, COURT_S),
+		H_COURT, 0.4, CONCRETE, [
+			{"offset": 3.5, "width": 3.0, "bottom": 4.6, "top": 6.6},
+			{"offset": 2.0, "width": 4.4, "bottom": 0.0, "top": 3.55},
+		], true, "stone_base", "stone_trim"
+	)
+	kit.box(architecture, "court_east_glass", Vector3(COURT_E, 5.6, -7.0), Vector3(0.05, 2.0, 3.0), GLASS, false)
+	for z: float in [-8.3, -7.0, -5.7]:
+		kit.box(architecture, "court_east_mullion", Vector3(COURT_E, 5.6, z), Vector3(0.14, 2.06, 0.07), METAL, false)
+	_line_opening("wing_gallery_portal", Vector3(COURT_E, 0.0, TALL_N), Vector3(COURT_E, 0.0, COURT_S), 2.0, 4.4, 0.0, 3.55, 0.4)
+	# 翼厅外墙与宽深檐，空间从白盒转为暖石展廊。
+	kit.wall_z("wing_gallery_east_wall", 30.0, -12.0, -3.0, 0.0, 5.2, 0.32, LIMESTONE, true)
+	kit.wall_x("wing_gallery_north_wall", -12.0, 20.0, 30.0, 0.0, 5.2, 0.32, WALL, true)
+	kit.wall_x("wing_gallery_south_wall", -3.0, 20.0, 30.0, 0.0, 5.2, 0.32, WALL, true)
+	kit.ceiling_rect("wing_gallery_ceiling_w", Rect2(20.0, -12.0, 3.8, 9.0), 5.2, T_CEIL, CEIL)
+	kit.ceiling_rect("wing_gallery_ceiling_e", Rect2(27.4, -12.0, 2.6, 9.0), 5.2, T_CEIL, CEIL)
+	kit.ceiling_rect("wing_gallery_ceiling_n", Rect2(23.8, -12.0, 3.6, 1.4), 5.2, T_CEIL, CEIL)
+	kit.ceiling_rect("wing_gallery_ceiling_s", Rect2(23.8, -4.4, 3.6, 1.4), 5.2, T_CEIL, CEIL)
+	kit.skylight("wing_gallery_skylight", Vector3(25.6, 5.22, -8.2), Vector2(3.6, 6.2), GLASS, METAL, 4)
+	_skylight_curb("wing_gallery_skylight_curb", Vector3(25.6, 5.22, -8.2), Vector2(3.6, 6.2), 5.2, -0.10)
+	_ceiling_cove("wing_gallery_cove", Vector2(3.6, 6.2), Vector3(25.6, 5.185, -8.2))
+	_skylight_grille("wing_gallery_grille", Vector3(25.6, 5.04, -8.2), Vector2(3.35, 5.9), 0.68)
+	# 长墙上的节奏性石肋与暖色龛灯，给展品建立尺度和背景。
+	for x: float in [21.0, 23.2, 27.8, 29.0]:
+		kit.chamfer_box(architecture, "wing_gallery_pilaster", Vector3(x, 2.56, -11.79),
+			Vector3(0.12, 4.8, 0.16), STONE_TRIM, 0.012, false, Vector3.ZERO, false)
+	for x: float in [21.0, 29.0]:
+		kit.chamfer_box(architecture, "wing_gallery_recess", Vector3(x, 2.15, -3.18),
+			Vector3(1.5, 3.7, 0.08), BLUE, 0.018, false, Vector3.ZERO, false)
+		kit.detail_box(architecture, "wing_gallery_recess_light", Vector3(x, 4.05, -3.22),
+			Vector3(1.38, 0.025, 0.08), SOFT, Vector3.ZERO, false, false)
+	kit.beam_between("wing_gallery_track", Vector3(21.0, 5.08, -6.0), Vector3(29.0, 5.08, -6.0), 0.04, METAL, false, 0.045)
+	for x: float in [22.0, 24.5, 27.0, 29.0]:
+		_track_fixture(Vector3(x, 4.96, -6.0), Vector3(x, 1.65, -3.7))
+	kit.floor_inset(architecture, "wing_gallery_floor_border", Rect2(20.15, -11.85, 9.7, 8.7), 0.0, 0.10, 0.012, LIMESTONE)
+	for x: float in [22.5, 25.0, 27.5]:
+		kit.detail_box(architecture, "wing_gallery_floor_brass", Vector3(x, 0.004, -7.5),
+			Vector3(0.014, 0.008, 8.4), BRASS, Vector3.ZERO, false, false)
 
 
 # ---------------------------------------------------------------------------
@@ -1071,16 +1309,20 @@ func _build_lighting() -> void:
 	# Gate 5：fill 提高 25–40%，并用少量关键补光（门厅/内院/楼梯）补暗部；
 	# 场馆灯只比 Gate 4 增加 4 盏，避免用灯海换亮度。
 	add_omni("vest_fill", Vector3(0.0, 2.62, 10.2), 2.6, 9.0, Color(0.94, 0.96, 1.0), true)
+	add_omni("forecourt_fill_west", Vector3(-9.8, 3.2, 17.4), 1.1, 8.0, Color(1.0, 0.82, 0.62), false)
+	add_omni("forecourt_fill_east", Vector3(9.8, 3.2, 17.4), 1.1, 8.0, Color(1.0, 0.82, 0.62), false)
 	# Gate 8：入口门厅与夹层阅读廊的前景地面在阴影里接近死黑，各补一盏低强度
 	# 暖色柔光（不带阴影），把近景地面从纯黑里拉出来。
 	add_omni("vest_floor_fill", Vector3(0.0, 1.25, 10.4), 1.0, 6.5, Color(1.0, 0.94, 0.86), false)
 	add_omni("mezz_floor_fill", Vector3(13.0, H_MEZZ + 0.85, -12.4), 0.9, 6.0, Color(1.0, 0.93, 0.85), false)
-	add_omni("seq1_fill", Vector3(0.0, 3.65, 5.4), 3.8, 14.0, Color(0.95, 0.97, 1.0), true)
-	add_omni("seq1_fill_west", Vector3(-4.4, 3.7, 5.2), 2.2, 9.0, Color(0.90, 0.94, 1.0), false)
-	add_omni("seq2_fill", Vector3(0.0, 2.7, -0.3), 2.5, 8.0, Color(0.94, 0.97, 1.0), true)
+	add_omni("seq1_fill", Vector3(0.0, 5.7, 5.4), 3.8, 15.0, Color(0.95, 0.97, 1.0), true)
+	add_omni("seq1_fill_west", Vector3(-4.4, 5.4, 5.2), 2.2, 9.0, Color(0.90, 0.94, 1.0), false)
+	add_omni("seq2_fill", Vector3(0.0, 5.0, -0.3), 2.5, 9.0, Color(0.94, 0.97, 1.0), true)
 	add_omni("tall_fill", Vector3(0.0, 4.7, -7.4), 3.6, 18.0, Color(0.93, 0.96, 1.0), true)
 	add_omni("tall_fill_west", Vector3(-5.6, 4.9, -8.6), 2.4, 11.0, Color(0.88, 0.93, 1.0), false)
 	add_omni("court_fill", Vector3(13.8, 5.8, -7.4), 4.2, 18.0, Color(0.92, 0.96, 1.0), true)
+	add_omni("wing_gallery_fill", Vector3(25.5, 4.0, -7.5), 2.5, 11.0, Color(1.0, 0.93, 0.83), true)
+	add_omni("wing_gallery_wall_fill", Vector3(28.7, 3.0, -6.5), 1.2, 7.5, Color(1.0, 0.84, 0.65), false)
 	add_omni("court_niche_fill", Vector3(14.0, 2.9, -11.2), 2.2, 7.0, Color(1.0, 0.93, 0.82), true)
 	add_omni("court_low", Vector3(13.6, 2.1, -7.1), 1.8, 9.0, Color(1.0, 0.94, 0.85), false)
 	add_omni("stair_fill", Vector3(18.9, 1.95, -7.2), 1.4, 7.0, Color(1.0, 0.93, 0.82), false)
@@ -1091,10 +1333,10 @@ func _build_lighting() -> void:
 	add_spot("tall_skylight_shaft", Vector3(0.0, 6.2, -7.5), Vector3(0.35, 0.0, -7.5), 5.0, 9.5, 30.0, Color(0.90, 0.95, 1.0), true, true)
 	add_spot("tall_window_sheen", Vector3(-7.5, 5.0, -7.6), Vector3(-1.6, 2.2, -7.6), 2.0, 12.0, 44.0, Color(0.88, 0.93, 1.0), false, true)
 	add_spot("court_skylight_shaft", Vector3(13.6, 7.1, -7.6), Vector3(14.05, 0.0, -7.6), 2.8, 10.5, 34.0, Color(0.90, 0.95, 1.0), true, true)
+	add_spot("wing_skylight_shaft", Vector3(25.6, 5.0, -8.2), Vector3(26.0, 0.0, -8.2), 2.0, 8.5, 32.0, Color(0.92, 0.96, 1.0), false, true)
 	add_spot("court_east_sheen", Vector3(19.5, 5.8, -7.0), Vector3(12.0, 2.0, -7.0), 1.3, 11.0, 40.0, Color(0.88, 0.93, 1.0), false, true)
 	add_spot("mezz_skylight_shaft", Vector3(12.8, 7.0, -14.3), Vector3(13.15, H_MEZZ, -14.3), 2.6, 6.5, 46.0, Color(1.0, 0.96, 0.90), false, true)
 	add_spot("vest_slot_shaft", Vector3(0.0, 2.92, 10.28), Vector3(0.2, 0.0, 10.28), 2.0, 6.0, 40.0, Color(0.90, 0.95, 1.0), false, true)
-	add_spot("seq2_skylight_shaft", Vector3(0.0, 3.08, -0.25), Vector3(0.22, 0.0, -0.25), 2.2, 5.5, 42.0, Color(0.92, 0.97, 1.0), false, true)
 	# 立面标牌灯 + 夹层下壁龛洗墙：两盏可见灯头，补足夜间/阴天重点光。
 	add_spot("facade_sign_wash", Vector3(0.0, 4.02, 12.62), Vector3(0.0, 3.52, 12.28), 2.2, 5.0, 48.0, Color(1.0, 0.92, 0.78), false, true)
 	kit.chamfer_box(theme_props, "facade_sign_light_bar", Vector3(0.0, 4.06, 12.55), Vector3(1.05, 0.06, 0.09), DARK_STEEL, 0.006, false, Vector3.ZERO, false)
@@ -1106,8 +1348,8 @@ func _build_lighting() -> void:
 	# 每个展位一盏轨道重点光；墙面锚点加一条可见轨道 + 灯头，光斑落在画面
 	# 中心（2.17 m）而不是墙上；其余锚点打下展台。
 	var ceilings := {
-		"seq1": H_A,
-		"seq2": H_B,
+		"seq1": 7.6,
+		"seq2": 7.6,
 		"tall_room": H_C,
 		"courtyard": H_COURT,
 		"mezzanine": H_MEZZ_ROOF,
@@ -1141,26 +1383,21 @@ func _build_lighting() -> void:
 
 
 func _build_props() -> void:
-	# Gate 9 阶段 2 hero 替换（见 _bench / _slender_tree）：9 条长凳统一挂
-	# authored bench_walnut_01（旧程序化长凳隐藏），内院树与 2 棵入口花池树
-	# 统一挂 tree_lowpoly_01（旧自绘树隐藏）。锚点/房间/动线/碰撞均未改动。
+	# Gate 9 阶段 2 hero 替换（见 _bench / _slender_tree）：长凳统一挂
+	# authored bench_walnut_01（旧程序化长凳隐藏），入口花池的 2 棵树统一挂
+	# tree_lowpoly_01（旧自绘树隐藏）。锚点/房间/动线/碰撞均未改动。
+	# 展厅装饰削减：门厅/白盒一/白盒二/高厅/内院只留展台、展墙与灯具，厅内
+	# 不再放长凳、树池绿化与地面盆栽；坐具与绿植只出现在入口前庭（approach，
+	# z≈15）与夹层阅读廊（mezzanine，y=H_MEZZ）两处非展厅空间。
 	# 入口前庭：门两侧的长凳与方形花池
-	_bench(Vector3(-8.5, 0.0, 15.0), -90.0, OAK, METAL, false)
-	_bench(Vector3(8.5, 0.0, 15.0), 90.0, OAK, METAL, false)
+	_bench(Vector3(-8.5, 0.0, 18.0), -90.0, OAK, METAL, false)
+	_bench(Vector3(8.5, 0.0, 18.0), 90.0, OAK, METAL, false)
 	for side: float in [-1.0, 1.0]:
 		_planter_box(Vector3(side * 4.35, 0.0, 13.5))
 	# 门厅保持净空：前言墙/章节牌有固定挂点，不再在 3.5 m 进深的玄关里放接待台与长凳。
-	# 白盒一：西侧高窗与西壁作品下的长凳
-	_bench(Vector3(-6.02, 0.0, 5.6), -90.0, OAK, METAL, true)
-	# 高厅：面向中央雕塑的长凳 + 北墙下的第二条长凳
-	_bench(Vector3(0.0, 0.0, -4.7), 0.0, OAK, METAL, false)
-	_bench(Vector3(-5.9, 0.0, -10.6), 90.0, OAK, METAL, false)
-	# 内院：单树 + 树下石庭 + 夹层下壁龛雕塑
-	_court_tree()
-	# Gate 9 final pass: the abstract brass-torus niche sculpture was removed
-	# (low-recognition stacked-primitive decoration). Nothing replaced it.
-	_bench(Vector3(14.2, 0.0, -11.5), 180.0, OAK, METAL, false)
-	_bench(Vector3(10.6, 0.0, -3.7), 0.0, OAK, METAL, false)
+	# 白盒一 / 高厅 / 内院：视觉焦点交给 _build_displays 的石台与青铜环。厅内原有
+	# 的西墙长凳、高厅两条长凳、内院两条长凳、内院树池整组（树池/树/灌木/观赏草/
+	# 埋地灯）与地面两盆盆栽已删除，腾出的地面只留铺装收边与通行带。
 	# 夹层阅读廊：两张阅读桌 + 西墙书架 + 靠栏长凳 + 盆栽 + 发光台灯
 	_reading_table(Vector3(11.3, H_MEZZ, -14.4))
 	_reading_table(Vector3(14.9, H_MEZZ, -14.4))
@@ -1171,13 +1408,6 @@ func _build_props() -> void:
 	# 长凳/绿植间距 ≥1.2 m：夹层靠栏长凳在 15.2，盆栽移到 18.0，避免“长在凳子上”。
 	_plant(Vector3(9.0, H_MEZZ, MEZZ_S - 0.7), 1.0)
 	_plant(Vector3(18.0, H_MEZZ, MEZZ_S - 0.55), 0.9)
-	# 内院地面盆栽放在夹层出挑下、避开楼梯投影与壁龛长凳。
-	_plant(Vector3(17.55, 0.0, -11.35), 1.3)
-	_plant(Vector3(8.65, 0.0, -5.55), 1.1)
-	# 内院卵石：围绕树池的枯山水式置石，全部在树池铺装之外、避开
-	# 门厅→内院→楼梯的通行带；浅灰色、压扁，避免像漂浮的深色球。
-	# Gate 9 final pass: the three squashed-sphere courtyard boulders were
-	# removed (they read as floating dark balls up close). Nothing replaced them.
 
 
 # ---------------------------------------------------------------------------
@@ -1204,7 +1434,7 @@ func _build_displays() -> void:
 	ring.rotation_degrees = Vector3(90.0, 0.0, 12.0)
 	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	theme_props.add_child(ring)
-	# 内院：独立石台 + 压扁青铜环，给树下展场第二层。
+	# 内院：独立石台 + 压扁青铜环，给内院展场第二层。
 	_chamfer("court_podium", Vector3(16.6, 0.46, -10.2), Vector3(0.80, 0.92, 0.80), LIMESTONE, 0.010)
 	_chamfer("court_podium_foot", Vector3(16.6, 0.04, -10.2), Vector3(0.92, 0.08, 0.92), STONE_BASE, 0.006)
 	var court_torus := MeshInstance3D.new()
@@ -1220,6 +1450,31 @@ func _build_displays() -> void:
 	court_torus.rotation_degrees = Vector3(90.0, 24.0, 0.0)
 	court_torus.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	theme_props.add_child(court_torus)
+	# 天光展翼中央装置：三片错位铜叶围绕浅石圆盘，作为从内院进入展翼后的视觉落点。
+	var wing_center := Vector3(25.5, 0.0, -9.5)
+	_chamfer("wing_art_dais", wing_center + Vector3(0.0, 0.06, 0.0), Vector3(2.0, 0.12, 1.8), STONE_BASE, 0.025)
+	_chamfer("wing_art_dais_inlay", wing_center + Vector3(0.0, 0.13, 0.0), Vector3(1.78, 0.025, 1.58), BRASS, 0.012)
+	var blade_specs: Array[Dictionary] = [
+		{"position": Vector3(-0.45, 1.12, 0.0), "size": Vector3(0.16, 1.85, 0.56), "yaw": -18.0},
+		{"position": Vector3(0.22, 1.08, -0.08), "size": Vector3(0.16, 1.70, 0.52), "yaw": 24.0},
+		{"position": Vector3(0.62, 0.92, 0.12), "size": Vector3(0.14, 1.40, 0.46), "yaw": 58.0},
+	]
+	for index in range(blade_specs.size()):
+		var blade: Dictionary = blade_specs[index]
+		_chamfer("wing_art_bronze_blade", wing_center + blade["position"], blade["size"],
+			"patina_bronze" if index != 1 else BRASS, 0.035, float(blade["yaw"]))
+	var halo := MeshInstance3D.new()
+	halo.name = "wing_art_halo"
+	var halo_mesh := TorusMesh.new()
+	halo_mesh.inner_radius = 0.48
+	halo_mesh.outer_radius = 0.54
+	halo_mesh.rings = 32
+	halo_mesh.ring_segments = 12
+	halo.mesh = halo_mesh
+	halo.material_override = _material(BRASS)
+	halo.position = wing_center + Vector3(0.0, 2.0, 0.0)
+	halo.rotation_degrees = Vector3(90.0, 0.0, 12.0)
+	theme_props.add_child(halo)
 
 
 
@@ -1451,46 +1706,6 @@ func _bookshelf(center: Vector3, width: float, yaw_degrees: float = 0.0) -> void
 		_prop_multimesh("shelf_books_dark", book_mesh, OCHRE, dark_books)
 	if not blue_books.is_empty():
 		_prop_multimesh("shelf_books_blue", book_mesh, BLUE, blue_books)
-
-
-func _court_tree() -> void:
-	# 方形浅石树池 + 碎石 + 分层稀疏树冠。树冠直径约 2.7 m、树顶约 5.6 m，
-	# 树心从原先的 13.6,-8.8 向西/南偏移，避开夹层栏板与主要观展视线。
-	var base := TREE_BASE
-	_chamfer("tree_bed_gravel", Vector3(base.x, 0.012, base.z), Vector3(2.80, 0.024, 2.80), TERRAZZO_FINE, 0.006, 0.0, theme_props, false)
-	for side: float in [-1.0, 1.0]:
-		_chamfer("tree_bed_curb", Vector3(base.x, 0.03, base.z + side * 1.40), Vector3(2.96, 0.06, 0.16), STONE_BASE, 0.010, 0.0, theme_props, false)
-		_chamfer("tree_bed_curb", Vector3(base.x + side * 1.40, 0.03, base.z), Vector3(0.16, 0.06, 2.80), STONE_BASE, 0.010, 0.0, theme_props, false)
-	kit.detail_cylinder(theme_props, "tree_soil", Vector3(base.x, 0.10, base.z), 0.62, 0.66, 0.20, "soil", Vector3.ZERO, false, 18)
-	kit.detail_cylinder(theme_props, "tree_soil_ring", Vector3(base.x, 0.02, base.z), 0.94, 0.96, 0.04, STONE_TRIM, Vector3.ZERO, false, 20)
-	# 树池灯：暖光槽 + 两盏可见埋地灯洗树干（原来内院树在阴影里没有光源）。
-	for side: float in [-1.0, 1.0]:
-		_detail("tree_bed_led", Vector3(base.x, 0.055, base.z + side * 1.28), Vector3(2.2, 0.012, 0.018), SOFT)
-	_slender_tree("court_tree", Vector3(base.x, 0.14, base.z), TREE_HEIGHT, 1.30, 20261115)
-	for spec: Array in [[Vector3(base.x - 0.55, 0.14, base.z + 0.62), 2.0], [Vector3(base.x + 0.55, 0.14, base.z - 0.62), 1.8]]:
-		add_spot("court_tree_uplight", spec[0], spec[0] + Vector3(0.22, 3.4, -0.18),
-			float(spec[1]), 6.0, 50.0, Color(1.0, 0.88, 0.70), false, true)
-		kit.light_fixture(theme_props, "court_tree_uplight_fixture", spec[0], "uplight", DARK_STEEL, LENS, 0.0, 1.0)
-	# 树下地被：低矮共享 shrub，控制在 0.4–0.55 m 高，避免遮挡树干与展台。
-	var shrubs: Array[Dictionary] = [
-		{"pos": Vector3(11.65, 0.14, -6.85), "radius": 0.38, "height": 0.50, "seed": 31},
-		{"pos": Vector3(13.70, 0.14, -6.90), "radius": 0.32, "height": 0.42, "seed": 32},
-		{"pos": Vector3(11.70, 0.14, -8.85), "radius": 0.34, "height": 0.46, "seed": 33},
-		{"pos": Vector3(13.66, 0.14, -8.92), "radius": 0.40, "height": 0.52, "seed": 34},
-	]
-	for index in range(shrubs.size()):
-		var spec: Dictionary = shrubs[index]
-		kit.shrub(
-			"court_shrub", spec["pos"], spec["radius"], spec["height"], 46,
-			"leaf_card" if index % 2 == 0 else "leaf_card_light", int(spec["seed"])
-		)
-	# 树池边三丛观赏草，拉低视线并遮住树池与铺装的硬边。
-	for index in range(3):
-		var angle := -2.4 + float(index) * 0.85
-		kit.shrub(
-			"tree_grass", Vector3(base.x + cos(angle) * 1.02, 0.14, base.z + sin(angle) * 1.02),
-			0.24, 0.30, 26, "leaf_card_light", 51 + index
-		)
 
 
 func _planter_box(position: Vector3) -> void:
