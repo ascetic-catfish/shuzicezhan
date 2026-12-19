@@ -6,8 +6,7 @@
   "scene": "res://venues/campus/CampusVenue.tscn",
   "units": "meters",
   "display": {
-    "vitrine": true,
-    "style": "campus_artifact"
+    "vitrine": false
   },
   "description": "红砖 U 形两层校园文化馆：南侧双层挑高入口大厅，中央庭院，西翼荣誉走廊，东翼社团展廊，北端礼堂与舞台，二层图书阅读廊与横跨庭院、连接两翼的连桥。",
   "coordinate_system": {
@@ -32,10 +31,10 @@
     }
   ],
   "safe_bounds": [
-	-22.0,
-	-18.0,
-	22.0,
-	82.0
+    -19.0,
+    -18.0,
+    19.0,
+    26.5
   ],
   "spawn": {
     "position": [
@@ -835,18 +834,6 @@
       ],
       "yaw": -90.0,
       "pitch": -3.0
-    },
-    {
-      "file": "04-campus-approach.png",
-      "title": "校园林荫大道与图书馆远景",
-      "kind": "campus_context",
-      "position": [
-        0.0,
-        1.65,
-        29.5
-      ],
-      "yaw": 180.0,
-      "pitch": 1.0
     }
   ],
   "audit_views": [
@@ -1396,6 +1383,61 @@
       "room": "courtyard",
       "shape": "rect",
       "bounds": [
+        -3.4,
+        6.4,
+        3.4,
+        10.4
+      ],
+      "note": "中央草坪树池"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -9.3,
+        -0.3,
+        -6.8,
+        2.3
+      ],
+      "note": "西侧长凳"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        6.8,
+        -0.4,
+        9.3,
+        2.2
+      ],
+      "note": "东侧长凳"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -6.99,
+        19.25,
+        -5.62,
+        21.34
+      ],
+      "note": "前广场西长凳"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        5.62,
+        19.25,
+        6.99,
+        21.34
+      ],
+      "note": "前广场东长凳"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
         6.15,
         4.6,
         8.45,
@@ -1426,6 +1468,72 @@
       "note": "舞台踏步侧板 2"
     },
     {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -6.7,
+        22.35,
+        -4.1,
+        24.05
+      ],
+      "note": "前广场西花池"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        4.1,
+        22.35,
+        6.7,
+        24.05
+      ],
+      "note": "前广场东花池"
+    },
+    {
+      "room": "club_gallery",
+      "shape": "rect",
+      "bounds": [
+        12.35,
+        2.7,
+        12.95,
+        3.3
+      ],
+      "note": "落地装饰占位：club_stool_1481/club_stool_1484/club_stool_1488/club_stool_1491"
+    },
+    {
+      "room": "club_gallery",
+      "shape": "rect",
+      "bounds": [
+        14.05,
+        2.7,
+        14.65,
+        3.3
+      ],
+      "note": "落地装饰占位：club_stool_1481/club_stool_1484/club_stool_1488/club_stool_1491"
+    },
+    {
+      "room": "club_gallery",
+      "shape": "rect",
+      "bounds": [
+        12.35,
+        7.9,
+        12.95,
+        8.5
+      ],
+      "note": "落地装饰占位：club_stool_1481/club_stool_1484/club_stool_1488/club_stool_1491"
+    },
+    {
+      "room": "club_gallery",
+      "shape": "rect",
+      "bounds": [
+        14.05,
+        7.9,
+        14.65,
+        8.5
+      ],
+      "note": "落地装饰占位：club_stool_1481/club_stool_1484/club_stool_1488/club_stool_1491"
+    },
+    {
       "room": "courtyard",
       "shape": "rect",
       "bounds": [
@@ -1433,6 +1541,17 @@
         -2.92,
         -3.08,
         -2.28
+      ],
+      "note": "落地装饰占位：program_stand_base_1520/tree_lowpoly_01"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -8.74,
+        5.35,
+        -4.86,
+        11.54
       ],
       "note": "落地装饰占位：program_stand_base_1520/tree_lowpoly_01"
     },
@@ -1457,6 +1576,116 @@
         18.77
       ],
       "note": "落地装饰占位：bench_steel_wood_01/lobby_planter_1403/lobby_planter_1410/reception_body_1373"
+    },
+    {
+      "room": "entry_hall",
+      "shape": "rect",
+      "bounds": [
+        -5.74,
+        12.3,
+        -4.96,
+        13.1
+      ],
+      "note": "落地装饰占位：bench_steel_wood_01/lobby_planter_1403/lobby_planter_1410/reception_body_1373"
+    },
+    {
+      "room": "entry_hall",
+      "shape": "rect",
+      "bounds": [
+        4.96,
+        12.3,
+        5.74,
+        13.1
+      ],
+      "note": "落地装饰占位：bench_steel_wood_01/lobby_planter_1403/lobby_planter_1410/reception_body_1373"
+    },
+    {
+      "room": "entry_hall",
+      "shape": "rect",
+      "bounds": [
+        4.79,
+        13.66,
+        5.58,
+        16.14
+      ],
+      "note": "落地装饰占位：bench_steel_wood_01/lobby_planter_1403/lobby_planter_1410/reception_body_1373"
+    },
+    {
+      "room": "entry_hall",
+      "shape": "rect",
+      "bounds": [
+        -5.58,
+        13.66,
+        -4.79,
+        16.14
+      ],
+      "note": "落地装饰占位：bench_steel_wood_01/lobby_planter_1403/lobby_planter_1410/reception_body_1373"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -18.62,
+        18.98,
+        -16.58,
+        21.02
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -18.62,
+        22.98,
+        -16.58,
+        25.02
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        16.58,
+        18.98,
+        18.62,
+        21.02
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        16.58,
+        22.98,
+        18.62,
+        25.02
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -6.82,
+        22.23,
+        -3.98,
+        24.17
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        3.98,
+        22.23,
+        6.82,
+        24.17
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
     },
     {
       "room": "forecourt",
@@ -1492,6 +1721,50 @@
       "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
     },
     {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -6.63,
+        19.06,
+        -5.84,
+        21.54
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        5.84,
+        19.06,
+        6.63,
+        21.54
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        -15.05,
+        19.24,
+        -10.15,
+        24.05
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
+      "room": "forecourt",
+      "shape": "rect",
+      "bounds": [
+        10.15,
+        19.17,
+        15.05,
+        24.05
+      ],
+      "note": "落地装饰占位：@Node3D@31/bench_steel_wood_01/forecourt_bed_1351/forecourt_bed_1356"
+    },
+    {
       "room": "honor_corridor",
       "shape": "rect",
       "bounds": [
@@ -1499,6 +1772,28 @@
         1.88,
         -14.98,
         3.32
+      ],
+      "note": "落地装饰占位：bench_steel_wood_01/trophy_case"
+    },
+    {
+      "room": "honor_corridor",
+      "shape": "rect",
+      "bounds": [
+        -17.61,
+        3.56,
+        -16.82,
+        6.04
+      ],
+      "note": "落地装饰占位：bench_steel_wood_01/trophy_case"
+    },
+    {
+      "room": "honor_corridor",
+      "shape": "rect",
+      "bounds": [
+        -17.61,
+        7.36,
+        -16.82,
+        9.84
       ],
       "note": "落地装饰占位：bench_steel_wood_01/trophy_case"
     },
@@ -1523,6 +1818,39 @@
         10.82
       ],
       "note": "落地装饰占位：@Node3D@45/bench_steel_wood_01/showcase"
+    },
+    {
+      "room": "honor_gallery",
+      "shape": "rect",
+      "bounds": [
+        -17.43,
+        5.76,
+        -16.64,
+        8.24
+      ],
+      "note": "落地装饰占位：@Node3D@45/bench_steel_wood_01/showcase"
+    },
+    {
+      "room": "reading_gallery",
+      "shape": "rect",
+      "bounds": [
+        9.93,
+        5.93,
+        10.9,
+        6.87
+      ],
+      "note": "落地装饰占位：reading_chair_1513/reading_chair_1515/reading_chair_back_1514/reading_chair_back_1516"
+    },
+    {
+      "room": "reading_gallery",
+      "shape": "rect",
+      "bounds": [
+        9.93,
+        7.43,
+        10.9,
+        8.37
+      ],
+      "note": "落地装饰占位：reading_chair_1513/reading_chair_1515/reading_chair_back_1514/reading_chair_back_1516"
     },
     {
       "room": "auditorium",
@@ -1556,6 +1884,17 @@
         22.0
       ],
       "note": "落地装饰占位：@Node3D@31/flagpole_1300"
+    },
+    {
+      "room": "reading_gallery",
+      "shape": "rect",
+      "bounds": [
+        12.9,
+        11.45,
+        13.5,
+        12.05
+      ],
+      "note": "落地装饰占位：reading_stool_1052"
     }
   ]
 }

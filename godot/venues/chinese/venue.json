@@ -1,53 +1,46 @@
 {
   "schema_version": "venue/1",
   "venue_id": "chinese",
-  "name": "中华文化 · 山水长卷",
-  "name_en": "Chinese Culture · A Journey Through Time",
+  "name": "中华传统 · 山水庭院",
+  "name_en": "Courtyard of Mountains and Water",
   "scene": "res://venues/chinese/ChineseVenue.tscn",
   "units": "meters",
   "display": {
-    "vitrine": false,
-    "theme": "chinese",
-    "pedestal_style": "rosewood_stone",
-    "pedestal_material": "chinese_wood",
-    "pedestal_foot_material": "chinese_dark_stone",
-    "pedestal_cap_material": "chinese_trim",
-    "plaque_material": "chinese_wood",
-    "metal_detail_material": "chinese_bronze"
+    "vitrine": false
   },
-  "description": "从开阔山门、水院、两翼回廊到双层正殿与园林后院，展线贯通两道月门山色，以陶瓷、青铜、珐琅与漆器叙述中华器物文化。",
+  "description": "以山门、前庭、回廊与正殿组成一条南北轴线；木构、朱红、青瓦、月门与竹石庭院把展览嵌进一座可游的传统院落。",
   "coordinate_system": {
     "up": "+Y",
     "north": "-Z",
     "floor_elevation": [
       0.0,
-      4.25
+      3.8
     ],
-    "note": "锉点与动线用米。主轴向北（-Z）连通山门、正殿月门和园林；二层观景桥地面4.25m。"
+    "note": "锚点 y 为楼层地面；wall 锚点位于墙面，group 局部 -Z 指向房间内部。"
   },
   "floors": [
     {
       "level": 0,
-      "name": "一层·山门水院",
+      "name": "庭院与正殿",
       "elevation": 0.0
     },
     {
       "level": 1,
-      "name": "二层·观景桥",
-      "elevation": 4.25
+      "name": "观景阁",
+      "elevation": 3.8
     }
   ],
   "safe_bounds": [
-    -34.0,
-    -62.0,
-    34.0,
-    69.0
+    -16.0,
+    -16.0,
+    16.0,
+    21.8
   ],
   "spawn": {
     "position": [
       0.0,
       0.02,
-      61.0
+      18.0
     ],
     "yaw": 0.0
   },
@@ -57,96 +50,79 @@
       "name": "山门外",
       "english": "APPROACH",
       "bounds": [
-        -22.0,
-        40.0,
-        22.0,
-        68.0
+        -8.0,
+        15.0,
+        8.0,
+        19.0
       ],
       "role": "open",
       "level": 0,
       "floor_y": 0.0,
       "ceiling_y": 0.0,
-      "description": "山门外的开放前庭，南望远山，北望正殿与后园的连续轴线。",
+      "description": "山门外的石板前道，两侧古树夹道；道上可立导览装置与点题件。",
       "entry": {
         "point": [
-          0,
-          0,
-          66
+          0.0,
+          0.0,
+          19.0
         ],
         "inward": [
-          0,
-          0,
-          -1
+          0.0,
+          0.0,
+          -1.0
         ]
       },
       "placement_lines": [
         {
           "from": [
-            -13.0,
-            47.0
+            -6.3,
+            17.2
           ],
           "to": [
-            -13.0,
-            58.0
+            6.3,
+            17.2
           ],
-          "yaw": -90.0,
-          "spacing": 5.5
-        },
-        {
-          "from": [
-            13.0,
-            47.0
-          ],
-          "to": [
-            13.0,
-            58.0
-          ],
-          "yaw": 90.0,
-          "spacing": 5.5
+          "yaw": 180.0,
+          "spacing": 2.4
         }
       ],
       "chapter_anchor": {
-        "x": -21.7,
-        "z": 63.0,
-        "yaw": -90.0,
-        "bottom": 1.32
-      },
-      "capacity_hint": 6,
-      "placement_spacing": 5.5,
-      "placement_inset": 2.8,
-      "area_per_item": 18.0
+        "x": -9.16,
+        "z": 16.8,
+        "yaw": -90.0
+      }
     },
     {
       "id": "gatehouse",
       "name": "山门",
       "english": "GATEHOUSE",
       "bounds": [
-        -13.0,
-        33.0,
-        13.0,
-        41.0
+        -6.5,
+        12.8,
+        6.5,
+        15.4
       ],
-      "role": "service",
+      "role": "foyer",
       "level": 0,
       "floor_y": 0.0,
-      "ceiling_y": 7.9,
-      "description": "三开间山门与广阔门洞，作为过渡和题名空间，不放立台。",
+      "ceiling_y": 4.6,
+      "description": "三开间的红漆山门，两排门柱夹出中央门道；前言墙挂于门内东壁。",
       "entry": {
         "point": [
-          0,
-          0,
-          40
+          0.0,
+          0.0,
+          15.4
         ],
         "inward": [
-          0,
-          0,
-          -1
+          0.0,
+          0.0,
+          -1.0
         ]
       },
       "signage_anchor": {
-        "x": 10.7,
-        "z": 36.9,
-        "yaw": 90.0,
+        "x": 4.25,
+        "z": 15.27,
+        "yaw": 180.0,
         "bottom": 1.35
       }
     },
@@ -155,258 +131,241 @@
       "name": "前庭",
       "english": "COURTYARD",
       "bounds": [
-        -21.8,
-        5.0,
-        21.8,
-        35.0
+        -9.0,
+        4.0,
+        9.0,
+        13.0
       ],
       "role": "open",
       "level": 0,
       "floor_y": 0.0,
       "ceiling_y": 0.0,
-      "description": "宽阔的庭院以回廊围合，西侧偏院设浅水景，中线与正殿视廊保持通畅。",
+      "description": "山门与正殿之间的铺石前庭，两侧回廊围合；东西墙根可成列布展。",
       "entry": {
         "point": [
-          0,
-          0,
-          35
+          0.0,
+          0.0,
+          13.0
         ],
         "inward": [
-          0,
-          0,
-          -1
+          0.0,
+          0.0,
+          -1.0
         ]
       },
       "placement_lines": [
         {
           "from": [
-            -14.0,
-            8.0
+            -5.3,
+            5.4
           ],
           "to": [
-            -14.0,
-            32.0
+            -5.3,
+            11.0
           ],
           "yaw": -90.0,
-          "spacing": 5.3
+          "spacing": 2.8
         },
         {
           "from": [
-            14.0,
-            8.0
+            5.3,
+            5.4
           ],
           "to": [
-            14.0,
-            32.0
+            5.3,
+            11.0
           ],
           "yaw": 90.0,
-          "spacing": 5.3
+          "spacing": 2.8
         }
       ],
       "chapter_anchor": {
-        "x": 21.55,
-        "z": 19.0,
+        "x": 8.72,
+        "z": 11.4,
         "yaw": 90.0,
-        "bottom": 1.42
-      },
-      "capacity_hint": 10,
-      "placement_spacing": 5.3,
-      "placement_inset": 3.0,
-      "area_per_item": 18.0
+        "bottom": 1.45
+      }
     },
     {
       "id": "west_corridor",
       "name": "西回廊",
       "english": "WEST CORRIDOR",
       "bounds": [
-        -32.0,
-        5.0,
-        -18.0,
-        39.0
+        -13.0,
+        4.0,
+        -9.0,
+        13.0
       ],
       "role": "gallery",
       "level": 0,
       "floor_y": 0.0,
-      "ceiling_y": 6.3,
-      "description": "西翼开敞式回廊，木柱与屋面框住庭景，适合日用小件与临时展线。",
+      "ceiling_y": 3.18,
+      "description": "前庭西侧的四柱回廊，外侧红墙是展墙，内侧开敞面向庭院。",
       "entry": {
         "point": [
-          -18.0,
-          0,
-          21.0
+          -9.0,
+          0.0,
+          8.5
         ],
         "inward": [
-          -1,
-          0,
-          0
+          -1.0,
+          0.0,
+          0.0
         ]
       },
       "placement_lines": [
         {
           "from": [
-            -28.8,
-            8.0
+            -11.7,
+            5.2
           ],
           "to": [
-            -28.8,
-            32.0
+            -11.7,
+            11.8
           ],
           "yaw": -90.0,
-          "spacing": 5.8
+          "spacing": 2.2
         }
       ],
       "chapter_anchor": {
-        "x": -31.7,
-        "z": 11.0,
-        "yaw": -90.0,
-        "bottom": 1.4
-      },
-      "capacity_hint": 6,
-      "placement_spacing": 5.8,
-      "placement_inset": 2.2,
-      "area_per_item": 18.0
+        "x": -11.6,
+        "z": 12.8,
+        "yaw": 0.0,
+        "bottom": 1.45
+      }
     },
     {
       "id": "east_corridor",
       "name": "东回廊",
       "english": "EAST CORRIDOR",
       "bounds": [
-        18.0,
-        5.0,
-        32.0,
-        39.0
+        9.0,
+        4.0,
+        13.0,
+        13.0
       ],
       "role": "gallery",
       "level": 0,
       "floor_y": 0.0,
-      "ceiling_y": 6.3,
-      "description": "东翼开敞式陶瓷与花鸟展廊，贴墙陈列低频观赏展台，侧面对庭院留观景口。",
+      "ceiling_y": 3.18,
+      "description": "前庭东侧的四柱回廊，外侧红墙是展墙，内侧开敞面向庭院。",
       "entry": {
         "point": [
-          18.0,
-          0,
-          21.0
+          9.0,
+          0.0,
+          8.5
         ],
         "inward": [
-          1,
-          0,
-          0
+          1.0,
+          0.0,
+          0.0
         ]
       },
       "placement_lines": [
         {
           "from": [
-            28.8,
-            8.0
+            11.7,
+            5.2
           ],
           "to": [
-            28.8,
-            32.0
+            11.7,
+            11.8
           ],
           "yaw": 90.0,
-          "spacing": 6.4
+          "spacing": 2.2
         }
       ],
       "chapter_anchor": {
-        "x": 31.7,
-        "z": 19.0,
-        "yaw": 90.0,
-        "bottom": 1.4
-      },
-      "capacity_hint": 4,
-      "placement_spacing": 6.4,
-      "placement_inset": 2.0,
-      "area_per_item": 20.0
+        "x": 11.6,
+        "z": 12.8,
+        "yaw": 0.0,
+        "bottom": 1.45
+      }
     },
     {
       "id": "main_hall",
       "name": "正殿",
       "english": "MAIN HALL",
       "bounds": [
-        -21.5,
-        -29.8,
-        21.5,
-        5.3
+        -13.0,
+        -7.0,
+        13.0,
+        4.0
       ],
       "role": "gallery",
       "level": 0,
       "floor_y": 0.0,
-      "ceiling_y": 10.37,
-      "description": "宽44米、挑高10米的双层正殿，两端开敾，以月门借后园山水，主展台位于两侧而留出中轴。",
+      "ceiling_y": 7.18,
+      "description": "面阔五间的正殿，前有月台与檐柱，殿内两排金柱分出海次间，东梢间设一部上阁楼梯。",
       "entry": {
         "point": [
           0.0,
           0.0,
-          5.3
+          4.0
         ],
         "inward": [
-          0,
-          0,
-          -1
+          0.0,
+          0.0,
+          -1.0
         ]
       },
       "placement_lines": [
         {
           "from": [
-            -13.0,
-            -26.0
+            -4.8,
+            1.2
           ],
           "to": [
-            -13.0,
-            -2.0
+            -4.8,
+            -4.2
           ],
           "yaw": -90.0,
-          "spacing": 6.0
+          "spacing": 2.6
         },
         {
           "from": [
-            13.0,
-            -26.0
+            4.8,
+            1.2
           ],
           "to": [
-            13.0,
-            -2.0
+            4.8,
+            -4.2
           ],
           "yaw": 90.0,
-          "spacing": 6.0
+          "spacing": 2.6
         }
       ],
       "chapter_anchor": {
-        "x": -21.0,
-        "z": -11.0,
-        "yaw": -90.0,
-        "bottom": 1.55
-      },
-      "capacity_hint": 8,
-      "placement_spacing": 6.0,
-      "placement_inset": 3.0,
-      "area_per_item": 20.0
+        "x": -8.6,
+        "z": -6.72,
+        "yaw": 180.0
+      }
     },
     {
       "id": "upper_loft",
       "name": "观景阁",
       "english": "UPPER LOFT",
       "bounds": [
-        -16.5,
-        -17.5,
-        16.5,
-        -12.1
+        -11.5,
+        -7.0,
+        11.5,
+        -2.8
       ],
-      "role": "service",
+      "role": "gallery",
       "level": 1,
-      "floor_y": 4.25,
-      "ceiling_y": 6.45,
-      "description": "正殿后段之上的观景桥，可从两侧楼梯到达，为双层空间与后园提供俯瞰点。",
+      "floor_y": 3.8,
+      "ceiling_y": 7.18,
+      "description": "正殿后部的观景阁，可俯瞰殿内梁架；楼梯口在东南角。",
       "entry": {
         "point": [
-          0.0,
-          4.25,
-          -14.5
+          10.0,
+          3.8,
+          -2.9
         ],
         "inward": [
-          0,
-          0,
-          -1
+          0.0,
+          0.0,
+          -1.0
         ]
       },
       "chapter_anchor": {
@@ -420,195 +379,202 @@
       "name": "后园",
       "english": "REAR GARDEN",
       "bounds": [
-        -20.0,
-        -59.0,
-        20.0,
-        -29.8
+        -11.0,
+        -14.5,
+        11.0,
+        -7.0
       ],
       "role": "open",
       "level": 0,
       "floor_y": 0.0,
       "ceiling_y": 0.0,
-      "description": "月门之后的开放园林，水院、临水亭和远山构成最后一展，北端不设近距封墙。",
+      "description": "月门之后的后园，中央方亭、叠石与松树；东西两侧沿墙可布展。",
       "entry": {
         "point": [
           0.0,
           0.0,
-          -29.8
+          -7.0
         ],
         "inward": [
-          0,
-          0,
-          -1
+          0.0,
+          0.0,
+          -1.0
         ]
       },
       "placement_lines": [
         {
           "from": [
-            -14.0,
-            -53.0
+            -9.6,
+            -13.4
           ],
           "to": [
-            -14.0,
-            -34.0
+            -9.6,
+            -8.0
           ],
           "yaw": -90.0,
-          "spacing": 6.2
+          "spacing": 2.4
         },
         {
           "from": [
-            14.0,
-            -53.0
+            9.6,
+            -13.4
           ],
           "to": [
-            14.0,
-            -34.0
+            9.6,
+            -10.0
           ],
           "yaw": 90.0,
-          "spacing": 6.2
+          "spacing": 1.8
+        },
+        {
+          "from": [
+            7.6,
+            -13.7
+          ],
+          "to": [
+            7.6,
+            -13.3
+          ],
+          "yaw": 180.0,
+          "spacing": 0.4
         }
       ],
       "chapter_anchor": {
-        "x": 19.7,
-        "z": -45.0,
-        "yaw": 90.0,
-        "bottom": 1.4
-      },
-      "capacity_hint": 8,
-      "placement_spacing": 6.2,
-      "placement_inset": 2.6,
-      "area_per_item": 20.0
+        "x": 10.72,
+        "z": -8.6,
+        "yaw": 90.0
+      }
     }
   ],
   "anchors": [
     {
       "id": "gate_wall_west",
-      "kind": "plinth",
-      "room": "approach",
+      "kind": "wall",
+      "room": "gatehouse",
       "floor": 0,
       "position": [
-        -3.2,
+        -2.02,
         0.0,
-        38.5
+        13.75
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "山门 · 西壁"
     },
     {
       "id": "gate_wall_east",
-      "kind": "plinth",
-      "room": "approach",
+      "kind": "wall",
+      "room": "gatehouse",
       "floor": 0,
       "position": [
-        3.2,
+        2.02,
         0.0,
-        38.5
+        13.75
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 90.0,
       "title": "山门 · 东壁"
     },
     {
       "id": "corridor_west_wall",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "west_corridor",
       "floor": 0,
       "position": [
-        -28.5,
+        -12.62,
         0.0,
-        11.0
+        8.7
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "西回廊 · 壁"
     },
     {
       "id": "corridor_east_wall",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "east_corridor",
       "floor": 0,
       "position": [
-        28.5,
+        12.62,
         0.0,
-        11.0
+        8.7
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 90.0,
       "title": "东回廊 · 壁"
     },
     {
       "id": "hall_front_west",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "floor": 0,
       "position": [
-        -9.0,
+        -5.6,
         0.0,
         4.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "正殿 · 前壁西"
     },
     {
       "id": "hall_front_east",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "floor": 0,
       "position": [
-        9.0,
+        5.6,
         0.0,
         4.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "正殿 · 前壁东"
     },
     {
       "id": "hall_west_wall",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "floor": 0,
       "position": [
-        -20.8,
+        -12.74,
         0.0,
-        -10.0
+        -1.0
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "正殿 · 西壁"
     },
     {
       "id": "hall_east_wall",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "floor": 0,
       "position": [
-        20.8,
+        12.74,
         0.0,
-        -10.0
+        -1.0
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 90.0,
       "title": "正殿 · 东壁"
     },
     {
       "id": "upper_wall_west",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "upper_loft",
       "floor": 1,
       "position": [
-        -12.0,
-        4.25,
-        -14.8
+        -3.0,
+        3.8,
+        -6.76
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "观景阁 · 壁西"
     },
     {
       "id": "upper_wall_east",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "upper_loft",
       "floor": 1,
       "position": [
-        12.0,
-        4.25,
-        -14.8
+        3.0,
+        3.8,
+        -6.76
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "观景阁 · 壁东"
     },
     {
@@ -619,9 +585,9 @@
       "position": [
         0.0,
         0.0,
-        8.0
+        8.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "前庭 · 展台"
     },
     {
@@ -632,9 +598,9 @@
       "position": [
         0.0,
         0.0,
-        -9.0
+        0.6
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "正殿 · 展台"
     },
     {
@@ -645,9 +611,9 @@
       "position": [
         0.0,
         0.0,
-        -48.0
+        -11.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "后园 · 展台"
     }
   ],
@@ -656,325 +622,553 @@
       "position": [
         0.0,
         0.02,
-        61.0
+        17.0
       ],
-      "label": "山门外·望山"
+      "label": "山门外"
     },
     {
       "position": [
         0.0,
         0.02,
-        37.0
+        13.7
       ],
-      "label": "开间山门"
+      "label": "穿过山门"
     },
     {
       "position": [
         0.0,
         0.02,
-        20.0
+        9.5
       ],
-      "label": "临水前庭"
+      "label": "前庭"
     },
     {
       "position": [
-        25.0,
+        -7.2,
         0.02,
-        20.0
+        9.0
       ],
-      "label": "东翼陶瓷展廊"
+      "label": "西回廊"
     },
     {
       "position": [
         0.0,
         0.02,
-        4.0
+        6.5
       ],
-      "label": "正殿中轴"
-    },
-    {
-      "position": [
-        0.0,
-        4.27,
-        -14.5
-      ],
-      "label": "观景桥"
+      "label": "回到中轴"
     },
     {
       "position": [
         0.0,
         0.02,
-        -30.0
+        2.8
       ],
-      "label": "月门观山"
+      "label": "正殿入口"
     },
     {
       "position": [
         0.0,
         0.02,
-        -45.0
+        0.5
       ],
-      "label": "后园水院"
+      "label": "正殿"
+    },
+    {
+      "position": [
+        10.0,
+        0.02,
+        2.3
+      ],
+      "label": "木楼梯"
+    },
+    {
+      "position": [
+        10.0,
+        1.8,
+        0.0
+      ],
+      "label": "楼梯中段"
+    },
+    {
+      "position": [
+        10.0,
+        3.82,
+        -3.0
+      ],
+      "label": "楼梯上端"
+    },
+    {
+      "position": [
+        8.0,
+        3.82,
+        -4.6
+      ],
+      "label": "观景阁"
+    },
+    {
+      "position": [
+        0.0,
+        3.82,
+        -4.8
+      ],
+      "label": "凭栏远眺"
+    },
+    {
+      "position": [
+        9.4,
+        3.82,
+        -4.2
+      ],
+      "label": "阁内东行"
+    },
+    {
+      "position": [
+        10.0,
+        3.82,
+        -3.0
+      ],
+      "label": "下楼梯口"
+    },
+    {
+      "position": [
+        10.0,
+        1.8,
+        0.0
+      ],
+      "label": "楼梯中段"
     },
     {
       "position": [
         0.0,
         0.02,
-        -57.0
+        2.0
       ],
-      "label": "回望正殿"
+      "label": "回到正殿"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        -8.5
+      ],
+      "label": "后园月门"
+    },
+    {
+      "position": [
+        3.0,
+        0.02,
+        7.0
+      ],
+      "label": "绕开展台"
+    },
+    {
+      "position": [
+        3.0,
+        0.02,
+        12.0
+      ],
+      "label": "回廊东"
+    },
+    {
+      "position": [
+        0.0,
+        0.02,
+        14.0
+      ],
+      "label": "回到山门"
     }
   ],
   "signs": [
     {
       "id": "gate_sign",
       "position": [
-        6.0,
-        2.95,
-        38.81
+        0.0,
+        3.25,
+        13.12
       ],
       "yaw": 180.0,
-      "width": 3.1,
-      "height": 1.2,
-      "title": "器以载道",
-      "subtitle": "从礼制到日用之变",
-      "material": "chinese_wood"
+      "width": 2.6,
+      "height": 0.8,
+      "title": "山水之间",
+      "subtitle": "",
+      "material": "dark_timber"
     }
   ],
   "capture_views": [
     {
-      "file": "01-mountain-approach.png",
-      "title": "望山入门",
+      "file": "01-approach.png",
+      "title": "山门外",
       "kind": "approach",
       "position": [
         0.0,
-        1.65,
-        60.0
+        0.02,
+        20.5
       ],
       "yaw": 0.0,
-      "pitch": -2.0
+      "pitch": 4.0
     },
     {
-      "file": "02-water-court.png",
-      "title": "临水前庭",
+      "file": "02-courtyard.png",
+      "title": "前庭与正殿",
       "kind": "courtyard",
       "position": [
         0.0,
-        1.65,
-        27.0
+        0.02,
+        11.6
       ],
       "yaw": 0.0,
-      "pitch": -2.0
+      "pitch": 6.0
     },
     {
-      "file": "03-open-hall.png",
-      "title": "正殿月门山水",
-      "kind": "hall",
-      "position": [
-        0.0,
-        1.65,
-        -4.0
-      ],
-      "yaw": 0.0,
-      "pitch": -1.0
-    },
-    {
-      "file": "04-viewing-bridge.png",
-      "title": "双层观景桥",
+      "file": "03-upper-loft.png",
+      "title": "观景阁",
       "kind": "upper",
       "position": [
         0.0,
-        5.9,
-        -14.5
+        3.82,
+        -4.15
+      ],
+      "yaw": 180.0,
+      "pitch": -4.5
+    }
+  ],
+  "environment": {
+    "hdri": "res://assets/gate3/hdri/kloppenheim_06_puresky_2k.hdr",
+    "ambient": 0.9,
+    "background": 0.68,
+    "exposure": 1.0,
+    "sun_rotation": [
+      -22.0,
+      28.0
+    ],
+    "sun_color": [
+      1.0,
+      0.8,
+      0.6
+    ],
+    "sun_energy": 1.7,
+    "ssil": true,
+    "ssr": true,
+    "sky_energy": 1.0,
+    "fog_density": 0.0008,
+    "sdfgi": true,
+    "shadow_lights": 12,
+    "grade_contrast": 1.0,
+    "grade_saturation": 0.97,
+    "grade_brightness": 1.01,
+    "fog_light": 0.32
+  },
+  "audit_views": [
+    {
+      "file": "01-corridor-up.png",
+      "title": "回廊顶/檐口",
+      "issue": "空缝、露天、结构",
+      "position": [
+        10.8,
+        0.02,
+        6.5
+      ],
+      "yaw": 0.0,
+      "pitch": 22.0
+    },
+    {
+      "file": "02-corridor-east-wall.png",
+      "title": "东回廊墙与展板",
+      "issue": "结构挡展板、空缝",
+      "position": [
+        10.0,
+        0.02,
+        8.6
+      ],
+      "yaw": -90.0,
+      "pitch": -2.0
+    },
+    {
+      "file": "03-gate-approach.png",
+      "title": "山门外",
+      "issue": "门脸/灯光",
+      "position": [
+        0.0,
+        0.02,
+        20.5
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "04-courtyard-axis.png",
+      "title": "前庭中轴",
+      "issue": "结构/灯光",
+      "position": [
+        0.0,
+        0.02,
+        11.6
+      ],
+      "yaw": 0.0,
+      "pitch": 6.0
+    },
+    {
+      "file": "05-hall-art.png",
+      "title": "正殿展墙",
+      "issue": "展板/遮挡",
+      "position": [
+        0.0,
+        0.02,
+        1.0
+      ],
+      "yaw": 180.0,
+      "pitch": 2.0
+    },
+    {
+      "file": "06-moon-gate.png",
+      "title": "月门与后园",
+      "issue": "空缝/月门悬空",
+      "position": [
+        0.0,
+        0.02,
+        -5.0
+      ],
+      "yaw": 0.0,
+      "pitch": 1.0
+    },
+    {
+      "file": "07-garden-wide.png",
+      "title": "后园景观",
+      "issue": "树木/空间/灯光",
+      "position": [
+        0.0,
+        0.02,
+        -7.8
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "08-upper-view.png",
+      "title": "观景阁",
+      "issue": "结构/空缝/灯光",
+      "position": [
+        0.0,
+        3.82,
+        -4.15
+      ],
+      "yaw": 180.0,
+      "pitch": -4.5
+    },
+    {
+      "file": "09-gate-inside.png",
+      "title": "山门内",
+      "issue": "门洞/碰模",
+      "position": [
+        0.0,
+        0.02,
+        13.8
+      ],
+      "yaw": 0.0,
+      "pitch": 3.0
+    },
+    {
+      "file": "10-corridor-north-up.png",
+      "title": "回廊北端顶棚",
+      "issue": "空缝/露天",
+      "position": [
+        10.8,
+        0.02,
+        10.8
+      ],
+      "yaw": 0.0,
+      "pitch": 24.0
+    },
+    {
+      "file": "11-garden-tree.png",
+      "title": "后园松树/竹石",
+      "issue": "树木粗糙、空间虚空",
+      "position": [
+        0.0,
+        0.02,
+        -8.2
+      ],
+      "yaw": 70.0,
+      "pitch": 4.0
+    },
+    {
+      "file": "12-garden-pavilion.png",
+      "title": "后园亭子与月门",
+      "issue": "空间/灯光/结构",
+      "position": [
+        3.8,
+        0.02,
+        -7.7
+      ],
+      "yaw": 20.0,
+      "pitch": 2.0
+    },
+    {
+      "file": "13-courtyard-west.png",
+      "title": "前庭看西回廊（原白色空洞处）",
+      "issue": "墙内虚空/地面过曝",
+      "position": [
+        -5.0,
+        0.02,
+        7.0
+      ],
+      "yaw": 90.0,
+      "pitch": -3.0
+    },
+    {
+      "file": "14-hall-culture.png",
+      "title": "正殿内景：藻井/楹联/博古架",
+      "issue": "中华文化感不足",
+      "position": [
+        0.0,
+        0.02,
+        2.4
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0
+    },
+    {
+      "file": "15-courtyard-lions.png",
+      "title": "庭院石狮/经幢/御路",
+      "issue": "布局狭小/文化细节",
+      "position": [
+        0.0,
+        0.02,
+        9.8
       ],
       "yaw": 180.0,
       "pitch": -3.0
     },
     {
-      "file": "05-rear-garden.png",
-      "title": "月门后的水院",
-      "kind": "garden",
+      "file": "16-garden-pond.png",
+      "title": "后园石桥水池",
+      "issue": "布局/园林细节",
       "position": [
-        0.0,
-        1.65,
-        -38.0
+        1.2,
+        0.02,
+        -7.4
       ],
-      "yaw": 0.0,
-      "pitch": -2.0
-    }
-  ],
-  "environment": {
-    "hdri": "res://assets/gate3/hdri/kloppenheim_06_puresky_2k.hdr",
-    "ambient": 0.84,
-    "background": 0.72,
-    "exposure": 1.01,
-    "sun_rotation": [
-      -28.0,
-      34.0
-    ],
-    "sun_color": [
-      1.0,
-      0.86,
-      0.7
-    ],
-    "sun_energy": 1.35,
-    "ssil": true,
-    "ssr": true,
-    "sky_energy": 0.82,
-    "fog_density": 0.0011,
-    "fog_light": 0.38,
-    "fog_color": [
-      0.5,
-      0.58,
-      0.56
-    ],
-    "sdfgi": true,
-    "shadow_lights": 12,
-    "grade_contrast": 1.04,
-    "grade_saturation": 0.9,
-    "grade_brightness": 1.0
-  },
-  "audit_views": [
-    {
-      "file": "01-entry-turnaround.png",
-      "title": "入口回望远山",
-      "position": [
-        0.0,
-        1.65,
-        60.0
-      ],
-      "yaw": 180.0,
-      "pitch": -1.0
+      "yaw": -70.0,
+      "pitch": -8.0
     },
     {
-      "file": "02-entry-axis.png",
-      "title": "山门到正殿",
+      "file": "17-loft-tea.png",
+      "title": "观景阁茶席/书案",
+      "issue": "文化陈设",
       "position": [
         0.0,
-        1.65,
-        60.0
+        3.82,
+        -2.95
       ],
       "yaw": 0.0,
-      "pitch": -2.0
+      "pitch": -14.0
     },
     {
-      "file": "03-water-court.png",
-      "title": "前庭水景与展线",
+      "file": "18-corridor-light.png",
+      "title": "回廊灯光/挂落",
+      "issue": "过曝与空墙",
       "position": [
-        0.0,
-        1.65,
-        22.0
+        10.2,
+        0.02,
+        9.6
       ],
-      "yaw": 0.0,
-      "pitch": -2.0
-    },
-    {
-      "file": "04-east-gallery.png",
-      "title": "东翼陶瓷展台",
-      "position": [
-        25.0,
-        1.65,
-        18.0
-      ],
-      "yaw": 90.0,
+      "yaw": -90.0,
       "pitch": 0.0
     },
     {
-      "file": "05-main-hall-wide.png",
-      "title": "正殿宽阔视廊",
+      "file": "19-approach-court.png",
+      "title": "山门前庭/影壁",
+      "issue": "入口露天空白",
       "position": [
         0.0,
-        1.65,
-        0.0
-      ],
-      "yaw": 0.0,
-      "pitch": -1.0
-    },
-    {
-      "file": "06-moon-gate-garden.png",
-      "title": "月门与远园",
-      "position": [
-        0.0,
-        1.65,
-        -21.0
-      ],
-      "yaw": 0.0,
-      "pitch": -1.0
-    },
-    {
-      "file": "07-upper-gallery.png",
-      "title": "二层看双层正殿",
-      "position": [
-        0.0,
-        5.7,
-        -14.5
+        0.02,
+        18.6
       ],
       "yaw": 180.0,
-      "pitch": -4.0
+      "pitch": 1.0
     },
     {
-      "file": "08-rear-water-court.png",
-      "title": "后园山水展线",
+      "file": "20-gate-entry.png",
+      "title": "山门入口看前庭",
+      "issue": "入口观感",
       "position": [
         0.0,
-        1.65,
-        -43.0
+        0.02,
+        16.2
       ],
       "yaw": 0.0,
-      "pitch": -2.0
+      "pitch": 2.0
+    },
+    {
+      "file": "21-corridor-south-void.png",
+      "title": "东回廊南端地面缺口（用户 2026-11-15 16:57 截图机位）",
+      "issue": "地面/端墙缺失露天空/超亮矩形",
+      "position": [
+        10.85,
+        0.02,
+        12.0
+      ],
+      "yaw": 182.0,
+      "pitch": -40.0
+    },
+    {
+      "file": "22-corridor-south-level.png",
+      "title": "东回廊南端平视收口",
+      "issue": "地面/端墙收口连续性",
+      "position": [
+        10.85,
+        0.02,
+        11.2
+      ],
+      "yaw": 182.0,
+      "pitch": -22.0
     }
   ],
   "static_batch": true,
-  "static_batch_cell_m": 18.0,
+  "static_batch_cell_m": 14.0,
   "gi_supports": {
-    "energy_scale": 0.82,
-    "room_ids": [
-      "approach",
-      "courtyard",
-      "east_corridor",
-      "main_hall",
-      "rear_garden"
-    ]
+    "energy_scale": 0.85
   },
   "extra_slots": [
     {
       "id": "approach_wall_west",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "approach",
       "position": [
-        -13.0,
+        -7.82,
         0.0,
-        52.5
+        17.0
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "墙面扩展槽位 · approach_wall_west",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "courtyard_north_wall_w",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "courtyard",
       "position": [
-        -14.0,
+        -5.0,
         0.0,
-        31.0
+        12.82
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "墙面扩展槽位 · courtyard_north_wall_w",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "courtyard_north_wall_e",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "courtyard",
       "position": [
-        14.0,
+        5.0,
         0.0,
-        31.0
+        12.82
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "墙面扩展槽位 · courtyard_north_wall_e",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
@@ -984,109 +1178,109 @@
       "kind": "plinth",
       "room": "courtyard",
       "position": [
+        5.0,
         0.0,
-        0.0,
-        25.0
+        8.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "台座扩展槽位 · courtyard_plinth_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "corridor_west_wall_02",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "west_corridor",
       "position": [
-        -28.5,
+        -12.62,
         0.0,
-        20.0
+        5.5
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "墙面扩展槽位 · corridor_west_wall_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "corridor_west_wall_03",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "west_corridor",
       "position": [
-        -28.5,
+        -12.62,
         0.0,
-        31.0
+        11.5
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "墙面扩展槽位 · corridor_west_wall_03",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "corridor_east_wall_02",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "east_corridor",
       "position": [
-        28.5,
+        12.62,
         0.0,
-        20.0
+        5.5
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 90.0,
       "title": "墙面扩展槽位 · corridor_east_wall_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "corridor_east_wall_03",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "east_corridor",
       "position": [
-        28.5,
+        12.62,
         0.0,
-        31.0
+        11.5
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 90.0,
       "title": "墙面扩展槽位 · corridor_east_wall_03",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "hall_front_wall_w",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "position": [
-        -13.0,
+        -9.5,
         0.0,
-        -2.0
+        4.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "墙面扩展槽位 · hall_front_wall_w",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "hall_front_wall_e",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "position": [
-        13.0,
+        9.5,
         0.0,
-        -2.0
+        4.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "墙面扩展槽位 · hall_front_wall_e",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "hall_west_wall_02",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "main_hall",
       "position": [
-        -13.0,
+        -12.74,
         0.0,
-        -22.0
+        -4.5
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "墙面扩展槽位 · hall_west_wall_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
@@ -1096,67 +1290,67 @@
       "kind": "plinth",
       "room": "main_hall",
       "position": [
-        13.0,
+        -7.5,
         0.0,
-        -22.0
+        1.5
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "台座扩展槽位 · hall_plinth_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "upper_wall_west_02",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "upper_loft",
       "position": [
         -8.0,
-        4.25,
-        -14.8
+        3.8,
+        -6.76
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "墙面扩展槽位 · upper_wall_west_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "upper_wall_east_02",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "upper_loft",
       "position": [
         8.0,
-        4.25,
-        -14.8
+        3.8,
+        -6.76
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "墙面扩展槽位 · upper_wall_east_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "garden_wall_west",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "rear_garden",
       "position": [
-        -14.0,
+        -10.82,
         0.0,
-        -36.0
+        -10.8
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": -90.0,
       "title": "墙面扩展槽位 · garden_wall_west",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
     },
     {
       "id": "garden_wall_east",
-      "kind": "plinth",
+      "kind": "wall",
       "room": "rear_garden",
       "position": [
-        14.0,
+        10.82,
         0.0,
-        -36.0
+        -10.8
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 90.0,
       "title": "墙面扩展槽位 · garden_wall_east",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
@@ -1166,11 +1360,11 @@
       "kind": "plinth",
       "room": "rear_garden",
       "position": [
+        5.0,
         0.0,
-        0.0,
-        -54.0
+        -11.3
       ],
-      "rotation_y_deg": 0.0,
+      "rotation_y_deg": 180.0,
       "title": "台座扩展槽位 · garden_plinth_02",
       "placeholder_note": "扩展展陈槽位，尚未绑定展览素材",
       "extra": true
@@ -1178,99 +1372,744 @@
   ],
   "floor_obstacles": [
     {
-      "room": "courtyard",
-      "shape": "rect",
-      "bounds": [
-        -8.6,
-        14.0,
-        -2.2,
-        25.4
-      ],
-      "note": "reflecting_pool"
-    },
-    {
-      "room": "courtyard",
+      "room": "main_hall",
       "shape": "circle",
       "center": [
-        -20.4,
+        -7.4,
+        1.5
+      ],
+      "radius": 0.55,
+      "note": "金柱"
+    },
+    {
+      "room": "main_hall",
+      "shape": "circle",
+      "center": [
+        -7.4,
+        -1.0
+      ],
+      "radius": 0.55,
+      "note": "金柱"
+    },
+    {
+      "room": "main_hall",
+      "shape": "circle",
+      "center": [
+        -7.4,
+        -3.5
+      ],
+      "radius": 0.55,
+      "note": "金柱"
+    },
+    {
+      "room": "main_hall",
+      "shape": "circle",
+      "center": [
+        7.4,
+        1.5
+      ],
+      "radius": 0.55,
+      "note": "金柱"
+    },
+    {
+      "room": "main_hall",
+      "shape": "circle",
+      "center": [
+        7.4,
+        -1.0
+      ],
+      "radius": 0.55,
+      "note": "金柱"
+    },
+    {
+      "room": "main_hall",
+      "shape": "circle",
+      "center": [
+        7.4,
+        -3.5
+      ],
+      "radius": 0.55,
+      "note": "金柱"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        8.85,
+        -3.3,
+        11.15,
+        2.5
+      ],
+      "note": "上阁楼梯"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -2.1,
+        -5.5,
+        2.1,
+        -3.9
+      ],
+      "note": "后阁祭台（altar_table 3.8×1.4 @ z-4.7）"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        8.6,
+        -3.4,
+        11.4,
+        -2.55
+      ],
+      "note": "楼梯口"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "rect",
+      "bounds": [
+        -3.7,
+        -13.8,
+        3.7,
+        -8.6
+      ],
+      "note": "方亭台基"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        -6.8,
+        -12.6
+      ],
+      "radius": 1.5,
+      "note": "叠石"
+    },
+    {
+      "room": "gatehouse",
+      "shape": "circle",
+      "center": [
+        -1.9,
         13.0
       ],
-      "radius": 2.8,
-      "note": "court_tree_west"
+      "radius": 0.4,
+      "note": "门柱"
+    },
+    {
+      "room": "gatehouse",
+      "shape": "circle",
+      "center": [
+        1.9,
+        13.0
+      ],
+      "radius": 0.4,
+      "note": "门柱"
+    },
+    {
+      "room": "gatehouse",
+      "shape": "circle",
+      "center": [
+        -1.9,
+        15.0
+      ],
+      "radius": 0.4,
+      "note": "门柱"
+    },
+    {
+      "room": "gatehouse",
+      "shape": "circle",
+      "center": [
+        1.9,
+        15.0
+      ],
+      "radius": 0.4,
+      "note": "门柱"
     },
     {
       "room": "courtyard",
-      "shape": "circle",
-      "center": [
-        20.4,
-        30.0
-      ],
-      "radius": 2.8,
-      "note": "court_tree_east"
-    },
-    {
-      "room": "main_hall",
       "shape": "rect",
       "bounds": [
-        -18.0,
-        -14.7,
-        -14.8,
-        -5.3
+        -8.68,
+        4.32,
+        -7.12,
+        5.48
       ],
-      "note": "west_hall_stair"
+      "note": "竹盆栽石池 -7.9,4.9"
     },
     {
-      "room": "main_hall",
+      "room": "courtyard",
       "shape": "rect",
       "bounds": [
-        14.8,
-        -14.7,
-        18.0,
-        -5.3
+        7.12,
+        4.32,
+        8.68,
+        5.48
       ],
-      "note": "east_hall_stair"
+      "note": "竹盆栽石池 +7.9,4.9"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -6.1,
+        12.3,
+        -5.1,
+        12.7
+      ],
+      "note": "入口立幡 -5.6"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        5.1,
+        12.3,
+        6.1,
+        12.7
+      ],
+      "note": "入口立幡 5.6"
     },
     {
       "room": "rear_garden",
       "shape": "rect",
       "bounds": [
-        2.7,
-        -53.9,
+        1.95,
+        -11.99,
+        7.25,
+        -8.61
+      ],
+      "note": "曲池与石桥"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "rect",
+      "bounds": [
+        -6.675,
+        -9.9,
+        -6.125,
+        -8.9
+      ],
+      "note": "自动：场景装饰 garden_stele_base/garden_stele_panel/garden_stele_rail"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        -4.6,
+        -13.6
+      ],
+      "radius": 1.8,
+      "note": "西松（移至亭后）"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        4.4,
+        -13.6
+      ],
+      "radius": 1.7,
+      "note": "东松（移至亭后）"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        -4.2,
+        -8.9
+      ],
+      "radius": 1.2,
+      "note": "芭蕉"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        5.8,
+        -7.9
+      ],
+      "radius": 1.1,
+      "note": "芭蕉"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        -3.0,
+        -8.2
+      ],
+      "radius": 0.55,
+      "note": "石灯笼（移至路缘）"
+    },
+    {
+      "room": "rear_garden",
+      "shape": "circle",
+      "center": [
+        4.5,
+        -13.1
+      ],
+      "radius": 0.55,
+      "note": "石灯笼"
+    },
+    {
+      "room": "approach",
+      "shape": "circle",
+      "center": [
+        -7.9,
+        16.2
+      ],
+      "radius": 0.55,
+      "note": "宫灯"
+    },
+    {
+      "room": "approach",
+      "shape": "circle",
+      "center": [
+        7.9,
+        16.2
+      ],
+      "radius": 0.55,
+      "note": "宫灯"
+    },
+    {
+      "room": "approach",
+      "shape": "rect",
+      "bounds": [
+        -8.37,
+        15.68,
+        -7.43,
+        16.73
+      ],
+      "note": "落地装饰占位：@Node3D@79/column_base_stone_01/palace_lantern"
+    },
+    {
+      "room": "approach",
+      "shape": "rect",
+      "bounds": [
+        7.43,
+        15.68,
+        8.37,
+        16.73
+      ],
+      "note": "落地装饰占位：@Node3D@79/column_base_stone_01/palace_lantern"
+    },
+    {
+      "room": "approach",
+      "shape": "rect",
+      "bounds": [
+        -2.33,
+        14.57,
+        -1.47,
+        15.43
+      ],
+      "note": "落地装饰占位：@Node3D@79/column_base_stone_01/palace_lantern"
+    },
+    {
+      "room": "approach",
+      "shape": "rect",
+      "bounds": [
+        1.47,
+        14.57,
+        2.33,
+        15.43
+      ],
+      "note": "落地装饰占位：@Node3D@79/column_base_stone_01/palace_lantern"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -9.15,
+        7.25,
+        -8.35,
+        8.05
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -9.15,
+        9.9,
+        -8.35,
+        10.7
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -9.15,
+        12.55,
+        -8.35,
+        13.35
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        8.35,
+        7.25,
+        9.15,
+        8.05
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        8.35,
+        9.9,
+        9.15,
+        10.7
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        8.35,
+        12.55,
+        9.15,
+        13.35
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -9.7,
+        4.05,
+        -6.99,
+        5.61
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -4.0,
+        4.05,
+        -3.0,
+        5.05
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        3.0,
+        4.05,
+        4.0,
+        5.05
+      ],
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        6.99,
+        4.05,
         9.7,
-        -41.3
+        5.61
       ],
-      "note": "garden_pool"
+      "note": "落地装饰占位：bamboo_planter_1707/bamboo_planter_1712/bamboo_planter_rim_1708/bamboo_planter_rim_1713"
+    },
+    {
+      "room": "gatehouse",
+      "shape": "rect",
+      "bounds": [
+        -2.33,
+        12.57,
+        -1.47,
+        13.43
+      ],
+      "note": "落地装饰占位：column_base_stone_01"
+    },
+    {
+      "room": "gatehouse",
+      "shape": "rect",
+      "bounds": [
+        1.47,
+        12.57,
+        2.33,
+        13.43
+      ],
+      "note": "落地装饰占位：column_base_stone_01"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -11.03,
+        0.66,
+        -10.17,
+        2.74
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        10.23,
+        1.96,
+        10.99,
+        2.74
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -7.87,
+        1.04,
+        -6.93,
+        1.96
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -7.87,
+        -1.46,
+        -6.93,
+        -0.54
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -7.87,
+        -3.97,
+        -6.93,
+        -3.04
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        6.93,
+        1.04,
+        7.86,
+        1.96
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        6.93,
+        -1.46,
+        7.86,
+        -0.54
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        6.93,
+        -3.97,
+        7.86,
+        -3.04
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -1.7,
+        -7.51,
+        1.7,
+        -6.49
+      ],
+      "note": "落地装饰占位：@Node3D@66/@Node3D@67/column_base_stone_01/ming_chair"
     },
     {
       "room": "rear_garden",
       "shape": "rect",
       "bounds": [
-        -7.8,
-        -54.7,
-        7.8,
-        -39.8
+        -8.05,
+        -10.71,
+        -7.55,
+        -10.2
       ],
-      "note": "garden_tea_pavilion"
+      "note": "落地装饰占位：stone_lamp_01/tree_uplight_1688/tree_uplight_1693"
     },
     {
       "room": "rear_garden",
-      "shape": "circle",
-      "center": [
-        -19.0,
-        -51.0
+      "shape": "rect",
+      "bounds": [
+        6.94,
+        -11.91,
+        7.46,
+        -11.39
       ],
-      "radius": 2.8,
-      "note": "garden_tree_west"
+      "note": "落地装饰占位：stone_lamp_01/tree_uplight_1688/tree_uplight_1693"
     },
     {
       "room": "rear_garden",
-      "shape": "circle",
-      "center": [
-        19.0,
-        -36.0
+      "shape": "rect",
+      "bounds": [
+        -3.54,
+        -8.74,
+        -2.46,
+        -7.66
       ],
-      "radius": 2.8,
-      "note": "garden_tree_east"
+      "note": "落地装饰占位：stone_lamp_01/tree_uplight_1688/tree_uplight_1693"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        -2.35,
+        -6.06,
+        -0.66,
+        -3.64
+      ],
+      "note": "落地装饰占位：@Node3D@70/bench_walnut_01/bookcase/guqin_body_1525"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        0.73,
+        -5.32,
+        2.67,
+        -4.58
+      ],
+      "note": "落地装饰占位：@Node3D@70/bench_walnut_01/bookcase/guqin_body_1525"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        -7.84,
+        -6.87,
+        -5.96,
+        -6.31
+      ],
+      "note": "落地装饰占位：@Node3D@70/bench_walnut_01/bookcase/guqin_body_1525"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        5.96,
+        -6.87,
+        7.84,
+        -6.31
+      ],
+      "note": "落地装饰占位：@Node3D@70/bench_walnut_01/bookcase/guqin_body_1525"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        -6.85,
+        -5.89,
+        -4.15,
+        -5.11
+      ],
+      "note": "落地装饰占位：@Node3D@70/bench_walnut_01/bookcase/guqin_body_1525"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        4.15,
+        -5.89,
+        6.85,
+        -5.11
+      ],
+      "note": "落地装饰占位：@Node3D@70/bench_walnut_01/bookcase/guqin_body_1525"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        -6.33,
+        12.24,
+        -4.87,
+        12.74
+      ],
+      "note": "落地装饰占位：banner_-1_0/banner_1_0"
+    },
+    {
+      "room": "courtyard",
+      "shape": "rect",
+      "bounds": [
+        4.87,
+        12.24,
+        6.34,
+        12.74
+      ],
+      "note": "落地装饰占位：banner_-1_0/banner_1_0"
+    },
+    {
+      "room": "east_corridor",
+      "shape": "rect",
+      "bounds": [
+        8.7,
+        4.05,
+        9.7,
+        5.05
+      ],
+      "note": "落地装饰占位：column_base_stone_01"
+    },
+    {
+      "room": "west_corridor",
+      "shape": "rect",
+      "bounds": [
+        -9.7,
+        4.05,
+        -8.7,
+        5.05
+      ],
+      "note": "落地装饰占位：column_base_stone_01"
+    },
+    {
+      "room": "main_hall",
+      "shape": "rect",
+      "bounds": [
+        -12.48,
+        -4.55,
+        -11.84,
+        -2.25
+      ],
+      "note": "落地装饰占位：bogu_shelf"
+    },
+    {
+      "room": "upper_loft",
+      "shape": "rect",
+      "bounds": [
+        -1.22,
+        -5.82,
+        1.22,
+        -4.58
+      ],
+      "note": "落地装饰占位：loft_table_0896/loft_table_leg_0898"
     }
   ]
 }

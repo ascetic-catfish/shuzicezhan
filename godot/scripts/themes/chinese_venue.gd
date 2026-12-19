@@ -15,6 +15,7 @@ const PLASTER := "plaster_warm"
 const BRONZE := "bronze_green"
 const LEAF := "foliage"
 const LEAF_LIGHT := "foliage_light"
+const BARK := "bamboo_culm"
 
 # Gate 7 art-pass caches. Procedural ink-wash paintings are generated once and
 # reused by every 挂轴 in the venue; materials stay theme-local so the frozen
@@ -441,7 +442,12 @@ func _build_upper_loft() -> void:
 	# Stair, landing and balustrade.
 	kit.stair("loft_stair", Vector3(10.0, 0.02, 2.3), Vector3(0.0, 0.0, -1.0), 2.1, 5.3, 3.8, 21, TIMBER, true, "walnut")
 	_wood_railing("stair_top_rail", Vector3(8.9, 3.8, -2.85), Vector3(8.9, 3.8, -3.4), 1.0, true)
-	# 装饰削减：楼座长凳与阅览桌撤除，二层展面只留书柜与挂轴。
+	# Loft benches and a reading table.
+	_bench(Vector3(-5.5, 3.8, -5.5), 0.0, RED, "stone_limestone")
+	_bench(Vector3(5.5, 3.8, -5.5), 180.0, RED, "stone_limestone")
+	kit.box(architecture, "loft_table", Vector3(0.0, 4.2, -5.2), Vector3(2.2, 0.08, 1.0), TIMBER, false)
+	for x: float in [-0.9, 0.9]:
+		kit.box(architecture, "loft_table_leg", Vector3(x, 4.0, -5.2), Vector3(0.12, 0.4, 0.8), TIMBER, false)
 
 
 func _build_rear_garden() -> void:
@@ -466,10 +472,15 @@ func _build_rear_garden() -> void:
 	kit.ceiling_rect("pavilion_ceiling", Rect2(-2.7, -13.4, 5.4, 4.4), 3.18, 0.14, "ceiling")
 	for z: float in [-13.2, -11.2, -9.2]:
 		kit.box(architecture, "pavilion_ceiling_beam", Vector3(0.0, 3.06, z), Vector3(5.8, 0.16, 0.18), TIMBER, false)
-	# 园路穿月门入方亭；亭内石桌石凳（茶座组）已撤，亭下留空给展品。
+	# A stone table and stools make the pavilion a destination rather than an
+	# empty square. The garden path leads through the moon gate to it.
 	kit.box(architecture, "garden_path", Vector3(0.0, 0.06, -8.2), Vector3(2.4, 0.12, 2.8), "stone_limestone", false)
 	for side: float in [-1.0, 1.0]:
 		kit.box(architecture, "garden_path_edge", Vector3(side * 1.35, 0.08, -8.2), Vector3(0.16, 0.16, 2.8), "stone_dark", false)
+	kit.cylinder(architecture, "garden_table_leg", Vector3(0.0, 0.38, -11.0), 0.22, 0.76, "stone_dark", true, Vector3.ZERO, true, 10)
+	kit.cylinder(architecture, "garden_table_top", Vector3(0.0, 0.80, -11.0), 0.82, 0.12, "stone_limestone", true, Vector3.ZERO, true, 24)
+	for side: float in [-1.0, 1.0]:
+		kit.cylinder(architecture, "garden_stool", Vector3(side * 1.15, 0.28, -11.0), 0.30, 0.56, "stone_limestone", true, Vector3.ZERO, true, 12)
 	# Lattice windows in the garden wall and side walls; they give the garden
 	# scale and let the red walls read as built screens rather than blank slabs.
 	# Gate 8 S3: the rear-wall screens used to be buried inside the wall volume
@@ -482,11 +493,44 @@ func _build_rear_garden() -> void:
 		kit.box(architecture, "garden_wall_base", Vector3(side * 10.74, 0.28, -10.8), Vector3(0.12, 0.56, 3.4), "stone_dark", false)
 	kit.tree("distant_pine_west", Vector3(-14.5, 0.0, -17.8), 8.0, 2.6, 210, "leaf_card_dark", "leaf_card", "tree_bark", 91)
 	kit.tree("distant_pine_east", Vector3(14.0, 0.0, -17.2), 7.2, 2.4, 190, "leaf_card", "leaf_card_light", "tree_bark", 92)
-	# 装饰削减：西侧叠石、廊侧两株松、两处灌木与两座叠层石灯笼（含
-	# stone_lamp_01 授权模型）均已撤；水景仍是 _build_cultural_details 里的
-	# 矩形曲池。竹篱保留：它贴着后墙内面（z=-14.2，墙面 -14.3）作园墙压边，
-	# 不占展位、不挡 x=±9.6 台座线；园内夜间照度原本就由 garden_lantern_pool
-	# 提供，灯具位与光照参数未动。
+	# Rocks and bamboo; the garden water feature is the rectangular pond built
+	# in _build_cultural_details (the old round basin is gone).
+	for index in range(4):
+		var angle := TAU * float(index) / 4.0
+		var rock_size := 0.38 + 0.08 * float(index % 2)
+		var rock := MeshInstance3D.new()
+		rock.name = "garden_rock"
+		var rock_mesh := BoxMesh.new()
+		rock_mesh.size = Vector3(rock_size * 1.5, rock_size * 1.1, rock_size * 1.2)
+		rock.mesh = rock_mesh
+		rock.material_override = materials["stone_dark" if index % 2 == 0 else "stone_limestone"]
+		rock.position = Vector3(-6.8 + cos(angle) * 1.25, rock_size * 0.5, -12.6 + sin(angle) * 0.95)
+		rock.rotation = Vector3(0.06 * float(index), angle + 0.4, 0.08 * float(index % 2))
+		architecture.add_child(rock)
+		kit.sphere(architecture, "garden_rock_cap", Vector3(-6.8 + cos(angle) * 1.25, rock_size * 1.02, -12.6 + sin(angle) * 0.95), rock_size * 0.55, "stone_limestone").scale = Vector3(1.0, 0.4, 1.0)
+	# The side aisles carry the garden's pedestal lines, so the bamboo that
+	# used to stand at x=±7.6 is gone; the bamboo fence along the rear wall
+	# keeps the material note without blocking the exhibits.
+	# A pair of layered pines and low shrubs replace the old sphere-like
+	# planting. Both pines moved behind the pavilion, clear of the two
+	# pedestal lines at x=±9.6.
+	kit.tree("garden_pine_west", Vector3(-4.6, 0.0, -13.6), 5.8, 1.8, 380, "leaf_card_dark", "leaf_card", "tree_bark", 41)
+	kit.tree("garden_pine_east", Vector3(4.4, 0.0, -13.6), 5.2, 1.7, 320, "leaf_card", "leaf_card_light", "tree_bark", 77)
+	kit.shrub("pond_shrub", Vector3(5.6, 0.0, -12.9), 0.8, 0.85, 80, "leaf_card_light", 8)
+	kit.shrub("garden_shrub_west", Vector3(-5.6, 0.0, -12.9), 0.7, 0.75, 72, "leaf_card", 9)
+	# Layered stone lanterns give the garden a believable path rhythm. The
+	# west lantern moved to the path edge so it no longer sits in the pedestal
+	# line; the east one stays by the pavilion.
+	for lantern_pos in [Vector3(-3.0, 0.0, -8.2), Vector3(4.5, 0.0, -13.1)]:
+		_stone_lantern(lantern_pos)
+		# Gate 9 hero: authored stone_lamp_01 (0.56 x 1.1 x 0.56, floor pivot,
+		# scaled 1.35 to the 1.5 m legacy lantern height). The garden lantern
+		# pool omni is left as-is; the asset's own omni is deliberately not
+		# spawned here so the garden exposure stays at Gate 8 level.
+		var lamp_hero := _spawn_hero("stone_lamp_01", lantern_pos, 0.0,
+			Vector3(1.35, 1.35, 1.35), {"name": "hero_garden_stone_lamp"})
+		if lamp_hero != null:
+			_hide_legacy(["garden_lantern_"])
 
 
 func _build_paths_and_borders() -> void:
@@ -596,8 +640,10 @@ func _build_lighting() -> void:
 	# Passage soffit fill: the hanging 宫灯 in the gate are the visible fixtures,
 	# so the soffit only needs a soft warm bounce.
 	add_omni("gate_soffit_fill", Vector3(0.0, 3.7, 14.0), 0.42, 2.4, Color(1.0, 0.76, 0.48), false)
-	# 装饰削减：树木移除后，两盏只服务绿化的埋地灯（_tree_uplight）一并撤除；
-	# 园内其余灯具与光照参数未动。
+	# Tree uplights: visible fixture bodies plus a low grazing light so the
+	# garden canopies read at night instead of going flat.
+	_tree_uplight(Vector3(-7.8, 0.0, -10.45), 20.0)
+	_tree_uplight(Vector3(7.2, 0.0, -11.65), -25.0)
 	# Consolidated warm lantern pools instead of one omni per fixture.
 	add_omni("gate_lantern_pool", Vector3(0.0, 3.0, 14.0), 1.9, 7.0, Color(1.0, 0.52, 0.24), false)
 	# The pooled gate lantern omni is replaced by the two authored lantern omnis
@@ -642,8 +688,32 @@ func _build_lighting() -> void:
 
 
 func _build_props() -> void:
-	# 装饰削减：庭院两组竹丛与石池盆栽（含地被）已撤，庭院地面留白；廊下与
-	# 厅内坐具全部撤除，展厅不再设休息处，中轴保持通透。
+	# Only two shrunk bamboo planters survive, tucked into the rear corners.
+	# The old gate-side pair stood between the visitor and the east/west
+	# pedestal lines and hid both the exhibits and the chapter board.
+	_bamboo_cluster(Vector3(-7.9, 0.0, 4.9), 3, 1.7)
+	_bamboo_cluster(Vector3(7.9, 0.0, 4.9), 3, 1.7)
+	# Low stone planters under the bamboo: foot, tapered body, rim and soil.
+	for pos in [Vector3(-7.9, 0.0, 4.9), Vector3(7.9, 0.0, 4.9)]:
+		kit.chamfer_box(theme_props, "bamboo_planter_foot", Vector3(pos.x, 0.05, pos.z),
+			Vector3(1.56, 0.10, 1.16), "stone_base", 0.014, false, Vector3.ZERO, false)
+		kit.chamfer_box(theme_props, "bamboo_planter", Vector3(pos.x, 0.24, pos.z),
+			Vector3(1.42, 0.34, 1.02), "stone_dark", 0.026, false, Vector3.ZERO, false)
+		kit.chamfer_box(theme_props, "bamboo_planter_rim", Vector3(pos.x, 0.425, pos.z),
+			Vector3(1.58, 0.09, 1.18), "stone_trim", 0.016, false, Vector3.ZERO, false)
+		kit.box(theme_props, "bamboo_soil", Vector3(pos.x, 0.455, pos.z), Vector3(1.3, 0.04, 0.9), "soil", false)
+		kit.shrub("planter_groundcover", pos, 0.55, 0.30, 28, "leaf_card_dark", 13)
+	# Vertical banners at the courtyard entrance.
+	for side: float in [-1.0, 1.0]:
+		var banner := Node3D.new()
+		banner.name = "banner_%s" % side
+		banner.position = Vector3(side * 5.6, 0.0, 12.5)
+		theme_props.add_child(banner)
+		kit.box(banner, "banner_post", Vector3(0.0, 1.9, 0.0), Vector3(0.08, 3.8, 0.08), TIMBER, false)
+		kit.box(banner, "banner_cloth", Vector3(0.0, 2.6, -0.03), Vector3(0.9, 2.2, 0.03), RED, false)
+		kit.box(banner, "banner_hem", Vector3(0.0, 1.52, -0.03), Vector3(0.94, 0.08, 0.04), "brass_dark", false)
+		kit.box(banner, "banner_rod", Vector3(0.0, 3.72, 0.0), Vector3(1.06, 0.08, 0.08), "brass_dark", false)
+	# The courtyard axis stays clear; seating lives in the covered corridors.
 	# A pair of standing palace lanterns frames the gate approach, pushed out
 	# to the side walls so they no longer crowd the pedestal line.
 	for side: float in [-1.0, 1.0]:
@@ -661,8 +731,9 @@ func _build_cultural_details() -> void:
 	# and the exhibit tour points clear.
 	# Gate 9 final pass: the two stacked-primitive guardian lions were removed
 	# for the same reason (their mane curls read as a pile of discs up close).
-	# 装饰削减：庭院中两尊铜鼎已撤，中轴只留御路铺装；
-	# 正殿供台器座（_altar_still_life）属功能陈设，保留。
+	# Bronze incense burners flank the hall steps.
+	_bronze_ding(Vector3(-1.35, 0.0, 6.4))
+	_bronze_ding(Vector3(1.35, 0.0, 6.4))
 	# A carved imperial-way slab on the axis and an off-axis pair of stone
 	# pillars (经幢) frame the walk without narrowing it.
 	kit.box(architecture, "imperial_way", Vector3(0.0, 0.03, 6.55), Vector3(2.2, 0.07, 2.4), "stone_limestone", false)
@@ -671,7 +742,7 @@ func _build_cultural_details() -> void:
 	for row in range(4):
 		for col in range(3):
 			kit.box(architecture, "imperial_way_relief", Vector3(-0.62 + float(col) * 0.62, 0.078, 5.75 + float(row) * 0.52), Vector3(0.34, 0.012, 0.3), "stone_dark", false, Vector3.ZERO, false)
-	# Hall: caisson ceiling, 博古架, wall scrolls. Gate 8 removed the two
+	# Hall: caisson ceiling, scholar's furniture, shelves. Gate 8 removed the two
 	# couplet boards and their calligraphy (text whitelist: exhibit labels plus
 	# one entrance identity plate per venue only).
 	_caisson_ceiling(Vector3(0.0, 6.62, -1.5))
@@ -682,16 +753,22 @@ func _build_cultural_details() -> void:
 	_bogu_shelf(-12.18, 0.6)
 	_bogu_shelf(12.18, -3.4)
 	_bogu_shelf(12.18, 0.6)
-	# 装饰削减：明式椅、茶案与铜钟（厅内独立陈设）已撤，殿内只留博古架、
-	# 挂轴与供台。
+	_ming_chair(Vector3(-10.6, 0.0, 2.35), -90.0)
+	_ming_chair(Vector3(-10.6, 0.0, 1.05), -90.0)
+	_ming_table(Vector3(-10.6, 0.0, 1.7))
+	_ming_chair(Vector3(10.6, 0.0, 2.35), 90.0)
+	_ming_chair(Vector3(10.6, 0.0, 1.05), 90.0)
+	_ming_table(Vector3(10.6, 0.0, 1.7))
+	_bronze_bell(Vector3(11.7, 0.0, 3.0))
 	_hanging_scroll(Vector3(-12.72, 3.55, -1.4), 90.0)
 	_hanging_scroll(Vector3(12.72, 3.55, -1.4), -90.0)
 	# Altar still life under the moon gate.
 	_altar_still_life(Vector3(0.0, 0.92, -4.72))
-	# Loft: bookcases and scrolls (the tea table and the guqin table group are
-	# gone). All scrolls sit 2 cm off their wall face and carry a timber rod and
-	# brass caps, so they read as hung objects instead of floating white
-	# rectangles.
+	# Loft: tea table, cushions, guqin, bookcases, scrolls. All scrolls sit
+	# 2 cm off their wall face and carry a timber rod and brass caps, so they
+	# read as hung objects instead of floating white rectangles.
+	_tea_table(Vector3(-1.5, 3.8, -4.85))
+	_guqin(Vector3(1.7, 3.8, -4.95))
 	_bookcase(Vector3(-6.9, 3.8, -6.58), 0.0)
 	_bookcase(Vector3(6.9, 3.8, -6.58), 0.0)
 	_hanging_scroll(Vector3(-2.35, 5.0, -6.73), 0.0)
@@ -699,11 +776,14 @@ func _build_cultural_details() -> void:
 	_horizontal_scroll(Vector3(0.0, 5.25, -6.73))
 	_hanging_scroll(Vector3(-4.3, 2.45, -6.73), 0.0)
 	_hanging_scroll(Vector3(4.3, 2.45, -6.73), 0.0)
-	# Rear garden: the pond with its stone bridge plus the bamboo fence along the
-	# rear wall. The banana clusters, the 无字碑 stele, the pines and the stone
-	# lanterns are gone: they crowded the two pedestal lines and the pavilion.
+	# Rear garden: a real pond with a stone bridge, banana plants, bamboo
+	# fence and a garden stele. The banana clusters moved inward, away from
+	# the two pedestal lines that run along the side walls.
 	_garden_pond()
+	_banana_cluster(Vector3(-4.2, 0.0, -8.9), 1.4)
+	_banana_cluster(Vector3(5.8, 0.0, -7.9), 1.2)
 	_bamboo_fence(-14.2, -8.6, 8.6)
+	_garden_stele(Vector3(-6.4, 0.0, -9.4))
 	# Stepping stones from the moon gate to the pavilion.
 	for index in range(7):
 		var t := float(index) / 6.0
@@ -789,6 +869,39 @@ func _disable_mesh_shadows(node: Node) -> void:
 		mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for child in node.get_children():
 		_disable_mesh_shadows(child)
+
+
+func _bronze_ding(base: Vector3) -> void:
+	# 三足圆鼎: three cast legs, a ringed body, two upright ears, a domed lid with
+	# a lotus knob and a dull ember inside. Built from patina parts, not one
+	# stacked cylinder.
+	var group := Node3D.new()
+	group.name = "bronze_ding"
+	group.position = base
+	architecture.add_child(group)
+	kit.add_collision_box(base + Vector3(0.0, 0.55, 0.0), Vector3(0.94, 1.1, 0.94), Vector3.ZERO, "bronze_ding")
+	# 石座 + three legs with a slight outward splay.
+	kit.detail_cylinder(group, "ding_base", Vector3(0.0, 0.05, 0.0), 0.44, 0.46, 0.10, "stone_dark", Vector3.ZERO, false, 20)
+	for index in range(3):
+		var angle := TAU * float(index) / 3.0 + PI * 0.5
+		kit.detail_cylinder(group, "ding_leg", Vector3(cos(angle) * 0.27, 0.26, sin(angle) * 0.27),
+			0.055, 0.085, 0.34, "patina_bronze",
+			Vector3(cos(angle) * 0.10, 0.0, -sin(angle) * 0.10), false, 10)
+	# Body, rim and two cast bands.
+	kit.detail_cylinder(group, "ding_body", Vector3(0.0, 0.66, 0.0), 0.42, 0.33, 0.46, "patina_bronze", Vector3.ZERO, false, 20)
+	kit.detail_cylinder(group, "ding_rim", Vector3(0.0, 0.91, 0.0), 0.455, 0.445, 0.07, "bronze_green", Vector3.ZERO, false, 20)
+	for band_y: float in [0.55, 0.72]:
+		kit.detail_cylinder(group, "ding_band", Vector3(0.0, band_y, 0.0), 0.415, 0.40, 0.022, "brass_dark", Vector3.ZERO, false, 20)
+	# Upright ears.
+	for side: float in [-1.0, 1.0]:
+		kit.chamfer_box(group, "ding_ear", Vector3(side * 0.36, 1.04, 0.0), Vector3(0.075, 0.22, 0.13), "patina_bronze", 0.012, false, Vector3(0.0, 0.0, side * -0.15), false)
+		kit.chamfer_box(group, "ding_ear_top", Vector3(side * 0.30, 1.15, 0.0), Vector3(0.18, 0.07, 0.11), "patina_bronze", 0.010, false, Vector3.ZERO, false)
+	# Domed lid with a lotus knob.
+	kit.detail_cylinder(group, "ding_lid", Vector3(0.0, 0.99, 0.0), 0.30, 0.37, 0.10, "patina_bronze", Vector3.ZERO, false, 20)
+	kit.detail_cylinder(group, "ding_lid_top", Vector3(0.0, 1.06, 0.0), 0.20, 0.28, 0.05, "patina_bronze", Vector3.ZERO, false, 16)
+	kit.sphere(group, "ding_knob", Vector3(0.0, 1.14, 0.0), 0.07, "brass_dark")
+	# Ember inside the rim: burning incense is the only light in the vessel.
+	_box_material(group, "ding_ember", Vector3(0.0, 0.945, 0.0), Vector3(0.10, 0.02, 0.10), _cove_material())
 
 
 func _caisson_ceiling(center: Vector3) -> void:
@@ -934,6 +1047,48 @@ func _bogu_shelf(x: float, z: float) -> void:
 	kit.box(group, "shelf_book", Vector3(0.25, 1.48, 0.02), Vector3(0.36, 0.12, 0.24), "accent_rust", false)
 
 
+func _ming_chair(position: Vector3, yaw: float) -> void:
+	var group := Node3D.new()
+	group.name = "ming_chair"
+	group.position = position
+	group.rotation.y = deg_to_rad(yaw)
+	theme_props.add_child(group)
+	kit.box(group, "chair_seat", Vector3(0.0, 0.46, 0.0), Vector3(0.52, 0.07, 0.5), "walnut", false)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			kit.box(group, "chair_leg", Vector3(sx * 0.21, 0.23, sz * 0.2), Vector3(0.06, 0.46, 0.06), "walnut", false)
+	for sx: float in [-1.0, 1.0]:
+		kit.box(group, "chair_back_post", Vector3(sx * 0.22, 0.78, 0.24), Vector3(0.06, 0.66, 0.06), "walnut", false)
+		kit.box(group, "chair_arm", Vector3(sx * 0.24, 0.66, 0.02), Vector3(0.06, 0.06, 0.44), "walnut", false)
+	kit.box(group, "chair_back_splat", Vector3(0.0, 0.85, 0.25), Vector3(0.4, 0.4, 0.04), "walnut_light", false)
+	kit.box(group, "chair_back_rail", Vector3(0.0, 1.08, 0.25), Vector3(0.46, 0.08, 0.05), "walnut", false)
+
+
+func _ming_table(position: Vector3) -> void:
+	kit.box(theme_props, "tea_table_top", position + Vector3(0.0, 0.48, 0.0), Vector3(0.62, 0.07, 1.15), "walnut", false)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			kit.box(theme_props, "tea_table_leg", position + Vector3(sx * 0.24, 0.23, sz * 0.5), Vector3(0.06, 0.46, 0.06), "walnut", false)
+	kit.cylinder(theme_props, "tea_cup", position + Vector3(-0.1, 0.54, -0.2), 0.05, 0.08, "plinth_white", false, Vector3.ZERO, false, 10)
+	kit.cylinder(theme_props, "tea_cup", position + Vector3(0.1, 0.54, 0.15), 0.05, 0.08, "plinth_white", false, Vector3.ZERO, false, 10)
+	kit.sphere(theme_props, "tea_pot", position + Vector3(0.02, 0.57, -0.02), 0.09, "bronze_green")
+
+
+func _bronze_bell(base: Vector3) -> void:
+	var group := Node3D.new()
+	group.name = "bronze_bell"
+	group.position = base
+	architecture.add_child(group)
+	kit.box(group, "bell_base", Vector3(0.0, 0.14, 0.0), Vector3(0.9, 0.28, 0.7), "stone_dark", false)
+	kit.add_collision_transform(base + Vector3(0.0, 0.14, 0.0), Basis(), Vector3(0.9, 0.28, 0.7), "bell_base")
+	for side: float in [-1.0, 1.0]:
+		kit.box(group, "bell_post", Vector3(side * 0.36, 1.25, 0.0), Vector3(0.12, 2.2, 0.12), "dark_timber", false)
+	kit.box(group, "bell_beam", Vector3(0.0, 2.32, 0.0), Vector3(0.98, 0.16, 0.16), "dark_timber", false)
+	kit.cylinder(group, "bell_body", Vector3(0.0, 1.8, 0.0), 0.3, 0.72, "bronze_green", false, Vector3.ZERO, true, 16)
+	kit.cylinder(group, "bell_mouth", Vector3(0.0, 1.44, 0.0), 0.36, 0.08, "brass_dark", false, Vector3.ZERO, true, 16)
+	kit.sphere(group, "bell_handle", Vector3(0.0, 2.2, 0.0), 0.12, "bronze_green")
+
+
 func _hanging_scroll(position: Vector3, yaw: float) -> void:
 	# A framed 立轴: procedural ink-wash landscape on paper, silk mounting,
 	# timber rods with brass caps. No glyphs are ever drawn.
@@ -949,6 +1104,29 @@ func _altar_still_life(top: Vector3) -> void:
 	for side: float in [-1.0, 1.0]:
 		kit.cylinder(architecture, "altar_candle", top + Vector3(side * 0.9, 0.2, 0.0), 0.05, 0.4, "brass_dark", false, Vector3.ZERO, false, 8)
 		kit.cylinder(architecture, "altar_vase", top + Vector3(side * 1.5, 0.26, 0.0), 0.12, 0.52, "jade_tile", false, Vector3.ZERO, false, 12)
+
+
+func _tea_table(base: Vector3) -> void:
+	kit.box(theme_props, "tea_table_low", base + Vector3(0.0, 0.2, 0.0), Vector3(1.45, 0.08, 0.82), "oak", false)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			kit.box(theme_props, "tea_table_low_leg", base + Vector3(sx * 0.62, 0.1, sz * 0.32), Vector3(0.07, 0.2, 0.07), "walnut", false)
+	for side: float in [-1.0, 1.0]:
+		kit.box(theme_props, "tea_cushion", base + Vector3(0.0, 0.06, side * 0.78), Vector3(0.62, 0.12, 0.62), "red_lacquer", false)
+	kit.cylinder(theme_props, "tea_set_pot", base + Vector3(-0.25, 0.3, 0.05), 0.09, 0.14, "bronze_green", false, Vector3.ZERO, false, 12)
+	kit.cylinder(theme_props, "tea_set_cup", base + Vector3(0.2, 0.27, -0.1), 0.05, 0.08, "plinth_white", false, Vector3.ZERO, false, 10)
+	kit.cylinder(theme_props, "tea_set_cup", base + Vector3(0.36, 0.27, 0.12), 0.05, 0.08, "plinth_white", false, Vector3.ZERO, false, 10)
+
+
+func _guqin(base: Vector3) -> void:
+	kit.box(theme_props, "guqin_table", base + Vector3(0.0, 0.32, 0.0), Vector3(1.7, 0.08, 0.5), "walnut", false)
+	for sx: float in [-1.0, 1.0]:
+		for sz: float in [-1.0, 1.0]:
+			kit.box(theme_props, "guqin_table_leg", base + Vector3(sx * 0.72, 0.16, sz * 0.18), Vector3(0.07, 0.32, 0.07), "walnut", false)
+	kit.box(theme_props, "guqin_body", base + Vector3(0.0, 0.4, 0.0), Vector3(1.45, 0.06, 0.22), "dark_timber", false)
+	for index in range(7):
+		kit.box(theme_props, "guqin_string", base + Vector3(0.0, 0.435, -0.08 + float(index) * 0.027), Vector3(1.36, 0.004, 0.006), "brass_dark", false, Vector3.ZERO, false)
+	kit.box(theme_props, "guqin_bridge", base + Vector3(0.55, 0.44, 0.0), Vector3(0.03, 0.03, 0.2), "brass_dark", false)
 
 
 func _bookcase(base: Vector3, yaw: float) -> void:
@@ -999,6 +1177,30 @@ func _garden_pond() -> void:
 	kit.shrub("pond_reeds", Vector3(center.x - 2.0, 0.1, center.y + 1.2), 0.6, 0.9, 60, "leaf_card", 31)
 
 
+func _banana_cluster(base: Vector3, scale: float) -> void:
+	# 芭蕉: a short trunk with a fan of large leaf cards. The cards use the
+	# shared leaf material so the silhouette stays organic at close range.
+	kit.cylinder(architecture, "banana_trunk", base + Vector3(0.0, 0.7 * scale, 0.0), 0.11 * scale, 1.4 * scale, "bamboo_culm", false, Vector3.ZERO, true, 8)
+	var leaf_mesh := QuadMesh.new()
+	leaf_mesh.size = Vector2(1.15 * scale, 0.42 * scale)
+	var transforms: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(base.x * 37.0 + base.z * 53.0)
+	for index in range(9):
+		var angle := TAU * float(index) / 9.0 + rng.randf_range(-0.18, 0.18)
+		var tilt := rng.randf_range(-0.55, 0.2)
+		var basis := Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, tilt)
+		var offset := Vector3(cos(angle) * 0.32 * scale, (1.35 + rng.randf_range(-0.1, 0.35)) * scale, sin(angle) * 0.32 * scale)
+		transforms.append(Transform3D(basis, base + offset))
+	kit.multimesh("banana_leaves", leaf_mesh, "leaf_card_dark", transforms, false)
+	for index in range(6):
+		var angle := TAU * float(index) / 6.0 + 0.3
+		var basis := Basis(Vector3.UP, angle) * Basis(Vector3.RIGHT, rng.randf_range(-0.2, 0.35))
+		var offset := Vector3(cos(angle) * 0.28 * scale, (0.95 + rng.randf_range(-0.15, 0.3)) * scale, sin(angle) * 0.28 * scale)
+		transforms.append(Transform3D(basis, base + offset))
+	kit.multimesh("banana_leaves_light", leaf_mesh, "leaf_card", transforms, false)
+
+
 func _bamboo_fence(z: float, x_start: float, x_end: float) -> void:
 	# Low bamboo fence along the garden wall base, one MultiMesh draw.
 	var post_mesh := CylinderMesh.new()
@@ -1016,6 +1218,25 @@ func _bamboo_fence(z: float, x_start: float, x_end: float) -> void:
 	kit.multimesh("garden_fence_posts", post_mesh, "tree_bark_light", transforms, false)
 	for level in range(2):
 		kit.beam_between("garden_fence_rail", Vector3(x_start, 0.34 + float(level) * 0.28, z), Vector3(x_end, 0.34 + float(level) * 0.28, z), 0.035, "tree_bark_light", false, 0.04)
+
+
+func _garden_stele(base: Vector3) -> void:
+	# A 无字碑: a blank carved stone with a recessed panel and a bronze stud.
+	# No fake inscription strokes are ever drawn.
+	var group := Node3D.new()
+	group.name = "garden_stele"
+	group.position = base
+	group.rotation.y = deg_to_rad(90.0)
+	architecture.add_child(group)
+	kit.box(group, "garden_stele_base", Vector3(0.0, 0.14, 0.0), Vector3(1.0, 0.28, 0.55), "stone_dark", false)
+	kit.box(group, "garden_stele_slab", Vector3(0.0, 0.98, 0.0), Vector3(0.78, 1.4, 0.2), "stone_limestone", false)
+	kit.box(group, "garden_stele_cap", Vector3(0.0, 1.72, 0.0), Vector3(0.9, 0.12, 0.3), "stone_limestone", false)
+	kit.chamfer_box(group, "garden_stele_panel", Vector3(0.0, 1.0, -0.108), Vector3(0.54, 0.98, 0.016), "stone_trim", 0.006, false, Vector3.ZERO, false)
+	for side: float in [-1.0, 1.0]:
+		kit.chamfer_box(group, "garden_stele_rail", Vector3(side * 0.31, 1.0, -0.118), Vector3(0.06, 1.08, 0.02), "stone_dark", 0.006, false, Vector3.ZERO, false)
+	kit.chamfer_box(group, "garden_stele_rail", Vector3(0.0, 1.52, -0.118), Vector3(0.70, 0.06, 0.02), "stone_dark", 0.006, false, Vector3.ZERO, false)
+	kit.chamfer_box(group, "garden_stele_rail", Vector3(0.0, 0.48, -0.118), Vector3(0.70, 0.06, 0.02), "stone_dark", 0.006, false, Vector3.ZERO, false)
+	kit.detail_cylinder(group, "garden_stele_stud", Vector3(0.0, 1.28, -0.126), 0.05, 0.06, 0.03, "brass_dark", Vector3(PI * 0.5, 0.0, 0.0), false, 10)
 
 
 # ---------------------------------------------------------------------------
@@ -1072,6 +1293,95 @@ func _lattice_panel(position: Vector3, width: float, height: float, yaw: float, 
 		kit.chamfer_box(group, "lattice_kick_bead", Vector3(0.0, -height * 0.5 + frame + kick_height, 0.048),
 			Vector3(inner_width, 0.035, 0.02), "brass_dark", 0.006, false, Vector3.ZERO, false)
 	return group
+
+
+func _bench(position: Vector3, yaw: float, leg_material: String, seat_material: String) -> void:
+	var group := Node3D.new()
+	group.name = "bench"
+	group.position = position
+	group.rotation.y = deg_to_rad(yaw)
+	architecture.add_child(group)
+	kit.box(group, "bench_seat", Vector3(0.0, 0.48, 0.0), Vector3(2.4, 0.13, 0.6), seat_material, false)
+	for side in [-0.9, 0.9]:
+		kit.box(group, "bench_leg", Vector3(side, 0.24, 0.0), Vector3(0.18, 0.48, 0.5), leg_material, false)
+	kit.box(group, "bench_brace", Vector3(0.0, 0.12, 0.0), Vector3(2.0, 0.1, 0.12), leg_material, false)
+	# Gate 9 hero: authored walnut bench (bench_walnut_01, 1.8 x 0.46 x 0.53,
+	# floor pivot) at the same 2.4 m footprint; legacy bench hidden on success.
+	var bench_hero := _spawn_hero("bench_walnut_01", position, yaw,
+		Vector3(2.4 / 1.8, 1.0, 1.0), {"name": "hero_bench"})
+	if bench_hero != null:
+		group.visible = false
+
+
+func _bamboo_cluster(position: Vector3, stalk_count: int, height: float) -> void:
+	var trunk_transforms: Array[Transform3D] = []
+	var node_transforms: Array[Transform3D] = []
+	var leaf_transforms: Array[Transform3D] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(position.x * 97.0 + position.z * 131.0 + stalk_count)
+	for index in range(stalk_count):
+		var offset := Vector3(rng.randf_range(-0.8, 0.8), 0.0, rng.randf_range(-0.7, 0.7))
+		var h := height * rng.randf_range(0.75, 1.15)
+		var scale := Vector3(1.0, h / 3.2, 1.0)
+		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)) * Basis.from_scale(scale)
+		trunk_transforms.append(Transform3D(basis, position + offset + Vector3(0.0, h * 0.5, 0.0)))
+		for node_index in range(4):
+			var node_y := h * (0.22 + 0.19 * float(node_index))
+			node_transforms.append(Transform3D(Basis(Vector3.UP, 0.0), position + offset + Vector3(0.0, node_y, 0.0)))
+		for leaf in range(52):
+			var lpos := position + offset + Vector3(rng.randf_range(-0.75, 0.75), h * rng.randf_range(0.50, 1.02), rng.randf_range(-0.75, 0.75))
+			var ls := rng.randf_range(0.42, 0.78)
+			var leaf_basis := Basis.from_euler(Vector3(rng.randf_range(-1.1, 1.1), rng.randf_range(0.0, TAU), rng.randf_range(-0.8, 0.8))).scaled(Vector3(ls, ls, ls))
+			leaf_transforms.append(Transform3D(leaf_basis, lpos))
+	var trunk := CylinderMesh.new()
+	trunk.top_radius = 0.045
+	trunk.bottom_radius = 0.065
+	trunk.height = 3.2
+	trunk.radial_segments = 6
+	kit.multimesh("bamboo_trunks", trunk, BARK, trunk_transforms)
+	var node_mesh := CylinderMesh.new()
+	node_mesh.top_radius = 0.075
+	node_mesh.bottom_radius = 0.075
+	node_mesh.height = 0.028
+	node_mesh.radial_segments = 8
+	if not node_transforms.is_empty():
+		kit.multimesh("bamboo_nodes", node_mesh, "dark_timber", node_transforms)
+	# Hundreds of small leaf cards read as bamboo foliage close to the camera.
+	var leaf_mesh := QuadMesh.new()
+	leaf_mesh.size = Vector2(0.14, 0.30)
+	var light_transforms: Array[Transform3D] = []
+	for index in range(leaf_transforms.size()):
+		if rng.randf() < 0.35:
+			light_transforms.append(leaf_transforms[index])
+	kit.multimesh("bamboo_leaves", leaf_mesh, "leaf_card", leaf_transforms)
+	if not light_transforms.is_empty():
+		kit.multimesh("bamboo_leaves_light", leaf_mesh, "leaf_card_light", light_transforms)
+
+
+func _stone_lantern(base: Vector3) -> void:
+	# 石灯笼: plinth, shaft with a shoulder ring, fire box on four posts, layered
+	# stone roof and a carved finial.
+	kit.chamfer_box(architecture, "garden_lantern_base", base + Vector3(0.0, 0.09, 0.0),
+		Vector3(0.72, 0.18, 0.72), "stone_base", 0.016, false, Vector3.ZERO, false)
+	kit.detail_cylinder(architecture, "garden_lantern_shaft", base + Vector3(0.0, 0.58, 0.0),
+		0.13, 0.17, 0.80, "stone_limestone", Vector3.ZERO, false, 8)
+	kit.chamfer_box(architecture, "garden_lantern_platform", base + Vector3(0.0, 1.02, 0.0),
+		Vector3(0.66, 0.10, 0.66), "stone_dark", 0.012, false, Vector3.ZERO, false)
+	_cylinder_material(architecture, "garden_lantern_glow", base + Vector3(0.0, 1.33, 0.0),
+		0.20, 0.20, 0.44, _lamp_paper_material(), Vector3.ZERO, 6)
+	for index in range(4):
+		var angle := TAU * float(index) / 4.0 + PI * 0.25
+		kit.chamfer_box(architecture, "garden_lantern_post",
+			base + Vector3(cos(angle) * 0.23, 1.33, sin(angle) * 0.23),
+			Vector3(0.07, 0.50, 0.07), "dark_timber", 0.006, false, Vector3.ZERO, false)
+	kit.detail_cylinder(architecture, "garden_lantern_roof", base + Vector3(0.0, 1.62, 0.0),
+		0.02, 0.46, 0.20, ROOF, Vector3.ZERO, false, 6)
+	kit.detail_cylinder(architecture, "garden_lantern_roof_band", base + Vector3(0.0, 1.52, 0.0),
+		0.48, 0.48, 0.05, "stone_dark", Vector3.ZERO, false, 6)
+	kit.sphere(architecture, "garden_lantern_finial", base + Vector3(0.0, 1.78, 0.0), 0.09, "stone_limestone")
+	for side: float in [-1.0, 1.0]:
+		kit.chamfer_box(architecture, "garden_lantern_wing",
+			base + Vector3(side * 0.48, 1.58, 0.0), Vector3(0.20, 0.05, 0.24), "stone_limestone", 0.008, false, Vector3.ZERO, false)
 
 
 # ---------------------------------------------------------------------------
@@ -1558,6 +1868,14 @@ func _round_lattice_window(center: Vector3, radius: float, yaw: float) -> void:
 		kit.chamfer_box(group, "window_bar", perpendicular * offset + Vector3(0.0, 0.0, 0.012),
 			Vector3(2.0 * half, 0.032, 0.026), TIMBER, 0.006, false, Vector3(0.0, 0.0, angle), false)
 	kit.detail_cylinder(group, "window_boss", Vector3(0.0, 0.0, 0.026), 0.07, 0.09, 0.022, "brass_dark", Vector3(PI * 0.5, 0.0, 0.0), false, 12)
+
+
+## Garden tree uplight: a visible in-ground can fixture plus a small grazing
+## light into the canopy trunk.
+func _tree_uplight(base: Vector3, yaw_degrees: float) -> void:
+	kit.light_fixture(theme_props, "tree_uplight", base + Vector3(0.0, 0.01, 0.0),
+		"uplight", "dark_steel", "lens_warm", yaw_degrees, 1.5)
+	add_omni("tree_uplight_pool", base + Vector3(0.0, 0.55, 0.0), 0.55, 3.4, Color(1.0, 0.76, 0.48), false)
 
 
 ## 石鼓柱础: square plinth, carved drum and a collar ring under a timber column.
