@@ -1,6 +1,48 @@
 {
   "version": "gate9-assets/1",
   "assets": {
+    "arm_chair_modern_01": {
+      "id": "arm_chair_modern_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/arm_chair_modern_01.glb",
+      "dimensions_m": [
+        0.8203,
+        1.0229,
+        0.9866
+      ],
+      "center_m": [
+        0.0034,
+        0.5118,
+        -0.0822
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 7508,
+        "lod1": 2833,
+        "lod2": 1175
+      },
+      "materials": [
+        "ph_modern_arm_chair_01_modern_arm_chair_01_legs",
+        "ph_modern_arm_chair_01_modern_arm_chair_01_pillow"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "261d2e8f9f2e165f55ad1df490549311cf8a093687ec5580de75cd0a975e53c6",
+      "bytes": 386612,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "auditorium_seat_01": {
       "id": "auditorium_seat_01",
       "category": "campus",
@@ -56,6 +98,170 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_campus.py",
       "import_note": "LOD 8/20 m (repeated MultiMesh furniture). Collision: 1 box 0.50x1.05x0.52 (centre y=0.525, z=-0.02). Materials: fabric_velvet_red (座垫/靠背垫/头枕/前卷边), metal_cast_iron (底脚/支腿/靠背壳/扶手立柱), wood_oak_plank (扶手), metal_brass_brushed (扶手铜头/空白排号牌). 项目 authored：礼堂座椅多部件（0.5 m 宽 seat），适合 MultiMesh 批处理；排号牌不写文字（避免伪文字）。",
+      "imported": false
+    },
+    "bamboo_clump_01": {
+      "id": "bamboo_clump_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/bamboo_clump_01.glb",
+      "dimensions_m": [
+        0.8853,
+        1.8895,
+        0.8889
+      ],
+      "center_m": [
+        -0.006,
+        -0.006,
+        -0.001
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 16000,
+        "lod1": 4499,
+        "lod2": 1569
+      },
+      "materials": [
+        "ph_bamboo_clump_mint"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "58acf0293befb273aed6f89f15558943653a8721317372b18b74da2b3013918a",
+      "bytes": 877960,
+      "license": "CC0-1.0 (mint.gg)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "bamboo_grove_01": {
+      "id": "bamboo_grove_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/bamboo_grove_01.glb",
+      "dimensions_m": [
+        3.8821,
+        6.8712,
+        3.7527
+      ],
+      "center_m": [
+        0.0,
+        3.4356,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 8.0,
+        "lod2_begin": 20.0
+      },
+      "triangles": {
+        "lod0": 17306,
+        "lod1": 6999,
+        "lod2": 731
+      },
+      "materials": [
+        "ph_bamboo_grove_grab3d"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "1c488a648b7f773b22b73e53b162d75115f724a89daf4dd87cd98d9cc153673b",
+      "bytes": 1146704,
+      "license": "CC0-1.0 (grab3d.com)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "bamboo_stalk_01": {
+      "id": "bamboo_stalk_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/bamboo_stalk_01.glb",
+      "dimensions_m": [
+        1.1138,
+        2.1403,
+        1.1436
+      ],
+      "center_m": [
+        0.0,
+        1.0701,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 15000,
+        "lod1": 4199,
+        "lod2": 1510
+      },
+      "materials": [
+        "ph_bamboo_stalk_grab3d"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "646bc89d836863d394c045be59e867bc7ccd4f1477bbf60e206f78ba933fcc74",
+      "bytes": 887716,
+      "license": "CC0-1.0 (grab3d.com)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "basket_wicker_01": {
+      "id": "basket_wicker_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/basket_wicker_01.glb",
+      "dimensions_m": [
+        0.3832,
+        0.1174,
+        0.295
+      ],
+      "center_m": [
+        -0.0003,
+        0.0578,
+        -0.0004
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 10126,
+        "lod1": 2163,
+        "lod2": 690
+      },
+      "materials": [
+        "ph_wicker_basket_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "091f557ae3a87e3ef34e78c0f3fce3a08d43cee728678fa0c3278852ac4212a5",
+      "bytes": 489320,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "bench_leather_01": {
@@ -115,6 +321,47 @@
       "import_note": "LOD0 1.6k tri; -col 1 box 1.64x0.52x0.58 on floor; walnut frame + brass reveal + domed leather cushion with piping/tuft buttons + tapered brass legs; fabric_leather_brown + wood_walnut_veneer + metal_brass_brushed.",
       "imported": false
     },
+    "bench_painted_wood_01": {
+      "id": "bench_painted_wood_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/bench_painted_wood_01.glb",
+      "dimensions_m": [
+        1.1649,
+        0.8893,
+        0.4965
+      ],
+      "center_m": [
+        0.0064,
+        0.4441,
+        -0.0054
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 630,
+        "lod1": 630,
+        "lod2": 616
+      },
+      "materials": [
+        "ph_painted_wooden_bench"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "0b22977516bd1400b04fd740d675833617f627c74af5a6e40067ddaf4db0c184",
+      "bytes": 90312,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "bench_steel_wood_01": {
       "id": "bench_steel_wood_01",
       "category": "furniture",
@@ -170,6 +417,50 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_furniture.py",
       "import_note": "LOD0 1.4k tri; -col 1 box 1.62x0.47x0.54 on floor; 4 oak slats + blackened steel side frames/gussets/braces + brass cap plates and rivets; wood_oak_plank + metal_steel_blackened + metal_brass_brushed; pivot floor_center.",
+      "imported": false
+    },
+    "bench_street_modular_01": {
+      "id": "bench_street_modular_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/bench_street_modular_01.glb",
+      "dimensions_m": [
+        4.34,
+        0.95,
+        0.7704
+      ],
+      "center_m": [
+        -0.19,
+        0.475,
+        0.0148
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 6456,
+        "lod1": 4778,
+        "lod2": 1510
+      },
+      "materials": [
+        "ph_modular_street_seating_modular_street_seating_armre",
+        "ph_modular_street_seating_modular_street_seating_conne",
+        "ph_modular_street_seating_modular_street_seating_suppo",
+        "ph_modular_street_seating_modular_street_seating_timbe"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "0494155458f83d65b24edf1d9a1d327c456bdef57f2946113d05012ce61d38bc",
+      "bytes": 475476,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "bench_walnut_01": {
@@ -448,6 +739,337 @@
       "import_note": "LOD0/1/2 auto-decimated; collision=window opening box (1.60x1.26x0.24 m, centre y=0.30); authored double-sided architrave + backband, reveal linings, corner blocks, oak stool + apron, sloped limestone exterior sill with steel drip; pivot = sill centre, +Z = interior face.",
       "imported": false
     },
+    "chalkboard_standing_01": {
+      "id": "chalkboard_standing_01",
+      "category": "campus",
+      "path": "res://assets/library/assets/campus/chalkboard_standing_01.glb",
+      "dimensions_m": [
+        0.9195,
+        1.509,
+        0.7587
+      ],
+      "center_m": [
+        0.0136,
+        0.7545,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2372,
+        "lod1": 160,
+        "lod2": 160
+      },
+      "materials": [
+        "ph_standing_chalkboard_01_standing_chalkboard_01_board",
+        "ph_standing_chalkboard_01_standing_chalkboard_01_frame"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "0504ee51f94640a9df86282a0dae3568a6dbeeadab273421502e0dcbf0aaff67",
+      "bytes": 131760,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "chinese_commode_01": {
+      "id": "chinese_commode_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/chinese_commode_01.glb",
+      "dimensions_m": [
+        4.4905,
+        2.0199,
+        1.1699
+      ],
+      "center_m": [
+        -0.0014,
+        1.0099,
+        -0.0341
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 4599,
+        "lod1": 862,
+        "lod2": 560
+      },
+      "materials": [
+        "ph_chinese_commode"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "d433ebcbf7c40a5a2ac63b0d6a07b76da2b211369aec38e9f5962b42191eda5a",
+      "bytes": 245048,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "chinese_screen_01": {
+      "id": "chinese_screen_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/chinese_screen_01.glb",
+      "dimensions_m": [
+        1.294,
+        1.6031,
+        0.3769
+      ],
+      "center_m": [
+        0.0225,
+        0.8016,
+        -0.1227
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 784,
+        "lod1": 784,
+        "lod2": 770
+      },
+      "materials": [
+        "ph_chinese_screen_panels"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "20af6aa2e85427394b8b8e8875df837e6f8d9d075ca618af79bff98f54110286",
+      "bytes": 124556,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "chinese_sofa_01": {
+      "id": "chinese_sofa_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/chinese_sofa_01.glb",
+      "dimensions_m": [
+        2.2854,
+        0.86,
+        0.9689
+      ],
+      "center_m": [
+        -0.0005,
+        0.43,
+        -0.0007
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 704,
+        "lod1": 704,
+        "lod2": 704
+      },
+      "materials": [
+        "ph_chinese_sofa"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "f6c859a12acb27e59071992f217cca7711d839020cd2db3f70fd8710f631230c",
+      "bytes": 105104,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "clock_grandfather_01": {
+      "id": "clock_grandfather_01",
+      "category": "display",
+      "path": "res://assets/library/assets/display/clock_grandfather_01.glb",
+      "dimensions_m": [
+        0.6256,
+        2.1906,
+        0.4266
+      ],
+      "center_m": [
+        0.0,
+        1.0952,
+        0.0251
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 1470,
+        "lod1": 1470,
+        "lod2": 779
+      },
+      "materials": [
+        "ph_vintage_grandfather_clock_01_vintage_grandfather_clock_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "ed8f668dd86d80824237e475ea680a40a3adbce808f3aa01ab919d0432ba4e3e",
+      "bytes": 109868,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "coffee_cart_01": {
+      "id": "coffee_cart_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/coffee_cart_01.glb",
+      "dimensions_m": [
+        2.1676,
+        1.7177,
+        1.0733
+      ],
+      "center_m": [
+        -0.3133,
+        0.8631,
+        -0.0209
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 17513,
+        "lod1": 5860,
+        "lod2": 2573
+      },
+      "materials": [
+        "ph_CoffeeCart_01_coffeecart_01_cart",
+        "ph_CoffeeCart_01_coffeecart_01_mugs",
+        "ph_CoffeeCart_01_coffeecart_01_props"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "a90a69fab1c66861f817d3aa731e972168ac32795a0f91c9ffec04aa7d546ef3",
+      "bytes": 1020468,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "coffee_table_modern_01": {
+      "id": "coffee_table_modern_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/coffee_table_modern_01.glb",
+      "dimensions_m": [
+        0.6,
+        0.39,
+        1.2018
+      ],
+      "center_m": [
+        0.0,
+        0.1949,
+        0.0002
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 392,
+        "lod1": 392,
+        "lod2": 392
+      },
+      "materials": [
+        "ph_modern_coffee_table_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "ae87359e1e7d6e392aa33389e765d5c7f9367afdf9f6eca33cddb292d26e52aa",
+      "bytes": 35208,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "coffee_table_wood_01": {
+      "id": "coffee_table_wood_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/coffee_table_wood_01.glb",
+      "dimensions_m": [
+        1.54,
+        0.5232,
+        0.9728
+      ],
+      "center_m": [
+        0.0,
+        0.2635,
+        -0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 4012,
+        "lod1": 1155,
+        "lod2": 385
+      },
+      "materials": [
+        "ph_CoffeeTable_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "a9d49132445d4a9e711c78650f0e3c19b411d7411da25a939ce2833479b08890",
+      "bytes": 219472,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "column_base_stone_01": {
       "id": "column_base_stone_01",
       "category": "chinese",
@@ -503,6 +1125,47 @@
       "import_note": "LOD 6/14 m (LOD1 35%/LOD2 10%). Collision: 1 box 0.50x0.44x0.50 (centre y=0.22, floor). Materials: stone_sandstone_carved (基座/覆盆/鼓墩/鼓镜/四角海棠块), floor_granite_dark (影缝). 项目 authored 简化件：覆盆+鼓墩+鼓镜轮廓；无莲瓣/卷草浮雕与榫槽，建议后续委托细化。",
       "imported": false
     },
+    "console_classic_01": {
+      "id": "console_classic_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/console_classic_01.glb",
+      "dimensions_m": [
+        1.543,
+        0.9491,
+        0.5893
+      ],
+      "center_m": [
+        0.0007,
+        0.4745,
+        -0.0438
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 4200,
+        "lod1": 1724,
+        "lod2": 420
+      },
+      "materials": [
+        "ph_ClassicConsole_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "be729210de5a4af02d0075d7d76a9bb30a7e0fb24d936992c0305e3636b7e740",
+      "bytes": 246388,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "cornice_run_01": {
       "id": "cornice_run_01",
       "category": "architecture",
@@ -555,6 +1218,47 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_architecture.py",
       "import_note": "LOD0/1/2 auto-decimated; collision=2.40x0.19x0.175 m cornice band; authored convex cavetto cornice profile + 16 dentils + bed mould + top fascia + mitre end caps; limestone ashlar; pivot = segment start, +X = run direction, +Z = room side.",
+      "imported": false
+    },
+    "daybed_vintage_01": {
+      "id": "daybed_vintage_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/daybed_vintage_01.glb",
+      "dimensions_m": [
+        1.9726,
+        1.1273,
+        0.8548
+      ],
+      "center_m": [
+        0.0,
+        0.5637,
+        -0.0421
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2715,
+        "lod1": 2099,
+        "lod2": 833
+      },
+      "materials": [
+        "ph_vintage_day_bed"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "6f2fd28c8aaa50082714fb82888510883f87958d54fb3f023502ad864bcbe708",
+      "bytes": 222800,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "door_double_wood_01": {
@@ -796,6 +1500,47 @@
         "shadows": false
       }
     },
+    "fern_01": {
+      "id": "fern_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/fern_01.glb",
+      "dimensions_m": [
+        1.9725,
+        0.4277,
+        1.724
+      ],
+      "center_m": [
+        0.4581,
+        0.1833,
+        0.4401
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 6232,
+        "lod1": 2800,
+        "lod2": 800
+      },
+      "materials": [
+        "ph_fern_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "35b18ff10c84702a5bd22a4914094a2790d3aaf435f6e2d05bdc5073400c5381",
+      "bytes": 342872,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "frame_art_01": {
       "id": "frame_art_01",
       "category": "display",
@@ -852,6 +1597,88 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_display.py",
       "import_note": "LOD0 1.8k tri; -col 1 thin box 1.04x1.42x0.085 centred on the wall plane (z=0.042); walnut stepped frame borders with brass fillets, mitre blocks, blackout backing + plaster mat board + brass sight edge, brass D-rings/steel hanger wire/bumper pads; art image is supplied at runtime in the mat opening; pivot wall_center, body extends +Z, 1.0x1.4 m.",
+      "imported": false
+    },
+    "grass_tuft_01": {
+      "id": "grass_tuft_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/grass_tuft_01.glb",
+      "dimensions_m": [
+        5.605,
+        0.3426,
+        0.3266
+      ],
+      "center_m": [
+        0.2497,
+        0.1457,
+        0.0056
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 4999,
+        "lod1": 1400,
+        "lod2": 449
+      },
+      "materials": [
+        "ph_grass_medium_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "ce5923a980c57373248fe8fcf29ae11f7e68fbbd3e33fcec576132669a24e150",
+      "bytes": 483680,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "grass_tuft_02": {
+      "id": "grass_tuft_02",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/grass_tuft_02.glb",
+      "dimensions_m": [
+        1.3106,
+        0.4053,
+        0.4332
+      ],
+      "center_m": [
+        0.5997,
+        0.1971,
+        0.0412
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 5000,
+        "lod1": 367,
+        "lod2": 367
+      },
+      "materials": [
+        "ph_grass_medium_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "1e1e0490be06a57d19470844f6daea38037817d00f1a1638f64a28e0dba9ae76",
+      "bytes": 247572,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "label_bracket_01": {
@@ -983,6 +1810,48 @@
         "shadows": false
       }
     },
+    "lantern_wood_01": {
+      "id": "lantern_wood_01",
+      "category": "chinese",
+      "path": "res://assets/library/assets/chinese/lantern_wood_01.glb",
+      "dimensions_m": [
+        0.221,
+        0.5301,
+        0.2347
+      ],
+      "center_m": [
+        0.0,
+        0.2537,
+        0.0068
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2030,
+        "lod1": 987,
+        "lod2": 368
+      },
+      "materials": [
+        "ph_wooden_lantern_01_wooden_lantern_01",
+        "ph_wooden_lantern_01_wooden_lantern_01_glass"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "d67021ffc1cddeec287a115c236391fa5a466f48bcd4a464988e0055c941b0ca",
+      "bytes": 109100,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "lattice_panel_01": {
       "id": "lattice_panel_01",
       "category": "chinese",
@@ -1113,6 +1982,47 @@
         "shadows": false
       }
     },
+    "lounge_chair_midcentury_01": {
+      "id": "lounge_chair_midcentury_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/lounge_chair_midcentury_01.glb",
+      "dimensions_m": [
+        1.0086,
+        1.1691,
+        1.1903
+      ],
+      "center_m": [
+        0.0,
+        0.5845,
+        -0.0662
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 5200,
+        "lod1": 2360,
+        "lod2": 708
+      },
+      "materials": [
+        "ph_mid_century_lounge_chair"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "8fa3bfba147d4a91a04000ebbc44c6f1353362e055120710d9dae3b98b98bd3f",
+      "bytes": 304584,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "media_panel_01": {
       "id": "media_panel_01",
       "category": "tech",
@@ -1168,6 +2078,48 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_tech.py",
       "import_note": "LOD 6/14 m. Collision: 1 box 1.20x0.82x0.14 at panel (bracket is visual only). Materials: metal_cast_iron (背板), metal_steel_blackened (边框/吊杆/连接板/压边), special_blackout (屏幕面), metal_brass_brushed (铜钉). 项目 authored：媒体面板（1.2x0.8 屏 + 双吊杆 + 吊顶连接板）。",
+      "imported": false
+    },
+    "microscope_vintage_01": {
+      "id": "microscope_vintage_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/microscope_vintage_01.glb",
+      "dimensions_m": [
+        0.1068,
+        0.3996,
+        0.1819
+      ],
+      "center_m": [
+        -0.0014,
+        0.1998,
+        0.0073
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 4190,
+        "lod1": 1785,
+        "lod2": 832
+      },
+      "materials": [
+        "ph_vintage_microscope_vintage_microscope",
+        "ph_vintage_microscope_vintage_microscope_glass"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "dd25af69ac3a1a8c0f3fd354ed8a8c74ebcc4d41efa8a5801cb57c0d084447e7",
+      "bytes": 211508,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "moon_gate_01": {
@@ -1284,6 +2236,89 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_chinese.py",
       "import_note": "LOD 6/14 m. Collision: 6 boxes approximate 2.6x2.8 wall with 1.6 m circular opening (2 piers+sill+head+2 spandrels); opening remains walkable. Materials: wall_limestone_ashlar (墙身), stone_sandstone_carved (门圈石/门槛/角柱石/压顶石), roof_clay_tile (瓦顶). 项目 authored 简化件：真圆孔墙身 mesh + 双面门圈石；总尺寸 2.6x2.8 墙身 + 0.1 m 压顶（bbox 高 2.9）；无砖缝/瓦当，建议后续委托。",
+      "imported": false
+    },
+    "multimeter_retro_01": {
+      "id": "multimeter_retro_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/multimeter_retro_01.glb",
+      "dimensions_m": [
+        0.216,
+        0.2786,
+        0.2026
+      ],
+      "center_m": [
+        -0.0274,
+        0.1392,
+        0.0707
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8948,
+        "lod1": 1650,
+        "lod2": 1001
+      },
+      "materials": [
+        "ph_retro_multimeter_retro_multimeter",
+        "ph_retro_multimeter_retro_multimeter_glass"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "1feb5bd7000c170a69b78c14c8734ad12811cb52df488b12f109123edc3a64e0",
+      "bytes": 411644,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ottoman_upholstered_01": {
+      "id": "ottoman_upholstered_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ottoman_upholstered_01.glb",
+      "dimensions_m": [
+        0.8846,
+        0.6243,
+        0.6211
+      ],
+      "center_m": [
+        0.0021,
+        0.3121,
+        0.0009
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 3600,
+        "lod1": 1398,
+        "lod2": 448
+      },
+      "materials": [
+        "ph_Ottoman_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "76d9f5dfa37cfd0b43e5af05ab96a5704802c4a0bf116fd0bdb1f81f95912a3a",
+      "bytes": 199952,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "pedestal_special_01": {
@@ -1414,6 +2449,710 @@
         ],
         "shadows": true
       }
+    },
+    "ph_armchair_chinese_01": {
+      "id": "ph_armchair_chinese_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_armchair_chinese_01.glb",
+      "dimensions_m": [
+        0.8313,
+        1.3494,
+        0.7729
+      ],
+      "center_m": [
+        0.0,
+        0.6747,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 15.0
+      },
+      "triangles": {
+        "lod0": 2675,
+        "lod1": 1329,
+        "lod2": 1319
+      },
+      "materials": [
+        "ph_ming_armchair_wood"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "30191fddf024afd584a7586eb08d8c54f2ee18ccee3bef0334f8f9ddc8e23d53",
+      "bytes": 219824,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ph_bookshelf_filled_01": {
+      "id": "ph_bookshelf_filled_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_bookshelf_filled_01.glb",
+      "dimensions_m": [
+        2.6792,
+        2.1666,
+        0.465
+      ],
+      "center_m": [
+        0.0,
+        1.0833,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 17.0
+      },
+      "triangles": {
+        "lod0": 9038,
+        "lod1": 8244,
+        "lod2": 8244
+      },
+      "materials": [
+        "ph_book_cover",
+        "ph_book_paper",
+        "ph_oak_bookshelf"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "f2c1cdbfbb1707aab72ce338f76becb4d0a8fa20b3c365621ed5d18ba4776a9b",
+      "bytes": 926848,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "Poly Haven wooden_bookshelf_worn (scaled bay) + 12 encyclopedia rows built from book_encyclopedia_set_01 atlas",
+      "imported": false
+    },
+    "ph_cabinet_chinese_01": {
+      "id": "ph_cabinet_chinese_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_cabinet_chinese_01.glb",
+      "dimensions_m": [
+        1.0352,
+        2.3551,
+        0.4471
+      ],
+      "center_m": [
+        0.0,
+        1.1776,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8834,
+        "lod1": 8748,
+        "lod2": 8722
+      },
+      "materials": [
+        "ph_ming_cabinet_wood"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "fa2fd915f41d3316053b588ae2ddd00efaa0701c28529817254d5ff86c07cc8a",
+      "bytes": 1184336,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ph_counter_console_01": {
+      "id": "ph_counter_console_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_counter_console_01.glb",
+      "dimensions_m": [
+        2.3215,
+        0.859,
+        0.6571
+      ],
+      "center_m": [
+        0.0,
+        0.4295,
+        0.0029
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 12288,
+        "lod1": 12278,
+        "lod2": 12278
+      },
+      "materials": [
+        "ph_ming_console_wood"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "bc8cb43abed38ec859968e3ea6bd8d3074838538fc17ad4deac352f14e9f901e",
+      "bytes": 1649480,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ph_oil_lamp_01": {
+      "id": "ph_oil_lamp_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_oil_lamp_01.glb",
+      "dimensions_m": [
+        0.124,
+        0.4489,
+        0.1242
+      ],
+      "center_m": [
+        0.0002,
+        0.2245,
+        0.0005
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 4.5,
+        "lod2_begin": 11.0
+      },
+      "triangles": {
+        "lod0": 2192,
+        "lod1": 1936,
+        "lod2": 1924
+      },
+      "materials": [
+        "ph_oil_lamp_base",
+        "special_diffuser_warm",
+        "special_glass_clear"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "1ae3c33e97fa7199a4e11d086f0ebc483838029d3692a2ebd706ab41e0712880",
+      "bytes": 260424,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "Poly Haven vintage_oil_lamp scaled to a 0.45 m table lamp; flame uses special_diffuser_warm",
+      "imported": false
+    },
+    "ph_pendant_globe_01": {
+      "id": "ph_pendant_globe_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/ph_pendant_globe_01.glb",
+      "dimensions_m": [
+        0.4324,
+        0.952,
+        0.431
+      ],
+      "center_m": [
+        -0.0008,
+        -0.476,
+        0.0003
+      ],
+      "pivot": "ceiling_mount",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2210,
+        "lod1": 1658,
+        "lod2": 1654
+      },
+      "materials": [
+        "ph_pendant_metal",
+        "special_diffuser_warm"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "5965e1202d14d1fffac258a7e7cf97838cd263bde25970b9a04b7dd18921fe31",
+      "bytes": 231096,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "Poly Haven modern_ceiling_lamp_01, pivot moved to ceiling mount; globe -> special_diffuser_warm",
+      "imported": false
+    },
+    "ph_reading_table_01": {
+      "id": "ph_reading_table_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_reading_table_01.glb",
+      "dimensions_m": [
+        1.893,
+        0.748,
+        0.8774
+      ],
+      "center_m": [
+        0.0,
+        0.374,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2300,
+        "lod1": 1428,
+        "lod2": 1416
+      },
+      "materials": [
+        "ph_ming_table_wood"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "65a5dc8d4096da4ded51cb7e87f88e07780fafdb6b9a863b2153c1ae24ab35d1",
+      "bytes": 217896,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "Poly Haven chinese_tea_table scaled to a 1.89 x 0.75 x 0.88 m Ming-style reading table",
+      "imported": false
+    },
+    "ph_stool_chinese_01": {
+      "id": "ph_stool_chinese_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_stool_chinese_01.glb",
+      "dimensions_m": [
+        0.599,
+        0.454,
+        0.5064
+      ],
+      "center_m": [
+        0.0,
+        0.227,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 13.0
+      },
+      "triangles": {
+        "lod0": 1090,
+        "lod1": 854,
+        "lod2": 834
+      },
+      "materials": [
+        "ph_ming_stool_wood"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "4671daae2712903f1a908e737f14812d17a5d3761b8854da5a7f40861034e126",
+      "bytes": 129372,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ph_tea_service_01": {
+      "id": "ph_tea_service_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_tea_service_01.glb",
+      "dimensions_m": [
+        0.4884,
+        0.1653,
+        0.3586
+      ],
+      "center_m": [
+        -0.0002,
+        0.0825,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 4.5,
+        "lod2_begin": 11.0
+      },
+      "triangles": {
+        "lod0": 4198,
+        "lod1": 2922,
+        "lod2": 2856
+      },
+      "materials": [
+        "ph_porcelain_white"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "f494f072b9169220180635c13d1d7c4d455edaf10d1911f6edb92c59a1859157",
+      "bytes": 401256,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ph_tea_table_01": {
+      "id": "ph_tea_table_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_tea_table_01.glb",
+      "dimensions_m": [
+        0.8413,
+        0.4986,
+        0.8356
+      ],
+      "center_m": [
+        0.0,
+        0.2493,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 13.0
+      },
+      "triangles": {
+        "lod0": 2508,
+        "lod1": 1372,
+        "lod2": 1372
+      },
+      "materials": [
+        "ph_ming_table_wood"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "f08468990ef13be010d986073a0c47d4821c0128ee4ce763bb44118401bfa3af",
+      "bytes": 220920,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "Poly Haven chinese_tea_table at native 0.84 x 0.50 x 0.84 m as a side tea table",
+      "imported": false
+    },
+    "ph_vase_bluewhite_01": {
+      "id": "ph_vase_bluewhite_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/ph_vase_bluewhite_01.glb",
+      "dimensions_m": [
+        0.2548,
+        0.4401,
+        0.2549
+      ],
+      "center_m": [
+        0.0,
+        0.2195,
+        -0.0001
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 5.0,
+        "lod2_begin": 12.0
+      },
+      "triangles": {
+        "lod0": 1700,
+        "lod1": 754,
+        "lod2": 742
+      },
+      "materials": [
+        "ph_blue_white_porcelain"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "50481ac1e091ae97d5295b58b7f5385f6f43eef0a69ba22400d9ee4e827345ba",
+      "bytes": 123308,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "",
+      "imported": false
+    },
+    "ph_wall_lamp_cage_01": {
+      "id": "ph_wall_lamp_cage_01",
+      "category": "lighting",
+      "path": "res://assets/library/assets/lighting/ph_wall_lamp_cage_01.glb",
+      "dimensions_m": [
+        0.2735,
+        0.4299,
+        0.1399
+      ],
+      "center_m": [
+        0.0,
+        0.0,
+        0.0699
+      ],
+      "pivot": "wall_mount",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 6.0,
+        "lod2_begin": 14.0
+      },
+      "triangles": {
+        "lod0": 2434,
+        "lod1": 2412,
+        "lod2": 2412
+      },
+      "materials": [
+        "ph_wall_lamp_metal",
+        "special_diffuser_warm"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "6840db79c859b7d7fc82d9d813272e00d1bbd4f7368a9d171aefc6e9cf8cdc3e",
+      "bytes": 340004,
+      "license": "CC0-1.0 (Poly Haven; composite/decimation/UV remap by this script)",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "import_note": "Poly Haven industrial_wall_lamp (caged bulkhead), glass -> special_diffuser_warm",
+      "imported": false
+    },
+    "picnic_table_wood_01": {
+      "id": "picnic_table_wood_01",
+      "category": "campus",
+      "path": "res://assets/library/assets/campus/picnic_table_wood_01.glb",
+      "dimensions_m": [
+        2.241,
+        0.746,
+        3.0223
+      ],
+      "center_m": [
+        -0.0008,
+        0.3727,
+        0.0096
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 7188,
+        "lod1": 2815,
+        "lod2": 749
+      },
+      "materials": [
+        "ph_wooden_picnic_table_wooden_picnic_table_bottom",
+        "ph_wooden_picnic_table_wooden_picnic_table_table"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "32dd4eb58a8c3bd603daa3e8c76e9908f339ce6316cb32c88162ac077593bb14",
+      "bytes": 381528,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "planter_box_a_01": {
+      "id": "planter_box_a_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/planter_box_a_01.glb",
+      "dimensions_m": [
+        0.9126,
+        0.425,
+        0.4137
+      ],
+      "center_m": [
+        -0.0004,
+        0.2125,
+        -0.0003
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8094,
+        "lod1": 3400,
+        "lod2": 1338
+      },
+      "materials": [
+        "ph_planter_box_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "adf211f4dc7e7e8ff1cb1c31808036b099c0c19737abda3368bc85937a844594",
+      "bytes": 481140,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "planter_box_b_01": {
+      "id": "planter_box_b_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/planter_box_b_01.glb",
+      "dimensions_m": [
+        1.2516,
+        0.4534,
+        0.4672
+      ],
+      "center_m": [
+        0.0009,
+        0.226,
+        -0.0012
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 10944,
+        "lod1": 3399,
+        "lod2": 597
+      },
+      "materials": [
+        "ph_planter_box_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "7a85d04d50d3326f0803b589ff985968a095d9fb6baf44ed0b70e6892cbbe23d",
+      "bytes": 581516,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "planter_box_c_01": {
+      "id": "planter_box_c_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/planter_box_c_01.glb",
+      "dimensions_m": [
+        0.9143,
+        0.8551,
+        0.6555
+      ],
+      "center_m": [
+        -0.0002,
+        0.4276,
+        -0.0008
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 12000,
+        "lod1": 3399,
+        "lod2": 906
+      },
+      "materials": [
+        "ph_planter_box_03"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "4ee636f2ccaddc98516c66749e8c478e72288bf82185d9240055ddad19cf5fb3",
+      "bytes": 634796,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "planter_pot_clay_01": {
+      "id": "planter_pot_clay_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/planter_pot_clay_01.glb",
+      "dimensions_m": [
+        0.266,
+        0.2219,
+        0.2635
+      ],
+      "center_m": [
+        -0.001,
+        0.1113,
+        0.0114
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 3080,
+        "lod1": 1800,
+        "lod2": 599
+      },
+      "materials": [
+        "ph_planter_pot_clay"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "ee3957935ca983adddf22cae3d3148c905c59ade8d514ce42ff39c91f3590a64",
+      "bytes": 177324,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
     },
     "planter_steel_01": {
       "id": "planter_steel_01",
@@ -1639,6 +3378,255 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_chinese.py",
       "import_note": "LOD 6/14 m. Collision: 1 box 2.0x0.31x0.50 (centre x=1.0,y=0.155) at segment start x=0..2. Materials: stone_sandstone_carved (岸石/压顶/錾面), floor_granite_dark (石缝/临水压边). 项目 authored 简化件：2 m 池岸石段（5 石缝+6 錾面）；无榫卯/转角石，建议后续委托。",
+      "imported": false
+    },
+    "potted_anthurium_01": {
+      "id": "potted_anthurium_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/potted_anthurium_01.glb",
+      "dimensions_m": [
+        2.7961,
+        0.4997,
+        1.7978
+      ],
+      "center_m": [
+        -0.022,
+        0.2395,
+        -0.2471
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 13999,
+        "lod1": 3799,
+        "lod2": 540
+      },
+      "materials": [
+        "ph_anthurium_botany_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "0c908e6c1bad95469f49d6be09c567197d77a19a1983541d170a11f58767bf75",
+      "bytes": 621832,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "potted_calathea_01": {
+      "id": "potted_calathea_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/potted_calathea_01.glb",
+      "dimensions_m": [
+        2.4915,
+        0.4243,
+        1.1936
+      ],
+      "center_m": [
+        -0.048,
+        0.2037,
+        0.2813
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 14000,
+        "lod1": 3798,
+        "lod2": 1099
+      },
+      "materials": [
+        "ph_calathea_orbifolia_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "e411aaa6b92be8f98267eb50ad6668cfbc953cdf6b308a47cd94fcc7ad74148b",
+      "bytes": 588512,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "potted_pachira_01": {
+      "id": "potted_pachira_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/potted_pachira_01.glb",
+      "dimensions_m": [
+        6.869,
+        1.9041,
+        0.997
+      ],
+      "center_m": [
+        1.1254,
+        0.9344,
+        -0.0924
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 35999,
+        "lod1": 10475,
+        "lod2": 1845
+      },
+      "materials": [
+        "ph_pachira_aquatica_01_pachira_aquatica_01_bark",
+        "ph_pachira_aquatica_01_pachira_aquatica_01_leaves"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "06f97ff33875bc006decec1aa8670a58c45decbbf311e6751fd918f59eb3a213",
+      "bytes": 1626744,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "potted_plant_a_01": {
+      "id": "potted_plant_a_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/potted_plant_a_01.glb",
+      "dimensions_m": [
+        0.5874,
+        1.3502,
+        0.6336
+      ],
+      "center_m": [
+        -0.0447,
+        0.6614,
+        -0.0469
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 28846,
+        "lod1": 5884,
+        "lod2": 2261
+      },
+      "materials": [
+        "ph_potted_plant_01_potted_plant_01_leaves",
+        "ph_potted_plant_01_potted_plant_01_pot"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "04ae7a8f09bf3dca5cd167194e4328c29b0341a1f3f41471f5249de1da9bcd6b",
+      "bytes": 1320892,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "potted_plant_b_01": {
+      "id": "potted_plant_b_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/potted_plant_b_01.glb",
+      "dimensions_m": [
+        0.7012,
+        0.8412,
+        0.6574
+      ],
+      "center_m": [
+        -0.0461,
+        0.4206,
+        -0.0916
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 24692,
+        "lod1": 7598,
+        "lod2": 2211
+      },
+      "materials": [
+        "ph_potted_plant_02_potted_plant_02_leaves",
+        "ph_potted_plant_02_potted_plant_02_pot"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "a324ee0871a0b07e988193ccdd40675a937f5f5f4d35fad17c819ce2da5c3f20",
+      "bytes": 1242776,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "potted_plant_c_01": {
+      "id": "potted_plant_c_01",
+      "category": "plants",
+      "path": "res://assets/library/assets/plants/potted_plant_c_01.glb",
+      "dimensions_m": [
+        0.1679,
+        0.2675,
+        0.1848
+      ],
+      "center_m": [
+        0.0,
+        0.1341,
+        0.0084
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8929,
+        "lod1": 3400,
+        "lod2": 1000
+      },
+      "materials": [
+        "ph_potted_plant_04"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "7c7d26a6386ba1693e018e70d48729517369fb04fceba12d534637de341c1abb",
+      "bytes": 447492,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "railing_glass_01": {
@@ -1934,6 +3922,170 @@
         ]
       }
     },
+    "rock_07_01": {
+      "id": "rock_07_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/rock_07_01.glb",
+      "dimensions_m": [
+        0.1689,
+        0.1437,
+        0.3203
+      ],
+      "center_m": [
+        -0.0031,
+        0.07,
+        -0.0178
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 10000,
+        "lod1": 2800,
+        "lod2": 850
+      },
+      "materials": [
+        "ph_rock_07"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "75d0aeb8ed8bafa7ff17ddda8f8e19fcd4db4bed845d84648e600eb919ccbdff",
+      "bytes": 404744,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "rock_moss_a_01": {
+      "id": "rock_moss_a_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/rock_moss_a_01.glb",
+      "dimensions_m": [
+        8.0046,
+        1.7683,
+        6.9488
+      ],
+      "center_m": [
+        0.0883,
+        0.2232,
+        -0.3494
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 11999,
+        "lod1": 3399,
+        "lod2": 999
+      },
+      "materials": [
+        "ph_rock_moss_set_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "18144920aefba5a33f24fe4674a0aece303d1df255cbd4ac4ff912f32941791b",
+      "bytes": 505044,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "rock_moss_b_01": {
+      "id": "rock_moss_b_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/rock_moss_b_01.glb",
+      "dimensions_m": [
+        8.2782,
+        1.3684,
+        3.4104
+      ],
+      "center_m": [
+        0.3304,
+        0.369,
+        -0.2093
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 11998,
+        "lod1": 3400,
+        "lod2": 1000
+      },
+      "materials": [
+        "ph_rock_moss_set_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "4438780ed52323aa64f26ec962b713c8e9e675d14c55860930160f9d41e493b2",
+      "bytes": 492380,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "rocks_sand_small_01": {
+      "id": "rocks_sand_small_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/rocks_sand_small_01.glb",
+      "dimensions_m": [
+        4.6266,
+        0.5349,
+        3.8831
+      ],
+      "center_m": [
+        -0.1617,
+        0.1631,
+        0.0251
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8999,
+        "lod1": 2499,
+        "lod2": 750
+      },
+      "materials": [
+        "ph_sand_rocks_small_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "88ff60d2c9c4e8ed2fb5aba15def6954c68846e990a48e55645cf7d54283f94e",
+      "bytes": 410896,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "roof_eave_tile_01": {
       "id": "roof_eave_tile_01",
       "category": "architecture",
@@ -2176,6 +4328,418 @@
       "import_note": "LOD 6/14 m. Collision: 1 box 1.86x1.24x0.32 (chord approximation, panel_center). Materials: metal_steel_blackened (弧壳/上下框/3 竖框/2 端柱), special_blackout (凹面屏幕面), metal_brass_brushed (铜钉). 项目 authored：真弧 mesh（弦长 1.80 m / 曲率半径 2.63 m）；屏幕面不烘焙内容，由运行时材质/纹理接管。",
       "imported": false
     },
+    "security_cam_a_01": {
+      "id": "security_cam_a_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/security_cam_a_01.glb",
+      "dimensions_m": [
+        0.1696,
+        0.286,
+        0.5537
+      ],
+      "center_m": [
+        0.0,
+        0.1182,
+        -0.0266
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 12001,
+        "lod1": 1811,
+        "lod2": 1231
+      },
+      "materials": [
+        "ph_security_camera_01_security_camera_01",
+        "ph_security_camera_01_security_camera_01_glass"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "98aebd530d20c933ceb252f75df68725e124e722c8158448224174343a8cee77",
+      "bytes": 520356,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "security_cam_b_01": {
+      "id": "security_cam_b_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/security_cam_b_01.glb",
+      "dimensions_m": [
+        0.1407,
+        0.2086,
+        0.3938
+      ],
+      "center_m": [
+        -0.0,
+        0.0596,
+        0.1969
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 12477,
+        "lod1": 2259,
+        "lod2": 1211
+      },
+      "materials": [
+        "ph_security_camera_02_security_camera_02",
+        "ph_security_camera_02_security_camera_02_glass"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "e48d092c9eca391b6e0c8d6a276463f380176bd10019780a6d2503fe7f121efe",
+      "bytes": 584908,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "shelf_display_wood_01": {
+      "id": "shelf_display_wood_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/shelf_display_wood_01.glb",
+      "dimensions_m": [
+        0.3715,
+        1.5562,
+        1.0778
+      ],
+      "center_m": [
+        0.0,
+        0.7785,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 3174,
+        "lod1": 437,
+        "lod2": 437
+      },
+      "materials": [
+        "ph_wooden_display_shelves_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "1f6c4989abe4019e8cfc7fe159d44170ffc9b7a8977fea321fc7bd9ebd0f5c37",
+      "bytes": 155884,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "shelf_steel_frame_01": {
+      "id": "shelf_steel_frame_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/shelf_steel_frame_01.glb",
+      "dimensions_m": [
+        10.9741,
+        21.405,
+        5.0212
+      ],
+      "center_m": [
+        0.0002,
+        10.6918,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 3600,
+        "lod1": 298,
+        "lod2": 298
+      },
+      "materials": [
+        "ph_steel_frame_shelves_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "65c845ab37a739a108e106f3d5400b9811a9e1eecc1953e0db0d5a0122aba15b",
+      "bytes": 165072,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "shrub_a_01": {
+      "id": "shrub_a_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/shrub_a_01.glb",
+      "dimensions_m": [
+        2.5867,
+        0.396,
+        0.2186
+      ],
+      "center_m": [
+        -0.5613,
+        0.1892,
+        -0.0045
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 9000,
+        "lod1": 172,
+        "lod2": 172
+      },
+      "materials": [
+        "ph_shrub_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "86fc2a062d456951417e97095cb3dc7fafeafde96e12346bab6f81da9a01792c",
+      "bytes": 396560,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "shrub_b_01": {
+      "id": "shrub_b_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/shrub_b_01.glb",
+      "dimensions_m": [
+        6.0539,
+        1.7025,
+        2.2851
+      ],
+      "center_m": [
+        0.9348,
+        0.8261,
+        0.0125
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8998,
+        "lod1": 2397,
+        "lod2": 186
+      },
+      "materials": [
+        "ph_shrub_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "b76cd00a6307dbeeb3d0ef3afedef9e5dd66f03c38ddf4ac827b4db9bed2d5c3",
+      "bytes": 453788,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "shrub_c_01": {
+      "id": "shrub_c_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/shrub_c_01.glb",
+      "dimensions_m": [
+        1.3669,
+        0.4028,
+        0.1512
+      ],
+      "center_m": [
+        0.6099,
+        0.1996,
+        0.0029
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8287,
+        "lod1": 2399,
+        "lod2": 700
+      },
+      "materials": [
+        "ph_shrub_03"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "28a83b4f7ba0135843a22d9838651a284dbf0b9dc6a6daf5ec737d3ca2378c5f",
+      "bytes": 417892,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "shrub_d_01": {
+      "id": "shrub_d_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/shrub_d_01.glb",
+      "dimensions_m": [
+        0.5837,
+        0.2192,
+        0.1461
+      ],
+      "center_m": [
+        0.2674,
+        0.1037,
+        -0.002
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8998,
+        "lod1": 2400,
+        "lod2": 468
+      },
+      "materials": [
+        "ph_shrub_04"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "2b81fc1929d07a8bc509217194898895daf43b00b589d91f9eb51e1d78e83741",
+      "bytes": 481280,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "side_table_01": {
+      "id": "side_table_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/side_table_01.glb",
+      "dimensions_m": [
+        0.55,
+        0.5507,
+        0.45
+      ],
+      "center_m": [
+        0.0,
+        0.273,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2756,
+        "lod1": 2756,
+        "lod2": 746
+      },
+      "materials": [
+        "ph_side_table_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "27a59aed440b8966f2a61a0bb62bb6e86c823459c6072ea8b39a6c509eef9508",
+      "bytes": 294736,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "side_table_tall_01": {
+      "id": "side_table_tall_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/side_table_tall_01.glb",
+      "dimensions_m": [
+        0.384,
+        0.7612,
+        0.384
+      ],
+      "center_m": [
+        0.0,
+        0.3806,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 6408,
+        "lod1": 3480,
+        "lod2": 984
+      },
+      "materials": [
+        "ph_side_table_tall_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "325b1612c3f240207b31810aacaec5c7f792a603c3a56755bdaa6811b6f6d9c4",
+      "bytes": 391420,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "skirting_run_01": {
       "id": "skirting_run_01",
       "category": "architecture",
@@ -2287,6 +4851,47 @@
       "import_note": "LOD0/1/2 auto-decimated; collision=skylight curb/frame box (2.60x0.22x1.40 m, centre y=0.11); authored: limestone curb flange, steel upstand frame with mitred corner blocks, centre mullion, glazing beads on the rebate, drip lip, fixing cleats + bolts; glass placeholder floor_marble_gray (glass_placeholder=true); blackened steel.",
       "imported": false,
       "glass_placeholder": true
+    },
+    "sofa_leather_01": {
+      "id": "sofa_leather_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/sofa_leather_01.glb",
+      "dimensions_m": [
+        1.8072,
+        0.7095,
+        0.8178
+      ],
+      "center_m": [
+        0.0003,
+        0.355,
+        -0.0688
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2728,
+        "lod1": 2100,
+        "lod2": 956
+      },
+      "materials": [
+        "ph_sofa_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "a4d0cfbd3529d88ab8df6a3acd2f8fbb0cbad6f8b34aa7a980470cf3eeb08744",
+      "bytes": 209444,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
     },
     "stair_flight_stone_01": {
       "id": "stair_flight_stone_01",
@@ -2519,6 +5124,129 @@
         "shadows": false
       }
     },
+    "stool_metal_a_01": {
+      "id": "stool_metal_a_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/stool_metal_a_01.glb",
+      "dimensions_m": [
+        0.352,
+        0.8828,
+        0.3546
+      ],
+      "center_m": [
+        -0.0,
+        0.4414,
+        -0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 8334,
+        "lod1": 2800,
+        "lod2": 854
+      },
+      "materials": [
+        "ph_metal_stool_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "3d0f07bd3964922cd565f810dd714629ee63a8ec2e62a19adf7ce2d9d693fe3b",
+      "bytes": 408260,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "stool_metal_b_01": {
+      "id": "stool_metal_b_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/stool_metal_b_01.glb",
+      "dimensions_m": [
+        0.4481,
+        0.4581,
+        0.4731
+      ],
+      "center_m": [
+        0.0,
+        0.2291,
+        0.0014
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 6532,
+        "lod1": 2800,
+        "lod2": 790
+      },
+      "materials": [
+        "ph_metal_stool_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "35a938465e100c115d3e6a3005bbbeeec625c3ab9f180cf42e4dbd1ec85324e8",
+      "bytes": 366056,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "stool_metal_c_01": {
+      "id": "stool_metal_c_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/stool_metal_c_01.glb",
+      "dimensions_m": [
+        0.4606,
+        1.0231,
+        0.4706
+      ],
+      "center_m": [
+        0.0,
+        0.5128,
+        -0.0027
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 6576,
+        "lod1": 2800,
+        "lod2": 876
+      },
+      "materials": [
+        "ph_metal_stool_03"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "28cc4b7e425351efe95c979cee2a5d92bbebfadb75b72a636d72ea829cfc5f51",
+      "bytes": 372112,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "stool_round_01": {
       "id": "stool_round_01",
       "category": "furniture",
@@ -2632,6 +5360,88 @@
       "import_note": "LOD0 2.0k tri; -col 1 box 1.24x0.75x0.74 on floor; walnut top + teak edge banding + brass reveal + drawer with brass bow pull + tapered legs and H-stretchers; wood_walnut_veneer + wood_teak_slat + metal_brass_brushed; pivot floor_center, long axis X.",
       "imported": false
     },
+    "table_round_wood_01": {
+      "id": "table_round_wood_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/table_round_wood_01.glb",
+      "dimensions_m": [
+        1.3993,
+        1.005,
+        1.3993
+      ],
+      "center_m": [
+        0.0,
+        0.5012,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 3912,
+        "lod1": 1146,
+        "lod2": 420
+      },
+      "materials": [
+        "ph_round_wooden_table_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "eb61cd0cb398b966a94ec54cd6b8d8066647988596e4b0a674e9c35f4bb9eece",
+      "bytes": 212464,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "table_wood_01": {
+      "id": "table_wood_01",
+      "category": "furniture",
+      "path": "res://assets/library/assets/furniture/table_wood_01.glb",
+      "dimensions_m": [
+        1.7996,
+        0.5488,
+        0.6572
+      ],
+      "center_m": [
+        0.0,
+        0.2744,
+        0.0
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 952,
+        "lod1": 952,
+        "lod2": 350
+      },
+      "materials": [
+        "ph_WoodenTable_01"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "6f651ec2536bac08e79faf4517da6199c9152f811a312dda2b624286ddf90937",
+      "bytes": 109008,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "track_light_01": {
       "id": "track_light_01",
       "category": "lighting",
@@ -2707,6 +5517,224 @@
         "heads": 2
       }
     },
+    "tree_fir_01": {
+      "id": "tree_fir_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_fir_01.glb",
+      "dimensions_m": [
+        18.778,
+        18.9387,
+        6.5107
+      ],
+      "center_m": [
+        6.1699,
+        9.3755,
+        -0.2854
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 267103,
+        "lod1": 105209,
+        "lod2": 22337
+      },
+      "materials": [
+        "ph_fir_tree_01_fir_tree_01_bark",
+        "ph_fir_tree_01_fir_tree_01_dead_branches",
+        "ph_fir_tree_01_fir_tree_01_trunk_a",
+        "ph_fir_tree_01_fir_tree_01_trunk_b",
+        "ph_fir_tree_01_fir_tree_01_trunk_c",
+        "ph_fir_tree_01_fir_tree_01_twig"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "0f789b1adc1539954966807b35ca14e77e48647eddd1e56460adb553d770c38a",
+      "bytes": 12005288,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "tree_island_01": {
+      "id": "tree_island_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_island_01.glb",
+      "dimensions_m": [
+        4.7551,
+        5.0274,
+        4.8177
+      ],
+      "center_m": [
+        0.0331,
+        2.4934,
+        -0.1747
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 279559,
+        "lod1": 58927,
+        "lod2": 9734
+      },
+      "materials": [
+        "ph_island_tree_01_island_tree_01",
+        "ph_island_tree_01_island_tree_01_branches",
+        "ph_island_tree_01_island_tree_01_leaves"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "7c5a459c4d9a303396573c96eede8042484dfd39c9047548e57c9d64d5f383f7",
+      "bytes": 14813628,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "tree_island_02": {
+      "id": "tree_island_02",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_island_02.glb",
+      "dimensions_m": [
+        4.2077,
+        3.4066,
+        4.0707
+      ],
+      "center_m": [
+        0.0515,
+        1.6863,
+        0.9212
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 267297,
+        "lod1": 53246,
+        "lod2": 10287
+      },
+      "materials": [
+        "ph_island_tree_02_island_tree_02",
+        "ph_island_tree_02_island_tree_02_branches",
+        "ph_island_tree_02_island_tree_02_leaves"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "79e473d1ab3fc54293f12b53861ee4bed13e85428871df2e967d12fcaa396c64",
+      "bytes": 13752488,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "tree_island_03": {
+      "id": "tree_island_03",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_island_03.glb",
+      "dimensions_m": [
+        2.9721,
+        2.6151,
+        2.9132
+      ],
+      "center_m": [
+        0.6737,
+        1.2941,
+        0.213
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 145952,
+        "lod1": 28621,
+        "lod2": 12227
+      },
+      "materials": [
+        "ph_island_tree_03_island_tree_03",
+        "ph_island_tree_03_island_tree_03_branches",
+        "ph_island_tree_03_island_tree_03_leaves"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "e541efe28bd589f9fc221bfc95058c0e243d5709798de803b77394b84ff977c6",
+      "bytes": 7374760,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "tree_jacaranda_01": {
+      "id": "tree_jacaranda_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_jacaranda_01.glb",
+      "dimensions_m": [
+        24.417,
+        19.4689,
+        19.1546
+      ],
+      "center_m": [
+        -0.7117,
+        9.5878,
+        -0.3765
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 303781,
+        "lod1": 63780,
+        "lod2": 15779
+      },
+      "materials": [
+        "ph_jacaranda_tree_jacaranda_tree_branches",
+        "ph_jacaranda_tree_jacaranda_tree_leaves",
+        "ph_jacaranda_tree_jacaranda_tree_trunk"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "5e42cf46657c0a9476da9d88344a0fc1c730a9188da7dbb91617728cd6e0d244",
+      "bytes": 23741340,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
     "tree_lowpoly_01": {
       "id": "tree_lowpoly_01",
       "category": "campus",
@@ -2760,6 +5788,178 @@
       "license": "project-authored (procedural geometry, CC0-dedicated)",
       "generator": "gen_campus.py",
       "import_note": "LOD 10/24 m. Collision: 1 box 0.28x2.60x0.28 around trunk (canopy non-collidable, consistent with current tree pits). Materials: wood_walnut_veneer (根盘/主干/5 枝干), fabric_wool_herringbone (6 叶团占位：26 套材质库无植被集，建议后续补 foliage 材质或运行时绿色 tint). 项目 authored：低模树（高约 2.58 m，6 叶团+5 枝干，无叶卡）；近景需后续细化。",
+      "imported": false
+    },
+    "tree_pine_01": {
+      "id": "tree_pine_01",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_pine_01.glb",
+      "dimensions_m": [
+        21.827,
+        20.3884,
+        8.5523
+      ],
+      "center_m": [
+        1.4225,
+        10.1004,
+        -0.2067
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 9.0,
+        "lod2_begin": 24.0
+      },
+      "triangles": {
+        "lod0": 391550,
+        "lod1": 133978,
+        "lod2": 29998
+      },
+      "materials": [
+        "ph_pine_tree_01_pine_tree_01_bark",
+        "ph_pine_tree_01_pine_tree_01_dead_branches",
+        "ph_pine_tree_01_pine_tree_01_trunk_a",
+        "ph_pine_tree_01_pine_tree_01_trunk_b",
+        "ph_pine_tree_01_pine_tree_01_trunk_c",
+        "ph_pine_tree_01_pine_tree_01_twig"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "c9149b96de6705e04e1fb48b46776e33b61c514974f1b843267b40e0be5274cc",
+      "bytes": 18588856,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "tree_small_02": {
+      "id": "tree_small_02",
+      "category": "nature",
+      "path": "res://assets/library/assets/nature/tree_small_02.glb",
+      "dimensions_m": [
+        2.9167,
+        4.5567,
+        4.2925
+      ],
+      "center_m": [
+        0.1494,
+        2.2543,
+        0.7636
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 18.0
+      },
+      "triangles": {
+        "lod0": 65981,
+        "lod1": 21895,
+        "lod2": 4769
+      },
+      "materials": [
+        "ph_tree_small_02_tree_small_02_branches",
+        "ph_tree_small_02_tree_small_02_leaves",
+        "ph_tree_small_02_tree_small_02_trunk"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "ac5e49d649dadc904af528982611168b1a927de4357c311f14e199a78f6ea387",
+      "bytes": 3289492,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "tv_vintage_01": {
+      "id": "tv_vintage_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/tv_vintage_01.glb",
+      "dimensions_m": [
+        0.3997,
+        0.4114,
+        0.3502
+      ],
+      "center_m": [
+        -0.0018,
+        0.2057,
+        -0.0532
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 2310,
+        "lod1": 1656,
+        "lod2": 580
+      },
+      "materials": [
+        "ph_television_02"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "e596bc90f6bc90e4844e234de96eb80433aa74734f75f492095d5744ca114996",
+      "bytes": 193768,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
+      "imported": false
+    },
+    "video_cam_vintage_01": {
+      "id": "video_cam_vintage_01",
+      "category": "tech",
+      "path": "res://assets/library/assets/tech/video_cam_vintage_01.glb",
+      "dimensions_m": [
+        0.0712,
+        0.145,
+        0.1326
+      ],
+      "center_m": [
+        -0.0016,
+        0.0707,
+        0.0169
+      ],
+      "pivot": "floor_center",
+      "pivot_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lod": {
+        "lod1_begin": 7.0,
+        "lod2_begin": 16.0
+      },
+      "triangles": {
+        "lod0": 5693,
+        "lod1": 2594,
+        "lod2": 923
+      },
+      "materials": [
+        "ph_vintage_video_camera_vintage_video_camera",
+        "ph_vintage_video_camera_vintage_video_camera_glass"
+      ],
+      "collision_proxy": false,
+      "collision_boxes": [],
+      "sha256": "ced719d5789c9f66592cd9b09bd42cbefd829163d5371f1b81e61931f4df9604",
+      "bytes": 283184,
+      "license": "CC0-1.0 (Poly Haven)",
+      "generator": "scripts/gate9/import_ph_generic.py",
+      "import_note": "",
       "imported": false
     },
     "vitrine_glass_01": {

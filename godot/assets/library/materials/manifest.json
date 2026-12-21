@@ -2194,6 +2194,4629 @@
       },
       "map_bytes_total": 5038415,
       "downloaded_at_utc": "2026-11-16T03:33:46Z"
+    },
+    {
+      "set_id": "ph_ming_table_wood",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_ming_table_wood/albedo.jpg",
+          "bytes": 447131,
+          "sha256": "beaff8984d8fd498b7cfecc2e5decd4db3ba6c87583acc41d18767326cb3ae3c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_ming_table_wood/normal.jpg",
+          "bytes": 548449,
+          "sha256": "4b6eea9bbf344912313a1046fd3e5183970a907b6dbd55d1ef465e27dd2d0859"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_ming_table_wood/roughness.jpg",
+          "bytes": 159627,
+          "sha256": "da11b08c5b3e692025b4832f9b41284367304ba0dde349c8b65205c2bd11f7ff"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_ming_table_wood/ao.jpg",
+          "bytes": 58595,
+          "sha256": "829430ec50a985ac87d4f3abc1a21b7016052dad430defdb28c6f4c7b69a953f"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "chinese_tea_table",
+      "source_material": "chinese_tea_table",
+      "source_url": "https://polyhaven.com/a/chinese_tea_table",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_ming_stool_wood",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_ming_stool_wood/albedo.jpg",
+          "bytes": 542758,
+          "sha256": "a7f84ff302df80b079b47a268ecaea6e9f072b51d7e5dcebdeb7ee6278595e85"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_ming_stool_wood/normal.jpg",
+          "bytes": 629035,
+          "sha256": "a44344f2d8ea289ec7642272de42d449059f2f2b175cf64d5db5d2447c56f7aa"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_ming_stool_wood/roughness.jpg",
+          "bytes": 169465,
+          "sha256": "dfec98e59618315cb32647eef42985c50bc906a696115ed54364dc4c4065a589"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_ming_stool_wood/ao.jpg",
+          "bytes": 139634,
+          "sha256": "4f5c021874bd9282da0a5204f74e290ee0d5b171a77bdd20dfe529b410e4a807"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "chinese_stool",
+      "source_material": "chinese_stool",
+      "source_url": "https://polyhaven.com/a/chinese_stool",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_blue_white_porcelain",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_blue_white_porcelain/albedo.jpg",
+          "bytes": 192337,
+          "sha256": "8ee51247bf13d76d3d4da3b99ca7d58bc9b14476250800d98385718887dd58de"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_blue_white_porcelain/normal.jpg",
+          "bytes": 33062,
+          "sha256": "98cf0dceb4a95b73f41cb63f26ad6c26cf84ff6ff642bd216f4ce5343cb66cf7"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_blue_white_porcelain/roughness.jpg",
+          "bytes": 80333,
+          "sha256": "396d0f8cd20b78c7783f24623378f8f8b04f09f8157e661a081f9919455160a8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_blue_white_porcelain/ao.jpg",
+          "bytes": 74574,
+          "sha256": "ae49abedbd4430903e52de8de3cf5b1b4d4eb24cf42aac52d893d1b68835f946"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "antique_ceramic_vase_01",
+      "source_material": "antique_ceramic_vase_01",
+      "source_url": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_oak_bookshelf",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_oak_bookshelf/albedo.jpg",
+          "bytes": 799126,
+          "sha256": "970f60178decadd0d8fb1e5872f718350a49b027fd69469210c41ead350cba56"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_oak_bookshelf/normal.jpg",
+          "bytes": 993276,
+          "sha256": "90ffb1b3f7bb638d5a7e1a2b244a260d623e314a6010a6b8c23c57203e510ac9"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_oak_bookshelf/roughness.jpg",
+          "bytes": 239149,
+          "sha256": "0b2c20977030eec9856500c64d3dbb14a45f9f5d500b9557e42378459c590ef1"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_oak_bookshelf/ao.jpg",
+          "bytes": 176568,
+          "sha256": "d8fc82c9a0b27ddb1b11b45593c9335c4d0862c3908225f582a22b2021a49b7c"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "wooden_bookshelf_worn",
+      "source_material": "wooden_bookshelf_worn",
+      "source_url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_ming_armchair_wood",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_ming_armchair_wood/albedo.jpg",
+          "bytes": 516908,
+          "sha256": "41332d6df2c5abad15ba227382bda160e55e9c75f2b4ecc079f8171aecd8d689"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_ming_armchair_wood/normal.jpg",
+          "bytes": 483304,
+          "sha256": "8599f79dcd01b20ba4916a959a2e0dcf4beaa21597356acc6abe0c13cb330eff"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_ming_armchair_wood/roughness.jpg",
+          "bytes": 193229,
+          "sha256": "748ade117cc5799ca214164676e48e9338334cc1334d4c38896295ccac5c7fbf"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_ming_armchair_wood/ao.jpg",
+          "bytes": 174667,
+          "sha256": "c74a4ad152b43193d9e32f2242898f90ccf91c72b3c0452743ea38f5d714f603"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "chinese_armchair",
+      "source_material": "chinese_armchair",
+      "source_url": "https://polyhaven.com/a/chinese_armchair",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_ming_console_wood",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_ming_console_wood/albedo.jpg",
+          "bytes": 731482,
+          "sha256": "82ecf04fa7793ffa6a5b11993944bf9a8f9a7179777ffaa63ef70295b044d4a4"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_ming_console_wood/normal.jpg",
+          "bytes": 700938,
+          "sha256": "d07e9efc41896c4a77bc91f003341c4e0a64be05320862bf2457817220c3f86b"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_ming_console_wood/roughness.jpg",
+          "bytes": 290567,
+          "sha256": "8d57a449baa05f3ff662af70b5a779f4dddc2ecb3e0b3cd0c0d1ad775342561d"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_ming_console_wood/ao.jpg",
+          "bytes": 250697,
+          "sha256": "7712b7c051250cabe76f33f4618e489c0f1612d881d44942eb33d0fd27391f91"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "chinese_console_table",
+      "source_material": "chinese_console_table",
+      "source_url": "https://polyhaven.com/a/chinese_console_table",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_ming_cabinet_wood",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.094,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_ming_cabinet_wood/albedo.jpg",
+          "bytes": 613915,
+          "sha256": "7552eb37f049d86d0ae210c43da5639265614466d3636682eb9d9b103e5fe07b"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_ming_cabinet_wood/normal.jpg",
+          "bytes": 511060,
+          "sha256": "6c583a8eaf4d78561bbbb0107a85231173eb9290cc6c233dcf9877e3175017c2"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_ming_cabinet_wood/roughness.jpg",
+          "bytes": 215473,
+          "sha256": "99b989c5be1977b5f1a7b1071cf85a1ef0b65d68deb5f6ec102e56df31e1b9e1"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_ming_cabinet_wood/ao.jpg",
+          "bytes": 191183,
+          "sha256": "94bd3e515b5a017501bcaf9ec7831dff0dc3c72716492bfd26939f1b99518f3e"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "chinese_cabinet",
+      "source_material": "chinese_cabinet",
+      "source_url": "https://polyhaven.com/a/chinese_cabinet",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_porcelain_white",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.08,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_porcelain_white/albedo.jpg",
+          "bytes": 509631,
+          "sha256": "110eb0aa11b6f532792e8b161cbe8e7a9a2b94694f217b4d9745fe32f3945ed8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_porcelain_white/normal.jpg",
+          "bytes": 255598,
+          "sha256": "0b3d5998d1d60a46a9807ccdbc8245464de4ba479bbca3eda6257575dc25b342"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_porcelain_white/roughness.jpg",
+          "bytes": 150150,
+          "sha256": "d8368ebc3080d2bd5458d65ea929e38267e2ed02637ef22841520b530ad87928"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_porcelain_white/ao.jpg",
+          "bytes": 138875,
+          "sha256": "2c4ebded675e15bb49471b4da5a5dc2c272d18703d5a3380c3562c05a2e9cf3c"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "tea_set_01",
+      "source_material": "tea_set_01",
+      "source_url": "https://polyhaven.com/a/tea_set_01",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_oil_lamp_base",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.33,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_oil_lamp_base/albedo.jpg",
+          "bytes": 536650,
+          "sha256": "a96cc1383fb056618eca80a0cf4ae192286c8752f8e83cb52f9fec02ca94a471"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_oil_lamp_base/normal.jpg",
+          "bytes": 227296,
+          "sha256": "54db7efff64c4117782e25851544a0eb4881e5e28a13a06917a16d15ce26b1db"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_oil_lamp_base/roughness.jpg",
+          "bytes": 211090,
+          "sha256": "ae7105dd18a11c139ccd6fe97da7a9700e622f61d9e712764db09cb6b02846ab"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_oil_lamp_base/ao.jpg",
+          "bytes": 137371,
+          "sha256": "e4013274347879ef7feb92c48f293e4ee5a7a5b2d962b279c3936f3a45cb8854"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "vintage_oil_lamp",
+      "source_material": "vintage_oil_lamp",
+      "source_url": "https://polyhaven.com/a/vintage_oil_lamp",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_pendant_metal",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.311,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pendant_metal/albedo.jpg",
+          "bytes": 79705,
+          "sha256": "c08bfbf7576a86a4a09d386ae9f0a92965fc652bf82f3a8dba1c796b1aa9e535"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pendant_metal/normal.jpg",
+          "bytes": 79333,
+          "sha256": "dd75bd21a901581325f5c363bd89b45430b8531cb27dead314cd087196a33c27"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pendant_metal/roughness.jpg",
+          "bytes": 134776,
+          "sha256": "8fcdd69025367f4634715d778726288f3d50a9544dd602921aa16859ab0f7cd4"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pendant_metal/ao.jpg",
+          "bytes": 90267,
+          "sha256": "c40c51975cda8de0d06889bfe1f26da7acc7814a5db4845db5bfda823ff0970b"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "modern_ceiling_lamp_01",
+      "source_material": "modern_ceiling_lamp_01",
+      "source_url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_wall_lamp_metal",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wall_lamp_metal/albedo.jpg",
+          "bytes": 669629,
+          "sha256": "e0f824b7e639fceb7ca5b7b7f67a8168bc53db184b818770126167d16d424b2e"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wall_lamp_metal/normal.jpg",
+          "bytes": 673018,
+          "sha256": "427bafa2f14d9f81a5949507d5d6915bfb4b70a8e5e5076a3a18c7de49b3d78b"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wall_lamp_metal/roughness.jpg",
+          "bytes": 244211,
+          "sha256": "21836ed0d333ff06ab631642844cf9432f673452b0427ef3420e7b933cb0aa18"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wall_lamp_metal/ao.jpg",
+          "bytes": 203744,
+          "sha256": "495f9372c88f76aa46cbd6b07e39ed3ad0aefe48242c1788f25207f7e7331743"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "industrial_wall_lamp",
+      "source_material": "industrial_wall_lamp",
+      "source_url": "https://polyhaven.com/a/industrial_wall_lamp",
+      "generator": "scripts/gate9/import_polyhaven.py",
+      "cull_disabled": true
+    },
+    {
+      "set_id": "ph_book_cover",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_book_cover/albedo.jpg",
+          "bytes": 126794,
+          "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_book_cover/normal.jpg",
+          "bytes": 19941,
+          "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_book_cover/roughness.jpg",
+          "bytes": 191721,
+          "sha256": "a2f1a8806d3318943a5667e587e8303aee16fdfd0f6a6339ba556161bbb9fbce"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_book_cover/ao.jpg",
+          "bytes": 156917,
+          "sha256": "163288a3c14ef13cece919105c19ec25394cac03a4a6936ef879caab607f9cca"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "book_encyclopedia_set_01",
+      "source_material": "book_encyclopedia_set_01_cover",
+      "source_url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "generator": "scripts/gate9/import_polyhaven.py"
+    },
+    {
+      "set_id": "ph_book_paper",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_book_paper/albedo.jpg",
+          "bytes": 115297,
+          "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_book_paper/normal.jpg",
+          "bytes": 193390,
+          "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_book_paper/roughness.jpg",
+          "bytes": 12620,
+          "sha256": "b35f85931ba15127e9f6b037bafd451e72d193d9866986216bc87655eb80bc81"
+        }
+      },
+      "source": "Poly Haven (CC0-1.0)",
+      "source_model": "book_encyclopedia_set_01",
+      "source_material": "book_encyclopedia_set_01_paper",
+      "source_url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "generator": "scripts/gate9/import_polyhaven.py"
+    },
+    {
+      "set_id": "ph_painted_wooden_bench",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_painted_wooden_bench/albedo.jpg",
+          "bytes": 545216,
+          "sha256": "9bc533313091ee71eaca5fa6334b71d27935d9d75311f64df6a53c28a67c435c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_painted_wooden_bench/normal.jpg",
+          "bytes": 830104,
+          "sha256": "a0f53740d77fc61aac01de0b7e1ae6109445d1756839f739ae31fdf10c9911f2"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_painted_wooden_bench/roughness.jpg",
+          "bytes": 181041,
+          "sha256": "2fe934591ba155fe5f6b16f222b2c429a6319d371ea718ae2198ef4a528c4637"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_painted_wooden_bench/ao.jpg",
+          "bytes": 125137,
+          "sha256": "d2801d53220d02960a1c797c1b9e1e12fa84b934d9a059210515918702b44430"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "painted_wooden_bench",
+      "source_material": "painted_wooden_bench",
+      "source_url": "https://polyhaven.com/a/painted_wooden_bench",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_jacaranda_tree_jacaranda_tree_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_branches/albedo.jpg",
+          "bytes": 531544,
+          "sha256": "5a4fe735f0c346cec83b6b444a0169fc14d2b31bbb7b26e26b1b6c726b6e06f6"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_branches/normal.jpg",
+          "bytes": 819101,
+          "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_branches/roughness.jpg",
+          "bytes": 136075,
+          "sha256": "78340f36968d7071cc10c747920acac7d5f7a433f7dbf0ec3d5a53587a71619e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_branches/ao.jpg",
+          "bytes": 132454,
+          "sha256": "ac9fbb08ef3aae3ba4e890417f732eb796794a6434638a125f840e24d459bb84"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "jacaranda_tree",
+      "source_material": "jacaranda_tree_branches",
+      "source_url": "https://polyhaven.com/a/jacaranda_tree",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_jacaranda_tree_jacaranda_tree_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_leaves/albedo.jpg",
+          "bytes": 533896,
+          "sha256": "6fe80c1f514ef690cccefb90b7e559fbd1aa9c8935fdc02523cc8ab83c22f7c2"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_leaves/normal.jpg",
+          "bytes": 700843,
+          "sha256": "61520be2529ffe8e3d93d4361892134833bb4657117e121749089769067914c1"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_leaves/roughness.jpg",
+          "bytes": 94740,
+          "sha256": "7b5bd80d4c1b4b5555ae87ba896adaea31dbb8a21ce819e125b64a46f51263d4"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_leaves/ao.jpg",
+          "bytes": 95559,
+          "sha256": "62e53945a29c0c7c05b9f576b8921efa437f4f9489fdb7b7d1dab4ef9010f1a2"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "jacaranda_tree",
+      "source_material": "jacaranda_tree_leaves",
+      "source_url": "https://polyhaven.com/a/jacaranda_tree",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_jacaranda_tree_jacaranda_tree_trunk",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_trunk/albedo.jpg",
+          "bytes": 896938,
+          "sha256": "e5582fba664a9255252d1ee8088f75ad557f07360aa7f4513f2b2f1577e90be9"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_trunk/normal.jpg",
+          "bytes": 1096100,
+          "sha256": "b2ad4e5daf8ec3fb87ba6c5f38e6a6924c9a6adebec20389f503e42da5d04587"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_trunk/roughness.jpg",
+          "bytes": 277199,
+          "sha256": "4068e69cebb0114cbd5cbfa8616222c9f927707e0766a6f21659a67b96c63659"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_jacaranda_tree_jacaranda_tree_trunk/ao.jpg",
+          "bytes": 301932,
+          "sha256": "1b58dbcf192259857665585a8d29b1b39648ec47b1530089fcd2edcc1621c202"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "jacaranda_tree",
+      "source_material": "jacaranda_tree_trunk",
+      "source_url": "https://polyhaven.com/a/jacaranda_tree",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_01_island_tree_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01/albedo.jpg",
+          "bytes": 791327,
+          "sha256": "51bff9a3a6ed7d89ff4c73f01708b7267ed8d7a82b0cb12343741894f708218f"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01/normal.jpg",
+          "bytes": 1207134,
+          "sha256": "ca22e428e1b1ebac47b2fc67ec355700c8779d6628d2fc6c3ebae9002988f63e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01/roughness.jpg",
+          "bytes": 183944,
+          "sha256": "adc7111304c50cf58bff4d180e429af8a68a837aa42afb86071b173b45d7c90d"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01/ao.jpg",
+          "bytes": 235634,
+          "sha256": "7100fc2dfd2718ebea83a2ac893db9e02d88daec0b57bd4021b47ac0107ef259"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_01",
+      "source_material": "island_tree_01",
+      "source_url": "https://polyhaven.com/a/island_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_01_island_tree_01_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_branches/albedo.jpg",
+          "bytes": 528304,
+          "sha256": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_branches/normal.jpg",
+          "bytes": 819101,
+          "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_branches/roughness.jpg",
+          "bytes": 136075,
+          "sha256": "78340f36968d7071cc10c747920acac7d5f7a433f7dbf0ec3d5a53587a71619e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_branches/ao.jpg",
+          "bytes": 132454,
+          "sha256": "ac9fbb08ef3aae3ba4e890417f732eb796794a6434638a125f840e24d459bb84"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_01",
+      "source_material": "island_tree_01_branches",
+      "source_url": "https://polyhaven.com/a/island_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_01_island_tree_01_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_leaves/albedo.jpg",
+          "bytes": 191886,
+          "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_leaves/normal.jpg",
+          "bytes": 379443,
+          "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_leaves/roughness.jpg",
+          "bytes": 169905,
+          "sha256": "44aa67390cfc75f719b6d13712e540a09e81b63a0c029e1993f76620e6b00b18"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_01_island_tree_01_leaves/ao.jpg",
+          "bytes": 93328,
+          "sha256": "cf123f4848ad1a77c51019832260009732a942073f6e02ac85b4ec448b10db94"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_01",
+      "source_material": "island_tree_01_leaves",
+      "source_url": "https://polyhaven.com/a/island_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_02_island_tree_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02/albedo.jpg",
+          "bytes": 738738,
+          "sha256": "8fc20397ab5d514c119d7a025868414d78e436138d3867a4b7ba12334a72ec3a"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02/normal.jpg",
+          "bytes": 1157226,
+          "sha256": "1580d5a42d02f4ede51bfb03972ab0aef3d8acafbd3692276879171007bb70ec"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02/roughness.jpg",
+          "bytes": 176822,
+          "sha256": "9e7cd6bb1e63135efe0b87825decc17ea72243eb40c3728243c9046c923994b5"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02/ao.jpg",
+          "bytes": 217285,
+          "sha256": "4bc64953b61c10164e8ee90db60c4a9a006ede190cae4ba439033f396bcd2b45"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_02",
+      "source_material": "island_tree_02",
+      "source_url": "https://polyhaven.com/a/island_tree_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_02_island_tree_02_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_branches/albedo.jpg",
+          "bytes": 528304,
+          "sha256": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_branches/normal.jpg",
+          "bytes": 819101,
+          "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_branches/roughness.jpg",
+          "bytes": 136075,
+          "sha256": "78340f36968d7071cc10c747920acac7d5f7a433f7dbf0ec3d5a53587a71619e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_branches/ao.jpg",
+          "bytes": 132454,
+          "sha256": "ac9fbb08ef3aae3ba4e890417f732eb796794a6434638a125f840e24d459bb84"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_02",
+      "source_material": "island_tree_02_branches",
+      "source_url": "https://polyhaven.com/a/island_tree_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_02_island_tree_02_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_leaves/albedo.jpg",
+          "bytes": 191886,
+          "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_leaves/normal.jpg",
+          "bytes": 379443,
+          "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_leaves/roughness.jpg",
+          "bytes": 169905,
+          "sha256": "44aa67390cfc75f719b6d13712e540a09e81b63a0c029e1993f76620e6b00b18"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_02_island_tree_02_leaves/ao.jpg",
+          "bytes": 93328,
+          "sha256": "cf123f4848ad1a77c51019832260009732a942073f6e02ac85b4ec448b10db94"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_02",
+      "source_material": "island_tree_02_leaves",
+      "source_url": "https://polyhaven.com/a/island_tree_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_03_island_tree_03",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03/albedo.jpg",
+          "bytes": 757828,
+          "sha256": "e7fc1f1e82cd2fb3deee5fb3ca821e8f54b3a6e5ba414a31b87692fbfc12464a"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03/normal.jpg",
+          "bytes": 1051809,
+          "sha256": "c8d37a704416decd72b43b78b13ef23ffbb9f0df1db6686289784af02aff7db6"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03/roughness.jpg",
+          "bytes": 152166,
+          "sha256": "5ef1f7f2560334f4151bb2faca9dfdd8d9937e822acec9aca432f7833e3e4acb"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03/ao.jpg",
+          "bytes": 191806,
+          "sha256": "a716c0f30ae5cd6a90b2af65ed58a77307d22b7143b61372138cb7901cc00668"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_03",
+      "source_material": "island_tree_03",
+      "source_url": "https://polyhaven.com/a/island_tree_03",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_03_island_tree_03_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_branches/albedo.jpg",
+          "bytes": 528304,
+          "sha256": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_branches/normal.jpg",
+          "bytes": 819101,
+          "sha256": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_branches/roughness.jpg",
+          "bytes": 136075,
+          "sha256": "78340f36968d7071cc10c747920acac7d5f7a433f7dbf0ec3d5a53587a71619e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_branches/ao.jpg",
+          "bytes": 132454,
+          "sha256": "ac9fbb08ef3aae3ba4e890417f732eb796794a6434638a125f840e24d459bb84"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_03",
+      "source_material": "island_tree_03_branches",
+      "source_url": "https://polyhaven.com/a/island_tree_03",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_island_tree_03_island_tree_03_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_leaves/albedo.jpg",
+          "bytes": 191886,
+          "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_leaves/normal.jpg",
+          "bytes": 379443,
+          "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_leaves/roughness.jpg",
+          "bytes": 169905,
+          "sha256": "44aa67390cfc75f719b6d13712e540a09e81b63a0c029e1993f76620e6b00b18"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_island_tree_03_island_tree_03_leaves/ao.jpg",
+          "bytes": 93328,
+          "sha256": "cf123f4848ad1a77c51019832260009732a942073f6e02ac85b4ec448b10db94"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "island_tree_03",
+      "source_material": "island_tree_03_leaves",
+      "source_url": "https://polyhaven.com/a/island_tree_03",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fir_tree_01_fir_tree_01_bark",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_bark/albedo.jpg",
+          "bytes": 776567,
+          "sha256": "a5d25150ba1bee10008c039f98aa3c73b4477a404d6715c511ca9b5b0f4a9077"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_bark/normal.jpg",
+          "bytes": 1137533,
+          "sha256": "6a570ab53ab2249ecdfa93e7d3b9a8a2cb1a8ad391400e5a64c708914779b2c3"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_bark/roughness.jpg",
+          "bytes": 189505,
+          "sha256": "aa90dabb725b1623e747ba9dd43b66c5ca4f327717ad7773e9f31da530db797c"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_bark/ao.jpg",
+          "bytes": 250987,
+          "sha256": "c6909e0c5a2023b6148ff3d52a70cc34fe93a7203fbc5f731870a4a8aa04987e"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fir_tree_01",
+      "source_material": "fir_tree_01_bark",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fir_tree_01_fir_tree_01_dead_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_dead_branches/albedo.jpg",
+          "bytes": 776567,
+          "sha256": "a5d25150ba1bee10008c039f98aa3c73b4477a404d6715c511ca9b5b0f4a9077"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_dead_branches/normal.jpg",
+          "bytes": 1137533,
+          "sha256": "6a570ab53ab2249ecdfa93e7d3b9a8a2cb1a8ad391400e5a64c708914779b2c3"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_dead_branches/roughness.jpg",
+          "bytes": 189505,
+          "sha256": "aa90dabb725b1623e747ba9dd43b66c5ca4f327717ad7773e9f31da530db797c"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_dead_branches/ao.jpg",
+          "bytes": 250987,
+          "sha256": "c6909e0c5a2023b6148ff3d52a70cc34fe93a7203fbc5f731870a4a8aa04987e"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fir_tree_01",
+      "source_material": "fir_tree_01_dead_branches",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fir_tree_01_fir_tree_01_trunk_a",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_a/albedo.jpg",
+          "bytes": 789806,
+          "sha256": "cfb646cbc4b6cb2db410eb4342174ebe7812a4ae03520491e788722cf1867286"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_a/normal.jpg",
+          "bytes": 997355,
+          "sha256": "9d46c05be22de0dcc4af7e3703fde4c7397644b9faeff4914c0469a6bde99caf"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_a/roughness.jpg",
+          "bytes": 243212,
+          "sha256": "b86999752857251e309b9e5b05e583777a846109430b5189b7bb77ce45c76a03"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_a/ao.jpg",
+          "bytes": 227994,
+          "sha256": "54fcdcf6961d251ee2832891b9f735a4d7ae23bb61fdf918fea3f6f40c949026"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fir_tree_01",
+      "source_material": "fir_tree_01_trunk_a",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fir_tree_01_fir_tree_01_trunk_b",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_b/albedo.jpg",
+          "bytes": 687662,
+          "sha256": "9d39263a9243a4b6cd669de5e3a504eae32d52f5ab48e471cad5f7e52e052508"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_b/normal.jpg",
+          "bytes": 915273,
+          "sha256": "5e498ee6fee29437196085620c978346ba6731edad8bfc2a2642868f8bf64efe"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_b/roughness.jpg",
+          "bytes": 222459,
+          "sha256": "c05f004d32553143412359f1244e7a058715132df6f5bc3237fa178b6e7e4db8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_b/ao.jpg",
+          "bytes": 199463,
+          "sha256": "ad1b25b7c9ccc41c138147bcc0eb4528df51f237b9c4915a93be7cdb56a888d1"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fir_tree_01",
+      "source_material": "fir_tree_01_trunk_b",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fir_tree_01_fir_tree_01_trunk_c",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_c/albedo.jpg",
+          "bytes": 776567,
+          "sha256": "a5d25150ba1bee10008c039f98aa3c73b4477a404d6715c511ca9b5b0f4a9077"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_c/normal.jpg",
+          "bytes": 1137533,
+          "sha256": "6a570ab53ab2249ecdfa93e7d3b9a8a2cb1a8ad391400e5a64c708914779b2c3"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_c/roughness.jpg",
+          "bytes": 189505,
+          "sha256": "aa90dabb725b1623e747ba9dd43b66c5ca4f327717ad7773e9f31da530db797c"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_trunk_c/ao.jpg",
+          "bytes": 250987,
+          "sha256": "c6909e0c5a2023b6148ff3d52a70cc34fe93a7203fbc5f731870a4a8aa04987e"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fir_tree_01",
+      "source_material": "fir_tree_01_trunk_c",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fir_tree_01_fir_tree_01_twig",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_twig/albedo.jpg",
+          "bytes": 371741,
+          "sha256": "8c0833a10e4fd44498d848cf9e659fe250a3813984cbd679f42430eb98c61fb8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_twig/normal.jpg",
+          "bytes": 472604,
+          "sha256": "d470dc39b1d02bbeba06feb0ad818680ef3c24623b4db597270301a5fb8c9369"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_twig/roughness.jpg",
+          "bytes": 141017,
+          "sha256": "454b2f38d7b5d9f38de69bf6dda1a18e1c3b9813f0c6fbdd270ebce1f1b0a02b"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fir_tree_01_fir_tree_01_twig/ao.jpg",
+          "bytes": 103103,
+          "sha256": "8261a67c7ec3c391c61e471e8f79c70496114ae897e82f2c5333182ce0ed803f"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fir_tree_01",
+      "source_material": "fir_tree_01_twig",
+      "source_url": "https://polyhaven.com/a/fir_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pine_tree_01_pine_tree_01_bark",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_bark/albedo.jpg",
+          "bytes": 725265,
+          "sha256": "5c76836b01c3536fa0e24207b67bf4f3315b53ebe2b4ecc6f08dfcf3f8d74929"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_bark/normal.jpg",
+          "bytes": 1016849,
+          "sha256": "05c46455531781b6cf18cae0648cf627f60ee942adaa8bcbfd1592fc2506a9e0"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_bark/roughness.jpg",
+          "bytes": 221265,
+          "sha256": "8a77497cd157e48f23e2c39f3d8af44ed44ff2720711116d33a93495647f50de"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_bark/ao.jpg",
+          "bytes": 241403,
+          "sha256": "10a18f9a7729bc5f6beada8d81a4554077c709a36454b767d50a73658376001c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pine_tree_01",
+      "source_material": "pine_tree_01_bark",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pine_tree_01_pine_tree_01_dead_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_dead_branches/albedo.jpg",
+          "bytes": 725265,
+          "sha256": "5c76836b01c3536fa0e24207b67bf4f3315b53ebe2b4ecc6f08dfcf3f8d74929"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_dead_branches/normal.jpg",
+          "bytes": 1016849,
+          "sha256": "05c46455531781b6cf18cae0648cf627f60ee942adaa8bcbfd1592fc2506a9e0"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_dead_branches/roughness.jpg",
+          "bytes": 221265,
+          "sha256": "8a77497cd157e48f23e2c39f3d8af44ed44ff2720711116d33a93495647f50de"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_dead_branches/ao.jpg",
+          "bytes": 241403,
+          "sha256": "10a18f9a7729bc5f6beada8d81a4554077c709a36454b767d50a73658376001c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pine_tree_01",
+      "source_material": "pine_tree_01_dead_branches",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pine_tree_01_pine_tree_01_trunk_a",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_a/albedo.jpg",
+          "bytes": 789806,
+          "sha256": "cfb646cbc4b6cb2db410eb4342174ebe7812a4ae03520491e788722cf1867286"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_a/normal.jpg",
+          "bytes": 997355,
+          "sha256": "9d46c05be22de0dcc4af7e3703fde4c7397644b9faeff4914c0469a6bde99caf"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_a/roughness.jpg",
+          "bytes": 243212,
+          "sha256": "b86999752857251e309b9e5b05e583777a846109430b5189b7bb77ce45c76a03"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_a/ao.jpg",
+          "bytes": 227994,
+          "sha256": "54fcdcf6961d251ee2832891b9f735a4d7ae23bb61fdf918fea3f6f40c949026"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pine_tree_01",
+      "source_material": "pine_tree_01_trunk_a",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pine_tree_01_pine_tree_01_trunk_b",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_b/albedo.jpg",
+          "bytes": 687662,
+          "sha256": "9d39263a9243a4b6cd669de5e3a504eae32d52f5ab48e471cad5f7e52e052508"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_b/normal.jpg",
+          "bytes": 915273,
+          "sha256": "5e498ee6fee29437196085620c978346ba6731edad8bfc2a2642868f8bf64efe"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_b/roughness.jpg",
+          "bytes": 222459,
+          "sha256": "c05f004d32553143412359f1244e7a058715132df6f5bc3237fa178b6e7e4db8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_b/ao.jpg",
+          "bytes": 199463,
+          "sha256": "ad1b25b7c9ccc41c138147bcc0eb4528df51f237b9c4915a93be7cdb56a888d1"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pine_tree_01",
+      "source_material": "pine_tree_01_trunk_b",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pine_tree_01_pine_tree_01_trunk_c",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_c/albedo.jpg",
+          "bytes": 725265,
+          "sha256": "5c76836b01c3536fa0e24207b67bf4f3315b53ebe2b4ecc6f08dfcf3f8d74929"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_c/normal.jpg",
+          "bytes": 1016849,
+          "sha256": "05c46455531781b6cf18cae0648cf627f60ee942adaa8bcbfd1592fc2506a9e0"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_c/roughness.jpg",
+          "bytes": 221265,
+          "sha256": "8a77497cd157e48f23e2c39f3d8af44ed44ff2720711116d33a93495647f50de"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_trunk_c/ao.jpg",
+          "bytes": 241403,
+          "sha256": "10a18f9a7729bc5f6beada8d81a4554077c709a36454b767d50a73658376001c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pine_tree_01",
+      "source_material": "pine_tree_01_trunk_c",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pine_tree_01_pine_tree_01_twig",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_twig/albedo.jpg",
+          "bytes": 510932,
+          "sha256": "e649f0f9bc74d1af5f1a45eaf2fe7a29adaaddfab251f746b983da301e4b80e1"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_twig/normal.jpg",
+          "bytes": 797935,
+          "sha256": "2a02a482a18d20255c800845902d5e0061d2a2d14107d7c4ed0b789414153141"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_twig/roughness.jpg",
+          "bytes": 158493,
+          "sha256": "54df581cfabb11f59047de377d7ed6c35e54021ee1dc43ee1ece852d1b018712"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pine_tree_01_pine_tree_01_twig/ao.jpg",
+          "bytes": 86149,
+          "sha256": "a6e425f512f6ed69b2afd242ef46ce2f1452a5a2b5e9df816cee8d5709ea2d28"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pine_tree_01",
+      "source_material": "pine_tree_01_twig",
+      "source_url": "https://polyhaven.com/a/pine_tree_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_tree_small_02_tree_small_02_branches",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_branches/albedo.jpg",
+          "bytes": 449977,
+          "sha256": "a71b768e330c0c6cca097e30314f6b4e842ef724a1370f6aab14b4434eec64cb"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_branches/normal.jpg",
+          "bytes": 581596,
+          "sha256": "a2efae9e7fede259601188cd5cb7e561fc502bd87e04d862a9532b2d8e647a62"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_branches/roughness.jpg",
+          "bytes": 106938,
+          "sha256": "07f9612392d413ff976f974781ea6c27a5a96c5f064c5e6872e1a5f8cf73b9f8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_branches/ao.jpg",
+          "bytes": 111802,
+          "sha256": "8b6e11ee0ce9fdfd2512fdbf16a8a2def0723ca6994d614894b02dbe7a9cb6e0"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "tree_small_02",
+      "source_material": "tree_small_02_branches",
+      "source_url": "https://polyhaven.com/a/tree_small_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_tree_small_02_tree_small_02_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_leaves/albedo.jpg",
+          "bytes": 340003,
+          "sha256": "261e7d7a5ac7d2e16ea8823ff8510be8f3f615999724232994039ad2885e5c36"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_leaves/normal.jpg",
+          "bytes": 681604,
+          "sha256": "8c72e04fb23e16ae1df79c01385a638473d1dd4dede3d51e83d70153c129f09b"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_leaves/roughness.jpg",
+          "bytes": 171699,
+          "sha256": "094ea263b551353951d4f39b4b7b76bbc5427a22c728fddc51535b238e3e4f0b"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_leaves/ao.jpg",
+          "bytes": 187769,
+          "sha256": "256a11f5cf97f05df6fc3aceea125fbc5ff62c8bf31a571c8edcbfadc725b398"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "tree_small_02",
+      "source_material": "tree_small_02_leaves",
+      "source_url": "https://polyhaven.com/a/tree_small_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_tree_small_02_tree_small_02_trunk",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_trunk/albedo.jpg",
+          "bytes": 863246,
+          "sha256": "4e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_trunk/normal.jpg",
+          "bytes": 1228646,
+          "sha256": "9c83be074c950ea1b94c732c0c0291b53b9ba357f932d378bafe3ca3b4418871"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_trunk/roughness.jpg",
+          "bytes": 197513,
+          "sha256": "3ca14e6245410751d897f8e5c9cdc117692e7bb6628fe265d5bb78c7ac1d8d44"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_tree_small_02_tree_small_02_trunk/ao.jpg",
+          "bytes": 210415,
+          "sha256": "06a8b44c3beaa418f5d9a9ea6787582ef01ba023b7f1b4d1bf0864d6646de115"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "tree_small_02",
+      "source_material": "tree_small_02_trunk",
+      "source_url": "https://polyhaven.com/a/tree_small_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_shrub_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_shrub_01/albedo.jpg",
+          "bytes": 502162,
+          "sha256": "fe60e639d694e1807c0a3ae97dd1d5a7e7b3f84e5fc32d0610b868ce48f36331"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_shrub_01/normal.jpg",
+          "bytes": 746497,
+          "sha256": "076870a39a4e21a364cf94566e6dd1852a29045fdf1f23393637235b19d1c2e8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_shrub_01/roughness.jpg",
+          "bytes": 111332,
+          "sha256": "b0d87b7b6600f00c186b055e3e68aaff5cd5d275f7f148505b11273337bd249d"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_shrub_01/ao.jpg",
+          "bytes": 97993,
+          "sha256": "89b97dd0640d8db01295e39e9b41a58913a15f156b989f56b52b41d9069614b4"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "shrub_01",
+      "source_material": "shrub_01",
+      "source_url": "https://polyhaven.com/a/shrub_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_shrub_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_shrub_02/albedo.jpg",
+          "bytes": 395120,
+          "sha256": "9956eff294034d70516d867e9668428a23d782feb3d4c34061dce5e44bacd5a8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_shrub_02/normal.jpg",
+          "bytes": 490815,
+          "sha256": "54c24e433365d5410223b7ebd2b33042b80831f80976e10768114db5ef6911d7"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_shrub_02/roughness.jpg",
+          "bytes": 99686,
+          "sha256": "8049cbc2ca69b12cbcdab83e0309fb5f621b2bb55cc7a9ee3f270d42a8126a7e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_shrub_02/ao.jpg",
+          "bytes": 78496,
+          "sha256": "8c07537953883ce1889db5432f05a65f94398e4589bb9d6f65a79addd000a083"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "shrub_02",
+      "source_material": "shrub_02",
+      "source_url": "https://polyhaven.com/a/shrub_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_shrub_03",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_shrub_03/albedo.jpg",
+          "bytes": 481841,
+          "sha256": "3cadc7aba46d3aabbd7d6d2b1d04aa32e2a7da0bc87c2d38ef3cb1ee42cb03ec"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_shrub_03/normal.jpg",
+          "bytes": 504734,
+          "sha256": "ff856bacfce859b8a7555dd9a3b92fbd36b2e775d486be71df485afb4235d6c9"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_shrub_03/roughness.jpg",
+          "bytes": 117944,
+          "sha256": "9d6ab66358c536049724b72a4ca711306997326085bfe7e4fb9c601653c55f07"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_shrub_03/ao.jpg",
+          "bytes": 98370,
+          "sha256": "85e8da85fea147426b291305f8263fce0191130b2de934274f0f1a59a538bb86"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "shrub_03",
+      "source_material": "shrub_03",
+      "source_url": "https://polyhaven.com/a/shrub_03",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_shrub_04",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_shrub_04/albedo.jpg",
+          "bytes": 373350,
+          "sha256": "0b0fa0a474753d13f3093858cea79d0de05da1e6a0c5d6e181cd351080980b6c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_shrub_04/normal.jpg",
+          "bytes": 449241,
+          "sha256": "200d791e0474495bfc876ba1c289dade669c6a5b124647c55bc840a875f6b51c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_shrub_04/roughness.jpg",
+          "bytes": 101565,
+          "sha256": "df9f47220146af5e3a4e212a0bec5803b61e6a9b180df6bfe7682305ab2f2579"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_shrub_04/ao.jpg",
+          "bytes": 82112,
+          "sha256": "73ac7be7e92620da4e161db4913d2bc345ae7051224aee43670148a1f7b666c0"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "shrub_04",
+      "source_material": "shrub_04",
+      "source_url": "https://polyhaven.com/a/shrub_04",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_grass_medium_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_01/albedo.jpg",
+          "bytes": 395673,
+          "sha256": "71495bd6a11fddcab0aaff38246fea1a7b802a705483f1c7cbca53955daa8050"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_01/normal.jpg",
+          "bytes": 956166,
+          "sha256": "cae298d3d1d7ff7c7e210ad8ac772b96706e356f9315a6b04fde373ce01ccf1e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_01/roughness.jpg",
+          "bytes": 244008,
+          "sha256": "d6790a8fc213ecb807a1041353edee5293bf7bffbeefaf052355a64edb62db7a"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_01/ao.jpg",
+          "bytes": 187360,
+          "sha256": "ade4211aa7c7fb8c988fc3122b4f09306e74d17580d13f49a0ec90886e8a7f67"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "grass_medium_01",
+      "source_material": "grass_medium_01",
+      "source_url": "https://polyhaven.com/a/grass_medium_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_grass_medium_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_02/albedo.jpg",
+          "bytes": 161235,
+          "sha256": "91ae99005b449011aceb207a68a937258fd9bfd66ff367d344c50398b1df389c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_02/normal.jpg",
+          "bytes": 118146,
+          "sha256": "0b464550366ed72a6cad9c357e19ac4c83fc9adc87272771479138129853b300"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_02/roughness.jpg",
+          "bytes": 81843,
+          "sha256": "a69d0f84e12ebcc88d39a9280bece9a470d685341225928b68e4028e3f54b520"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_grass_medium_02/ao.jpg",
+          "bytes": 51943,
+          "sha256": "1c4093ba9b28ad065d3074532aede3408af9f262f0b66a863de1e18d520c7cec"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "grass_medium_02",
+      "source_material": "grass_medium_02",
+      "source_url": "https://polyhaven.com/a/grass_medium_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_fern_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_fern_02/albedo.jpg",
+          "bytes": 315705,
+          "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_fern_02/normal.jpg",
+          "bytes": 367222,
+          "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_fern_02/roughness.jpg",
+          "bytes": 101554,
+          "sha256": "8d85e94046ddfa19d395b2e38c3aec7b33df2dbabc8ed23c62f7347e8f2f2322"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_fern_02/ao.jpg",
+          "bytes": 70606,
+          "sha256": "4dfef5f7efec67c0ec0cedba4fcba1ba27ed1e7357cc2124f5ac1f94baa83784"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "fern_02",
+      "source_material": "fern_02",
+      "source_url": "https://polyhaven.com/a/fern_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_potted_plant_01_potted_plant_01_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_01_potted_plant_01_leaves/albedo.jpg",
+          "bytes": 124730,
+          "sha256": "b73891a0a606e139d0fcdd9e6fe503cd1210be3fc9c55fbd033941288231ccaa"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_01_potted_plant_01_leaves/normal.jpg",
+          "bytes": 177105,
+          "sha256": "2faa756e0ee2b8341c752b283b93599157bf56f4083a9f61b825cdfa0c7138ff"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_01_potted_plant_01_leaves/roughness.jpg",
+          "bytes": 122483,
+          "sha256": "38ddd049e91cce057fdeecb0a56aeb4c835e871f8bc01c37d19dd69b90c8cd68"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "potted_plant_01",
+      "source_material": "potted_plant_01_leaves",
+      "source_url": "https://polyhaven.com/a/potted_plant_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_potted_plant_01_potted_plant_01_pot",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_01_potted_plant_01_pot/albedo.jpg",
+          "bytes": 204900,
+          "sha256": "51c9d80e8abe585bd3dbcebe7cba1d3ed1a22b137c7cb66baf0e462c08dca312"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_01_potted_plant_01_pot/normal.jpg",
+          "bytes": 200349,
+          "sha256": "ec02e51751e0822d229d48bea1373b06e2675c3725ff04fd1f87ac516719e620"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_01_potted_plant_01_pot/roughness.jpg",
+          "bytes": 231789,
+          "sha256": "39dcd412e8e28679bcd35c1a782b754cb4f9d3fa0044c51bb79fc55a6d381e51"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "potted_plant_01",
+      "source_material": "potted_plant_01_pot",
+      "source_url": "https://polyhaven.com/a/potted_plant_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_potted_plant_02_potted_plant_02_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_02_potted_plant_02_leaves/albedo.jpg",
+          "bytes": 167700,
+          "sha256": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_02_potted_plant_02_leaves/normal.jpg",
+          "bytes": 127232,
+          "sha256": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_02_potted_plant_02_leaves/roughness.jpg",
+          "bytes": 140813,
+          "sha256": "07375e6547ff199a8be95cc64a7e7aaed883026b033225ae0c09d87004b1e321"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "potted_plant_02",
+      "source_material": "potted_plant_02_leaves",
+      "source_url": "https://polyhaven.com/a/potted_plant_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_potted_plant_02_potted_plant_02_pot",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_02_potted_plant_02_pot/albedo.jpg",
+          "bytes": 155244,
+          "sha256": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_02_potted_plant_02_pot/normal.jpg",
+          "bytes": 108343,
+          "sha256": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_02_potted_plant_02_pot/roughness.jpg",
+          "bytes": 153000,
+          "sha256": "610c542a024fb0b9f42b3dd17f6ca04168dd7b6d319ac8918d923a3fc9a9beab"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "potted_plant_02",
+      "source_material": "potted_plant_02_pot",
+      "source_url": "https://polyhaven.com/a/potted_plant_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_potted_plant_04",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_04/albedo.jpg",
+          "bytes": 577545,
+          "sha256": "8693a971557fbafb12a24a2e23c1a04ab6b04ecdc4d26808c5ad3516a4971f24"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_04/normal.jpg",
+          "bytes": 817786,
+          "sha256": "66e4627f6691a2d8104a6c53a39b41daddbd5bad8103e73f372c39166a3dcb07"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_04/roughness.jpg",
+          "bytes": 150485,
+          "sha256": "1b07767c524309748e8b22e4efb284719d07533d820e3311b1122a5ab1502a5a"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_potted_plant_04/ao.jpg",
+          "bytes": 148825,
+          "sha256": "6133b2e6c531e4aedda7a1de6f1d878777b908f31c4a5281c2545c0d9d11817e"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "potted_plant_04",
+      "source_material": "potted_plant_04",
+      "source_url": "https://polyhaven.com/a/potted_plant_04",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_anthurium_botany_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_anthurium_botany_01/albedo.jpg",
+          "bytes": 448508,
+          "sha256": "f759421f00e848d7d2915b409d98c6311cc601e4be17d4155e0852429fa4993e"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_anthurium_botany_01/normal.jpg",
+          "bytes": 494107,
+          "sha256": "f0cf940590733a2a5a9b0db362bd093c39b28405c66b1d084aa203efe6f0d3fc"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_anthurium_botany_01/roughness.jpg",
+          "bytes": 169485,
+          "sha256": "cb531a5aa706193571c38c8b8704cde0381894b5d09bbe7c513cdd7e9bb50806"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_anthurium_botany_01/ao.jpg",
+          "bytes": 107803,
+          "sha256": "f869a49d137f35f16601e877b72bddfc1142f9b771c67fa5a82a09d232146fbc"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "anthurium_botany_01",
+      "source_material": "anthurium_botany_01",
+      "source_url": "https://polyhaven.com/a/anthurium_botany_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_calathea_orbifolia_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_calathea_orbifolia_01/albedo.jpg",
+          "bytes": 455819,
+          "sha256": "a105a093d74317a3853319a06fdc78cad2a13e353962298d2094195720b9b4a0"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_calathea_orbifolia_01/normal.jpg",
+          "bytes": 581558,
+          "sha256": "52aac88c18bf42c369aad9b2b5e41dbe58b015ca2fac7ff6ed4cb21147cb49c8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_calathea_orbifolia_01/roughness.jpg",
+          "bytes": 132367,
+          "sha256": "90e904bb7e575743183363dd94a1b1fe5a32a9f51ff36327af6105a007c63eb5"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_calathea_orbifolia_01/ao.jpg",
+          "bytes": 76819,
+          "sha256": "0e3789e9fa0d4279134912d1be35351c3260bb336bb7954d9a52e5f09a9feb9d"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "calathea_orbifolia_01",
+      "source_material": "calathea_orbifolia_01",
+      "source_url": "https://polyhaven.com/a/calathea_orbifolia_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pachira_aquatica_01_pachira_aquatica_01_bark",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_bark/albedo.jpg",
+          "bytes": 592488,
+          "sha256": "9ca175a1c105a3555c47626ebead36505c29482ea0018f4c6e9a5828ce6d7b25"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_bark/normal.jpg",
+          "bytes": 723624,
+          "sha256": "389b0f8cc3e8bf4ee78ea12c367ff3003d69d8e83de8baf908e6f2e123d1e6a8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_bark/roughness.jpg",
+          "bytes": 166581,
+          "sha256": "e9be3565dcb93ab37412083066052e3490ec71d900858d596ef07017cf353dee"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_bark/ao.jpg",
+          "bytes": 168577,
+          "sha256": "b1f417788ec26784c84f9c386f32d0b964bc13889338d55d46236f887e0252b0"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pachira_aquatica_01",
+      "source_material": "pachira_aquatica_01_bark",
+      "source_url": "https://polyhaven.com/a/pachira_aquatica_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_pachira_aquatica_01_pachira_aquatica_01_leaves",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_leaves/albedo.jpg",
+          "bytes": 320484,
+          "sha256": "b3211c240dd2ea7913326e7f21f9db9d029ee487b5e59d58d0e10c8cc77d203f"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_leaves/normal.jpg",
+          "bytes": 490166,
+          "sha256": "3a442aa75df0e6f37bb7410f8ae09927b419d2dba202943cda40f52a7194804c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_leaves/roughness.jpg",
+          "bytes": 97012,
+          "sha256": "3ca75a1cf910f351c8e1432d940f6bedb17d5efd8522bc16987fe6f0e04f7522"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_pachira_aquatica_01_pachira_aquatica_01_leaves/ao.jpg",
+          "bytes": 103389,
+          "sha256": "b8ace3883fc9ddaef810171ce14662579c42bedaabe593bebcf6bbecbfebdb34"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "pachira_aquatica_01",
+      "source_material": "pachira_aquatica_01_leaves",
+      "source_url": "https://polyhaven.com/a/pachira_aquatica_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_planter_box_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.034,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_01/albedo.jpg",
+          "bytes": 633117,
+          "sha256": "5ad77068bf07ca371e18322c04641754a7758f4479e2835b93f671b4a5143bee"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_01/normal.jpg",
+          "bytes": 707323,
+          "sha256": "7d2ad01fdfc8ea9e39af0ddc1db710380afad859dc3848302ff72d21a6e21a27"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_01/roughness.jpg",
+          "bytes": 228968,
+          "sha256": "93da974272e47cd1bfcde333dbf3ab5f311c4c4b46a8528881496bac93ad8904"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_01/ao.jpg",
+          "bytes": 214584,
+          "sha256": "40bf841e5fe0d56eff0a1c30bb24aea02eed8aaf1b0c469d2288805a96b0594b"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "planter_box_01",
+      "source_material": "planter_box_01",
+      "source_url": "https://polyhaven.com/a/planter_box_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_planter_box_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.055,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_02/albedo.jpg",
+          "bytes": 620574,
+          "sha256": "0500b512d922e2dc311fb4d1bd23dd982732f1ed2d79264f608487e69ef193c1"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_02/normal.jpg",
+          "bytes": 735299,
+          "sha256": "c55e6d9db96b71cf4c863735927a80c0a3e4fed1c48229b386e8e1d29af8da58"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_02/roughness.jpg",
+          "bytes": 224616,
+          "sha256": "feffa17dd9e0d6230960c0c644e6c3dacddc6b5b10b8a0b64b8f8c7c328c79c6"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_02/ao.jpg",
+          "bytes": 227684,
+          "sha256": "4d3003b7e41d3fc52224cab11f9b8e89bd91465b61035590f240bcdf2026f474"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "planter_box_02",
+      "source_material": "planter_box_02",
+      "source_url": "https://polyhaven.com/a/planter_box_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_planter_box_03",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.05,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_03/albedo.jpg",
+          "bytes": 643298,
+          "sha256": "0cb9ed4e292860bce7f1fcb65820f8292d331d5b654ac09904028c149b5bb4a0"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_03/normal.jpg",
+          "bytes": 749007,
+          "sha256": "1c27f3533f68d6680d756e2a02fb01e052219d47a299b86d2c71be8f3443ac68"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_03/roughness.jpg",
+          "bytes": 221590,
+          "sha256": "ebffb5fc0a19264d82e645bc92cc2ac80efc4cb915af38810160de2801137140"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_planter_box_03/ao.jpg",
+          "bytes": 231216,
+          "sha256": "b70ae823a7f38da4041719cd197887367c556b53bd52705d5c105c639dce727d"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "planter_box_03",
+      "source_material": "planter_box_03",
+      "source_url": "https://polyhaven.com/a/planter_box_03",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_planter_pot_clay",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_planter_pot_clay/albedo.jpg",
+          "bytes": 596319,
+          "sha256": "4f2962fd238401e49fd400596fdccd1ee9e2cca9ed21e44bb924dca3076f524c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_planter_pot_clay/normal.jpg",
+          "bytes": 506446,
+          "sha256": "25a564e55b247a94863b513853b1aeaad5c894dd78e92e1fd89e794b83b483c4"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_planter_pot_clay/roughness.jpg",
+          "bytes": 187569,
+          "sha256": "90d29bcc520b3f5965d785459de1694a7c63baabf38e319ffaa2ac43a04cbe52"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_planter_pot_clay/ao.jpg",
+          "bytes": 112806,
+          "sha256": "219fac123b91dcddfa9d834ff07e6f574a2d9e217b5a7e3e91ac4e98ea4fdcf8"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "planter_pot_clay",
+      "source_material": "planter_pot_clay",
+      "source_url": "https://polyhaven.com/a/planter_pot_clay",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modular_street_seating_modular_street_seating_armre",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.767,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_armre/albedo.jpg",
+          "bytes": 612860,
+          "sha256": "1df79fcf237bcca5dcbd6af8e283e775125e723d2782dee3184550564905990f"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_armre/normal.jpg",
+          "bytes": 324073,
+          "sha256": "1625c7492bfdc6fb97a49a09e5f958bfc62d46b7fc97bdcda97ba83fc13f18c4"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_armre/roughness.jpg",
+          "bytes": 176293,
+          "sha256": "460f96f01e33d375cfe7f16a25c73a2bb81bc2a84a09d19af45256fcf23ceab5"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_armre/ao.jpg",
+          "bytes": 60348,
+          "sha256": "cd211c90d679d555df79837820c5cad89dffb864d7bd52cfcec642df94c7740d"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modular_street_seating",
+      "source_material": "modular_street_seating_armrests",
+      "source_url": "https://polyhaven.com/a/modular_street_seating",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modular_street_seating_modular_street_seating_conne",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_conne/albedo.jpg",
+          "bytes": 212785,
+          "sha256": "0b869d0b8d85d89e79fdb74794a45532b64b32221272c3777089730ca9097003"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_conne/normal.jpg",
+          "bytes": 398150,
+          "sha256": "1debc33dce0a35acee944281a712b90ce3ba0a1914e0d30201dc45e4639ecd28"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_conne/roughness.jpg",
+          "bytes": 195738,
+          "sha256": "1ef3087df8001c0278862a7a2d44bdcb6c440409f17e1071af01c9af52f681df"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_conne/ao.jpg",
+          "bytes": 80042,
+          "sha256": "2b774cde4e57590ced77f9d453464d39ecd93faf21e426ee911c7d68f617348b"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modular_street_seating",
+      "source_material": "modular_street_seating_connectors",
+      "source_url": "https://polyhaven.com/a/modular_street_seating",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modular_street_seating_modular_street_seating_suppo",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.724,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_suppo/albedo.jpg",
+          "bytes": 721380,
+          "sha256": "3d2dc8a4ac499b540445be6277a1fa7c84fb7cdbf0fbe04d9738d806393393e4"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_suppo/normal.jpg",
+          "bytes": 477177,
+          "sha256": "5396d42fc24e0bf0e038767dc0548c4562b359930a9f8ade61897d18192ec929"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_suppo/roughness.jpg",
+          "bytes": 219198,
+          "sha256": "43fe5a22a079757546118eb022b5f5da449dd19ee3b9c3df1141726c1cbc2fa9"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_suppo/ao.jpg",
+          "bytes": 79952,
+          "sha256": "578bbb63c60ec2035b5f7ee16e6dba17eb2da6a19d1c53ccdbc3a464b0c90a1d"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modular_street_seating",
+      "source_material": "modular_street_seating_supports",
+      "source_url": "https://polyhaven.com/a/modular_street_seating",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modular_street_seating_modular_street_seating_timbe",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_timbe/albedo.jpg",
+          "bytes": 596026,
+          "sha256": "2dce35474445e91743ec1e5a1ffbc405cdd3b7ec94be945d93d684e23e127be3"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_timbe/normal.jpg",
+          "bytes": 557669,
+          "sha256": "b7d0fff50ca56f12a3ebc3056c0c8104be84efce118a38094608d8e15af27d9a"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_timbe/roughness.jpg",
+          "bytes": 251477,
+          "sha256": "7cf4801f9828ed40ec8ef24a15c44ee3eab6e2232a82fb6649728587b74375a1"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_modular_street_seating_modular_street_seating_timbe/ao.jpg",
+          "bytes": 107525,
+          "sha256": "6a3c7f4d13b72482090762613806131aa9512ecce592c34b123161b2374bde2f"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modular_street_seating",
+      "source_material": "modular_street_seating_timber",
+      "source_url": "https://polyhaven.com/a/modular_street_seating",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_Ottoman_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_Ottoman_01/albedo.jpg",
+          "bytes": 141622,
+          "sha256": "03f05a4a2e54ea1e6829a7d1b43dcfad5d2873078bd72534dc46e692c01f97a5"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_Ottoman_01/normal.jpg",
+          "bytes": 236930,
+          "sha256": "3220215de4173c81c4128619a0000ce5368a3d125409f5e7d64e1269e258d923"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_Ottoman_01/roughness.jpg",
+          "bytes": 171277,
+          "sha256": "bc72bd30b4989cbf60e48cdc611e03134135a52003514075b8b55b0049d136ed"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_Ottoman_01/ao.jpg",
+          "bytes": 161027,
+          "sha256": "98db85c061cc3dff91a74743479737c55685cff0b083e60d289449d7dcac773c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "Ottoman_01",
+      "source_material": "Ottoman_01",
+      "source_url": "https://polyhaven.com/a/Ottoman_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_sofa_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_sofa_02/albedo.jpg",
+          "bytes": 86514,
+          "sha256": "4ff65c782578b52eee89cb96cc4e258ce1b6848e1a7655019af1f7207c749840"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_sofa_02/normal.jpg",
+          "bytes": 139858,
+          "sha256": "c97a359703a8ce1cee62cbd9dc4013b611d821afb7769810983b464ebc5d0cfe"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_sofa_02/roughness.jpg",
+          "bytes": 125553,
+          "sha256": "60e95a745a691014b0c2cd7b075c6ca6978ab142c592aed77c7fb3b615b223e9"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_sofa_02/ao.jpg",
+          "bytes": 129411,
+          "sha256": "200f90b46bb69e9292e6aa14ea64fb595470deedf53d4b887e6bd6a520410365"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "sofa_02",
+      "source_material": "sofa_02",
+      "source_url": "https://polyhaven.com/a/sofa_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_mid_century_lounge_chair",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.129,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_mid_century_lounge_chair/albedo.jpg",
+          "bytes": 627298,
+          "sha256": "ae1f80e964426b49f70b402403c444a655bdaa363d8d43fee5b57fcb3b492c54"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_mid_century_lounge_chair/normal.jpg",
+          "bytes": 648960,
+          "sha256": "4bb4b325e4478f5d9063e4e061cf34bc6ccc3067abda608c1548c4a367f50397"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_mid_century_lounge_chair/roughness.jpg",
+          "bytes": 202403,
+          "sha256": "5fae7d1d60f87629899a777f1af73896d9b4c2fd3c362d06d2ddebf538d72b2f"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_mid_century_lounge_chair/ao.jpg",
+          "bytes": 176819,
+          "sha256": "825fd7763992deae75a070320996b0644fab73d7ae792295932daa76297aaf67"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "mid_century_lounge_chair",
+      "source_material": "mid_century_lounge_chair",
+      "source_url": "https://polyhaven.com/a/mid_century_lounge_chair",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modern_arm_chair_01_modern_arm_chair_01_legs",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_legs/albedo.jpg",
+          "bytes": 460937,
+          "sha256": "6291421a8db6cd9bbbc8c141aa087465d698427249f813d24c6e5ccdbf0bf536"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_legs/normal.jpg",
+          "bytes": 560864,
+          "sha256": "af328e8530884907cf0d38a675338bb4e2b03c56ed2d21eb5abf505bb67c11de"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_legs/roughness.jpg",
+          "bytes": 191369,
+          "sha256": "c7c1a10fe3672d341411c8ee010fef49775cf6729dc0a4bedc61c3d316798ed5"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_legs/ao.jpg",
+          "bytes": 148649,
+          "sha256": "15398c4924a7090ca2353e5a740fa992eba1aba45979d4f4c43234f416b506b9"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modern_arm_chair_01",
+      "source_material": "modern_arm_chair_01_legs",
+      "source_url": "https://polyhaven.com/a/modern_arm_chair_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modern_arm_chair_01_modern_arm_chair_01_pillow",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_pillow/albedo.jpg",
+          "bytes": 228851,
+          "sha256": "f1935436b460ad5c03ac7ff9d1e1b4aaedcdc9a503d79c257beb8cdac2e9e1f7"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_pillow/normal.jpg",
+          "bytes": 302377,
+          "sha256": "2717b9d22e1d3533e3c7436a0230b00b1d25bf396246679825c8db08edaba0a8"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_pillow/roughness.jpg",
+          "bytes": 102796,
+          "sha256": "da4f3185debf87092088506a300a54345ea606f35433413c33b306ab99af43c4"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_modern_arm_chair_01_modern_arm_chair_01_pillow/ao.jpg",
+          "bytes": 59270,
+          "sha256": "a6d018fb5e5d6dd7052f8a39d13f12cd823c6f629173cdc03896bbbea10c1fd9"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modern_arm_chair_01",
+      "source_material": "modern_arm_chair_01_pillow",
+      "source_url": "https://polyhaven.com/a/modern_arm_chair_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_CoffeeTable_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeTable_01/albedo.jpg",
+          "bytes": 196775,
+          "sha256": "170967df5c50342bb5f0273d1fb99f22cef80a0e7f50264e16dec75d1b2830ba"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeTable_01/normal.jpg",
+          "bytes": 168414,
+          "sha256": "0aa55f510be698c7c0e2c0c2deff2a4e892a9343da98bb901daa84e104883de7"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeTable_01/roughness.jpg",
+          "bytes": 192060,
+          "sha256": "e317a9605d4af1285260b4d2da4b0e3905cd4f93a044f463cf1346482d68c692"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeTable_01/ao.jpg",
+          "bytes": 178280,
+          "sha256": "c56e02f3d0a591a0fd110a0126b82b4bf109f3c0aa7054b2d38b6f23fe40a024"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "CoffeeTable_01",
+      "source_material": "CoffeeTable_01",
+      "source_url": "https://polyhaven.com/a/CoffeeTable_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_modern_coffee_table_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_modern_coffee_table_01/albedo.jpg",
+          "bytes": 410569,
+          "sha256": "069b89dd3ef03ddcbb7b2e6a124b1903aa7848394509121aa19f87bd0ef0218c"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_modern_coffee_table_01/normal.jpg",
+          "bytes": 359134,
+          "sha256": "43e0d317d0f8418b130c0058c645225ee83b808b1dc0e5e7236bead3bdd77139"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_modern_coffee_table_01/roughness.jpg",
+          "bytes": 182599,
+          "sha256": "b2cf70313c7c26a1427a61aa4bba801abaee701f3b243216b83cc22b1730edee"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "modern_coffee_table_01",
+      "source_material": "modern_coffee_table_01",
+      "source_url": "https://polyhaven.com/a/modern_coffee_table_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_side_table_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_side_table_01/albedo.jpg",
+          "bytes": 183315,
+          "sha256": "e0d9f2f91bede592868f9b89d141f5e8542524b8356f1b68f0f5c6bb6447731d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_side_table_01/normal.jpg",
+          "bytes": 71744,
+          "sha256": "14850c49ae1e06cf8701eac4fed2163c2ad075978d2878fcaa079dffe1fd1195"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_side_table_01/roughness.jpg",
+          "bytes": 145708,
+          "sha256": "8aafaa59f3cef7bdea8783372e7f3aa13c9a9024b2127a0eb3a6f355119ad766"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_side_table_01/ao.jpg",
+          "bytes": 89737,
+          "sha256": "f635163ef4713f0b3f925549237e84e203255d610b3117c82557d9797b566088"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "side_table_01",
+      "source_material": "side_table_01",
+      "source_url": "https://polyhaven.com/a/side_table_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_side_table_tall_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_side_table_tall_01/albedo.jpg",
+          "bytes": 473325,
+          "sha256": "608703b1b5d183ab0d6cd7f4b68a857397f12296b3e8a428950a35cda3207c44"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_side_table_tall_01/normal.jpg",
+          "bytes": 337331,
+          "sha256": "3f6e2ef7c974cfb215ba025834d9a377020a583595120c8f5ad0f3f94e21b494"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_side_table_tall_01/roughness.jpg",
+          "bytes": 175890,
+          "sha256": "959d72ae696050cc083bce128c442598f7df1558ae5dd2de4f92b0662ff1cf4e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_side_table_tall_01/ao.jpg",
+          "bytes": 162368,
+          "sha256": "a3c96e46fedec451f3af3b5bac2d3a205696b87fdd4685aeb43616c335989323"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "side_table_tall_01",
+      "source_material": "side_table_tall_01",
+      "source_url": "https://polyhaven.com/a/side_table_tall_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_ClassicConsole_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_ClassicConsole_01/albedo.jpg",
+          "bytes": 146853,
+          "sha256": "cf288157e8d8cfe70eef2d355a5d13076b9a1664ff1f5e6cb07f1970de6a2125"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_ClassicConsole_01/normal.jpg",
+          "bytes": 212243,
+          "sha256": "b8619f83d22c8b050f66fe696e0422bd7e6d8b868295b2dd9708a60352539391"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_ClassicConsole_01/roughness.jpg",
+          "bytes": 156765,
+          "sha256": "38898de2a8313256c47121333faff87dd1ea5c0be831f7a48c4b44401f81e973"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_ClassicConsole_01/ao.jpg",
+          "bytes": 158470,
+          "sha256": "ee8632cf0f7fcf0bf218dbbbfbbd9e50063005c024aba745c81ce72c6ede4ccc"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "ClassicConsole_01",
+      "source_material": "ClassicConsole_01",
+      "source_url": "https://polyhaven.com/a/ClassicConsole_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_metal_stool_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.55,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_01/albedo.jpg",
+          "bytes": 617390,
+          "sha256": "d11949df1f0c59b5a85145395703a2aa7617e76b80759a5ef80b09e1798acb3d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_01/normal.jpg",
+          "bytes": 667394,
+          "sha256": "55d71cb01dd9afba245d4513728ce0cde8b112d5a7e1695a68578445c7b02b82"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_01/roughness.jpg",
+          "bytes": 257063,
+          "sha256": "295c9d78106b4d2cc00ae44111d12b44766c66e7339cbdcf05740f65427bec8a"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_01/ao.jpg",
+          "bytes": 188278,
+          "sha256": "523c50e83a1fb743a063acb2cb5a2225caeb635c1fd19281b43b777f107f9eac"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "metal_stool_01",
+      "source_material": "metal_stool_01",
+      "source_url": "https://polyhaven.com/a/metal_stool_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_metal_stool_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.045,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_02/albedo.jpg",
+          "bytes": 776056,
+          "sha256": "6dd23ca9932da71c37eb537e7d996e1cc7fc8752c566cec0f7e18690c06f07af"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_02/normal.jpg",
+          "bytes": 724830,
+          "sha256": "65d0a8be725f094222ca5badf388042d76f24e374398fc0cfb579bc03a29a8c6"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_02/roughness.jpg",
+          "bytes": 289864,
+          "sha256": "c881a1de2f7159969d98b9ba6615cd234154dc86c966cebd1aa3f61fc6100001"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_02/ao.jpg",
+          "bytes": 202777,
+          "sha256": "8e249183749244581499a460b074bf1579a5ed55dea11d9690f40b9430f93c59"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "metal_stool_02",
+      "source_material": "metal_stool_02",
+      "source_url": "https://polyhaven.com/a/metal_stool_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_metal_stool_03",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.081,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_03/albedo.jpg",
+          "bytes": 690251,
+          "sha256": "94c961f96343c780cc6cc0f4d6b045ea62ba9ff04ba52d30c60d933a9b650d98"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_03/normal.jpg",
+          "bytes": 518434,
+          "sha256": "dfa87bb714c4af869a375f1a12a872649017dcdba9b23c3fe5d34904b5d60096"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_03/roughness.jpg",
+          "bytes": 311985,
+          "sha256": "980a83bd461dc443b5687c9d768e78739a87ced685e4229b6bf41f3e2ba4183d"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_metal_stool_03/ao.jpg",
+          "bytes": 191216,
+          "sha256": "36fc467b6b194ff02533968364e08845b6646d83c4cd721d949a045e9d215c9a"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "metal_stool_03",
+      "source_material": "metal_stool_03",
+      "source_url": "https://polyhaven.com/a/metal_stool_03",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_WoodenTable_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_WoodenTable_01/albedo.jpg",
+          "bytes": 160147,
+          "sha256": "9535de577ad6b64deb68457af14240dd9b6d82143da0b6d2bf337660ebd855f3"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_WoodenTable_01/normal.jpg",
+          "bytes": 151350,
+          "sha256": "330655534ea1fc7c7387b5d2ba5ca3231711a9fa680b980933a3a9c82cdb1c67"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_WoodenTable_01/roughness.jpg",
+          "bytes": 210245,
+          "sha256": "c9e786f86523cb71482966fcf9dc12f345da50e66ccd58565a0a07953e1002d5"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_WoodenTable_01/ao.jpg",
+          "bytes": 173007,
+          "sha256": "b0ce7e29229719e3150100f9e3809a66ed9eae845bb9c2416332a6e9dd9ac03a"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "WoodenTable_01",
+      "source_material": "WoodenTable_01",
+      "source_url": "https://polyhaven.com/a/WoodenTable_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_round_wooden_table_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.115,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_round_wooden_table_01/albedo.jpg",
+          "bytes": 117911,
+          "sha256": "d83659d8d584bbadf160760b825f990c6264901e33051643d19fcd389b0d19ae"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_round_wooden_table_01/normal.jpg",
+          "bytes": 50832,
+          "sha256": "5f80ed76e2eccaea8ab7c0cc9c85d29cc9b164aabfa2403304e1ec79dc47150c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_round_wooden_table_01/roughness.jpg",
+          "bytes": 120743,
+          "sha256": "2a0d51e2f15a1538f5d33dc4d6171f2cd692b01f4906a9c99aa0bfd0c6c64c11"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_round_wooden_table_01/ao.jpg",
+          "bytes": 132975,
+          "sha256": "c9c0a910e72ea14ceb97d274c9813e3a1ad3d97a16b2d33b4ac13f5d990827f5"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "round_wooden_table_01",
+      "source_material": "round_wooden_table_01",
+      "source_url": "https://polyhaven.com/a/round_wooden_table_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_steel_frame_shelves_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.532,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_steel_frame_shelves_01/albedo.jpg",
+          "bytes": 477882,
+          "sha256": "85e205b334e15e05bec9b02be1258da6ab949ae908aa57e0bee6b94ba45b4415"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_steel_frame_shelves_01/normal.jpg",
+          "bytes": 318836,
+          "sha256": "2a67ed7dd4f53c3e225396e6381992b768fe58b5261be703d540678e366e46ed"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_steel_frame_shelves_01/roughness.jpg",
+          "bytes": 218888,
+          "sha256": "ea0fe79729f852ce919cd960f3b7dd3044368dcefe003bbaa102e81cf204fbeb"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_steel_frame_shelves_01/ao.jpg",
+          "bytes": 175200,
+          "sha256": "b1727b37c3e8c1db146c5f691d33569e840ccfaa117da786559470095a128e50"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "steel_frame_shelves_01",
+      "source_material": "steel_frame_shelves_01",
+      "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_wooden_display_shelves_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wooden_display_shelves_01/albedo.jpg",
+          "bytes": 139254,
+          "sha256": "cb57e90d9588ce81e58ff7300e89956a6a3c45119165b858d921a5a2439cbeaf"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wooden_display_shelves_01/normal.jpg",
+          "bytes": 54739,
+          "sha256": "04191c25bfb8e76314863b624233807792df64fa1a638c75d20788becb4cbb8c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wooden_display_shelves_01/roughness.jpg",
+          "bytes": 170732,
+          "sha256": "43fd59702efb96158d3e6288b1e252e61b726147da6683d82f5d368984558993"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wooden_display_shelves_01/ao.jpg",
+          "bytes": 162693,
+          "sha256": "bcd6742666075fcda3176146a2123388221501cb7207fdeb2488fd84447f424a"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "wooden_display_shelves_01",
+      "source_material": "wooden_display_shelves_01",
+      "source_url": "https://polyhaven.com/a/wooden_display_shelves_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_vintage_day_bed",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.039,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_vintage_day_bed/albedo.jpg",
+          "bytes": 807128,
+          "sha256": "78b7036a3254c780052b87ac962ac6ba212501821af03c56faa2d7a9ccb955ce"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_vintage_day_bed/normal.jpg",
+          "bytes": 856688,
+          "sha256": "2902f47f4778fce0667c2a1dbff7e2e861a0aed475668ea3fce8a485487598eb"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_vintage_day_bed/roughness.jpg",
+          "bytes": 233528,
+          "sha256": "faee66e50c2d09856de5bf8fb6cff392eecb8e00f0f737e6575ece5197acf81c"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_vintage_day_bed/ao.jpg",
+          "bytes": 106020,
+          "sha256": "287330e46f5c3bf382ed6005e53d860c028b316b51bc1f2f6db4319e2466db9c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "vintage_day_bed",
+      "source_material": "vintage_day_bed",
+      "source_url": "https://polyhaven.com/a/vintage_day_bed",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_wicker_basket_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wicker_basket_01/albedo.jpg",
+          "bytes": 679110,
+          "sha256": "15156c7855d5642f6bb594edfad5bcdcfe11f87f3e109956cb9e8fdb15fef921"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wicker_basket_01/normal.jpg",
+          "bytes": 549218,
+          "sha256": "d06024a37ef330d05bf128b8488f72769af05e72d266ffbc810d7f09ea2b32f9"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wicker_basket_01/roughness.jpg",
+          "bytes": 224924,
+          "sha256": "a18b1bbf47fbe604064da7a360038c6181baa7c6168c6c4288c5b71f63f5569e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wicker_basket_01/ao.jpg",
+          "bytes": 314708,
+          "sha256": "4b20c55ef21a05fe7ee6cf81e176bc940ef069a07f5b7e69a9403076b4cd11ab"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "wicker_basket_01",
+      "source_material": "wicker_basket_01",
+      "source_url": "https://polyhaven.com/a/wicker_basket_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_wooden_picnic_table_wooden_picnic_table_bottom",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_bottom/albedo.jpg",
+          "bytes": 680087,
+          "sha256": "887b9a57213f87196fb090419e14d00095af8fa56c93ca6cd7d0d70ef4e5fd27"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_bottom/normal.jpg",
+          "bytes": 548315,
+          "sha256": "c5d6eb388eceb6d98e92ff31d3f3346d411b1bbcb15c05dc9da71e4a7e398539"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_bottom/roughness.jpg",
+          "bytes": 219142,
+          "sha256": "dc573228506092902e2d50a448be4f40def572993f5c7189e17713ab24bdb94a"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_bottom/ao.jpg",
+          "bytes": 196695,
+          "sha256": "0af7dbe35fef75e10447e01b9b92262a2c50d401d0e48f02d7781960ee999ad9"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "wooden_picnic_table",
+      "source_material": "wooden_picnic_table_bottom",
+      "source_url": "https://polyhaven.com/a/wooden_picnic_table",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_wooden_picnic_table_wooden_picnic_table_table",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_table/albedo.jpg",
+          "bytes": 722582,
+          "sha256": "4aefdef35bf343410dbebd8577dfc968f1d6420ccddc601b19912e84b2accc0a"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_table/normal.jpg",
+          "bytes": 625681,
+          "sha256": "1e65787457f9edfdd04f1ee3f777ac2d2a9d43bfbbd3cb40c1e086f939bba419"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_table/roughness.jpg",
+          "bytes": 241302,
+          "sha256": "227bc07811dc12ba50bd82ec0a372b6667b0596dc9feeec7ddd3f88cb089ca5c"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wooden_picnic_table_wooden_picnic_table_table/ao.jpg",
+          "bytes": 189403,
+          "sha256": "5540745cad5a49687a92161bfaccc2eff204855b8da6788c31fc6e89247919ae"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "wooden_picnic_table",
+      "source_material": "wooden_picnic_table_table",
+      "source_url": "https://polyhaven.com/a/wooden_picnic_table",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_standing_chalkboard_01_standing_chalkboard_01_board",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.211,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_board/albedo.jpg",
+          "bytes": 142727,
+          "sha256": "27a77bb4472385470469a2dcc25c2dc4e3ce303d46ba2fb60f5e6b1f6242fc4f"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_board/normal.jpg",
+          "bytes": 164130,
+          "sha256": "3ac29c09203e61c4d96eded3f90c4247a0178214913a94cffb7dfd55a5f4b9f3"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_board/roughness.jpg",
+          "bytes": 141993,
+          "sha256": "ddb48ef2c54f122781a612a250f411ba060a186e6b423bfe4a83a928c2f0e72f"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_board/ao.jpg",
+          "bytes": 86205,
+          "sha256": "7145bbff7b555d802a19b8bd7f53cad316cb6d433ee5f3454d544c5a750c5ccb"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "standing_chalkboard_01",
+      "source_material": "standing_chalkboard_01_board",
+      "source_url": "https://polyhaven.com/a/standing_chalkboard_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_standing_chalkboard_01_standing_chalkboard_01_frame",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.042,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_frame/albedo.jpg",
+          "bytes": 538645,
+          "sha256": "37bb9789728b29eb30d02f82ad96d8a123d7dda14438314f40d2721ce8ab7617"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_frame/normal.jpg",
+          "bytes": 503632,
+          "sha256": "941c640d2d9aa63fe78302569868ceb1277bdd85a503faf5ac5a14fef6c85ef7"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_frame/roughness.jpg",
+          "bytes": 207653,
+          "sha256": "c3d5ac7bacad238c88ba9846a0d2a06c4c27f86358b82b4d92499086da1b30c8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_standing_chalkboard_01_standing_chalkboard_01_frame/ao.jpg",
+          "bytes": 143478,
+          "sha256": "15ba1f539ea89506500d0f9af04d971f373af3accde46839203af5c24afe8360"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "standing_chalkboard_01",
+      "source_material": "standing_chalkboard_01_frame",
+      "source_url": "https://polyhaven.com/a/standing_chalkboard_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_chinese_sofa",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_chinese_sofa/albedo.jpg",
+          "bytes": 511164,
+          "sha256": "fb512b25971ff1fa17d8049e9687fb232195b73fcf98ebf55e277df2d2d6bca3"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_chinese_sofa/normal.jpg",
+          "bytes": 472388,
+          "sha256": "6c7b73f4c1b38d8e26d35df1deb8f38af2f74fd08597a3a52645a41c6a417735"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_chinese_sofa/roughness.jpg",
+          "bytes": 173865,
+          "sha256": "6f3d6e5eaeabde5a48cfb7bfdb4f16f4c2b26752dc3e8a13f301d81503dfbb86"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_chinese_sofa/ao.jpg",
+          "bytes": 143064,
+          "sha256": "29bb4fcca3d199e04fea697acb9d363d0e1bb2bb4b2dbedec248f189c4e1fd8c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "chinese_sofa",
+      "source_material": "chinese_sofa",
+      "source_url": "https://polyhaven.com/a/chinese_sofa",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_chinese_commode",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.037,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_chinese_commode/albedo.jpg",
+          "bytes": 556671,
+          "sha256": "82470211ad5479cd4a8950962752e41910bff8b37c3f1525d5b75cafe9970131"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_chinese_commode/normal.jpg",
+          "bytes": 472627,
+          "sha256": "961b96433dac5be681358f987c8097612cbe9743d38b361b8cfcfff6283a338d"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_chinese_commode/roughness.jpg",
+          "bytes": 201617,
+          "sha256": "182246b8bc753f8d8f4d8685f4dbcda4c6a63a02df02ba34e2a20046fbe2aa90"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_chinese_commode/ao.jpg",
+          "bytes": 182265,
+          "sha256": "c2125614ed92bf78c0a7c6097639b17f6742ee84a19fe5b72c03ce053b2ce068"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "chinese_commode",
+      "source_material": "chinese_commode",
+      "source_url": "https://polyhaven.com/a/chinese_commode",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_chinese_screen_panels",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_chinese_screen_panels/albedo.jpg",
+          "bytes": 666440,
+          "sha256": "2240dd186b02a778871cc55348e392f05f9bc451882896ec7457895cf7cbcb9d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_chinese_screen_panels/normal.jpg",
+          "bytes": 428108,
+          "sha256": "e887b7e2ce2483fe835ddc8978dd42704505d110ec72e07c84bfef916205ef80"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_chinese_screen_panels/roughness.jpg",
+          "bytes": 174345,
+          "sha256": "6b68ce2b1d736f2c031a714f68d82fa03dba48ed2259b0cbae24bdeb4a3b3f1d"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_chinese_screen_panels/ao.jpg",
+          "bytes": 141585,
+          "sha256": "58b72c5bdef5714c7bfd7293fb339f4c6a061e65e39484164996eca5923ddc56"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "chinese_screen_panels",
+      "source_material": "chinese_screen_panels",
+      "source_url": "https://polyhaven.com/a/chinese_screen_panels",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_wooden_lantern_01_wooden_lantern_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.218,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01/albedo.jpg",
+          "bytes": 712250,
+          "sha256": "5a346e7e3335e9502eb4e25178d16ba29ae49786b75853d7bd36b386edf7a30d"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01/normal.jpg",
+          "bytes": 747945,
+          "sha256": "06a7d3bb7342b5aa96d8c22d46883153df8948b59cab26e19f0e91ba82dba9ef"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01/roughness.jpg",
+          "bytes": 272556,
+          "sha256": "36a7fb47d0ad42842bfb04727e19f284c9b0715ce4ff0b69f5d22d27ee5f0347"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01/ao.jpg",
+          "bytes": 226518,
+          "sha256": "0d697e1844207ff50e22f54bfc3c502a19f7be41b1a5414b569870f9d90cc6ec"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "wooden_lantern_01",
+      "source_material": "wooden_lantern_01",
+      "source_url": "https://polyhaven.com/a/wooden_lantern_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_wooden_lantern_01_wooden_lantern_01_glass",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.918,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01_glass/albedo.jpg",
+          "bytes": 410747,
+          "sha256": "1bfced8c9470ea01e73085439e8cee0c44c8ee8199b806a22cc4f2434ae2f151"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01_glass/normal.jpg",
+          "bytes": 216436,
+          "sha256": "0aaab86f76172aeb7ccfa5f5c7f047f616726e6b3ce6636e162caf633f173c0a"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01_glass/roughness.jpg",
+          "bytes": 154151,
+          "sha256": "524f7e435bdf47995bece8eedb11d29c39ee2e4f86b4e98961094294f93ab12e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_wooden_lantern_01_wooden_lantern_01_glass/ao.jpg",
+          "bytes": 89346,
+          "sha256": "4a47a0742d9c546cda2add7eeb2eb7cf29f4bdbde8cf9fe3a01934344abd6422"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "wooden_lantern_01",
+      "source_material": "wooden_lantern_01_glass",
+      "source_url": "https://polyhaven.com/a/wooden_lantern_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_rock_moss_set_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_rock_moss_set_01/albedo.jpg",
+          "bytes": 168099,
+          "sha256": "40cea65d8aa4ee73a93b04af19963834d061eee9779c3fc2c1cba76eef812ccc"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_rock_moss_set_01/normal.jpg",
+          "bytes": 209975,
+          "sha256": "eb4aad3f207f1dc5b624d74ae240372171626a66912bd71adf7bd3e518181d6e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_rock_moss_set_01/roughness.jpg",
+          "bytes": 102913,
+          "sha256": "daab657d768b9a3923847c7b0e05ed1c3c9e66449cad5f2a0bfe24d1b82afb34"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "rock_moss_set_01",
+      "source_material": "rock_moss_set_01",
+      "source_url": "https://polyhaven.com/a/rock_moss_set_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_rock_moss_set_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_rock_moss_set_02/albedo.jpg",
+          "bytes": 194307,
+          "sha256": "91dd2cc77d5198b067d77e5bdb3fa8ee7b8950aeff5aec2c1ccaddb76dcca481"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_rock_moss_set_02/normal.jpg",
+          "bytes": 273527,
+          "sha256": "dd2503789089fb72ef469efd14364d393e769c0de8781a251475cac7e0b6f51d"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_rock_moss_set_02/roughness.jpg",
+          "bytes": 194116,
+          "sha256": "9ca435618cd6e42a3aa2dd7715221bf0fa0d164686d8d4826212783a2dc6dec0"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "rock_moss_set_02",
+      "source_material": "rock_moss_set_02",
+      "source_url": "https://polyhaven.com/a/rock_moss_set_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_sand_rocks_small_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_sand_rocks_small_01/albedo.jpg",
+          "bytes": 788042,
+          "sha256": "86f57a6fefdc145dd1a386917ae8a73dbcc9230e2eed276df03e930310cd1cd6"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_sand_rocks_small_01/normal.jpg",
+          "bytes": 1008354,
+          "sha256": "764d7d9aa1229c0b4716da35b0e0d6cc769c2ce25e4854cc7bbd480dba42cc6c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_sand_rocks_small_01/roughness.jpg",
+          "bytes": 180575,
+          "sha256": "69d3e75e8ad8d4544e1a8cfdd08ff2f0364982a001290146ea834964a0646089"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_sand_rocks_small_01/ao.jpg",
+          "bytes": 245780,
+          "sha256": "35f6feba3b79e28ed390291b2240bd5c6b2d91c1c582546287e47583996a6cc6"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "sand_rocks_small_01",
+      "source_material": "sand_rocks_small_01",
+      "source_url": "https://polyhaven.com/a/sand_rocks_small_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_rock_07",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_rock_07/albedo.jpg",
+          "bytes": 635452,
+          "sha256": "8ff1965aa1664cc4abcc0131c44ee2b97ab14d6e131d7a51429ff261eeb101c8"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_rock_07/normal.jpg",
+          "bytes": 766986,
+          "sha256": "57cb2210951aeb376164fce5f7c65f03e5599def04873b56cad0f173c275d78d"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_rock_07/roughness.jpg",
+          "bytes": 52390,
+          "sha256": "4bd12cd71b6b2cfa531849c0d84d19badc752e3e778129e538b0fa72516a35bb"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_rock_07/ao.jpg",
+          "bytes": 121406,
+          "sha256": "daf6ead664852f29b1305ba140a71a97c6b7ccdfeb1f92a9f36028a71fabac63"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "rock_07",
+      "source_material": "rock_07",
+      "source_url": "https://polyhaven.com/a/rock_07",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_security_camera_01_security_camera_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01/albedo.jpg",
+          "bytes": 521174,
+          "sha256": "572968d8c693682aa5c87d59428e1db234b0d81ec620af8a019c72e3f011d53f"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01/normal.jpg",
+          "bytes": 315604,
+          "sha256": "80e791da5d975177d16d5f30202deac0b262ffe6b13311605c09c630b93d0de5"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01/roughness.jpg",
+          "bytes": 143650,
+          "sha256": "10f06beaabf7f9753af7b174a7ffe82e001041e683db234fce53863a74c865a8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01/ao.jpg",
+          "bytes": 136928,
+          "sha256": "5f613ba196f39ee0957956a216adc00b18f725ad43258c85efd88a10890cbe7f"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "security_camera_01",
+      "source_material": "security_camera_01",
+      "source_url": "https://polyhaven.com/a/security_camera_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_security_camera_01_security_camera_01_glass",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01_glass/albedo.jpg",
+          "bytes": 521174,
+          "sha256": "572968d8c693682aa5c87d59428e1db234b0d81ec620af8a019c72e3f011d53f"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01_glass/normal.jpg",
+          "bytes": 315604,
+          "sha256": "80e791da5d975177d16d5f30202deac0b262ffe6b13311605c09c630b93d0de5"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01_glass/roughness.jpg",
+          "bytes": 143650,
+          "sha256": "10f06beaabf7f9753af7b174a7ffe82e001041e683db234fce53863a74c865a8"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_01_security_camera_01_glass/ao.jpg",
+          "bytes": 136928,
+          "sha256": "5f613ba196f39ee0957956a216adc00b18f725ad43258c85efd88a10890cbe7f"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "security_camera_01",
+      "source_material": "security_camera_01_glass",
+      "source_url": "https://polyhaven.com/a/security_camera_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_security_camera_02_security_camera_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02/albedo.jpg",
+          "bytes": 394762,
+          "sha256": "619756fa57b0972248d0f0100e99ca62d7cd95daa80c7439bb49ff8254eb7d12"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02/normal.jpg",
+          "bytes": 413932,
+          "sha256": "87e70382709059a3c0b85ff803c3e68aec622f13062debe103c2069a78b71fef"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02/roughness.jpg",
+          "bytes": 141529,
+          "sha256": "470673c8c86b033783527919505bd696e8d1a5fd73859e7e196e1e9e9c51f790"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02/ao.jpg",
+          "bytes": 85363,
+          "sha256": "c03d91ad3c6ab5fb41ed2f77055f58afe309c38e22f8d01beb3b44f1e169f898"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "security_camera_02",
+      "source_material": "security_camera_02",
+      "source_url": "https://polyhaven.com/a/security_camera_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_security_camera_02_security_camera_02_glass",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02_glass/albedo.jpg",
+          "bytes": 394762,
+          "sha256": "619756fa57b0972248d0f0100e99ca62d7cd95daa80c7439bb49ff8254eb7d12"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02_glass/normal.jpg",
+          "bytes": 413932,
+          "sha256": "87e70382709059a3c0b85ff803c3e68aec622f13062debe103c2069a78b71fef"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02_glass/roughness.jpg",
+          "bytes": 141529,
+          "sha256": "470673c8c86b033783527919505bd696e8d1a5fd73859e7e196e1e9e9c51f790"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_security_camera_02_security_camera_02_glass/ao.jpg",
+          "bytes": 85363,
+          "sha256": "c03d91ad3c6ab5fb41ed2f77055f58afe309c38e22f8d01beb3b44f1e169f898"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "security_camera_02",
+      "source_material": "security_camera_02_glass",
+      "source_url": "https://polyhaven.com/a/security_camera_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_vintage_microscope_vintage_microscope",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.853,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope/albedo.jpg",
+          "bytes": 561049,
+          "sha256": "54b6f1b0b5e9df4656d7963a8c764552ae02d697c4b36de4000e5d849b1eb167"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope/normal.jpg",
+          "bytes": 320605,
+          "sha256": "8b383c862185a45031d4b68bf3ba62ee2658063cf8495c7b6421afadea1f57d4"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope/roughness.jpg",
+          "bytes": 224980,
+          "sha256": "99bff346d690c85f93c59336e16f4369db9a4eab07df549d768b1d70fcde3e89"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope/ao.jpg",
+          "bytes": 232739,
+          "sha256": "738328652337b353f64e6f0f82047bfabd6574b64a97512ac1d74eaec34b5fc1"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "vintage_microscope",
+      "source_material": "vintage_microscope",
+      "source_url": "https://polyhaven.com/a/vintage_microscope",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_vintage_microscope_vintage_microscope_glass",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.853,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope_glass/albedo.jpg",
+          "bytes": 561049,
+          "sha256": "54b6f1b0b5e9df4656d7963a8c764552ae02d697c4b36de4000e5d849b1eb167"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope_glass/normal.jpg",
+          "bytes": 320605,
+          "sha256": "8b383c862185a45031d4b68bf3ba62ee2658063cf8495c7b6421afadea1f57d4"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope_glass/roughness.jpg",
+          "bytes": 224980,
+          "sha256": "99bff346d690c85f93c59336e16f4369db9a4eab07df549d768b1d70fcde3e89"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_vintage_microscope_vintage_microscope_glass/ao.jpg",
+          "bytes": 232739,
+          "sha256": "738328652337b353f64e6f0f82047bfabd6574b64a97512ac1d74eaec34b5fc1"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "vintage_microscope",
+      "source_material": "vintage_microscope_glass",
+      "source_url": "https://polyhaven.com/a/vintage_microscope",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_vintage_video_camera_vintage_video_camera",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.211,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera/albedo.jpg",
+          "bytes": 660737,
+          "sha256": "b9c1317fc1609ae9508d554a898caa95eb01238a7acddc9b28ec03b8753f16aa"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera/normal.jpg",
+          "bytes": 504390,
+          "sha256": "3714f504a61e271ec74d7a43ed070f6d3b9f69b346e397d0ea06879d6ca7c5d5"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera/roughness.jpg",
+          "bytes": 259921,
+          "sha256": "f187a99161cb18f8d816e93c2eac52121d45b3e5d2b3851e52037b9c7c254ac3"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera/ao.jpg",
+          "bytes": 237927,
+          "sha256": "7ecd8874c112ca063b2faba4920bf7a6d72e39c246af3726e33974319bebd0fa"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "vintage_video_camera",
+      "source_material": "vintage_video_camera",
+      "source_url": "https://polyhaven.com/a/vintage_video_camera",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_vintage_video_camera_vintage_video_camera_glass",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.211,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera_glass/albedo.jpg",
+          "bytes": 660737,
+          "sha256": "b9c1317fc1609ae9508d554a898caa95eb01238a7acddc9b28ec03b8753f16aa"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera_glass/normal.jpg",
+          "bytes": 504390,
+          "sha256": "3714f504a61e271ec74d7a43ed070f6d3b9f69b346e397d0ea06879d6ca7c5d5"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera_glass/roughness.jpg",
+          "bytes": 259921,
+          "sha256": "f187a99161cb18f8d816e93c2eac52121d45b3e5d2b3851e52037b9c7c254ac3"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_vintage_video_camera_vintage_video_camera_glass/ao.jpg",
+          "bytes": 237927,
+          "sha256": "7ecd8874c112ca063b2faba4920bf7a6d72e39c246af3726e33974319bebd0fa"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "vintage_video_camera",
+      "source_material": "vintage_video_camera_glass",
+      "source_url": "https://polyhaven.com/a/vintage_video_camera",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_television_02",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.198,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_television_02/albedo.jpg",
+          "bytes": 391490,
+          "sha256": "216bc64108a79f3728e4f0fa2927da2491a3c3f5c619c8d48418c2aad84afb5e"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_television_02/normal.jpg",
+          "bytes": 292847,
+          "sha256": "d241001bb67ffe262612ff46930d62f751c425b6e9be8704e762c2dc5b48e536"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_television_02/roughness.jpg",
+          "bytes": 142674,
+          "sha256": "40d02577da83738a4693638609c837fd4811cfb1ad88d87d598f45d508b3eb65"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_television_02/ao.jpg",
+          "bytes": 135987,
+          "sha256": "53f65f1d93743371129d8387a94696540773a0955447bd4eeca2eeda15b2153c"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "television_02",
+      "source_material": "television_02",
+      "source_url": "https://polyhaven.com/a/television_02",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_retro_multimeter_retro_multimeter",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.24,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter/albedo.jpg",
+          "bytes": 399388,
+          "sha256": "46baf6d9026f3cc79cfe6105c20101ec4436f728ced143f1647931b6d68a2e3b"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter/normal.jpg",
+          "bytes": 252642,
+          "sha256": "d30fd3007cb35e62a0a5171d148df0dba3bee688e96c76d4ffbc314761fac183"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter/roughness.jpg",
+          "bytes": 127419,
+          "sha256": "44f650d6b33ef12095b221ae08fe926060784d3d5ced0bc97a524f3acd1c4e34"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter/ao.jpg",
+          "bytes": 117421,
+          "sha256": "9fe32d0851753aaa58920e9cfadd8bdcb89208625141742a242afd5bb35874ef"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "retro_multimeter",
+      "source_material": "retro_multimeter",
+      "source_url": "https://polyhaven.com/a/retro_multimeter",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_retro_multimeter_retro_multimeter_glass",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.24,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter_glass/albedo.jpg",
+          "bytes": 399388,
+          "sha256": "46baf6d9026f3cc79cfe6105c20101ec4436f728ced143f1647931b6d68a2e3b"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter_glass/normal.jpg",
+          "bytes": 252642,
+          "sha256": "d30fd3007cb35e62a0a5171d148df0dba3bee688e96c76d4ffbc314761fac183"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter_glass/roughness.jpg",
+          "bytes": 127419,
+          "sha256": "44f650d6b33ef12095b221ae08fe926060784d3d5ced0bc97a524f3acd1c4e34"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_retro_multimeter_retro_multimeter_glass/ao.jpg",
+          "bytes": 117421,
+          "sha256": "9fe32d0851753aaa58920e9cfadd8bdcb89208625141742a242afd5bb35874ef"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "retro_multimeter",
+      "source_material": "retro_multimeter_glass",
+      "source_url": "https://polyhaven.com/a/retro_multimeter",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_CoffeeCart_01_coffeecart_01_cart",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.908,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_cart/albedo.jpg",
+          "bytes": 118396,
+          "sha256": "654ead6c2e651e6aa3a9166e9b94333f41b33e31fcd9c75b4058e40744108bcb"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_cart/normal.jpg",
+          "bytes": 171213,
+          "sha256": "160121cfeb3e9a6a029fd6b7be0e282c1f99abeb1b34d197dbc99d9fcaeea1f7"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_cart/roughness.jpg",
+          "bytes": 145427,
+          "sha256": "08f700c4179cf9d6f554eb0ca1a77d66f787068122ba35ffe2266073bd57035e"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_cart/ao.jpg",
+          "bytes": 156041,
+          "sha256": "2d78aa16a36d641872cffc5486319332c1a20249fe442cfa3cee864443dc563f"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "CoffeeCart_01",
+      "source_material": "CoffeeCart_01_cart",
+      "source_url": "https://polyhaven.com/a/CoffeeCart_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_vintage_grandfather_clock_01_vintage_grandfather_clock_01",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.133,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_vintage_grandfather_clock_01_vintage_grandfather_clock_01/albedo.jpg",
+          "bytes": 628931,
+          "sha256": "2da73ab925dd5c18aa4c428f34519919a115dc45c37cf27976a3a15323ef7d9f"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_vintage_grandfather_clock_01_vintage_grandfather_clock_01/roughness.jpg",
+          "bytes": 257098,
+          "sha256": "1561c9e28859851d902d7c89ee14d8185d61ef4a161d023c8e65de288037ec62"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_vintage_grandfather_clock_01_vintage_grandfather_clock_01/ao.jpg",
+          "bytes": 114351,
+          "sha256": "f81e11e2a56c4d58aaa8a6fa2448c9c6c88f5ddaa16e11c0cd20451f9cbfb2f2"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "vintage_grandfather_clock_01",
+      "source_material": "vintage_grandfather_clock_01_glass",
+      "source_url": "https://polyhaven.com/a/vintage_grandfather_clock_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_bamboo_grove_grab3d",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_grove_grab3d/albedo.jpg",
+          "bytes": 245859,
+          "sha256": "66ec175638d9ac2caf359a11c6470d8a7c910e9a2659827d17119c62a4655e83"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_grove_grab3d/normal.jpg",
+          "bytes": 71706,
+          "sha256": "7b44f0f4ce2540e7223fa87b779b7c4e4f5ff93e8f1dd3b7a3ef478c20c094ff"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_grove_grab3d/roughness.jpg",
+          "bytes": 340391,
+          "sha256": "eda464d4225c61e2936ff948ebe589fb51aed62bfde7bb8a26a2c46567b30179"
+        }
+      },
+      "source": "CC0-1.0 (grab3d.com)",
+      "source_model": "bamboo_grove_grab3d",
+      "source_material": "bamboo-grove-cluster_body_pbr",
+      "source_url": "https://grab3d.com/models/nature/bamboo-grove-cluster",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_bamboo_stalk_grab3d",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_stalk_grab3d/albedo.jpg",
+          "bytes": 269041,
+          "sha256": "cf20037b75698b791e7b2dfe567780c5c842415f0ef73fad7705fe7c77a5f736"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_stalk_grab3d/normal.jpg",
+          "bytes": 75813,
+          "sha256": "1633365ed03261e41020c587c7710e193c3a2a264cd9f48eba1488a2b031cf4c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_stalk_grab3d/roughness.jpg",
+          "bytes": 462013,
+          "sha256": "f1ee87195b618a8cdf699bcf139f81d5503b73711bf10812ebad5757a1901922"
+        }
+      },
+      "source": "CC0-1.0 (grab3d.com)",
+      "source_model": "bamboo_stalk_grab3d",
+      "source_material": "bamboo-stalk_body_pbr",
+      "source_url": "https://grab3d.com/models/nature/bamboo-stalk/",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_CoffeeCart_01_coffeecart_01_mugs",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "albedo_color": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "maps": {},
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "CoffeeCart_01",
+      "source_material": "CoffeeCart_01_mugs",
+      "source_url": "https://polyhaven.com/a/CoffeeCart_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_CoffeeCart_01_coffeecart_01_props",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.254,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_props/albedo.jpg",
+          "bytes": 158758,
+          "sha256": "2583de82b450923b75eb62b9e24fca9c252969fd249e91e7bbbbf3cfbad5e703"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_props/normal.jpg",
+          "bytes": 156633,
+          "sha256": "8546f2ba3cfb14e9aef8e24e695a30117b03076071f11d877c15007793b3ca9e"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_props/roughness.jpg",
+          "bytes": 185941,
+          "sha256": "1ba44c11e74dde76afda9cf398f8c8736bdf495df226fb3567a81803df5523b5"
+        },
+        "ao": {
+          "file": "ao.jpg",
+          "path": "res://assets/library/materials/ph_CoffeeCart_01_coffeecart_01_props/ao.jpg",
+          "bytes": 192117,
+          "sha256": "ae814c6dffad661f913dd2b2e57b697ab6a98b1d3e63c5aac96b0dd75a5eb107"
+        }
+      },
+      "source": "CC0-1.0 (Poly Haven)",
+      "source_model": "CoffeeCart_01",
+      "source_material": "CoffeeCart_01_props",
+      "source_url": "https://polyhaven.com/a/CoffeeCart_01",
+      "generator": "scripts/gate9/import_ph_generic.py"
+    },
+    {
+      "set_id": "ph_bamboo_clump_mint",
+      "status": "ok",
+      "resolution": "1K",
+      "world_repeat_m": 1.0,
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "cull_disabled": true,
+      "normal_scale": 1.0,
+      "maps": {
+        "albedo": {
+          "file": "albedo.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_clump_mint/albedo.jpg",
+          "bytes": 351440,
+          "sha256": "e0648f1d9ddb9e2d958a79be4efc1f3f58ef92dbee5d2c606db4eb3b2ec0004a"
+        },
+        "normal": {
+          "file": "normal.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_clump_mint/normal.jpg",
+          "bytes": 390383,
+          "sha256": "acaa9be02bd5cc4dd58a2182c245a202e2c47f5d5a14cc9c2a3eb45b55b3324c"
+        },
+        "roughness": {
+          "file": "roughness.jpg",
+          "path": "res://assets/library/materials/ph_bamboo_clump_mint/roughness.jpg",
+          "bytes": 319933,
+          "sha256": "99cb677ee2929fc76b1c2dcb5d8759549255c8dabd2cb1535fb5a3e9d63f6d37"
+        }
+      },
+      "source": "CC0-1.0 (mint.gg)",
+      "source_model": "bamboo_clump_mint",
+      "source_material": "mat_0",
+      "source_url": "https://mint.gg/free-3d-models/bamboo-grove-cluster",
+      "generator": "scripts/gate9/import_ph_generic.py"
     }
   ],
   "generated_at_utc": "2026-11-16T03:45:20Z",
