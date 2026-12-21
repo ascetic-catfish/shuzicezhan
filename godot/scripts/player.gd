@@ -15,6 +15,8 @@ signal mouse_capture_changed(captured: bool)
 signal pointer_fallback_changed(active: bool)
 signal primary_clicked
 signal fell_from_height(from_y: float)
+## 越过正门门线（走出大门）时发出一次，由 main 执行"退出展馆"。
+signal venue_exit_requested
 
 const WALK_SPEED := 3.2
 const RUN_SPEED := 5.5
@@ -25,6 +27,8 @@ const MOUSE_SENSITIVITY := 0.0021
 const PITCH_LIMIT := 1.35
 const FALL_GUARD_Y := -3.0
 var safe_bounds := Rect2(-44.0, -34.0, 88.0, 72.0)
+## 越过正门线多少米算"走出大门"（约一步出门口即触发）。
+const EXIT_GATE_DEPTH := 1.2
 const CAPTURE_TIMEOUT_MS := 350
 const DRAG_CLICK_THRESHOLD := 7.0
 
@@ -51,6 +55,14 @@ var _autopilot_enabled := false
 var _autopilot_target := Vector3.ZERO
 var _autopilot_speed := WALK_SPEED
 var _fall_guard_armed := true
+## true 时走出正门/场馆边界触发"退出展馆"（正式参观）；false 保持旧行为
+## （出界传回入口），供自动化测试与巡检工具使用。由 main.gd 按运行模式设置。
+var exit_on_leave_bounds := false
+## 正门门线判定数据：origin=门洞墙内侧点，outward=门外方向单位向量（ZERO=无效）。
+var exit_gate_origin := Vector3.ZERO
+var exit_gate_outward := Vector3.ZERO
+var _exit_gate_inside := false
+var _exit_requested := false
 
 
 func _ready() -> void:
@@ -155,6 +167,25 @@ func set_spawn(point: Vector3, yaw: float) -> void:
 
 func set_safe_bounds(bounds: Rect2) -> void:
 	safe_bounds = bounds
+
+
+func set_exit_gate(gate: Dictionary) -> void:
+	exit_gate_origin = gate.get("origin", Vector3.ZERO)
+	exit_gate_outward = gate.get("outward", Vector3.ZERO)
+	_exit_gate_inside = false
+
+
+func _past_exit_gate() -> bool:
+	## 是否已走出正门门线。方向性判定：现代各馆（modern/tech/chinese/campus）
+	## 的出生点在门外，必须先进过馆（门内侧）再越过门外 1.2 m 才算出馆，
+	## 避免开局出生即触发。
+	if exit_gate_outward.length_squared() < 0.5:
+		return false
+	var rel := global_position - exit_gate_origin
+	if rel.dot(-exit_gate_outward) > 0.0:
+		_exit_gate_inside = true
+		return false
+	return _exit_gate_inside and rel.dot(exit_gate_outward) > EXIT_GATE_DEPTH
 
 
 func set_automation_mode(enabled: bool) -> void:
@@ -409,6 +440,19 @@ func _check_fall_guard() -> void:
 		return
 	if safe_bounds.size.x <= 0.0 or safe_bounds.size.y <= 0.0:
 		return
-	if global_position.y < FALL_GUARD_Y or not safe_bounds.has_point(Vector2(global_position.x, global_position.z)):
+	# 真正的坠落（穿地板/掉出竖直范围）仍是安全网：拉回入口。
+	if global_position.y < FALL_GUARD_Y:
+		fell_from_height.emit(global_position.y)
+		reset_to_spawn()
+		return
+	var out_of_bounds := not safe_bounds.has_point(Vector2(global_position.x, global_position.z))
+	if exit_on_leave_bounds and not automation:
+		# 正式参观：走出正门门线（或兜底走出场馆边界）= 离馆，立即退出。
+		if not _exit_requested and (_past_exit_gate() or out_of_bounds):
+			_exit_requested = true
+			venue_exit_requested.emit()
+		return
+	# 自动化/巡检运行保持旧行为：出界传回入口。
+	if out_of_bounds:
 		fell_from_height.emit(global_position.y)
 		reset_to_spawn()

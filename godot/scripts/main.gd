@@ -145,6 +145,9 @@ func _ready() -> void:
 	player.pointer_fallback_changed.connect(_on_pointer_fallback_changed)
 	player.primary_clicked.connect(_on_primary_clicked)
 	player.fell_from_height.connect(_on_player_fell)
+	# 正式参观（非自动化/巡检）时，走出入口大门=立即退出展馆；工具与测试保持传回入口。
+	player.exit_on_leave_bounds = not automation
+	player.venue_exit_requested.connect(_on_venue_exit_requested)
 	exhibit_panel.closed.connect(_on_exhibit_panel_closed)
 	exhibit_panel.narrator_requested.connect(_on_narrator_requested)
 	narrator.opened.connect(_on_narrator_opened)
@@ -317,7 +320,7 @@ func _update_story_card_dismiss() -> void:
 	_story_card_was_showing = hud.story_card_showing()
 
 
-func _build_story_signage(loader, venue_node: Node3D) -> void:
+func _build_story_signage(loader, venue_node: Node3D, layout_venue: Dictionary = {}) -> void:
 	if _story_signage != null and is_instance_valid(_story_signage):
 		_story_signage.queue_free()
 	_story_signage = null
@@ -334,7 +337,8 @@ func _build_story_signage(loader, venue_node: Node3D) -> void:
 	var signage := StorySignage.new()
 	signage.name = "StorySignage"
 	venue_node.add_child(signage)
-	signage.build(venue_node, loader.venue, loader.story, occupied, loader.get_title())
+	var active_venue: Dictionary = layout_venue if not layout_venue.is_empty() else loader.venue
+	signage.build(venue_node, active_venue, loader.story, occupied, loader.get_title())
 	_story_signage = signage
 
 
@@ -543,9 +547,18 @@ func load_bundle(path: String) -> bool:
 		_placement_by_exhibit[String(placement.get("exhibit_id", ""))] = placement
 	if edit_mode != null and edit_mode.is_active:
 		edit_mode.deactivate()
-	_build_story_signage(next, new_museum)
+	# Layout-driven presentation (story signage, chapter route, minimap) follows
+	# the venue that was just built from res://venues/<id>/venue.json. Bundles
+	# carry a historical venue snapshot; an older bundle keeps its exhibitions
+	# and explicit placement positions while the redesigned hall supplies rooms,
+	# chapter anchors and the tour map.
+	var layout_venue: Dictionary = next.venue
+	var active_spec: Variant = new_museum.get("venue")
+	if active_spec is Dictionary and not (active_spec as Dictionary).is_empty():
+		layout_venue = active_spec
+	_build_story_signage(next, new_museum, layout_venue)
 	hud.set_story(next.story, next.get_title())
-	hud.set_story_map(next.venue)
+	hud.set_story_map(layout_venue)
 	hud.set_story_catalog(_build_story_catalog())
 	_configure_venue_context(new_museum)
 	_record_default_transforms()
@@ -1209,6 +1222,24 @@ func _on_primary_clicked() -> void:
 
 func _on_player_fell(from_y: float) -> void:
 	print("[Gate2] fall_guard_reset from_y=%.2f" % from_y)
+
+
+func _on_venue_exit_requested() -> void:
+	## 走出大门立即退出：Web 版回到展览页（与左上角"退出参观"同一去向），
+	## 桌面版直接结束进程（与关闭窗口同一路径，绕开导出模板的析构缺陷）。
+	print("[Gate2] venue_exit_at_door")
+	if OS.has_feature("web"):
+		_exit_web_to_return_url()
+	else:
+		OS.kill(OS.get_process_id())
+
+
+func _exit_web_to_return_url() -> void:
+	var back := _query_param("return")
+	var script := "history.back()"
+	if not back.is_empty():
+		script = "window.location.href = " + JSON.stringify(back)
+	JavaScriptBridge.eval(script, true)
 
 
 func _on_exhibit_panel_closed() -> void:
@@ -1886,6 +1917,12 @@ func _configure_venue_context(venue_root: Node3D) -> void:
 		var bounds: Rect2 = venue_root.get_safe_bounds()
 		if bounds.size.x > 0.0 and bounds.size.y > 0.0:
 			player.set_safe_bounds(bounds)
+	if venue_root.has_method("get_exit_gate"):
+		player.set_exit_gate(venue_root.get_exit_gate())
+	elif bundle_loader != null and not bundle_loader.venue.is_empty():
+		# 老灰盒场馆（museum_builder）没有 get_exit_gate：从 bundle 的 venue
+		# 数据（房间字段已对齐当前 res://venues 规格）回落解析门厅正门。
+		player.set_exit_gate(_exit_gate_from_venue_data(bundle_loader.venue))
 	_venue_profile = venue_root.get_environment_profile() if venue_root.has_method("get_environment_profile") else {}
 	_apply_venue_environment(_venue_profile)
 	if hud != null and venue_root.has_method("get_venue_name"):
@@ -1894,6 +1931,32 @@ func _configure_venue_context(venue_root: Node3D) -> void:
 			String(venue_root.get_venue_name_en()) if venue_root.has_method("get_venue_name_en") else "",
 			String(venue_root.venue.get("description", "")) if venue_root.get("venue") is Dictionary else ""
 		)
+
+
+func _exit_gate_from_venue_data(venue_data: Dictionary) -> Dictionary:
+	## 从 venue 数据解析"出馆门线"（门厅正门 entry）：老灰盒场馆的兜底路径。
+	## 返回 {origin: Vector3, outward: Vector3}，解析失败返回空。
+	for room in venue_data.get("rooms", []):
+		if not room is Dictionary or String(room.get("role", "")) != "foyer":
+			continue
+		var entry: Dictionary = room.get("entry", {})
+		if entry.is_empty():
+			continue
+		var point_raw: Variant = entry.get("point", [])
+		var inward_raw: Variant = entry.get("inward", [])
+		if not point_raw is Array or point_raw.size() < 3 or not inward_raw is Array or inward_raw.size() < 2:
+			continue
+		var origin := Vector3(float(point_raw[0]), float(point_raw[1]), float(point_raw[2]))
+		var inward := Vector3.ZERO
+		if inward_raw.size() >= 3:
+			inward = Vector3(float(inward_raw[0]), float(inward_raw[1]), float(inward_raw[2]))
+		else:
+			inward = Vector3(float(inward_raw[0]), 0.0, float(inward_raw[1]))
+		inward.y = 0.0
+		if inward.length_squared() < 0.0001:
+			continue
+		return {"origin": origin, "outward": -inward.normalized()}
+	return {}
 
 
 func _apply_venue_environment(profile: Dictionary) -> void:
@@ -1931,6 +1994,15 @@ func _apply_venue_environment(profile: Dictionary) -> void:
 	environment.background_energy_multiplier = float(profile.get("background", 0.62))
 	environment.ambient_light_color = _color(profile.get("ambient_color", [1.0, 1.0, 1.0]))
 	environment.tonemap_exposure = float(profile.get("exposure", 0.99))
+	# Optional venue-level calibration. Only profiles that explicitly opt in with
+	# "apply_grade": true use these keys; the other venues keep the shared Gate 3
+	# defaults even if their historical snapshots carry unused grade_* values.
+	if bool(profile.get("apply_grade", false)):
+		environment.adjustment_brightness = float(profile.get("grade_brightness", environment.adjustment_brightness))
+		environment.adjustment_contrast = float(profile.get("grade_contrast", environment.adjustment_contrast))
+		environment.adjustment_saturation = float(profile.get("grade_saturation", environment.adjustment_saturation))
+		if profile.has("fog_density"):
+			environment.fog_density = float(profile["fog_density"])
 	var sun_rotation: Array = profile.get("sun_rotation", [-20.0, 32.0])
 	if sun_rotation.size() >= 2:
 		sun.rotation_degrees = Vector3(float(sun_rotation[0]), float(sun_rotation[1]), float(profile.get("sun_roll", 0.0)))

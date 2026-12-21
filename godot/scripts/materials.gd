@@ -282,6 +282,8 @@ static func _pbr(
 	var base := texture_root_override if not texture_root_override.is_empty() else TEXTURE_ROOT + set_name + "/"
 	var material := ShaderMaterial.new()
 	material.shader = shader
+	# 写入资源名：审计工具按 resource_name 报告材质，排查 z-fighting 时可读。
+	material.resource_name = set_name
 	var albedo := _load_texture(base + "albedo.jpg") if use_albedo else null
 	material.set_shader_parameter("albedo_tex", albedo if albedo != null else _white_texture())
 	var normal := _load_texture(base + "normal.jpg")
@@ -330,6 +332,7 @@ static func _pbr_standard(
 	## venue_build_kit._roof_material) and as a fallback if the shader is missing.
 	var base := texture_root_override if not texture_root_override.is_empty() else TEXTURE_ROOT + set_name + "/"
 	var material := StandardMaterial3D.new()
+	material.resource_name = set_name
 	material.albedo_color = tint
 	var albedo := _load_texture(base + "albedo.jpg")
 	if use_albedo and albedo != null:

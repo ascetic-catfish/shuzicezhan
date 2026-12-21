@@ -724,8 +724,12 @@ func _paving_joint(
 	_detail(node_name, Vector3(position.x, 0.0028, position.z), Vector3(size.x, 0.006, size.z), material_key)
 
 
-## Thin dark-metal lining on a wall opening: 22 mm edge on both wall faces plus
-## a 20 mm return into the reveal. Replaces the thick painted black architrave.
+## Thin dark-metal lining on a wall opening: 22 mm edge seated inside the
+## reveal (jamb/head bodies overlap the opening edge by their full thickness)
+## so the lining hides the wall cut faces. The previous flush-mounted version
+## put the lining inner faces exactly on the opening edges, which z-fought
+## with the wall_with_openings reveals (audit: 91 coplanar slots incl. a
+## 1.02 m2 door conflict at x=5.8..6.2, y=0..3.2).
 ##
 ## Gate 9 hero scope note: the authored casing_door_01 (1.108 x 2.185 m,
 ## opening_center) and casing_window_01 (1.708 x 1.415 m, sill_center) are
@@ -751,12 +755,13 @@ func _opening_lining(
 	architecture.add_child(group)
 	var edge := 0.022
 	var depth := maxf(wall_thickness, 0.06) + 0.016
+	# 门套座进洞口一个 edge（与 gallery_venue 同修法），消除与洞口切面的共面。
 	for side: float in [-1.0, 1.0]:
 		kit.chamfer_box(group, "lining_jamb",
-			Vector3(side * (width * 0.5 + edge * 0.5), height * 0.5, 0.0),
+			Vector3(side * (width * 0.5 - edge * 0.5), height * 0.5, 0.0),
 			Vector3(edge, height, depth), DARK_STEEL, 0.004, false, Vector3.ZERO, false)
-	kit.chamfer_box(group, "lining_head", Vector3(0.0, height + edge * 0.5, 0.0),
-		Vector3(width + edge * 2.0, edge, depth), DARK_STEEL, 0.004, false, Vector3.ZERO, false)
+	kit.chamfer_box(group, "lining_head", Vector3(0.0, height - edge * 0.5, 0.0),
+		Vector3(maxf(width - edge * 2.0, 0.01), edge, depth), DARK_STEEL, 0.004, false, Vector3.ZERO, false)
 
 
 ## Lining helper that resolves an opening from the same run/offset contract as
@@ -1043,61 +1048,24 @@ func _build_volume_a() -> void:
 	# segment spawns; collision still comes from the same kit call.
 	_level_rail("a_upper_rail_west", Vector3(A_X0 + 0.18, 0.0, 0.12), Vector3(-10.6, 0.0, 0.12), L1, 1.04, 1.5, true, true, false)
 	_level_rail("a_upper_rail_east", Vector3(-8.4, 0.0, 0.12), Vector3(A_X1 - 0.18, 0.0, 0.12), L1, 1.04, 1.5, true, true, false)
-	# The stair drops from the mezzanine's north edge into the tall hall. The
-	# structural mass is white concrete; oak tread caps and a low stringer wall
-	# finish the sides so the stack of step boxes no longer reads as raw blocks.
+	# The stair drops from the mezzanine's north edge into the tall hall. It is
+	# now an open steel-and-oak flight: two slim black stringers carry oak treads
+	# over white risers, so the white concrete wedge that used to fill the whole
+	# side is gone. The space under the flight is genuinely open; the walk ramp
+	# still follows the tread line, and the glass balustrades guard both sides.
 	var stair_bottom := Vector3(-9.5, 0.02, -5.2)
-	var stair_top := Vector3(-9.5, L1 + 0.02, 0.0)
-	var stair_tread := 5.2 / 20.0
-	var stair_riser := 4.0 / 20.0
-	kit.stair("a_mezz_stair", stair_bottom, Vector3(0.0, 0.0, 1.0), 2.2, 5.2, 4.0, 20, WHITE, true, "")
-	# 2026-12-19：楼梯实体侧向碰撞。可见台阶侧面是一整块白色实体（二十级落地
-	# 台阶堆叠 + 斜向踢面收边），但 kit.stair 只给了一块贴坡度的 0.36 m 薄坡板
-	# 碰撞（行走面）和两侧栏杆；从大厅地面横着撞进楼梯侧面会直接穿进楼梯肚子
-	# 和楼梯下方。这里补一个与可见实心三角体完全重合的静态凸棱柱（x ±1.1，
-	# 底边 z=-5.2→0 @ y=0，顶边 y=L1 @ z=0），只当静止障碍物，行走面仍是上面
-	# 的坡板。静态凸体只在宽相位参与一次 AABB 相交测试，不增加逐帧开销。
-	var stair_half := 1.1
-	var stair_mass := ConvexPolygonShape3D.new()
-	stair_mass.points = PackedVector3Array([
-		Vector3(stair_bottom.x - stair_half, 0.0, stair_bottom.z),
-		Vector3(stair_bottom.x - stair_half, 0.0, 0.0),
-		Vector3(stair_bottom.x - stair_half, L1, 0.0),
-		Vector3(stair_bottom.x + stair_half, 0.0, stair_bottom.z),
-		Vector3(stair_bottom.x + stair_half, 0.0, 0.0),
-		Vector3(stair_bottom.x + stair_half, L1, 0.0),
-	])
-	var stair_mass_shape := CollisionShape3D.new()
-	stair_mass_shape.name = "col_a_mezz_stair_body"
-	stair_mass_shape.shape = stair_mass
-	collision_body.add_child(stair_mass_shape)
-	kit.collision_count += 1
-	for index in range(20):
-		var tread_y: float = stair_bottom.y + stair_riser * float(index + 1)
-		# Oak tread cap stops 40 mm short of the riser so the kit's 12 mm dark
-		# anti-slip nosing stays visible as a real strip instead of z-fighting
-		# the cap.
-		_box(
-			"stair_tread_cap",
-			Vector3(-9.5, tread_y - 0.013, stair_bottom.z + stair_tread * (float(index) + 0.5) + 0.02),
-			Vector3(2.24, 0.03, stair_tread - 0.04), OAK, false, 0.0, false
-		)
-		# 8 mm brass edge band on the exposed tread end.
-		_detail("stair_tread_band",
-			Vector3(-8.373, tread_y + 0.001, stair_bottom.z + stair_tread * (float(index) + 0.5) + 0.02),
-			Vector3(0.010, 0.008, stair_tread - 0.04), BRASS)
-	# Low stringer walls close the stepped sides (踢面收边) and carry the rail.
-	for side: float in [-1.0, 1.0]:
-		_sloped_panel(
-			"stair_stringer", stair_bottom + Vector3(side * 1.19, 0.0, 0.0), stair_top + Vector3(side * 1.19, 0.0, 0.0),
-			0.16, 0.62, WHITE, 0.05
-		)
-		# Dark steel stringer edge: the stacked step boxes used to die into a
-		# black wedge on the open side.
-		_sloped_panel(
-			"stair_stringer_edge", stair_bottom + Vector3(side * 1.13, 0.0, 0.0), stair_top + Vector3(side * 1.13, 0.0, 0.0),
-			0.035, 0.07, DARK_STEEL, 0.02, false
-		)
+	kit.stair("a_mezz_stair", stair_bottom, Vector3(0.0, 0.0, 1.0), 2.2, 5.2, 4.0, 20, WHITE, true, "", {
+		"tread_material": OAK,
+		"riser_material": WHITE,
+		"stringer_material": DARK_STEEL,
+		"nosing_material": BRASS,
+		"stringer_width": 0.11,
+		"stringer_depth": 0.30,
+		"stringer_inset": 0.018,
+		"tread_thickness": 0.062,
+		"riser_thickness": 0.030,
+		"nosing_overhang": 0.028,
+	})
 	_sloped_railing("stair_rail_w", Vector3(-10.6, 0.0, -5.2), Vector3(-10.6, 4.0, 0.0), 1.02, 1.3, true)
 	_sloped_railing("stair_rail_e", Vector3(-8.4, 0.0, -5.2), Vector3(-8.4, 4.0, 0.0), 1.02, 1.3, true)
 	# Metal nosing where the stair meets the mezzanine slab.
@@ -1188,7 +1156,7 @@ func _build_volume_b() -> void:
 	for y: float in [3.3, 6.4, 9.2]:
 		_box("b_lobby_mullion_h", Vector3(B_X0, y, 10.75), Vector3(0.1, 0.05, 5.1), METAL)
 	# Upper slab over the northern half; the southern half stays open to 10.8 m.
-	kit.floor_rect("b_upper_slab", Rect2(B_X0, B_Z0, B_X1 - B_X0, AT_Z1 - B_Z0), L1, 0.3, STONE)
+	kit.floor_rect("b_upper_slab", Rect2(B_X0 + 0.16, B_Z0, B_X1 - B_X0 - 0.16, AT_Z1 - B_Z0), L1, 0.3, STONE)
 	_level_rail("b_mezz_rail", Vector3(B_X0 + 0.18, 0.0, AT_Z1 - 0.12), Vector3(B_X1 - 0.18, 0.0, AT_Z1 - 0.12), L1, 1.04, 1.5, true, true, false)
 	kit.beam_between("b_mezz_edge", Vector3(B_X0, L1 - 0.16, AT_Z1 - 0.03), Vector3(B_X1, L1 - 0.16, AT_Z1 - 0.03), 0.2, METAL, false, 0.1)
 
@@ -1212,7 +1180,7 @@ func _build_atrium() -> void:
 	# jambs and under the head beam: the white piers stop reading as cut plaster.
 	for side: float in [-4.5, 0.5]:
 		_detail("court_portal_edge", Vector3(side, 4.62, AT_Z0), Vector3(0.03, 9.24, 0.5), DARK_STEEL)
-	_detail("court_portal_head", Vector3(-2.0, 9.22, AT_Z0), Vector3(5.03, 0.03, 0.5), DARK_STEEL)
+	_detail("court_portal_head", Vector3(-2.0, 9.185, AT_Z0), Vector3(5.03, 0.03, 0.5), DARK_STEEL)
 	_box("atrium_north_beam", Vector3(-2.0, ATRIUM_ROOF - 0.2, AT_Z0), Vector3(5.2, 0.4, 0.5), WHITE)
 	# South end: the nine-metre glazed entrance wall.
 	_box("atrium_south_pier_w", Vector3(-5.3, ATRIUM_ROOF * 0.5, AT_Z1), Vector3(1.4, ATRIUM_ROOF, 0.4), WHITE, true)
@@ -1487,7 +1455,13 @@ func _site_tree(tag: String, base: Vector3, height: float, crown_radius: float, 
 		var along_x := absf(offset.x) > 0.01
 		_detail(tag + "_pit_edge", base + Vector3(offset.x, 0.006, offset.z),
 			Vector3(0.05 if along_x else 1.42, 0.012, 1.42 if along_x else 0.05), DARK_STEEL)
-	kit.tree(tag, base, height, crown_radius, 170, LEAF_CARD, LEAF_CARD_LIGHT, BARK, seed)
+	# 2026-12-20 资产优化：叶卡树换成 Poly Haven island_tree_01 真实扫描
+	# （约 5 m 冠幅，按 1.3 缩放对齐旧 6.5 m 行道树轮廓）。
+	var tree := add_hero_asset("tree_island_01", base, 137.0 + float(seed % 40), {"name": "hero_" + tag})
+	if tree != null:
+		tree.scale = Vector3.ONE * 1.3
+	else:
+		push_warning("Modern: site tree asset missing")
 	kit.add_collision_cylinder(base + Vector3(0.0, 1.2, 0.0), 0.2, 2.4, Vector3.ZERO, tag + "_trunk")
 
 
@@ -1719,12 +1693,28 @@ func _build_details() -> void:
 
 
 func _build_props() -> void:
-	# Every room in this venue is an exhibition room: the loose furniture that
-	# used to dress the halls is gone (five benches, three stone planters with
-	# their slender trees, the lobby table-and-chairs group), and the south
-	# lobby reception desk (chamfered body, oak top, wall panel with two oak
-	# shelves and two stools) has been removed as well, leaving the lobby clear.
-	pass
+	# 2026-12-20 资产优化：旧家具整体退场后，按极简馆主题补一组真实扫描陈设
+	# （Poly Haven CC0），不恢复旧的长凳群。中庭休闲角登记 floor_obstacles。
+	# 入口前庭：门廊两侧真实盆栽（service 厅不参与布展，无需禁区）。
+	add_hero_asset("potted_plant_b_01", Vector3(-4.9, 0.0, 12.6), -14.0, {"name": "hero_entry_plant"})
+	add_hero_asset("potted_plant_a_01", Vector3(4.9, 0.0, 12.6), 14.0, {"name": "hero_entry_plant_b"})
+	# 中庭东北角：两把中世纪休闲椅 + 现代茶几 + 竹芋（极简会客角）。
+	add_hero_asset("lounge_chair_midcentury_01", Vector3(-4.9, 0.0, 6.4), 36.0, {"name": "hero_atrium_lounge_a"})
+	add_hero_asset("lounge_chair_midcentury_01", Vector3(-4.4, 0.0, 4.9), 96.0, {"name": "hero_atrium_lounge_b"})
+	add_hero_asset("coffee_table_modern_01", Vector3(-3.4, 0.0, 5.9), 18.0, {"name": "hero_atrium_coffee_table"})
+	var atrium_plant := add_hero_asset("potted_calathea_01", Vector3(-5.5, 0.0, 3.6), 0.0, {"name": "hero_atrium_plant"})
+	if atrium_plant != null:
+		# calathea 原生 2.49 m 宽，×0.55 → 1.37 m 盆栽尺度。
+		atrium_plant.scale = Vector3.ONE * 0.55
+	# 南侧平台：两只 Poly Haven 种植箱 + 真灌木 + 草丛，台面西侧留出走道。
+	add_hero_asset("planter_box_a_01", Vector3(8.2, 0.0, 16.4), 0.0, {"name": "hero_terrace_planter_a"})
+	add_hero_asset("planter_box_b_01", Vector3(10.6, 0.0, 16.4), 0.0, {"name": "hero_terrace_planter_b"})
+	add_hero_asset("shrub_c_01", Vector3(12.9, 0.0, 16.4), 42.0, {"name": "hero_terrace_shrub"})
+	var terrace_grass_a := add_hero_asset("grass_tuft_01", Vector3(14.4, 0.0, 16.5), 90.0, {"name": "hero_terrace_grass"})
+	if terrace_grass_a != null:
+		# grass_tuft_01 原生 5.6 m 宽草浪，×0.25 → 1.4 m 一丛。
+		terrace_grass_a.scale = Vector3.ONE * 0.25
+	add_hero_asset("grass_tuft_02", Vector3(17.6, 0.0, 16.4), 200.0, {"name": "hero_terrace_grass_b"})
 
 
 ## Spawns an authored module under Architecture. The guardrails in

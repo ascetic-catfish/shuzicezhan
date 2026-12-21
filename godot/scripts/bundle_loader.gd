@@ -186,6 +186,7 @@ func _load(path_or_dir: String) -> void:
 		errors.append("锚点+扩展槽位总数不得超过 90")
 		return
 	_parse_story()
+	_sync_story_rooms()
 	_parse_exhibits()
 	_parse_placements()
 	_validate_media()
@@ -240,6 +241,44 @@ func _parse_story() -> void:
 		"thesis": String(block.get("thesis", "")),
 		"chapters": chapters,
 	}
+
+
+func _sync_story_rooms() -> void:
+	## 场馆改版后，旧展览包的 story 章节仍引用相同 room_id，但 room_name /
+	## entry 可能已经变化（例如画廊扩建后房间改名、入口移动）。章节的主题
+	## 文案保留，只把「房间相关」的字段对齐到当前 res://venues/<id>/venue.json，
+	## 让章节卡、导览目标与 HUD 小地图不在旧房间坐标上工作。
+	if not has_story():
+		return
+	var venue_id := String(venue.get("venue_id", ""))
+	if venue_id.is_empty():
+		return
+	var active_path := "res://venues/%s/venue.json" % venue_id
+	if not FileAccess.file_exists(active_path):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(active_path))
+	if not parsed is Dictionary:
+		return
+	var rooms: Dictionary = {}
+	for raw in (parsed as Dictionary).get("rooms", []):
+		if raw is Dictionary:
+			rooms[String((raw as Dictionary).get("id", ""))] = raw
+	if rooms.is_empty():
+		return
+	for chapter in get_chapters():
+		if not chapter is Dictionary:
+			continue
+		var room_id := String((chapter as Dictionary).get("room_id", ""))
+		if not rooms.has(room_id):
+			continue
+		var room: Dictionary = rooms[room_id]
+		(chapter as Dictionary)["room_name"] = String(room.get("name", (chapter as Dictionary).get("room_name", "")))
+		(chapter as Dictionary)["room_name_en"] = String(room.get("name_en", (chapter as Dictionary).get("room_name_en", "")))
+		if room.get("entry") is Dictionary:
+			(chapter as Dictionary)["entry"] = (room["entry"] as Dictionary).duplicate(true)
+		var next_id := String((chapter as Dictionary).get("next_room_id", ""))
+		if rooms.has(next_id):
+			(chapter as Dictionary)["next_room_name"] = String((rooms[next_id] as Dictionary).get("name", (chapter as Dictionary).get("next_room_name", "")))
 
 
 func has_story() -> bool:
@@ -400,13 +439,32 @@ func _validate_venue_anchors(museum: Node3D, scene_path: String = "") -> void:
 	if anchors_root == null:
 		errors.append("场馆场景缺少 Anchors：%s" % scene_path)
 		return
+	# 1) Every anchor the bundle manifest refers to must still exist in the scene.
+	# A manifest is a historical snapshot: a venue redesign may move, rotate or
+	# extend its anchors, while old bundles keep their explicit placement
+	# positions. Only the anchor IDs are a hard contract.
 	for anchor in venue.get("anchors", []):
+		if not anchor is Dictionary:
+			continue
+		var anchor_id := String(anchor.get("id", ""))
+		if anchors_root.get_node_or_null(anchor_id) == null:
+			errors.append("场馆场景缺少锚点：%s（%s）" % [anchor_id, scene_path])
+	# 2) The scene must agree with the venue spec that is active right now
+	# (museum.venue is freshly loaded from res://venues/<id>/venue.json), not with
+	# the older copy embedded in the bundle.
+	var spec: Variant = museum.get("venue")
+	if not spec is Dictionary:
+		return
+	var current_anchors: Array = []
+	current_anchors.append_array((spec as Dictionary).get("anchors", []))
+	current_anchors.append_array((spec as Dictionary).get("extra_slots", []))
+	for anchor in current_anchors:
 		if not anchor is Dictionary:
 			continue
 		var anchor_id := String(anchor.get("id", ""))
 		var marker := anchors_root.get_node_or_null(anchor_id) as Marker3D
 		if marker == null:
-			errors.append("场馆场景缺少锚点：%s（%s）" % [anchor_id, scene_path])
+			errors.append("场馆场景缺少当前 venue.json 的锚点：%s（%s）" % [anchor_id, scene_path])
 			continue
 		var position: Array = anchor.get("position", [])
 		if position.size() != 3:
@@ -414,10 +472,10 @@ func _validate_venue_anchors(museum: Node3D, scene_path: String = "") -> void:
 			continue
 		var expected := Vector3(float(position[0]), float(position[1]), float(position[2]))
 		if marker.position.distance_to(expected) > 0.06:
-			errors.append("场馆场景与 venue.json 的锚点位置不一致：%s" % anchor_id)
+			errors.append("场馆场景与当前 venue.json 的锚点位置不一致：%s" % anchor_id)
 		var expected_yaw := deg_to_rad(float(anchor.get("rotation_y_deg", 0.0)))
 		if absf(angle_difference(marker.rotation.y, expected_yaw)) > deg_to_rad(0.5):
-			errors.append("场馆场景与 venue.json 的锚点旋转不一致：%s" % anchor_id)
+			errors.append("场馆场景与当前 venue.json 的锚点旋转不一致：%s" % anchor_id)
 
 
 func _json_available(path: String) -> bool:

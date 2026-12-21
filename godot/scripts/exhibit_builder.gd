@@ -48,6 +48,7 @@ var deferred_models: Array[Dictionary] = []
 var _museum: Node3D
 var _textures: Dictionary = {}
 var _detail: GeometryKit
+var _pedestal_materials: Dictionary = {}
 
 
 func _init(bundle_directory: String, material_library: Dictionary) -> void:
@@ -138,6 +139,8 @@ func _build_display(root: Node3D, marker: Marker3D, exhibit: Dictionary, placeme
 	var title := String(exhibit.get("title", "未命名展品"))
 	var category := String(exhibit.get("category", "其他"))
 	var kind := String(marker.get_meta("kind", "plinth"))
+	var room_id := String(placement.get("room_id", ""))
+	var spec := _display_spec(room_id)
 	var model_path := _first_media_path(exhibit, "models")
 	var image_path := _first_media_path(exhibit, "images")
 	var wants_model := requested_kind == "model"
@@ -152,7 +155,7 @@ func _build_display(root: Node3D, marker: Marker3D, exhibit: Dictionary, placeme
 		group.position = group.position - marker.global_transform.basis.z * WALL_MODEL_STANDOFF
 
 	if has_model:
-		var model_ready := _build_model_display(group, exhibit, title, category, kind, model_path, image_path)
+		var model_ready := _build_model_display(group, exhibit, title, category, kind, model_path, image_path, spec)
 		if bool(group.get_meta("model_pending", false)):
 			# 台座已建好、GLB 还在下载（Web）：这是正常中间态，不是缺失。
 			group.set_meta("display_state", "model_pending")
@@ -165,14 +168,14 @@ func _build_display(root: Node3D, marker: Marker3D, exhibit: Dictionary, placeme
 		# The bundle expected a GLB but it is missing or unreadable. Keep the
 		# exhibit visible and clearly marked rather than silently showing only
 		# its cover image.
-		_build_placeholder_display(group, exhibit, title, category, kind, "模型缺失")
+		_build_placeholder_display(group, exhibit, title, category, kind, "模型缺失", spec)
 		group.set_meta("display_state", "placeholder")
 		group.add_to_group("exhibit_placeholders")
 	elif has_image:
-		_build_image_display(group, exhibit, title, category, kind, image_path)
+		_build_image_display(group, exhibit, title, category, kind, image_path, spec)
 		group.set_meta("display_state", "image")
 	else:
-		_build_placeholder_display(group, exhibit, title, category, kind, "素材缺失")
+		_build_placeholder_display(group, exhibit, title, category, kind, "素材缺失", spec)
 		group.set_meta("display_state", "placeholder")
 		group.add_to_group("exhibit_placeholders")
 	return group
@@ -184,75 +187,67 @@ func _build_image_display(
 	title: String,
 	category: String,
 	_anchor_kind: String,
-	image_path: String
+	image_path: String,
+	spec: Dictionary
 ) -> void:
-	## 2026-11-29：图片展品不再挂墙。全馆统一成「独立台座 + 台上立框」，
-	## 与模型展台同一套落地逻辑；墙面只留给章节导言牌与前言墙。
+	## 图片展品：独立台座 + 台上立框，台座与边框按所在展厅的 display_style 生成。
 	var texture := _load_texture(image_path)
-	_build_plinth_art(group, texture, exhibit, title, category)
+	_build_plinth_art(group, texture, exhibit, title, category, spec)
 
 
-## 独立台座上的画框：石脚 + 胡桃木台身 + 浅石台面，画框坐在台面铜托上，
-## 背后有背板撑住，展签贴在台身正面。
 func _build_plinth_art(
 	group: Node3D,
 	texture: Texture2D,
 	exhibit: Dictionary,
 	title: String,
-	category: String
+	category: String,
+	spec: Dictionary
 ) -> void:
 	var aspect := 1.0
 	if texture != null:
 		aspect = float(texture.get_width()) / float(maxi(1, texture.get_height()))
-	# 画芯 0.94 m 宽：2026-12-05 第二轮收窄（1.24→1.10→0.94），台面
-	# 1.20 m、底座 1.26 m。台座外接圆约 0.68 m，配 2.2 m 排位间距，
-	# 展厅件数上去也不会压到相邻台座或墙裙。
 	var plane_size := Assets.fit_plane_size(aspect, 0.94, 0.84)
 	var base_w := maxf(1.10, plane_size.x + 0.26)
 	var base_d := 0.60
-	var cap_top := 0.91
+	var top_y := float(spec.get("height", 0.90))
 	var frame_bar := 0.05
 	var frame_depth := 0.05
 	var shoe_h := 0.04
 	var mat_margin := 0.06
 	var mat_size := plane_size + Vector2(mat_margin, mat_margin) * 2.0
-	_box(group, "image_foot", Vector3(0, 0.055, 0),
-		Vector3(base_w + 0.06, 0.11, base_d + 0.06), "stone_dark", true)
-	_box(group, "image_base", Vector3(0, 0.545, 0),
-		Vector3(base_w, 0.87, base_d), "walnut")
-	_box(group, "image_base_top", Vector3(0, cap_top - 0.03, 0),
-		Vector3(base_w + 0.06, 0.06, base_d + 0.06), "limestone_light")
-	# 台面铜托：画框“摆”在这条托上，不是插进台面。
-	_box(group, "image_frame_shoe", Vector3(0, cap_top + shoe_h * 0.5, -0.04),
-		Vector3(mat_size.x + 0.10, shoe_h, 0.18), "brass_dark")
-	var art_center_y := cap_top + shoe_h + frame_bar + plane_size.y * 0.5
+	var shape := String(spec.get("style", "box"))
+	var footprint := Vector2(base_w + 0.04, base_d)
+	_build_pedestal_base(group, spec, top_y, footprint, true)
+	# 台面铜托：画框坐在台座上，不插入台面
+	var shoe_mat := _ped_material(String(spec.get("trim", "brass_dark")), 0.4, 0.6, false)
+	_box(group, "image_frame_shoe", Vector3(0, top_y + shoe_h * 0.5, -0.04),
+		Vector3(mat_size.x + 0.10, shoe_h, 0.18), "" if false else shoe_mat)
+	var art_center_y := top_y + shoe_h + frame_bar + plane_size.y * 0.5
 	var frame_top := art_center_y + plane_size.y * 0.5 + frame_bar
-	# 画布仍在 PRINT_CANVAS_Z：gallery/modern 用 z < -0.15 判“挂墙画”，
-	# 这个位置会被它们判为独立画（与改造前的地面画一致）。
 	var frame_front := PRINT_CANVAS_Z - 0.012
 	var frame_center_z := frame_front + frame_depth * 0.5
-	# 卡纸（passe-partout）：画芯外留一圈米色卡纸，画框才像装裱过的画，
-	# 而不是一块贴在框里的屏幕。卡纸比画布深 6 mm，避让 z-fight。
 	_box(group, "image_mat", Vector3(0, art_center_y, PRINT_CANVAS_Z + 0.006),
-		Vector3(mat_size.x, mat_size.y, 0.004), "paper")
+		Vector3(mat_size.x, mat_size.y, 0.004), _ped_material("#efe6d4", 0.9, 0.0, false))
+	var frame_mat_key := String(spec.get("frame", "walnut"))
+	var frame_mat := _ped_material(frame_mat_key, 0.45, 0.1, false)
 	var outer := mat_size + Vector2(frame_bar, frame_bar) * 2.0 - Vector2(0.010, 0.010)
 	for side: float in [-1.0, 1.0]:
-		_detail.chamfer_box(group, "frame_rail",
-			Vector3(0.0, art_center_y + side * (outer.y * 0.5 - frame_bar * 0.5), frame_center_z),
-			Vector3(outer.x, frame_bar, frame_depth), "walnut", 0.008, false, Vector3.ZERO, false)
-		_detail.chamfer_box(group, "frame_stile",
-			Vector3(side * (outer.x * 0.5 - frame_bar * 0.5), art_center_y, frame_center_z),
-			Vector3(frame_bar, mat_size.y - 0.010, frame_depth), "walnut", 0.008, false, Vector3.ZERO, false)
-	# 背板撑住画框，避免看起来是一张悬空的纸。
+		_box(group, "frame_rail", Vector3(0.0, art_center_y + side * (outer.y * 0.5 - frame_bar * 0.5), frame_center_z),
+			Vector3(outer.x, frame_bar, frame_depth), frame_mat)
+		_box(group, "frame_stile", Vector3(side * (outer.x * 0.5 - frame_bar * 0.5), art_center_y, frame_center_z),
+			Vector3(frame_bar, mat_size.y - 0.010, frame_depth), frame_mat)
 	_box(group, "image_back", Vector3(0, art_center_y, frame_center_z + frame_depth * 0.5 + 0.017),
-		Vector3(mat_size.x + 0.06, mat_size.y + 0.06, 0.034), "special_wall")
+		Vector3(mat_size.x + 0.06, mat_size.y + 0.06, 0.034), _ped_material(String(spec.get("cap", "#e8e0d2")), 0.8, 0.0, false))
 	_add_canvas(group, texture, plane_size, Vector3(0.0, art_center_y, PRINT_CANVAS_Z), exhibit)
 	_add_static_collision(group, Vector3(0, (frame_top + 0.12) * 0.5, 0),
 		Vector3(base_w + 0.08, frame_top + 0.12, base_d + 0.10))
-	_add_plaque(group, Vector3(0.0, 0.60, -(base_d * 0.5) - 0.006), title, category,
-		minf(base_w - 0.14, 1.10), 0.36, _chapter_eyebrow(exhibit))
+	var plaque_z := -_pedestal_front_z(spec, footprint.x, footprint.y, true) - 0.004
+	var plaque_mat := String(spec.get("plaque_material", "walnut"))
+	_add_plaque(group, Vector3(0.0, minf(0.60, top_y - 0.28), plaque_z), title, category,
+		minf(base_w - 0.14, 1.04), 0.34, _chapter_eyebrow(exhibit), plaque_mat, String(spec.get("trim", "brass_dark")))
 	_add_interaction(group, Vector3(0.0, 1.30, -0.06),
 		Vector3(base_w + 0.34, frame_top + 0.18, 0.82), exhibit)
+
 
 func _build_model_display(
 	group: Node3D,
@@ -261,29 +256,19 @@ func _build_model_display(
 	category: String,
 	anchor_kind: String,
 	model_path: String,
-	cover_image_path: String
+	cover_image_path: String,
+	spec: Dictionary
 ) -> bool:
-	# One display style per themed venue, exactly like the retired web hall
-	# presets: the anchor kind only says which slot the exhibit was assigned, not
-	# whether the exhibit gets a glass case. Mixed open plinths / glass cases in
-	# one hall read as an accident, so the venue-level art choice decides for
-	# every exhibit. Legacy venues without the venue flag keep the anchor rule.
-	var vitrine := _venue_display_vitrine(anchor_kind)
-	var chinese_style := _is_chinese_venue()
-	var campus_artifact := _venue_display_style() == "campus_artifact"
-	if chinese_style:
-		_build_chinese_model_pedestal(group)
-	elif campus_artifact:
-		_build_campus_model_pedestal(group)
-	else:
-		# Compact walnut and limestone stand used by the white-box venues.
-		_box(group, "model_base", Vector3(0, 0.43, 0), Vector3(0.90, 0.86, 0.90), "walnut", true)
-		_box(group, "model_foot", Vector3(0, 0.06, 0), Vector3(0.98, 0.12, 0.98), "stone_dark")
-		_box(group, "model_cap", Vector3(0, 0.88, 0), Vector3(0.95, 0.06, 0.95), "limestone_light")
-		_add_static_collision(group, Vector3(0, 0.81, 0), Vector3(1.00, 1.58, 1.00))
-	var top_y := 0.86 if chinese_style else (0.99 if campus_artifact else 0.91)
-	var target_height := 0.70 if campus_artifact else (0.78 if vitrine else (0.98 if chinese_style else 1.06))
-	var max_span := 0.72 if campus_artifact else (0.74 if vitrine else (0.98 if chinese_style else 0.92))
+	# 每厅独立的展台设计：venue.json rooms[].display_style 决定颜色、形制、
+	# 台面高度与是否配玻璃罩。没有配置的旧包回落到馆级默认风格。
+	var room_spec := spec
+	if String(room_spec.get("style", "")).is_empty():
+		room_spec = _fallback_display_spec(anchor_kind)
+	var vitrine := bool(room_spec.get("glass", _venue_display_vitrine(anchor_kind)))
+	var top_y := float(room_spec.get("height", 0.90))
+	var target_height := float(room_spec.get("model_height", 0.78 if vitrine else 1.02))
+	var max_span := float(room_spec.get("model_span", 0.74 if vitrine else 0.92))
+	_build_pedestal_base(group, room_spec, top_y, Vector2(0.92, 0.92), false, true)
 
 	var loaded_model: Dictionary = Assets.load_glb(model_path)
 	var model_scene: Node3D = loaded_model.get("scene", null)
@@ -323,44 +308,38 @@ func _build_model_display(
 		# placeholder in the room rather than pretending the GLB loaded.
 
 	if vitrine:
-		if campus_artifact:
-			var case_bottom := top_y + 0.025
-			var case_top := 2.30
-			var case_height := case_top - case_bottom
-			var case_mid := (case_top + case_bottom) * 0.5
-			# Four thin low-iron glass leaves replace the old solid acrylic-looking
-			# box. Bronze uprights and top rails remain crisp without obscuring the
-			# model or its reflected room light.
-			_detail.detail_box(group, "vitrine_front_glass", Vector3(0, case_mid, -0.476), Vector3(0.92, case_height - 0.04, 0.012), "display_glass")
-			_detail.detail_box(group, "vitrine_back_glass", Vector3(0, case_mid, 0.476), Vector3(0.92, case_height - 0.04, 0.012), "display_glass")
-			_detail.detail_box(group, "vitrine_left_glass", Vector3(-0.476, case_mid, 0), Vector3(0.012, case_height - 0.04, 0.92), "display_glass")
-			_detail.detail_box(group, "vitrine_right_glass", Vector3(0.476, case_mid, 0), Vector3(0.012, case_height - 0.04, 0.92), "display_glass")
-			for sx in [-1.0, 1.0]:
-				for sz in [-1.0, 1.0]:
-					_detail.chamfer_box(group, "vitrine_post", Vector3(sx * 0.46, case_mid, sz * 0.46), Vector3(0.028, case_height, 0.028), "brushed_brass", 0.004, false, Vector3.ZERO, false)
-			for sz in [-1.0, 1.0]:
-				_detail.detail_box(group, "vitrine_top_rail", Vector3(0, case_top, sz * 0.48), Vector3(1.01, 0.035, 0.045), "brass_dark")
-			for sx in [-1.0, 1.0]:
-				_detail.detail_box(group, "vitrine_side_rail", Vector3(sx * 0.48, case_top, 0), Vector3(0.045, 0.035, 0.92), "brass_dark")
-			_detail.detail_box(group, "vitrine_top_glass", Vector3(0, case_top + 0.022, 0), Vector3(0.94, 0.008, 0.94), "display_glass")
-			_add_static_collision(group, Vector3(0, 1.18, 0), Vector3(1.13, 2.34, 1.13))
-		else:
-			var glass := _box(group, "vitrine_glass", Vector3(0, 1.72, 0), Vector3(0.92, 1.64, 0.92), "display_glass", false, false)
-			glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			for sx in [-1.0, 1.0]:
-				for sz in [-1.0, 1.0]:
-					_box(group, "vitrine_post", Vector3(sx * 0.46, 1.72, sz * 0.46), Vector3(0.035, 1.64, 0.035), "brass_dark")
-			_box(group, "vitrine_top", Vector3(0, 2.55, 0), Vector3(1.0, 0.06, 1.0), "brass_dark")
-			_add_static_collision(group, Vector3(0, 1.70, 0), Vector3(1.06, 2.50, 1.06))
-	elif campus_artifact:
-		_add_static_collision(group, Vector3(0, 0.52, 0), Vector3(1.13, 1.04, 1.13))
+		var case_bottom := top_y + 0.018
+		var case_top := maxf(case_bottom + 1.20, 2.16)
+		var case_height := case_top - case_bottom
+		var case_mid := (case_top + case_bottom) * 0.5
+		var glass := _box(group, "vitrine_front_glass", Vector3(0, case_mid, -0.456), Vector3(0.90, case_height - 0.035, 0.012), "display_glass", false, false)
+		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var back_glass := _box(group, "vitrine_back_glass", Vector3(0, case_mid, 0.456), Vector3(0.90, case_height - 0.035, 0.012), "display_glass", false, false)
+		back_glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var left_glass := _box(group, "vitrine_left_glass", Vector3(-0.456, case_mid, 0), Vector3(0.012, case_height - 0.035, 0.90), "display_glass", false, false)
+		left_glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var right_glass := _box(group, "vitrine_right_glass", Vector3(0.456, case_mid, 0), Vector3(0.012, case_height - 0.035, 0.90), "display_glass", false, false)
+		right_glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var frame_mat := _ped_material(String(room_spec.get("trim", "brass_dark")), 0.35, 0.6, false)
+		var cap_mat := _ped_material(String(room_spec.get("cap", "#cfc4ad")), 0.55, 0.1, false)
+		for sx: float in [-1.0, 1.0]:
+			for sz: float in [-1.0, 1.0]:
+				_box(group, "vitrine_post", Vector3(sx * 0.446, case_mid, sz * 0.446), Vector3(0.026, case_height, 0.026), frame_mat)
+		_box(group, "vitrine_top_cap", Vector3(0, case_top + 0.022, 0), Vector3(0.98, 0.05, 0.98), cap_mat)
+		for sz: float in [-1.0, 1.0]:
+			_box(group, "vitrine_top_rail", Vector3(0, case_top, sz * 0.456), Vector3(0.95, 0.028, 0.03), frame_mat)
+		for sx: float in [-1.0, 1.0]:
+			_box(group, "vitrine_side_rail", Vector3(sx * 0.456, case_top, 0), Vector3(0.03, 0.028, 0.90), frame_mat)
+		_add_static_collision(group, Vector3(0, (top_y + case_top) * 0.5, 0), Vector3(1.04, case_top - 0.02, 1.04))
 	# Venue-level display style decides glass or open plinth for every exhibit in
 	# the hall; the anchor kind is only the placement slot. Keep the conservation
 	# light on loaded models either way.
 	if loaded_ok:
 		_add_model_conservation_light(group)
 
-	_add_plaque(group, Vector3(0, 0.66, -0.56), title, category, 1.10, 0.36, _chapter_eyebrow(exhibit))
+	var plaque_z := -_pedestal_front_z(room_spec, 0.92, 0.92, false) - 0.004
+	_add_plaque(group, Vector3(0, minf(0.66, top_y - 0.26), plaque_z), title, category, 1.02, 0.34,
+		_chapter_eyebrow(exhibit), String(room_spec.get("plaque_material", "walnut")), String(room_spec.get("trim", "brass_dark")))
 	_add_interaction(group, Vector3(0, 1.32, 0), Vector3(1.66, 2.6, 1.66), exhibit)
 	if not cover_image_path.is_empty():
 		group.set_meta("cover_image", cover_image_path)
@@ -442,16 +421,22 @@ func _build_placeholder_display(
 	title: String,
 	category: String,
 	_anchor_kind: String,
-	reason: String
+	reason: String,
+	spec: Dictionary
 ) -> void:
-	# 占位也用落地台座：墙面不再承担任何展品，缺素材时不会又冒出一块挂墙板。
+	# 占位也用落地台座，台座同样按所在展厅的 display_style 生成。
+	var room_spec := spec
+	if String(room_spec.get("style", "")).is_empty():
+		room_spec = _fallback_display_spec(_anchor_kind)
+	var top_y := float(room_spec.get("height", 0.90))
 	var missing_text := "%s\nNO MEDIA" % reason
-	_box(group, "missing_base", Vector3(0, 0.45, 0), Vector3(0.90, 0.86, 0.90), "stone_dark", true)
-	var missing_block := _box(group, "missing_block", Vector3(0, 1.20, 0), Vector3(0.46, 0.46, 0.40), "accent_rust", false)
+	_build_pedestal_base(group, room_spec, top_y, Vector2(0.90, 0.90), false, true)
+	var missing_block := _box(group, "missing_block", Vector3(0, top_y + 0.25, 0), Vector3(0.46, 0.46, 0.40), "accent_rust", false)
 	missing_block.rotation.y = 0.3
-	_label_on_canvas(group, missing_text, Vector3(0, 1.28, -0.23), 34, 0.0017, Color(0.95, 0.9, 0.8, 1.0))
-	_add_plaque(group, Vector3(0, 0.66, -0.52), title, category, 1.10, 0.36, _chapter_eyebrow(exhibit))
-	_add_interaction(group, Vector3(0, 1.28, 0), Vector3(1.55, 2.2, 1.55), exhibit)
+	_label_on_canvas(group, missing_text, Vector3(0, top_y + 0.33, -0.23), 34, 0.0017, Color(0.95, 0.9, 0.8, 1.0))
+	_add_plaque(group, Vector3(0, minf(0.66, top_y - 0.26), -_pedestal_front_z(room_spec, 0.90, 0.90, false) - 0.004),
+		title, category, 1.02, 0.34, _chapter_eyebrow(exhibit), String(room_spec.get("plaque_material", "walnut")), String(room_spec.get("trim", "brass_dark")))
+	_add_interaction(group, Vector3(0, top_y + 0.35, 0), Vector3(1.55, 2.2, 1.55), exhibit)
 	warnings.append("展品%s，已建立明确占位：%s" % [reason, title])
 
 
@@ -506,12 +491,16 @@ func _add_plaque(
 	category: String,
 	width: float,
 	height: float,
-	eyebrow: String = ""
+	eyebrow: String = "",
+	plaque_material: String = "",
+	metal_material: String = ""
 ) -> void:
 	var plaque_depth := 0.035
 	var palette := _chinese_display_palette() if _is_chinese_venue() else {}
-	var plaque_material := String(palette.get("plaque", "walnut"))
-	var metal_material := String(palette.get("metal", "brass"))
+	if plaque_material.is_empty():
+		plaque_material = String(palette.get("plaque", "walnut"))
+	if metal_material.is_empty():
+		metal_material = String(palette.get("metal", "brass"))
 	_box(parent, "specimen_plaque", position, Vector3(width, height, plaque_depth), plaque_material)
 	_box(parent, "specimen_plaque_edge", position + Vector3(0, -height * 0.5, -0.002), Vector3(width + 0.04, 0.022, 0.045), metal_material)
 	var short_title := _truncate(title, 18)
@@ -602,7 +591,7 @@ func _box(
 	name_prefix: String,
 	position: Vector3,
 	size: Vector3,
-	material_key: String,
+	material_key: Variant,
 	collision: bool = false,
 	cast_shadow: bool = true
 ) -> MeshInstance3D:
@@ -611,7 +600,7 @@ func _box(
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	instance.mesh = mesh
-	instance.material_override = _material(material_key)
+	instance.material_override = _resolve_material(material_key)
 	instance.position = position
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(instance)
@@ -621,6 +610,8 @@ func _box(
 
 
 func _material(key: String) -> Material:
+	if key.begins_with("#"):
+		return _ped_material(key, 0.62, 0.08, false)
 	var material: Material = materials.get(key)
 	if material != null:
 		return material
@@ -628,6 +619,213 @@ func _material(key: String) -> Material:
 	fallback.albedo_color = Color(0.52, 0.48, 0.42)
 	fallback.roughness = 0.72
 	return fallback
+
+
+func _resolve_material(raw: Variant) -> Material:
+	if raw is Material:
+		return raw
+	return _material(String(raw))
+
+
+# ---------------------------------------------------------------------------
+# Per-hall pedestal designs
+# ---------------------------------------------------------------------------
+
+
+func _display_spec(room_id: String) -> Dictionary:
+	if _museum == null:
+		return {}
+	var venue: Variant = _museum.get("venue")
+	if not (venue is Dictionary):
+		return {}
+	for room in (venue as Dictionary).get("rooms", []):
+		if room is Dictionary and String((room as Dictionary).get("id", "")) == room_id:
+			var raw: Variant = (room as Dictionary).get("display_style")
+			if raw is Dictionary:
+				return raw
+	return {}
+
+
+func _fallback_display_spec(_anchor_kind: String) -> Dictionary:
+	## 旧展览包（没有 display_style 的房间）保持原有馆级观感。
+	if _is_chinese_venue():
+		var p := _chinese_display_palette()
+		return {"style": "box", "height": 0.86, "body": String(p.get("body", "dark_timber")),
+			"foot": String(p.get("foot", "stone_base")), "cap": String(p.get("cap", "stone_trim")),
+			"trim": String(p.get("metal", "brass_dark")), "plaque_material": String(p.get("plaque", "dark_timber")),
+			"model_height": 0.98, "model_span": 0.98, "glass": false}
+	if _venue_display_style() == "campus_artifact":
+		return {"style": "box", "height": 0.99, "body": "red_lacquer", "foot": "stone_base",
+			"cap": "plinth_white", "trim": "brushed_brass", "plaque_material": "walnut",
+			"model_height": 0.70, "model_span": 0.72, "glass": false}
+	return {"style": "box", "height": 0.91, "body": "walnut", "foot": "stone_dark",
+		"cap": "limestone_light", "trim": "brass_dark", "plaque_material": "walnut",
+		"model_height": 0.78, "model_span": 0.74, "glass": _venue_display_vitrine("plinth")}
+
+
+func _ped_material(raw: String, roughness: float, metallic: float, emissive: bool) -> Material:
+	var key := raw if not raw.is_empty() else "#6f675c"
+	var cache_key := "%s|%.2f|%.2f|%s" % [key, roughness, metallic, str(emissive)]
+	if _pedestal_materials.has(cache_key):
+		return _pedestal_materials[cache_key]
+	var result: Material = null
+	if key.begins_with("#"):
+		var mat := StandardMaterial3D.new()
+		var color := Color.from_string(key, Color(0.45, 0.40, 0.34))
+		mat.albedo_color = color
+		mat.roughness = roughness
+		mat.metallic = metallic
+		if emissive:
+			mat.emission_enabled = true
+			mat.emission = color
+			mat.emission_energy_multiplier = 2.6
+		result = mat
+	else:
+		var existing: Variant = materials.get(key)
+		if existing is Material:
+			result = existing
+		else:
+			result = _material(key)
+	_pedestal_materials[cache_key] = result
+	return result
+
+
+func _ped_cyl(parent: Node3D, node_name: String, position: Vector3, radius: float, height: float, material: Material, segments: int = 28) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = node_name
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = segments
+	mesh.rings = 1
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = position
+	parent.add_child(instance)
+	return instance
+
+
+func _pedestal_front_z(spec: Dictionary, width: float, depth: float, is_image: bool = false) -> float:
+	var shape := String(spec.get("style", "box"))
+	var r := minf(width, depth) * 0.5
+	if shape == "round":
+		return r * 0.94 + (0.019 if is_image else 0.0) + 0.016
+	if shape == "column":
+		return r * 0.80 + 0.016
+	if shape == "octagon":
+		return r * 0.93 + (0.019 if is_image else 0.0) + 0.016
+	if shape == "fluted":
+		return depth * 0.5 + 0.036
+	if shape == "cantilever":
+		return depth * 0.24 - 0.02 + 0.018
+	return depth * 0.5 + 0.016
+
+
+func _build_pedestal_base(group: Node3D, spec: Dictionary, top_y: float, footprint: Vector2, is_image: bool, add_collision: bool = true) -> void:
+	var shape := String(spec.get("style", "box"))
+	var w := footprint.x
+	var d := footprint.y
+	var body_mat := _ped_material(String(spec.get("body", "#4a3a2d")), 0.62, 0.08, false)
+	var foot_mat := _ped_material(String(spec.get("foot", "#2b2622")), 0.86, 0.02, false)
+	var cap_mat := _ped_material(String(spec.get("cap", "#cfc4ad")), 0.55, 0.06, false)
+	var glow := bool(spec.get("glow", false))
+	var trim_mat := _ped_material(String(spec.get("trim", "#b58a4b")), 0.38, 0.55, glow)
+	var foot_h := float(spec.get("foot_h", 0.08 if is_image else 0.10))
+	var cap_h := float(spec.get("cap_h", 0.06))
+	var body_top := top_y - cap_h
+	var body_h := maxf(0.18, body_top - foot_h)
+
+	if shape == "round" or shape == "column" or shape == "octagon":
+		var r := minf(w, d) * 0.5
+		var segs := 8 if shape == "octagon" else 32
+		var body_r := r * (0.80 if shape == "column" else (0.93 if shape == "octagon" else 0.94))
+		_ped_cyl(group, "ped_foot", Vector3(0, foot_h * 0.5, 0), r * 1.04, foot_h, foot_mat, segs)
+		if shape == "column":
+			_box(group, "ped_plinth", Vector3(0, 0.04, 0), Vector3(r * 2.5, 0.08, r * 2.5), foot_mat)
+		_ped_cyl(group, "ped_body", Vector3(0, foot_h + body_h * 0.5, 0), body_r, body_h, body_mat, segs)
+		_ped_cyl(group, "ped_cap", Vector3(0, body_top + cap_h * 0.5, 0), r * 1.08, cap_h, cap_mat, segs)
+		_ped_cyl(group, "ped_trim_low", Vector3(0, foot_h + 0.012, 0), body_r + 0.008 * r, 0.024, trim_mat, segs)
+		_ped_cyl(group, "ped_trim_high", Vector3(0, body_top - 0.012, 0), body_r + 0.008 * r, 0.024, trim_mat, segs)
+		if shape == "column":
+			_box(group, "ped_abacus", Vector3(0, body_top + 0.02, 0), Vector3(r * 2.35, 0.04, r * 2.35), cap_mat)
+		if glow:
+			_ped_cyl(group, "ped_glow_ring", Vector3(0, foot_h + 0.05, 0), body_r + 0.02, 0.022, trim_mat, segs)
+		if is_image and shape != "octagon":
+			_box(group, "ped_front_facet", Vector3(0, foot_h + body_h * 0.5, -body_r - 0.004),
+				Vector3(minf(w - 0.18, 0.96), body_h - 0.05, 0.03), body_mat)
+		if add_collision:
+			_add_static_collision(group, Vector3(0, top_y * 0.5, 0), Vector3(maxf(w, d), top_y, maxf(w, d)))
+		return
+
+	match shape:
+		"tiered":
+			_box(group, "ped_step1", Vector3(0, 0.05, 0), Vector3(w + 0.16, 0.10, d + 0.16), foot_mat)
+			_box(group, "ped_step2", Vector3(0, 0.15, 0), Vector3(w + 0.07, 0.10, d + 0.07), cap_mat)
+			_box(group, "ped_body", Vector3(0, 0.20 + (top_y - 0.20 - cap_h) * 0.5, 0),
+				Vector3(w, maxf(0.15, top_y - 0.20 - cap_h), d), body_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.07, cap_h, d + 0.07), cap_mat)
+			_box(group, "ped_trim", Vector3(0, 0.22, 0), Vector3(w + 0.015, 0.024, d + 0.015), trim_mat)
+		"fluted":
+			_box(group, "ped_foot", Vector3(0, foot_h * 0.5, 0), Vector3(w + 0.08, foot_h, d + 0.08), foot_mat)
+			_box(group, "ped_body", Vector3(0, foot_h + body_h * 0.5, 0), Vector3(w, body_h, d), body_mat)
+			for index in 4:
+				var fx := -w * 0.30 + float(index) * (w * 0.60 / 3.0)
+				_box(group, "ped_flute", Vector3(fx, foot_h + body_h * 0.5, -d * 0.5 - 0.01),
+					Vector3(0.034, body_h * 0.76, 0.02), trim_mat)
+			for side: float in [-1.0, 1.0]:
+				_box(group, "ped_trim_side", Vector3(side * (w * 0.5 + 0.008), foot_h + body_h * 0.5, 0),
+					Vector3(0.016, body_h * 0.86, d * 0.72), trim_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.07, cap_h, d + 0.07), cap_mat)
+		"frame":
+			_box(group, "ped_foot", Vector3(0, foot_h * 0.5, 0), Vector3(w + 0.10, foot_h, d + 0.10), foot_mat)
+			_box(group, "ped_inner", Vector3(0, foot_h + body_h * 0.5, 0), Vector3(w - 0.09, body_h, d - 0.09), body_mat)
+			for sx: float in [-1.0, 1.0]:
+				for sz: float in [-1.0, 1.0]:
+					_box(group, "ped_post", Vector3(sx * (w * 0.5 - 0.035), foot_h + body_h * 0.5, sz * (d * 0.5 - 0.035)),
+						Vector3(0.07, body_h, 0.07), trim_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.09, cap_h, d + 0.09), cap_mat)
+			if glow:
+				_box(group, "ped_glow", Vector3(0, foot_h + 0.03, -d * 0.5 - 0.012), Vector3(w * 0.72, 0.018, 0.016), trim_mat)
+		"cantilever":
+			_box(group, "ped_foot", Vector3(0, 0.03, 0), Vector3(w + 0.12, 0.06, d + 0.12), foot_mat)
+			var stem_h := maxf(0.2, top_y - 0.11)
+			_box(group, "ped_stem", Vector3(0, 0.06 + stem_h * 0.5, 0.02), Vector3(w * 0.44, stem_h, d * 0.48), body_mat)
+			_box(group, "ped_top", Vector3(0, top_y - 0.025, 0), Vector3(w + 0.12, 0.05, d + 0.10), cap_mat)
+			_box(group, "ped_trim", Vector3(0, 0.06 + stem_h * 0.5, -d * 0.24 - 0.006),
+				Vector3(0.032, stem_h * 0.72, 0.016), trim_mat)
+		"stone":
+			_box(group, "ped_foot", Vector3(0, 0.06, 0), Vector3(w + 0.14, 0.12, d + 0.14), foot_mat)
+			var sh := maxf(0.2, top_y - 0.12 - cap_h)
+			_box(group, "ped_body", Vector3(0, 0.12 + sh * 0.5, 0), Vector3(w - 0.02, sh, d - 0.02), body_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.08, cap_h, d + 0.08), cap_mat)
+			_box(group, "ped_trim", Vector3(0, 0.12 + sh * 0.56, 0), Vector3(w + 0.006, 0.022, d + 0.006), trim_mat)
+		"tech":
+			_box(group, "ped_foot", Vector3(0, 0.04, 0), Vector3(w + 0.08, 0.08, d + 0.08), foot_mat)
+			var th := maxf(0.2, top_y - 0.08 - cap_h)
+			_box(group, "ped_body", Vector3(0, 0.08 + th * 0.5, 0), Vector3(w, th, d), body_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.08, cap_h, d + 0.07), cap_mat)
+			for sx: float in [-1.0, 1.0]:
+				_box(group, "ped_led_v", Vector3(sx * (w * 0.5 - 0.10), 0.08 + th * 0.52, -d * 0.5 - 0.007),
+					Vector3(0.028, th * 0.70, 0.014), trim_mat)
+			_box(group, "ped_led_h", Vector3(0, 0.125, -d * 0.5 - 0.007),
+				Vector3(w * 0.60, 0.022, 0.014), trim_mat)
+		"tapered":
+			_box(group, "ped_foot", Vector3(0, 0.04, 0), Vector3(w + 0.10, 0.08, d + 0.10), foot_mat)
+			var bh := maxf(0.2, top_y - 0.08 - cap_h)
+			var lower_h := bh * 0.55
+			var upper_h := bh - lower_h
+			_box(group, "ped_lower", Vector3(0, 0.08 + lower_h * 0.5, 0), Vector3(w * 0.80, lower_h, d), body_mat)
+			_box(group, "ped_upper", Vector3(0, 0.08 + lower_h + upper_h * 0.5, 0), Vector3(w, upper_h, d), body_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.06, cap_h, d + 0.06), cap_mat)
+			_box(group, "ped_trim", Vector3(0, 0.08 + lower_h - 0.01, 0), Vector3(w * 0.82, 0.022, d + 0.01), trim_mat)
+		_:
+			_box(group, "ped_foot", Vector3(0, foot_h * 0.5, 0), Vector3(w + 0.08, foot_h, d + 0.08), foot_mat)
+			_box(group, "ped_body", Vector3(0, foot_h + body_h * 0.5, 0), Vector3(w, body_h, d), body_mat)
+			_box(group, "ped_cap", Vector3(0, top_y - cap_h * 0.5, 0), Vector3(w + 0.07, cap_h, d + 0.07), cap_mat)
+			_box(group, "ped_trim", Vector3(0, foot_h + 0.018, 0), Vector3(w + 0.014, 0.022, d + 0.014), trim_mat)
+	if add_collision:
+		_add_static_collision(group, Vector3(0, top_y * 0.5, 0), Vector3(w + 0.08, top_y, d + 0.08))
 
 
 func _is_chinese_venue() -> bool:

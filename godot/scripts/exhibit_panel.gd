@@ -80,6 +80,10 @@ var _preview_stage_built := false
 var _camera_base := Vector3(0.0, 0.82, 3.7)
 var _index := 0
 var _total := 0
+var _tab_idle_style: StyleBoxFlat = null
+var _tab_hover_style: StyleBoxFlat = null
+var _tab_active_style: StyleBoxFlat = null
+var _tab_active_hover_style: StyleBoxFlat = null
 
 
 func _ready() -> void:
@@ -445,8 +449,48 @@ func _update_mode_buttons() -> void:
 	var both := has_image and has_model
 	_image_tab.visible = both
 	_model_tab.visible = both
-	_image_tab.modulate = Color(1, 1, 1, 1) if _media_kind == "image" else Color(0.62, 0.58, 0.52, 1)
-	_model_tab.modulate = Color(1, 1, 1, 1) if _media_kind == "model" else Color(0.62, 0.58, 0.52, 1)
+	_style_mode_tab(_image_tab, _media_kind == "image")
+	_style_mode_tab(_model_tab, _media_kind == "model")
+
+
+func _style_mode_tab(button: Button, active: bool) -> void:
+	## 选中页签 = 金色实底，未选中页签 = 金边空心。两者都一眼可点；
+	## 旧做法（整体压暗 modulate）会被用户误当成不可用的灰色按钮。
+	button.modulate = Color(1, 1, 1, 1)
+	if _tab_idle_style == null:
+		_tab_idle_style = _make_tab_style(Color(0.10, 0.088, 0.072, 0.92), Color(0.72, 0.57, 0.37, 0.85))
+		_tab_hover_style = _make_tab_style(Color(0.17, 0.145, 0.112, 0.95), Color(0.88, 0.71, 0.47, 0.95))
+		_tab_active_style = _make_tab_style(Color(0.741, 0.561, 0.322, 1.0), Color(0.929, 0.835, 0.686, 0.55))
+		_tab_active_hover_style = _make_tab_style(Color(0.831, 0.651, 0.396, 1.0), Color(1.0, 0.925, 0.808, 0.8))
+	if active:
+		button.add_theme_stylebox_override("normal", _tab_active_style)
+		button.add_theme_stylebox_override("hover", _tab_active_hover_style)
+		button.add_theme_stylebox_override("pressed", _tab_active_hover_style)
+		button.add_theme_stylebox_override("focus", _tab_active_style)
+		button.add_theme_color_override("font_color", Color(0.094, 0.071, 0.047, 1))
+		button.add_theme_color_override("font_hover_color", Color(0.055, 0.043, 0.031, 1))
+		button.add_theme_color_override("font_pressed_color", Color(0.055, 0.043, 0.031, 1))
+	else:
+		button.add_theme_stylebox_override("normal", _tab_idle_style)
+		button.add_theme_stylebox_override("hover", _tab_hover_style)
+		button.add_theme_stylebox_override("pressed", _tab_hover_style)
+		button.add_theme_stylebox_override("focus", _tab_idle_style)
+		button.add_theme_color_override("font_color", Color(0.87, 0.78, 0.62, 1))
+		button.add_theme_color_override("font_hover_color", Color(0.95, 0.88, 0.74, 1))
+		button.add_theme_color_override("font_pressed_color", Color(0.95, 0.88, 0.74, 1))
+
+
+func _make_tab_style(bg: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.set_border_width_all(1)
+	style.border_color = border
+	style.set_corner_radius_all(3)
+	style.content_margin_left = 14.0
+	style.content_margin_right = 14.0
+	style.content_margin_top = 6.0
+	style.content_margin_bottom = 6.0
+	return style
 
 
 func _update_badges() -> void:
@@ -604,7 +648,9 @@ func _on_drag_input(event: InputEvent) -> void:
 			accept_event()
 	elif event is InputEventMouseMotion and _dragging:
 		var motion := event as InputEventMouseMotion
-		rotate_model(-motion.relative.x * DRAG_RADIANS_PER_PIXEL, -motion.relative.y * DRAG_RADIANS_PER_PIXEL)
+		# 抓取式手感：按住模型的部位往哪拖，模型就往哪转。
+		# 往下拖 = 顶部朝观众倒过来（往前），往右拖 = 正面转向右侧。
+		rotate_model(motion.relative.x * DRAG_RADIANS_PER_PIXEL, motion.relative.y * DRAG_RADIANS_PER_PIXEL)
 		accept_event()
 
 
@@ -675,13 +721,13 @@ func _build_preview_stage() -> void:
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = Color(0.022, 0.02, 0.017)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.62, 0.58, 0.52)
-	environment.ambient_light_energy = 0.4
+	environment.ambient_light_color = Color(0.72, 0.68, 0.62)
+	environment.ambient_light_energy = 1.0
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	environment.tonemap_exposure = 0.95
+	environment.tonemap_exposure = 1.18
 	environment.ssao_enabled = true
-	environment.ssao_radius = 0.6
-	environment.ssao_intensity = 1.2
+	environment.ssao_radius = 0.5
+	environment.ssao_intensity = 0.6
 	var world_environment := WorldEnvironment.new()
 	world_environment.environment = environment
 	_subviewport.add_child(world_environment)

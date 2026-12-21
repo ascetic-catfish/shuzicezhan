@@ -36,6 +36,12 @@ const SPECIAL_MATERIAL_IDS := [
 const MATERIAL_CALIBRATION := {
     "metal_steel_blackened": {"albedo": Color(0.26, 0.27, 0.29), "roughness": 0.62, "metallic": 0.88},
     "metal_brass_brushed": {"albedo": Color(0.82, 0.64, 0.38), "roughness": 0.52, "metallic": 0.92},
+    # Poly Haven fixture bodies share the lamp's white diff texture; tint the
+    # metal parts to darkened steel so pendants/sconces read as black metal.
+    "ph_pendant_metal": {"albedo": Color(0.30, 0.31, 0.34), "roughness": 0.45, "metallic": 0.9},
+    # Whitewashed bookshelf scan reads too pale against beige walls; warm it.
+    "ph_oak_bookshelf": {"albedo": Color(0.74, 0.70, 0.63), "roughness": 0.88, "metallic": 0.0},
+    "ph_wall_lamp_metal": {"albedo": Color(0.30, 0.31, 0.34), "roughness": 0.5, "metallic": 0.85},
 }
 
 static var _assets: Dictionary = {}
@@ -134,6 +140,9 @@ static func _material_build(set_id: String, entry: Dictionary) -> void:
     var albedo := _texture_for(maps, "albedo", set_id)
     if albedo != null:
         material.albedo_texture = albedo
+    var raw_color = entry.get("albedo_color")
+    if raw_color is Array and (raw_color as Array).size() >= 3:
+        material.albedo_color = Color(float(raw_color[0]), float(raw_color[1]), float(raw_color[2]))
     var normal := _texture_for(maps, "normal", set_id)
     if normal != null:
         material.normal_enabled = true
@@ -149,6 +158,16 @@ static func _material_build(set_id: String, entry: Dictionary) -> void:
         material.ao_texture = ao
         material.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
     material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    if bool(entry.get("cull_disabled", false)):
+        # Poly Haven source materials are double-sided (thin shelf boards, cloth,
+        # ceramic interiors); keep both faces visible under the runtime override.
+        material.cull_mode = BaseMaterial3D.CULL_DISABLED
+    if bool(entry.get("alpha_scissor", false)):
+        # Foliage / perforated scans: alpha-cut cards so leaf silhouettes read
+        # correctly at distance without alpha-blend sorting cost.
+        material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+        material.alpha_scissor_threshold = float(entry.get("alpha_scissor_threshold", 0.45))
+        material.cull_mode = BaseMaterial3D.CULL_DISABLED
     if MATERIAL_CALIBRATION.has(set_id):
         var calibration: Dictionary = MATERIAL_CALIBRATION[set_id]
         if calibration.get("albedo") is Color:
@@ -158,19 +177,30 @@ static func _material_build(set_id: String, entry: Dictionary) -> void:
     _materials[set_id] = material
 
 
+static func _imported_resource_available(path: String) -> bool:
+    ## 导出成 PCK 后，带 .import 的资源（jpg/png → .ctex）不再以原始文件
+    ## 形式存在于包内，FileAccess.file_exists() 对原始路径恒为 false，
+    ## 会让所有贴图静默变 null（表现为 hero 资产白模）。必须用
+    ## ResourceLoader.exists() 查导出包的 remap 路径数据库——与 GLB 场景
+    ## 的加载检查同机制；FileAccess 仅作为桌面端未导入文件的兜底。
+    if ResourceLoader.exists(path):
+        return true
+    return FileAccess.file_exists(path)
+
+
 static func _texture_for(maps: Dictionary, key: String, set_id: String) -> Texture2D:
     var raw = maps.get(key)
     var path := ""
     if raw is Dictionary:
         var file := String(raw.get("file", key + ".jpg"))
         path = "res://assets/library/materials/%s/%s" % [set_id, file]
-        if not FileAccess.file_exists(path):
+        if not _imported_resource_available(path):
             var manifest_path := String(raw.get("path", ""))
             if manifest_path.begins_with("res://"):
                 path = manifest_path
     elif raw is String:
         path = String(raw)
-    if path.is_empty() or not FileAccess.file_exists(path):
+    if path.is_empty() or not _imported_resource_available(path):
         return null
     var resource = load(path)
     if resource is Texture2D:

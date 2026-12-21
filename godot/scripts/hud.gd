@@ -37,6 +37,8 @@ signal story_exhibit_pick_toggled(exhibit_id: String, picked: bool)
 @onready var start_venue_title: Label = $StartOverlay/StartCenter/StartCard/Title
 @onready var start_venue_english: Label = $StartOverlay/StartCenter/StartCard/English
 @onready var start_description: Label = $StartOverlay/StartCenter/StartCard/Description
+@onready var start_card: VBoxContainer = $StartOverlay/StartCenter/StartCard
+@onready var start_kicker: Label = $StartOverlay/StartCenter/StartCard/Kicker
 
 var started := false
 var _edit_button: Button
@@ -139,6 +141,7 @@ func _apply_story_identity() -> void:
 	## 参观者读不到“这次展览讲什么”。有策展方案时整块换成展览主题与命题。
 	if _story_title.strip_edges().is_empty():
 		return
+	_apply_start_theme(_story_title, _story_thesis)
 	# 「本次展览 · 策展主题」小字整行去掉：标题本身就说明了这块是什么。
 	# 直接把节点摘掉而不是 visible=false——隐藏首子节点后顶栏 VBox 的布局
 	# 缓存不再刷新（Sub 出现过 0×0 矩形不渲染）。
@@ -179,6 +182,31 @@ func _apply_story_identity() -> void:
 	if not venue_title.resized.is_connected(_layout_thesis_label):
 		venue_title.resized.connect(_layout_thesis_label)
 	_queue_thesis_layout()
+
+
+## 开场遮罩只留本次展览主题与命题：去掉场馆名、英文馆名、建筑描述和
+## “当前展览：”之类的说明文字。标题过长时自动降字号并折行。
+func _apply_start_theme(title: String, thesis: String) -> void:
+	var clean_title := title.strip_edges()
+	if clean_title.is_empty():
+		return
+	var clean_thesis := thesis.strip_edges().replace("\n", " ")
+	start_kicker.visible = false
+	start_venue_english.visible = false
+	exhibition_info.visible = false
+	start_card.custom_minimum_size = Vector2(820, 0)
+	start_venue_title.text = clean_title
+	var font_size := 72
+	if clean_title.length() > 12:
+		font_size = 56 if clean_title.length() <= 18 else (46 if clean_title.length() <= 26 else 38)
+		start_venue_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	else:
+		start_venue_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	start_venue_title.add_theme_font_size_override("font_size", font_size)
+	start_description.text = clean_thesis
+	start_description.visible = not clean_thesis.is_empty()
+	start_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	start_description.add_theme_font_size_override("font_size", 15)
 
 
 func _queue_thesis_layout() -> void:
@@ -355,16 +383,17 @@ func begin_visit() -> void:
 
 func set_venue_identity(display_name: String, english_name: String, description: String = "") -> void:
 	# 顶栏一旦换成策展主题（set_story），场馆名只留在开场卡里，不再覆盖。
+	# 开场卡已切到本次展览主题后，场馆名/馆英文名/场馆描述都不再写回。
 	var keep_theme := not _story_title.strip_edges().is_empty()
 	if not display_name.strip_edges().is_empty():
 		if not keep_theme:
 			venue_title.text = display_name
-		start_venue_title.text = display_name
+			start_venue_title.text = display_name
 	if not english_name.strip_edges().is_empty():
 		if not keep_theme:
 			venue_sub.text = english_name.to_upper() + "   ·   GATE 4 本地展览"
-		start_venue_english.text = english_name.to_upper()
-	if not description.strip_edges().is_empty():
+			start_venue_english.text = english_name.to_upper()
+	if not description.strip_edges().is_empty() and not keep_theme:
 		start_description.text = description
 
 
@@ -382,6 +411,7 @@ func set_bundle_info(
 		if not warnings.is_empty():
 			warning_suffix = "  ·  %d 条素材提示" % warnings.size()
 		var display_title := title if _story_title.strip_edges().is_empty() else _story_title
+		_apply_start_theme(display_title, _story_thesis)
 		if _story_thesis.strip_edges().is_empty():
 			exhibition_info.text = "当前展览：%s\n%d 件展品  ·  %s%s" % [
 				display_title, exhibit_count, venue_name, warning_suffix

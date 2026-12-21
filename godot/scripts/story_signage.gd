@@ -4,27 +4,29 @@ class_name MuseumStorySignage
 ##
 ## 只读 bundle 的 story 段：门厅放整场命题与章节目录，每个主题厅放一块
 ## 「第 N 厅 / 主题名 / 一句判断」的导言板。牌面一律端正挂在墙上（贴着墙面、
-## 水平、朝厅内），**位置固定**：门厅前言墙读 venue.json 的
-## rooms[].signage_anchor，每厅章节牌读 rooms[].chapter_anchor（x/z/yaw，
-## 可选 bottom 抬高下沿、legs 立地支腿）；同一块牌在每场展览都挂同一位置，
-## 只换文字。改位置 = 改 venue.json 的挂点坐标（锚点须落在墙面内侧约 0.04 m：
-## 墙面内表面向厅内退 PANEL_DEPTH/2 + WALL_GAP），并重新导出展览包。
+## 水平、朝厅内），位置由 venue.json 的固定挂点决定：
+##   * 门厅前言墙读 rooms[].signage_anchor；
+##   * 每厅章节牌读 rooms[].chapter_anchor。
+## 挂点坐标必须落在墙体内表面向厅内退 PANEL_DEPTH/2 + WALL_GAP 处。
+## 每个厅还可用 chapter_style / signage_style 声明自己的牌面设计（形制、
+## 边框、配色、装饰件、尺寸），由本脚本程序化生成——同一馆内每厅形制与
+## 配色都不重复。牌面所有装饰件均与牌体/墙面相接，不悬空。
 
 const SIGNAGE_FONT: FontVariation = preload("res://ui/font_signage.tres")
 const Materials = preload("res://scripts/materials.gd")
 
 const PANEL_DEPTH := 0.06
-const WALL_GAP := 0.012          # 板背与墙面的缝，避免和墙体重合出闪面
-const WALL_FACE_OFFSET := 0.18   # 房间 bounds 到粉刷墙面：墙裙/踢脚占掉 18 cm
-                                 #（场馆墙锚点也都落在离 bounds 0.18 m 处）
-const CORNER_MARGIN := 0.45      # 板边到墙角的距离
-const DOOR_HALF_WIDTH := 1.5     # 门洞按 3 m 宽计（含门套）
+const WALL_GAP := 0.012
+const WALL_FACE_OFFSET := 0.18
+const CORNER_MARGIN := 0.45
+const DOOR_HALF_WIDTH := 1.5
 const WORLD_LAYER := 1
 const TEXT_COLOR := Color(0.965, 0.933, 0.855, 1.0)
 const MUTED_COLOR := Color(0.788, 0.706, 0.565, 1.0)
 const THESIS_COLOR := Color(0.878, 0.831, 0.745, 1.0)
 
 var _materials: Dictionary = {}
+var _panel_material_cache: Dictionary = {}
 var _panels: Array[Dictionary] = []
 
 
@@ -36,6 +38,7 @@ func build(
 	fallback_title: String = ""
 ) -> void:
 	_panels.clear()
+	_panel_material_cache.clear()
 	_materials = Materials.get_library()
 	if museum != null and museum.has_method("get_materials"):
 		var library: Variant = museum.get_materials()
@@ -70,16 +73,19 @@ func _build_foyer_wall(
 	if foyer.is_empty():
 		return
 	var floor_y := float(foyer.get("floor_y", 0.0))
-	# 门厅东墙两盏壁灯之间只有 3.3 m 净空：前言墙做 2.9 m 宽正好挂在中间，
-	# 灯不压板、板不压门洞。
-	var width := 2.9
-	var height := 2.35
-	var bottom := 1.05
-	# 门厅前言墙可以按场馆数据抬高：山门这类门厅前有展台，牌面下沿要高于
-	# 台座顶面（1.1 m），否则观众从入口看过去下半截会被台座切掉。
+	var style: Dictionary = _style_of(foyer, "signage_style")
+	var width := float(style.get("width", 2.9))
+	var height := float(style.get("height", 2.35))
+	var bottom := float(style.get("bottom", 1.05))
 	var anchor_raw: Variant = foyer.get("signage_anchor", {})
-	if anchor_raw is Dictionary and (anchor_raw as Dictionary).has("bottom"):
-		bottom = float((anchor_raw as Dictionary).get("bottom", bottom))
+	if anchor_raw is Dictionary:
+		var anchor: Dictionary = anchor_raw
+		if anchor.has("bottom"):
+			bottom = float(anchor.get("bottom", bottom))
+		if anchor.has("width"):
+			width = maxf(1.6, float(anchor.get("width", width)))
+		if anchor.has("height"):
+			height = maxf(0.8, float(anchor.get("height", height)))
 	# 不同馆的门厅净高差得远：博物馆 6.6 m，艺术画廊的压低玄关只有 3.0 m。
 	# 板高按净高整块等比缩，字距与字号跟着同比例走，否则板会顶穿天花。
 	var fit := 1.0
@@ -88,7 +94,6 @@ func _build_foyer_wall(
 		var avail := ceiling - 0.15
 		if avail < bottom + height:
 			fit = clampf(avail / (bottom + height), 0.55, 1.0)
-			# 板与文字同比例缩，视觉密度才保持一致；只压高度会让板又宽又空。
 			width *= fit
 			height *= fit
 			bottom *= fit
@@ -103,17 +108,30 @@ func _build_foyer_wall(
 		width,
 		height,
 		bottom,
+		style,
 		true,
 		bool(spot.get("legs", false))
 	)
+	var palette := _palette(style)
 	var center := bottom + height * 0.5
-	# 板缩了，字距与字号必须同比例收，否则文字会溢出板面。
+	if width / height >= 1.9:
+		_fill_wide_foyer_panel(node, center, title, thesis, chapters, width, height, fit, palette)
+	else:
+		_fill_portrait_foyer_panel(node, center, title, thesis, chapters, width, height, fit, palette)
+	_panels.append({"position": node.position, "room_id": String(foyer.get("id", ""))})
+
+
+## 竖版前言墙（默认 2.9 × 2.35 m）：眉题 / 标题 / 分隔线 / 命题 / 章节目录 / 页脚
+func _fill_portrait_foyer_panel(
+	node: Node3D, center: float, title: String, thesis: String, chapters: Array,
+	width: float, height: float, fit: float, palette: Dictionary
+) -> void:
 	var font_size := func(base: int) -> int:
 		return maxi(11, int(round(float(base) * fit)))
-	_label(node, "本 次 展 览   ·   T H E   E X H I B I T I O N", center + 0.94 * fit, font_size.call(20), 0.0019 * fit, MUTED_COLOR)
-	_label(node, _wrap(title, 13), center + 0.60 * fit, font_size.call(50), 0.0032 * fit, TEXT_COLOR)
-	_rule(node, center + 0.29 * fit, width * 0.42)
-	_label(node, _wrap(thesis, 20), center - 0.02 * fit, font_size.call(28), 0.0026 * fit, THESIS_COLOR)
+	_label(node, "本 次 展 览   ·   T H E   E X H I B I T I O N", center + 0.94 * fit, font_size.call(20), 0.0019 * fit, palette["muted"])
+	_label(node, _wrap(title, 13), center + 0.60 * fit, font_size.call(50), 0.0032 * fit, palette["text"])
+	_rule(node, center + 0.29 * fit, width * 0.42, 0.0, palette["accent_mat"] as Material)
+	_label(node, _wrap(thesis, 20), center - 0.02 * fit, font_size.call(28), 0.0026 * fit, palette["thesis"])
 	var max_name := 0
 	var max_room := 0
 	for chapter in chapters:
@@ -134,8 +152,6 @@ func _build_foyer_wall(
 		])
 	var list_font: int = int(font_size.call(25 if chapters.size() <= 6 else 20))
 	var list_pixel := (0.0025 if chapters.size() <= 6 else 0.0020) * fit
-	# 目录按三列排（编号 / 主题 / 展厅）：左对齐 + 自己算块宽再居中，
-	# 避免逐行居中导致长行往左跑、短行往右跑。
 	var columns := 3 + max_name + max_room
 	var em := float(list_font) * list_pixel
 	var block := float(columns) * em
@@ -144,7 +160,7 @@ func _build_foyer_wall(
 		list_pixel *= limit / block
 		em = float(list_font) * list_pixel
 		block = limit
-	var list := _label(node, "\n".join(lines), center - 0.40 * fit, list_font, list_pixel, TEXT_COLOR)
+	var list := _label(node, "\n".join(lines), center - 0.40 * fit, list_font, list_pixel, palette["text"])
 	list.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	list.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	list.position.x = block * 0.5
@@ -158,9 +174,95 @@ func _build_foyer_wall(
 		center - 0.98 * fit,
 		font_size.call(20),
 		0.0021 * fit,
-		MUTED_COLOR
+		palette["muted"]
 	)
-	_panels.append({"position": node.position, "room_id": String(foyer.get("id", ""))})
+
+
+## 横幅前言墙（宽高比 ≥ 1.9，如中式馆 4.2 × 1.44 m）：左栏眉题 / 标题 / 分隔线 /
+## 命题，右栏章节目录 + 页脚，中间一道细铜线分隔。
+func _fill_wide_foyer_panel(
+	node: Node3D, center: float, title: String, thesis: String, chapters: Array,
+	width: float, height: float, fit: float, palette: Dictionary
+) -> void:
+	var k := clampf(height / 1.44, 0.6, 1.25) * fit
+	var margin := 0.24 * k
+	var inner_left := -width * 0.5 + margin
+	var inner_right := width * 0.5 - margin
+	var usable := inner_right - inner_left
+	var left_w := usable * 0.60
+	var col_gap := 0.34 * k
+	var right_w := usable - left_w - col_gap
+	var left_cx := inner_right - left_w * 0.5
+	var right_cx := inner_left + right_w * 0.5
+	var divider_x := inner_right - left_w - col_gap * 0.5
+	var face_z := -PANEL_DEPTH * 0.5 - 0.004
+	var fs_small := maxi(11, int(round(18.0 * k)))
+	var eyebrow := _label(node, "本 次 展 览   ·   T H E   E X H I B I T I O N",
+		center + 0.47 * k, fs_small, 0.0021 * k, palette["muted"])
+	eyebrow.position.x = left_cx
+	var title_font := maxi(22, int(round(52.0 * k)))
+	var title_pixel := 0.0030 * k
+	var title_span := float(title.length()) * float(title_font) * title_pixel
+	var title_limit := left_w * 0.97
+	if title_span > title_limit and title_span > 0.0:
+		title_pixel *= title_limit / title_span
+	var title_label := _label(node, title, center + 0.20 * k, title_font, title_pixel, palette["text"])
+	title_label.position.x = left_cx
+	_rule(node, center - 0.09 * k, minf(left_w * 0.52, 1.25 * k), left_cx, palette["accent_mat"] as Material)
+	var thesis_label := _label(node, _wrap(thesis, 22), center - 0.37 * k,
+		maxi(14, int(round(25.0 * k))), 0.0022 * k, palette["thesis"])
+	thesis_label.position.x = left_cx
+	_box(node, Vector3(0.012, height * 0.72, 0.008), Vector3(divider_x, center, face_z), palette["frame_mat"] as Material, "sign_divider")
+	var list_heading := _label(node, "章 节 目 录   ·   C H A P T E R S",
+		center + 0.47 * k, maxi(10, int(round(16.0 * k))), 0.0020 * k, palette["muted"])
+	list_heading.position.x = right_cx
+	var max_name := 0
+	var max_room := 0
+	for chapter in chapters:
+		if chapter is Dictionary:
+			max_name = maxi(max_name, String(chapter.get("name", "")).length())
+			max_room = maxi(max_room, String(chapter.get("room_name", "")).length())
+	var lines: Array[String] = []
+	for index in chapters.size():
+		var chapter: Dictionary = chapters[index]
+		var name := String(chapter.get("name", ""))
+		var room := String(chapter.get("room_name", ""))
+		var pad := "　".repeat(maxi(0, max_name - name.length()))
+		lines.append("%02d　%s%s　%s" % [
+			int(chapter.get("index", index + 1)),
+			name,
+			pad,
+			room,
+		])
+	var many := chapters.size() > 6
+	var list_font := maxi(14, int(round((22.0 if many else 27.0) * k)))
+	var list_pixel := (0.0019 if many else 0.0024) * k
+	var columns := 3 + max_name + max_room
+	var em := float(list_font) * list_pixel
+	var block := float(columns) * em
+	var limit := right_w * 0.97
+	if block > limit and block > 0.0:
+		list_pixel *= limit / block
+		em = float(list_font) * list_pixel
+		block = limit
+	var list := _label(node, "\n".join(lines), center + 0.305 * k, list_font, list_pixel, palette["text"])
+	list.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	list.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	list.position.x = right_cx + block * 0.5
+	_rule(node, center - 0.19 * k, right_w * 0.46, right_cx, palette["accent_mat"] as Material)
+	var total := 0
+	for chapter in chapters:
+		if chapter is Dictionary:
+			total += int(chapter.get("exhibit_count", 0))
+	var footer := _label(
+		node,
+		"%d 个展厅  ·  %d 件展品  ·  按编号顺序参观" % [chapters.size(), total],
+		center - 0.39 * k,
+		fs_small,
+		0.0021 * k,
+		palette["muted"]
+	)
+	footer.position.x = right_cx
 
 
 # ---------------------------------------------------------------------------
@@ -177,23 +279,23 @@ func _build_chapter_panel(
 	var room := _room_by_id(venue, String(chapter.get("room_id", "")))
 	if room.is_empty():
 		return
-	# 门厅不再一律跳过：科技馆的环形门厅本身就是第 2 厅，前言墙占一段弧墙，
-	# 本章节牌会沿弧墙找另一段空位（`_circle_wall_spot` 会避开已挂的牌）。
-	# 纯门厅不会进入 chapters，因此 museum 一类不受影响。
-	var width := 1.9
-	var height := 1.3
-	var bottom := 1.02
+	var style: Dictionary = _style_of(room, "chapter_style")
+	var width := float(style.get("width", 1.9))
+	var height := float(style.get("height", 1.3))
+	var bottom := float(style.get("bottom", 1.02))
 	var spot := _wall_spot(venue, room, width, occupied, "chapter")
 	if spot.is_empty():
 		push_warning("章节牌找不到可挂的墙面：%s" % chapter.get("room_id", ""))
 		return
-	# 章节牌可以按场馆数据抬高：展厅里台座顶面约 1.1 m，牌面下沿低于台座时
-	# 从厅心看过去会被台座切掉下半截。抬高后仍然贴墙，只是高于展台。
+	if spot.has("width") and float(spot.get("width", 0.0)) > 0.0:
+		width = float(spot.get("width", width))
+	if spot.has("height") and float(spot.get("height", 0.0)) > 0.0:
+		height = float(spot.get("height", height))
 	if spot.has("bottom") and float(spot.get("bottom", 0.0)) > 0.0:
 		bottom = float(spot.get("bottom", bottom))
 	var ceiling := float(room.get("ceiling_y", 0.0))
 	if ceiling > 0.0:
-		bottom = minf(bottom, maxf(1.02, ceiling - 0.15 - height))
+		bottom = minf(bottom, maxf(0.5, ceiling - 0.15 - height))
 	var node := _make_wall_panel(
 		"ChapterPanel_%02d" % int(chapter.get("index", 0)),
 		Vector3(float(spot["x"]), float(room.get("floor_y", 0.0)), float(spot["z"])),
@@ -201,93 +303,43 @@ func _build_chapter_panel(
 		width,
 		height,
 		bottom,
+		style,
 		true,
 		bool(spot.get("legs", false))
 	)
+	var palette := _palette(style)
 	var center := bottom + height * 0.5
-	_label(node, "第 %d 厅  /  共 %d 厅" % [int(chapter.get("index", 1)), chapter_total], center + 0.5, 26, 0.0026, MUTED_COLOR)
-	_label(node, _wrap(String(chapter.get("name", "")), 15), center + 0.2, 36, 0.0029, TEXT_COLOR)
-	_rule(node, center - 0.03, width * 0.5)
-	var thesis := _label(node, _wrap(String(chapter.get("thesis", "")), 24), center - 0.2, 22, 0.0024, THESIS_COLOR)
-	thesis.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_label(
-		node,
-		"本厅 %d 件展品  ·  展签编号 %d-01 起" % [int(chapter.get("exhibit_count", 0)), int(chapter.get("index", 1))],
-		center - 0.56,
-		19,
-		0.0022,
-		MUTED_COLOR
-	)
+	var k := clampf(minf(width / 1.9, height / 1.3) * 1.08, 0.80, 1.20)
+	var eyebrow := _label(node, "第 %d 厅  /  共 %d 厅" % [int(chapter.get("index", 1)), chapter_total],
+		center + height * 0.36, maxi(15, int(round(26.0 * k))), 0.0026 * k, palette["muted"])
+	eyebrow.name = "sign_eyebrow"
+	var title_text := String(chapter.get("name", ""))
+	var title_font := maxi(20, int(round(40.0 * k)))
+	var title_pixel := 0.0029 * k
+	var wrapped := _wrap(title_text, 15 if width < 1.75 else 17)
+	var longest := 1
+	for line in wrapped.split("\n"):
+		longest = maxi(longest, String(line).length())
+	var span := float(longest) * float(title_font) * title_pixel
+	if span > width * 0.86 and span > 0.0:
+		title_pixel *= width * 0.86 / span
+	var title_label := _label(node, wrapped, center + height * 0.15, title_font, title_pixel, palette["text"])
+	title_label.name = "sign_title"
+	_rule(node, center - height * 0.01, width * 0.42, 0.0, palette["accent_mat"] as Material)
+	var thesis := _label(node, _wrap(String(chapter.get("thesis", "")), 24), center - height * 0.19,
+		maxi(13, int(round(22.0 * k))), 0.0024 * k, palette["thesis"])
+	thesis.name = "sign_thesis"
+	var footer_text := "本厅 %d 件展品  ·  展签编号 %d-01 起" % [
+		int(chapter.get("exhibit_count", 0)), int(chapter.get("index", 1))
+	]
+	var foot := _label(node, footer_text, center - height * 0.40, maxi(11, int(round(17.0 * k))), 0.0019 * k, palette["muted"])
+	foot.name = "sign_footer"
 	_panels.append({"position": node.position, "room_id": String(chapter.get("room_id", ""))})
 
 
 # ---------------------------------------------------------------------------
-# 挂墙落点：入口侧墙 → 沿墙搜一条空位
+# 挂墙落点
 # ---------------------------------------------------------------------------
-
-
-func _circle_wall_spot(room: Dictionary, width: float, occupied: Array) -> Dictionary:
-	## 圆形厅（环形门厅、沉浸厅）没有四面直墙：把前言墙贴到弧墙内表面，
-	## 从入口方向开始向两侧找角度，避开三处门洞与已摆展台。
-	var circle: Dictionary = room.get("circle", {})
-	var cx := float(circle.get("center_x", 0.0))
-	var cz := float(circle.get("center_z", 0.0))
-	var r_out := float(circle.get("radius_out", 0.0))
-	if r_out <= 0.0:
-		return {}
-	var entry: Dictionary = room.get("entry", {})
-	var point_raw: Array = entry.get("point", [])
-	var entry_angle := 0.0
-	if point_raw.size() == 3:
-		entry_angle = atan2(float(point_raw[2]) - cz, float(point_raw[0]) - cx)
-	# 门洞弧（弧度），与 venue.json 的 door_arcs 同口径
-	var arcs: Array = []
-	for arc in room.get("door_arcs", []):
-		if arc is Dictionary:
-			var center := deg_to_rad(float(arc.get("angle_deg", 0.0)))
-			var half := deg_to_rad(float(arc.get("half_deg", 10.0)))
-			arcs.append({"low": center - half, "high": center + half})
-	var radius := r_out - 0.22
-	# 从入口对面开始，左右交替试探；每 12° 一个候选
-	var offsets: Array = [PI]
-	for step in range(1, 16):
-		offsets.append(PI + float(step) * deg_to_rad(12.0))
-		offsets.append(PI - float(step) * deg_to_rad(12.0))
-	for offset in offsets:
-		var angle: float = entry_angle + float(offset)
-		var blocked := false
-		for arc in arcs:
-			var size: float = float(arc["high"]) - float(arc["low"])
-			if size <= 0.0:
-				continue
-			var delta: float = fposmod(angle - float(arc["low"]), TAU)
-			if delta <= size + deg_to_rad(8.0):
-				blocked = true
-				break
-		if blocked:
-			continue
-		var x := cx + cos(angle) * radius
-		var z := cz + sin(angle) * radius
-		var clash := false
-		for item in occupied:
-			var spot := Vector2.ZERO
-			if item is Vector3:
-				spot = Vector2((item as Vector3).x, (item as Vector3).z)
-			elif item is Dictionary:
-				spot = Vector2(float((item as Dictionary).get("x", 0.0)), float((item as Dictionary).get("z", 0.0)))
-			else:
-				continue
-			if spot.distance_to(Vector2(x, z)) < width * 0.5 + 0.6:
-				clash = true
-				break
-		if clash:
-			continue
-		if not _clear_of_panels(Vector2(x, z), String(room.get("id", ""))):
-			continue
-		# 板面朝圆心：局部 -Z 指向房间中心
-		var yaw := rad_to_deg(atan2(-(cx - x), -(cz - z)))
-		return {"x": x, "z": z, "yaw": yaw, "nx": 0.0, "nz": 0.0}
-	return {}
 
 
 func _wall_spot(
@@ -297,10 +349,6 @@ func _wall_spot(
 	occupied: Array,
 	want: String = "foyer"
 ) -> Dictionary:
-	## 牌面位置只由 venue.json 的固定挂点决定，不再按本次展品位置动态搜墙：
-	## 同样标题的牌在每场展览都挂在同一面墙的同一位置，只改变上面的文字。
-	## 数据集约定：门厅前言墙读 `signage_anchor`，每厅章节牌读 `chapter_anchor`；
-	## 缺少挂点时宁可不挂（并告警），也不退回动态搜索把牌甩到门洞或路中间。
 	var anchor_key := "signage_anchor" if want != "chapter" else "chapter_anchor"
 	var anchor_raw: Variant = room.get(anchor_key)
 	if not (anchor_raw is Dictionary):
@@ -314,245 +362,92 @@ func _wall_spot(
 		"x": float(anchor.get("x", 0.0)),
 		"z": float(anchor.get("z", 0.0)),
 		"yaw": float(anchor.get("yaw", 0.0)),
-		"nx": 0.0,
-		"nz": 0.0,
 		"legs": bool(anchor.get("legs", false)),
 		"bottom": float(anchor.get("bottom", 0.0)),
+		"width": float(anchor.get("width", 0.0)),
+		"height": float(anchor.get("height", 0.0)),
 	}
 
 
-func _search_wall(
-	walls: Array,
-	entry_wall: String,
-	allow_entry: bool,
-	entry_point: Vector2,
-	right: Vector2,
-	blockers: Array,
-	width: float,
-	occupied: Array,
-	room_id: String
-) -> Dictionary:
-	var best := {}
-	var best_score := INF
-	var half := width * 0.5
-	# 第一遍要求牌面前方没有展台，第二遍放宽（只保证不压门洞），
-	# 保证任何房间都能挂出一块，而不是退回房间中央乱摆。
-	for relax in 2:
-		for wall in walls:
-			var side := String(wall["side"])
-			if not allow_entry and side == entry_wall:
-				continue
-			var low := float(wall["low"]) + half + CORNER_MARGIN
-			var high := float(wall["high"]) - half - CORNER_MARGIN
-			if high <= low:
-				continue
-			var wall_center := (float(wall["low"]) + float(wall["high"])) * 0.5
-			var steps := maxi(1, int((high - low) / 0.4))
-			var candidates: Array[float] = []
-			for index in steps + 1:
-				candidates.append(low + (high - low) * float(index) / float(steps))
-			# 两个障碍物之间的中点单独试一次：壁灯这类小构件之间的空档
-			# 未必落在 0.4 m 的采样格上，取中点才能正好居中。
-			var gaps := _gap_midpoints(blockers, side, float(wall["low"]), float(wall["high"]))
-			for value in gaps:
-				candidates.append(clampf(value, low, high))
-			for along in candidates:
-				if _blocked_by(blockers, side, along, half):
-					continue
-				var x := along if String(wall["axis"]) == "x" else float(wall["fixed"])
-				var z := float(wall["fixed"]) if String(wall["axis"]) == "x" else along
-				var spot := Vector2(x, z)
-				if relax == 0 and _exhibit_blocks(spot, wall["normal"], occupied):
-					continue
-				if not _clear_of_panels(spot, room_id):
-					continue
-				var score := spot.distance_to(entry_point) + absf(along - wall_center) * 0.25
-				# 墙在观众的哪一侧，要看墙的“室外法线”（-normal），不是朝内的法线：
-				# 西墙朝室内的法线指向东，但西墙在观众左手边。
-				var facing: Vector2 = wall["normal"]
-				var side_dir := -facing
-				if side_dir.dot(right) > 0.5:
-					score -= 0.9   # 章节牌：观众右手边优先
-				elif side_dir.dot(right) < -0.5:
-					score += 0.6
-				else:
-					score += 2.0   # 入口正对面/入口墙最后考虑
-				if score < best_score:
-					best_score = score
-					best = {
-						"x": x,
-						"z": z,
-						"yaw": float(wall["yaw"]),
-						"nx": facing.x,
-						"nz": facing.y,
-					}
-		if not best.is_empty():
-			return best
-	return best
+# ---------------------------------------------------------------------------
+# 牌面风格与装饰
+# ---------------------------------------------------------------------------
 
 
-func _wall_list(bounds: Dictionary) -> Array:
-	var x_low := float(bounds["x_low"])
-	var x_high := float(bounds["x_high"])
-	var z_low := float(bounds["z_low"])
-	var z_high := float(bounds["z_high"])
-	return [
-		{"side": "south", "axis": "x", "fixed": z_high, "low": x_low, "high": x_high,
-			"normal": Vector2(0, -1), "yaw": 0.0},
-		{"side": "north", "axis": "x", "fixed": z_low, "low": x_low, "high": x_high,
-			"normal": Vector2(0, 1), "yaw": 180.0},
-		{"side": "east", "axis": "z", "fixed": x_high, "low": z_low, "high": z_high,
-			"normal": Vector2(-1, 0), "yaw": 90.0},
-		{"side": "west", "axis": "z", "fixed": x_low, "low": z_low, "high": z_high,
-			"normal": Vector2(1, 0), "yaw": -90.0},
-	]
+static func _style_of(room: Dictionary, key: String) -> Dictionary:
+	var raw: Variant = room.get(key)
+	if raw is Dictionary:
+		return raw
+	return {}
 
 
-func _door_zones(venue: Dictionary, bounds: Dictionary) -> Array:
-	## 门洞没有单独建模，用「每个房间的 entry 点」反推：entry 落在哪面墙上，
-	## 那面墙就有一个门；这些点对所有贴合的房间都成立（门是共用的）。
-	var zones: Array = []
-	for other in venue.get("rooms", []):
-		if not other is Dictionary:
-			continue
-		var entry: Dictionary = other.get("entry", {})
-		var raw: Array = entry.get("point", [])
-		if raw.size() != 3:
-			continue
-		var point := Vector2(float(raw[0]), float(raw[2]))
-		var side := _wall_of_point(point, bounds)
-		if side.is_empty():
-			continue
-		zones.append({
-			"side": side,
-			"along": point.x if side == "south" or side == "north" else point.y,
-		})
-	return zones
+func _palette(style: Dictionary) -> Dictionary:
+	var accent_hex := String(style.get("accent", "#c9a45c"))
+	var accent_mat := _material(accent_hex, 0.45, 0.35, false)
+	var bg_raw := String(style.get("bg", "display_wall"))
+	var bg_color := Color.from_string(bg_raw, Color(0.22, 0.20, 0.18)) if bg_raw.begins_with("#") else Color(0.22, 0.20, 0.18)
+	return {
+		"text": _ensure_contrast(_color(style.get("text"), TEXT_COLOR), bg_color),
+		"muted": _ensure_contrast(_color(style.get("muted"), MUTED_COLOR), bg_color),
+		"thesis": _ensure_contrast(_color(style.get("thesis"), THESIS_COLOR), bg_color),
+		"accent_mat": accent_mat,
+		"frame_mat": _material(String(style.get("frame", "brass_dark")), 0.45, 0.55, false),
+		"bg_mat": _material(bg_raw, 0.82, 0.05, false),
+	}
 
 
-func _blocked_by(blockers: Array, side: String, along: float, half: float) -> bool:
-	## 门洞与壁灯都按「中心 + 半宽 + 一点余量」让位，保证牌面不压构件。
-	for blocker in blockers:
-		if String(blocker.get("side", "")) != side:
-			continue
-		var clearance := half + float(blocker.get("half", 0.0)) + float(blocker.get("pad", 0.0))
-		if absf(float(blocker.get("along", 0.0)) - along) < clearance:
-			return true
-	return false
-
-
-func _gap_midpoints(blockers: Array, side: String, wall_low: float, wall_high: float) -> Array[float]:
-	var stops: Array[float] = [wall_low, wall_high]
-	for blocker in blockers:
-		if String(blocker.get("side", "")) != side:
-			continue
-		stops.append(float(blocker.get("along", 0.0)))
-	stops.sort()
-	var out: Array[float] = []
-	for index in stops.size() - 1:
-		out.append((stops[index] + stops[index + 1]) * 0.5)
+func _ensure_contrast(fg: Color, bg: Color) -> Color:
+	## 浅底牌面用深墨字，深底牌面用亮字；避免同色系牌底吃掉文字。
+	var bg_l := 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b
+	var out := fg
+	if bg_l > 0.48:
+		var max_l: float = 0.30 if bg_l < 0.7 else 0.22
+		var fg_l: float = 0.2126 * fg.r + 0.7152 * fg.g + 0.0722 * fg.b
+		if fg_l > max_l:
+			var scale: float = max_l / maxf(fg_l, 0.001)
+			out = Color(fg.r * scale, fg.g * scale, fg.b * scale, 1.0)
+	else:
+		var fg_l2: float = 0.2126 * fg.r + 0.7152 * fg.g + 0.0722 * fg.b
+		if fg_l2 < 0.52:
+			out = fg.lightened(0.52 - fg_l2)
 	return out
 
 
-func _wall_blockers(venue: Dictionary, room: Dictionary, doors: Array) -> Array:
-	## 门洞 + venue.json 里登记的墙面构件（壁灯、消火栓……）。
-	var blockers: Array = []
-	for door in doors:
-		blockers.append({
-			"side": door.get("side", ""),
-			"along": door.get("along", 0.0),
-			"half": DOOR_HALF_WIDTH,
-			"pad": 0.25,
-		})
-	var room_id := String(room.get("id", ""))
-	for item in venue.get("wall_obstacles", []):
-		if not item is Dictionary:
-			continue
-		if String(item.get("room", "")) != room_id:
-			continue
-		blockers.append({
-			"side": String(item.get("side", "")),
-			"along": float(item.get("along", 0.0)),
-			"half": float(item.get("half", 0.12)),
-			"pad": 0.02,
-		})
-	return blockers
+func _color(raw: Variant, fallback: Color) -> Color:
+	if raw is String and not String(raw).is_empty():
+		return Color.from_string(String(raw), fallback)
+	return fallback
 
 
-func _exhibit_blocks(spot: Vector2, normal: Vector2, occupied: Array) -> bool:
-	## 牌面正前方 2.4 m 内若有展台，牌会被挡——换一个沿墙位置。
-	for item in occupied:
-		var point := Vector2.ZERO
-		if item is Vector3:
-			point = Vector2(item.x, item.z)
-		elif item is Array and (item as Array).size() >= 2:
-			point = Vector2(float(item[0]), float(item[1]))
+func _material(key: String, roughness: float = 0.7, metallic: float = 0.0, emissive: bool = false) -> Material:
+	if key.is_empty():
+		key = "brass_dark"
+	var cache_key := "%s|%.2f|%.2f|%s" % [key, roughness, metallic, str(emissive)]
+	if _panel_material_cache.has(cache_key):
+		return _panel_material_cache[cache_key]
+	var result: Material = null
+	if key.begins_with("#"):
+		var material := StandardMaterial3D.new()
+		var color := Color.from_string(key, Color(0.7, 0.7, 0.7))
+		material.albedo_color = color
+		material.roughness = roughness
+		material.metallic = metallic
+		if emissive:
+			material.emission_enabled = true
+			material.emission = color
+			material.emission_energy_multiplier = 2.2
+		result = material
+	else:
+		var existing: Variant = _materials.get(key)
+		if existing is Material:
+			result = existing
 		else:
-			continue
-		var offset := point - spot
-		if offset.length() > 2.4:
-			continue
-		if offset.dot(normal) < 0.2:
-			continue
-		# 牌面比落点再向室内推 0.22 m（贴墙裙），展台间距按推完的位置算。
-		if offset.length() < 2.35:
-			return true
-	return false
-
-
-func _clear_of_panels(spot: Vector2, room_id: String) -> bool:
-	for panel in _panels:
-		if String(panel.get("room_id", "")) != room_id:
-			continue
-		var other: Vector3 = panel.get("position", Vector3.ZERO)
-		if spot.distance_to(Vector2(other.x, other.z)) < 3.2:
-			return false
-	return true
-
-
-func _wall_of_point(point: Vector2, bounds: Dictionary) -> String:
-	var x_low := float(bounds["x_low"])
-	var x_high := float(bounds["x_high"])
-	var z_low := float(bounds["z_low"])
-	var z_high := float(bounds["z_high"])
-	var best := ""
-	var best_distance := 0.9
-	if point.x >= x_low - 0.9 and point.x <= x_high + 0.9:
-		var dz_high := absf(point.y - z_high)
-		if dz_high < best_distance:
-			best_distance = dz_high
-			best = "south"
-		var dz_low := absf(point.y - z_low)
-		if dz_low < best_distance:
-			best_distance = dz_low
-			best = "north"
-	if point.y >= z_low - 0.9 and point.y <= z_high + 0.9:
-		var dx_high := absf(point.x - x_high)
-		if dx_high < best_distance:
-			best_distance = dx_high
-			best = "east"
-		var dx_low := absf(point.x - x_low)
-		if dx_low < best_distance:
-			best_distance = dx_low
-			best = "west"
-	return best
-
-
-func _bounds(room: Dictionary) -> Dictionary:
-	var raw: Array = room.get("bounds", [])
-	if raw.size() != 4:
-		return {}
-	return {
-		"x_low": minf(float(raw[0]), float(raw[2])),
-		"x_high": maxf(float(raw[0]), float(raw[2])),
-		"z_low": minf(float(raw[1]), float(raw[3])),
-		"z_high": maxf(float(raw[1]), float(raw[3])),
-	}
-
-
-# ---------------------------------------------------------------------------
-# 通用几何
-# ---------------------------------------------------------------------------
+			var fallback := StandardMaterial3D.new()
+			fallback.albedo_color = Color(0.32, 0.29, 0.25)
+			fallback.roughness = 0.8
+			result = fallback
+	_panel_material_cache[cache_key] = result
+	return result
 
 
 func _make_wall_panel(
@@ -562,28 +457,28 @@ func _make_wall_panel(
 	width: float,
 	height: float,
 	bottom: float,
+	style: Dictionary,
 	collision: bool,
 	stand_alone: bool = false
 ) -> Node3D:
-	## 挂墙板：背面贴墙（留 12 mm 缝），无地支腿，上下各一道铜压条。
-	## stand_alone：室外广场这类没有墙的空间，板子自带两根铜柱和石质基座，
-	## 立在铺装上，不靠墙也不悬空。
 	var node := Node3D.new()
 	node.name = node_name
 	node.position = position
 	node.rotation_degrees = Vector3(0.0, yaw_degrees, 0.0)
 	add_child(node)
+	var depth := clampf(float(style.get("depth", PANEL_DEPTH)), 0.04, 0.12)
+	var palette := _palette(style)
+	var bg_mat: Material = palette["bg_mat"]
 	var center := bottom + height * 0.5
-	_box(node, Vector3(width, height, PANEL_DEPTH), Vector3(0, center, 0), "display_wall")
-	_box(node, Vector3(width + 0.05, 0.03, PANEL_DEPTH + 0.03), Vector3(0, bottom - 0.015, 0), "brass_dark")
-	_box(node, Vector3(width + 0.05, 0.03, PANEL_DEPTH + 0.03), Vector3(0, bottom + height + 0.015, 0), "brass_dark")
-	# 顶部洗墙灯条：墙面背光时牌面也读得清。
-	_box(node, Vector3(width * 0.86, 0.012, 0.05), Vector3(0, bottom + height + 0.06, -0.07), "emissive_soft")
+	# 牌体
+	_box(node, Vector3(width, height, depth), Vector3(0, center, 0), bg_mat, "sign_body")
+	# 牌面装饰
+	_decorate_panel(node, style, palette, width, height, bottom, depth, center)
 	if stand_alone:
 		for side: float in [-1.0, 1.0]:
-			_box(node, Vector3(0.06, bottom, 0.06), Vector3(side * width * 0.42, bottom * 0.5, 0), "brass_dark")
-			_box(node, Vector3(0.14, 0.02, 0.14), Vector3(side * width * 0.42, 0.05, 0), "brass_dark")
-		_box(node, Vector3(width + 0.22, 0.06, 0.34), Vector3(0, 0.03, 0), "stone_dark")
+			_box(node, Vector3(0.06, bottom, 0.06), Vector3(side * width * 0.42, bottom * 0.5, 0), palette["frame_mat"], "sign_post")
+			_box(node, Vector3(0.14, 0.02, 0.14), Vector3(side * width * 0.42, 0.05, 0), palette["frame_mat"] as Material, "sign_post_shoe")
+		_box(node, Vector3(width + 0.22, 0.06, 0.34), Vector3(0, 0.03, 0), palette["frame_mat"] as Material, "sign_plinth")
 	if collision:
 		var body := StaticBody3D.new()
 		body.name = "SignageCollision"
@@ -591,7 +486,7 @@ func _make_wall_panel(
 		body.collision_mask = 0
 		var shape := CollisionShape3D.new()
 		var box_shape := BoxShape3D.new()
-		box_shape.size = Vector3(width, height, PANEL_DEPTH + 0.02)
+		box_shape.size = Vector3(width, height, depth + 0.02)
 		shape.shape = box_shape
 		shape.position = Vector3(0, center, 0)
 		body.add_child(shape)
@@ -599,20 +494,198 @@ func _make_wall_panel(
 	return node
 
 
-func _box(parent: Node3D, size: Vector3, position: Vector3, material_key: String) -> MeshInstance3D:
+func _decorate_panel(
+	node: Node3D, style: Dictionary, palette: Dictionary,
+	width: float, height: float, bottom: float, depth: float, center: float
+) -> void:
+	var frame_mat: Material = palette["frame_mat"]
+	var accent_mat: Material = palette["accent_mat"]
+	var bg_mat: Material = palette["bg_mat"]
+	var accent_hex := String(style.get("accent", ""))
+	var glow_mat := _material(accent_hex, 0.35, 0.2, true)
+	var frame_style := String(style.get("frame_style", "full"))
+	var top := bottom + height
+	var front := -depth * 0.5 - 0.006
+	# ---- 边框 ----
+	match frame_style:
+		"full", "thick":
+			var t := 0.075 if frame_style == "thick" else 0.048
+			_frame_rect(node, width, height, center, depth, t, frame_mat, 0.0)
+			if frame_style == "thick":
+				_frame_rect(node, width - t * 2.0, height - t * 2.0, center, depth, 0.016, accent_mat, front + 0.002)
+		"double":
+			_frame_rect(node, width, height, center, depth, 0.036, frame_mat, 0.0)
+			_frame_rect(node, width - 0.15, height - 0.15, center, depth, 0.014, accent_mat, front + 0.002)
+		"rails":
+			_box(node, Vector3(width + 0.07, 0.05, depth + 0.02), Vector3(0, top - 0.025, 0), frame_mat, "sign_rail_top")
+			_box(node, Vector3(width + 0.07, 0.05, depth + 0.02), Vector3(0, bottom + 0.025, 0), frame_mat, "sign_rail_bottom")
+		"arch":
+			_frame_rect(node, width, height, center, depth, 0.05, frame_mat, 0.0)
+			# 半圆拱顶：外圈框料 + 内圈底色，贴在牌体顶部并压进墙里
+			_arch_disc(node, Vector3(0, top, 0.004), width * 0.5 + 0.055, depth * 0.70, frame_mat)
+			_arch_disc(node, Vector3(0, top, -0.006), width * 0.5, depth * 0.72, bg_mat)
+		_:
+			pass
+	# ---- 侧边强调条 ----
+	var side := String(style.get("accent_side", "none"))
+	if side == "left" or side == "left_right":
+		_box(node, Vector3(0.036, height * 0.70, 0.012), Vector3(-width * 0.5 + 0.085, center, front), accent_mat, "sign_accent")
+	if side == "right" or side == "left_right":
+		_box(node, Vector3(0.036, height * 0.70, 0.012), Vector3(width * 0.5 - 0.085, center, front), accent_mat, "sign_accent")
+	if side == "top":
+		_box(node, Vector3(width * 0.42, 0.028, 0.012), Vector3(0, top - 0.14, front), accent_mat, "sign_accent")
+	if side == "bottom":
+		_box(node, Vector3(width * 0.42, 0.028, 0.012), Vector3(0, bottom + 0.12, front), accent_mat, "sign_accent")
+	# ---- 装饰件 ----
+	var ornament := String(style.get("ornament", ""))
+	match ornament:
+		"rosettes":
+			for sx: float in [-1.0, 1.0]:
+				for sy: float in [-1.0, 1.0]:
+					_disc(node, Vector3(sx * (width * 0.5 - 0.10), center + sy * (height * 0.5 - 0.10), front - 0.004), 0.036, 0.022, accent_mat)
+		"pilasters":
+			for sx: float in [-1.0, 1.0]:
+				_box(node, Vector3(0.055, height + 0.05, 0.022), Vector3(sx * (width * 0.5 - 0.022), center, front), frame_mat, "sign_pilaster")
+				_box(node, Vector3(0.085, 0.045, 0.03), Vector3(sx * (width * 0.5 - 0.03), top - 0.02, front), accent_mat, "sign_capital")
+				_box(node, Vector3(0.085, 0.045, 0.03), Vector3(sx * (width * 0.5 - 0.03), bottom + 0.02, front), accent_mat, "sign_capital")
+		"bars":
+			for index in 3:
+				var bar_h := 0.42 - float(index) * 0.11
+				_box(node, Vector3(0.028, bar_h, 0.012), Vector3(width * 0.5 - 0.11 - float(index) * 0.055, center + 0.02 * float(index), front), accent_mat, "sign_bar")
+		"slats":
+			for index in 4:
+				_box(node, Vector3(width * 0.24, 0.026, 0.014), Vector3(-width * 0.5 + 0.20, center + 0.24 - float(index) * 0.085, front), accent_mat, "sign_slat")
+		"crown":
+			_box(node, Vector3(0.36, 0.085, depth + 0.02), Vector3(0, top + 0.02, 0), accent_mat, "sign_crown")
+			_disc(node, Vector3(0, top + 0.075, front), 0.045, 0.022, accent_mat)
+		"standoffs":
+			for sx: float in [-1.0, 1.0]:
+				for sy: float in [-1.0, 1.0]:
+					_disc(node, Vector3(sx * (width * 0.5 - 0.09), center + sy * (height * 0.5 - 0.09), front - 0.004), 0.027, 0.026, frame_mat)
+		"tiles":
+			var tile_colors := [accent_mat, _material("#d98a4e", 0.5, 0.1, false), _material("#3f8f8c", 0.5, 0.1, false)]
+			for index in 3:
+				_box(node, Vector3(0.15, 0.15, 0.014), Vector3(width * 0.5 - 0.155, center + 0.26 - float(index) * 0.26, front), tile_colors[index], "sign_tile")
+		"sconces":
+			for sx: float in [-1.0, 1.0]:
+				_disc(node, Vector3(sx * (width * 0.5 - 0.17), top - 0.16, front - 0.004), 0.062, 0.024, accent_mat)
+				_disc(node, Vector3(sx * (width * 0.5 - 0.17), top - 0.16, front - 0.012), 0.030, 0.02, glow_mat)
+		"pergola":
+			_box(node, Vector3(width * 0.9, 0.03, depth + 0.02), Vector3(0, top + 0.075, 0), frame_mat, "sign_pergola_beam")
+			for index in 7:
+				var px := -width * 0.39 + float(index) * (width * 0.78 / 6.0)
+				_box(node, Vector3(0.034, 0.085, 0.045), Vector3(px, top + 0.045, 0), frame_mat, "sign_pergola_slat")
+		"pins":
+			for sx: float in [-1.0, 1.0]:
+				for sy: float in [-1.0, 1.0]:
+					_disc(node, Vector3(sx * (width * 0.5 - 0.075), center + sy * (height * 0.5 - 0.075), front - 0.002), 0.018, 0.02, accent_mat)
+		"ticks":
+			for sx: float in [-1.0, 1.0]:
+				for sy: float in [-1.0, 1.0]:
+					var tx := sx * (width * 0.5 - 0.085)
+					var ty := center + sy * (height * 0.5 - 0.085)
+					_box(node, Vector3(0.10, 0.016, 0.012), Vector3(tx, ty, front), accent_mat, "sign_tick")
+					_box(node, Vector3(0.016, 0.10, 0.012), Vector3(tx, ty, front), accent_mat, "sign_tick")
+		"led":
+			_box(node, Vector3(width * 0.90, 0.018, 0.016), Vector3(0, top - 0.06, front - 0.002), glow_mat, "sign_led_top")
+			_box(node, Vector3(width * 0.90, 0.018, 0.016), Vector3(0, bottom + 0.06, front - 0.002), glow_mat, "sign_led_bottom")
+			for sx: float in [-1.0, 1.0]:
+				_box(node, Vector3(0.024, height * 0.84, 0.016), Vector3(sx * (width * 0.5 - 0.05), center, front - 0.002), glow_mat, "sign_led_side")
+		"roller":
+			for yy: float in [top + 0.035, bottom - 0.035]:
+				_rod_x(node, Vector3(0, yy, 0), width + 0.10, 0.040, frame_mat)
+				for sx: float in [-1.0, 1.0]:
+					_disc(node, Vector3(sx * (width * 0.5 + 0.055), yy, 0), 0.048, 0.064, accent_mat)
+		"seal":
+			_disc(node, Vector3(width * 0.5 - 0.15, top - 0.17, front - 0.004), 0.055, 0.02, accent_mat)
+			_box(node, Vector3(0.11, 0.11, 0.016), Vector3(width * 0.5 - 0.15, top - 0.17, front - 0.008), _material("#9c2c20", 0.6, 0.0, false), "sign_seal")
+		"plaque_ears":
+			for sx: float in [-1.0, 1.0]:
+				_box(node, Vector3(0.16, 0.10, depth + 0.03), Vector3(sx * (width * 0.5 - 0.015), top + 0.03, 0), frame_mat, "sign_ear")
+				_box(node, Vector3(0.10, 0.075, depth + 0.03), Vector3(sx * (width * 0.5 - 0.015), bottom - 0.02, 0), frame_mat, "sign_ear")
+		"moon":
+			_arch_disc(node, Vector3(0, top + 0.01, 0.004), 0.26, depth * 0.8, accent_mat)
+			_arch_disc(node, Vector3(0, top + 0.01, -0.006), 0.19, depth * 0.82, bg_mat)
+		"books":
+			for index in 11:
+				var bh := 0.055 + 0.03 * float((index * 7) % 3)
+				var bx := -width * 0.42 + float(index) * (width * 0.84 / 10.0)
+				_box(node, Vector3(0.05, bh, 0.035), Vector3(bx, top + bh * 0.5, 0), frame_mat if index % 2 == 0 else accent_mat, "sign_book")
+		"tabs":
+			for sx: float in [-1.0, 1.0]:
+				for sy: float in [-1.0, 1.0]:
+					_box(node, Vector3(0.075, 0.075, depth + 0.018), Vector3(sx * (width * 0.5 - 0.035), center + sy * (height * 0.5 - 0.035), 0), accent_mat, "sign_tab")
+		_:
+			pass
+	# 顶部集成灯带（贴在牌体正面顶部，不悬空）
+	if frame_style != "none":
+		_box(node, Vector3(width * 0.62, 0.012, 0.012), Vector3(0, top - 0.012 if frame_style != "rails" else top - 0.045, front - 0.003), _material("#fff1d6", 0.4, 0.0, true), "sign_wash")
+
+
+func _frame_rect(node: Node3D, width: float, height: float, center: float, depth: float, thickness: float, material: Material, z_offset: float) -> void:
+	var t := thickness
+	_box(node, Vector3(width + t * 1.4, t, depth + 0.02), Vector3(0, center + height * 0.5 - t * 0.25, z_offset), material, "sign_frame_h")
+	_box(node, Vector3(width + t * 1.4, t, depth + 0.02), Vector3(0, center - height * 0.5 + t * 0.25, z_offset), material, "sign_frame_h")
+	_box(node, Vector3(t, height + t * 1.4, depth + 0.02), Vector3(-width * 0.5 + t * 0.25, center, z_offset), material, "sign_frame_v")
+	_box(node, Vector3(t, height + t * 1.4, depth + 0.02), Vector3(width * 0.5 - t * 0.25, center, z_offset), material, "sign_frame_v")
+
+
+func _arch_disc(node: Node3D, position: Vector3, radius: float, depth: float, material: Material) -> void:
 	var instance := MeshInstance3D.new()
-	instance.name = "story_box"
+	instance.name = "sign_arch"
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = depth
+	mesh.radial_segments = 32
+	mesh.rings = 1
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = position
+	instance.rotation_degrees = Vector3(90, 0, 0)
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.add_child(instance)
+
+
+func _disc(node: Node3D, position: Vector3, radius: float, depth: float, material: Material) -> void:
+	_arch_disc(node, position, radius, depth, material)
+
+
+func _rod_x(node: Node3D, position: Vector3, length: float, radius: float, material: Material) -> void:
+	var instance := MeshInstance3D.new()
+	instance.name = "sign_rod"
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = length
+	mesh.radial_segments = 16
+	mesh.rings = 1
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = position
+	instance.rotation_degrees = Vector3(0, 0, 90)
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.add_child(instance)
+
+
+func _box(parent: Node3D, size: Vector3, position: Vector3, material: Material, label_name: String = "story_box") -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = label_name
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	instance.mesh = mesh
-	instance.material_override = _materials.get(material_key, _materials.get("display_wall"))
+	instance.material_override = material
 	instance.position = position
 	parent.add_child(instance)
 	return instance
 
 
-func _rule(parent: Node3D, y: float, width: float) -> void:
-	_box(parent, Vector3(width, 0.012, 0.008), Vector3(0, y, -PANEL_DEPTH * 0.5 - 0.004), "brass")
+func _rule(parent: Node3D, y: float, width: float, x: float = 0.0, material: Material = null) -> void:
+	var mat: Material = material
+	if mat == null:
+		var existing: Variant = _materials.get("brass", null)
+		mat = existing if existing is Material else _material("brass")
+	_box(parent, Vector3(width, 0.012, 0.008), Vector3(x, y, -PANEL_DEPTH * 0.5 - 0.004), mat, "sign_rule")
 
 
 func _label(
@@ -630,8 +703,6 @@ func _label(
 	label.font_size = font_size
 	label.pixel_size = pixel_size
 	label.modulate = color
-	# 牌面本身就是深色的，亮字不需要深描边：18–26px 的小字在远处，描边会把
-	# 笔画吃掉，整行变成一团暗灰（实测峰值亮度只剩 40/255）。干脆不描边。
 	label.outline_size = 0
 	label.outline_modulate = Color(0.0, 0.0, 0.0, 0.0)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

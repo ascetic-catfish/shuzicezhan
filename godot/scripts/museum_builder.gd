@@ -140,7 +140,12 @@ func _ready() -> void:
 	# rendering at every anchor. Themed venues never hit this because they always
 	# passed [architecture, theme_props]; the museum is the only venue that baked
 	# its whole root.
-	_batch_stats = StaticBatcherScript.bake(self, 30.0, [architecture])
+	# 2026-12-20：与 VenueBase._apply_static_batching 同口径尊重 --audit-no-batch，
+	# 否则审计看到的是横跨全屋的 batch AABB，制造几百条假冲突。
+	if "--audit-no-batch" in OS.get_cmdline_user_args():
+		_batch_stats = {}
+	else:
+		_batch_stats = StaticBatcherScript.bake(self, 30.0, [architecture])
 	_build_anchor_debug()
 	_validate_venue()
 	_mesh_metrics = _measure_meshes()
@@ -580,6 +585,9 @@ func _build_exterior() -> void:
 	# A sunlit forecourt gives the south windows their depth and makes the
 	# daylight source legible instead of showing an abstract sky void.
 	kit.box(architecture, "courtyard_ground", Vector3(0, -0.26, 29.0), Vector3(92.0, 0.4, 23.0), "courtyard", false)
+	# 2026-12-20：走出正门=离馆。前庭地面只是视觉面（无碰撞），门前加一块不可见
+	# 踏板（顶面 -0.06 与前庭地面一致），保证越线前 1.2 m 仍是实地、不先踩空下坠。
+	kit.add_collision_box(Vector3(0.0, -0.21, 27.2), Vector3(8.0, 0.30, 2.4), Vector3.ZERO, "entrance_apron")
 	for x in [-42.0, -21.0, 0.0, 21.0, 42.0]:
 		kit.box(architecture, "courtyard_paving", Vector3(x, -0.045, 28.6), Vector3(0.08, 0.02, 21.0), "stone_dark", false)
 	for z in [19.5, 23.5, 27.5, 31.5]:
@@ -911,8 +919,8 @@ func _build_architectural_trim() -> void:
 	_wall_z(-13.0, -2.0, 18.0, GROUND, 0.24, [[3.5, 6.5, 4.6], [12.5, 15.5, 4.6]], "stone_dark", 0.38, "skirt_central_w", false)
 	_wall_z(13.0, -2.0, 18.0, GROUND, 0.24, [[3.5, 6.5, 4.6], [12.5, 15.5, 4.6]], "stone_dark", 0.38, "skirt_central_e", false)
 	_wall_x(18.0, -13.0, 13.0, GROUND, 0.24, [[-5.5, 5.5, 5.8]], "stone_dark", 0.49, "skirt_central_s", false)
-	_wall_z(-30.0, 2.0, 17.0, GROUND, 0.24, [], "walnut", 0.38, "skirt_west_outer", false)
-	_wall_z(30.0, 2.0, 17.0, GROUND, 0.24, [], "walnut", 0.38, "skirt_east_outer", false)
+	_wall_z(-30.0, 2.004, 16.996, GROUND, 0.24, [], "walnut", 0.38, "skirt_west_outer", false)
+	_wall_z(30.0, 2.004, 16.996, GROUND, 0.24, [], "walnut", 0.38, "skirt_east_outer", false)
 	_wall_x(2.0, -30.0, -13.0, GROUND, 0.24, [], "walnut", 0.38, "skirt_west_n", false)
 	_wall_x(2.0, 13.0, 30.0, GROUND, 0.24, [], "walnut", 0.38, "skirt_east_n", false)
 	_wall_x(-16.0, -13.0, 13.0, GROUND, 0.24, [], "stone_dark", 0.46, "skirt_rear_n", false)
@@ -999,6 +1007,13 @@ func _build_furniture() -> void:
 
 	# 已删：bench_central / bench_west / bench_east / bench_rear 四张长凳，含
 	# Gate 9 的 bench_walnut_01 hero 长凳，以及它们的座板/皮垫/支脚碰撞盒。
+
+	# 2026-12-20 资产优化：门厅点睛三件（Poly Haven CC0 真实扫描）——东侧
+	# 墙边落地老爷钟、入口内两侧各一盆真实盆栽。避开中轴动线与门洞
+	# （z=26 墙洞 x ±2.3），位置已登记 floor_obstacles。
+	_spawn_hero_asset("clock_grandfather_01", Vector3(6.4, 0.0, 19.6), -90.0)
+	_spawn_hero_asset("potted_plant_a_01", Vector3(-5.9, 0.0, 24.4), 12.0)
+	_spawn_hero_asset("potted_plant_b_01", Vector3(5.9, 0.0, 24.4), -24.0)
 
 	# Chandeliers and pendant fixtures.
 	_add_central_chandelier()

@@ -254,6 +254,44 @@ func get_safe_bounds() -> Rect2:
 	return _safe_bounds
 
 
+func get_exit_gate() -> Dictionary:
+	## "走出展馆"判定数据：优先读 venue.json 的 exit_gate（最外围远景大门，
+	## 如牌楼/校门/南门楼/对街门廊），没有该字段时回落到门厅(foyer)正门 entry
+	## （museum 只有馆内大门，走回落）。
+	## 返回 {origin: Vector3(门洞内侧点), outward: Vector3(单位向量，门外方向)}。
+	var gate: Dictionary = venue.get("exit_gate", {}) if venue.get("exit_gate", {}) is Dictionary else {}
+	if not gate.is_empty():
+		var point := _vec3(gate.get("point", []))
+		var inward := _gate_dir(gate.get("inward", []))
+		if inward.length_squared() >= 0.5:
+			return {"origin": point, "outward": -inward.normalized()}
+	for room in _rooms:
+		if String(room.get("role", "")) != "foyer":
+			continue
+		var entry: Dictionary = room.get("entry", {})
+		if entry.is_empty():
+			continue
+		var entry_point := _vec3(entry.get("point", []))
+		var inward2 := _gate_dir(entry.get("inward", []))
+		if inward2.length_squared() < 0.0001:
+			continue
+		return {"origin": entry_point, "outward": -inward2.normalized()}
+	return {}
+
+
+func _gate_dir(raw: Variant) -> Vector3:
+	## 方向向量解析：兼容 [x,z]（y 补 0）与 [x,y,z]，y 一律压平到水平面。
+	var dir := Vector3.ZERO
+	if raw is Array:
+		var components: Array = raw
+		if components.size() >= 3:
+			dir = Vector3(float(components[0]), float(components[1]), float(components[2]))
+		elif components.size() == 2:
+			dir = Vector3(float(components[0]), 0.0, float(components[1]))
+	dir.y = 0.0
+	return dir
+
+
 func get_capture_views() -> Array[Dictionary]:
 	return _capture_views.duplicate(true)
 

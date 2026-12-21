@@ -126,14 +126,18 @@ func _add_wall_skirting(
 			continue
 		var x0 := (start - base).dot(axis)
 		var x1 := x0 + length
+		# 踢脚板两端内缩 2 mm：端面若与墙体端面同面，会沿墙端 0.016×0.09 m 的
+		# 小截面来回闪（六馆审计里 west_garden_wall_trim_board 等成批出现）。
+		var bx0 := x0 + 0.002
+		var bx1 := x1 - 0.002
 		for side: float in [-1.0, 1.0]:
 			# Board: 2 mm embedded into the wall face, so the back never z-fights
 			# and the chamfered profile reads as a soft bullnose under light.
 			var board_z := side * (thickness * 0.5 + TRIM_BOARD_DEPTH * 0.5 - 0.002)
-			_append_trim_beam(board_st, x0, x1, 0.0, TRIM_BOARD_HEIGHT, board_z, TRIM_BOARD_DEPTH, 0.006)
+			_append_trim_beam(board_st, bx0, bx1, 0.0, TRIM_BOARD_HEIGHT, board_z, TRIM_BOARD_DEPTH, 0.006)
 			# 3 mm shadow groove above the board, recessed against it.
 			var groove_z := side * 0.005
-			_append_trim_box(groove_st, x0, x1, TRIM_BOARD_HEIGHT, TRIM_BOARD_HEIGHT + 0.003,
+			_append_trim_box(groove_st, bx0, bx1, TRIM_BOARD_HEIGHT, TRIM_BOARD_HEIGHT + 0.003,
 				groove_z - 0.005, groove_z + 0.005)
 	var wall_basis := Basis(Vector3.UP, yaw)
 	_add_trim_mesh_instance(node_name + "_board", board_st, trim_material,
@@ -384,6 +388,27 @@ func wall_with_openings(
 	return made
 
 
+## Architectural stair: one flight of treads on two structural stringers.
+##
+## The old generator stacked full-height boxes, so every stair automatically
+## grew a solid triangular side wall and a tall blank rectangle at the upper
+## cut. That silhouette belongs to a poured concrete service stair, not to a
+## gallery. This version keeps the walk surface as a separate invisible ramp
+## (unchanged collision contract) and builds the visible stair as:
+##   * a tread slab per step (with a small structural overhang),
+##   * a riser per step, or an open slit when `open_riser` is set,
+##   * two sloped stringers under the tread edges (the honest structure),
+##   * optional handrails on both sides.
+## Nothing fills the under-stair volume, so the back of the flight is an open
+## structure that must meet a landing, wall or designed screen. Themes own that
+## architectural closure (see campus / chinese / modern venue builders).
+##
+## `options` keys (all optional):
+##   tread_material, riser_material, stringer_material, nosing_material,
+##   tread_thickness, riser_thickness, nosing_overhang, open_riser,
+##   stringers, stringer_width, stringer_depth, stringer_inset,
+##   center_stringer, center_stringer_width, center_stringer_depth,
+##   handrail_sides (Array of float in {-0.5, 0.5}), handrail_height.
 func stair(
 	node_name: String,
 	start: Vector3,
@@ -394,7 +419,8 @@ func stair(
 	steps: int,
 	material_key: String,
 	collision: bool = true,
-	handrail_material: String = ""
+	handrail_material: String = "",
+	options: Dictionary = {}
 ) -> Node3D:
 	steps = maxi(2, steps)
 	var horizontal := Vector3(direction.x, 0.0, direction.z).normalized()
@@ -406,15 +432,62 @@ func stair(
 	architecture_root.add_child(group)
 	var tread := run / float(steps)
 	var riser := rise / float(steps)
+	var tread_material := String(options.get("tread_material", material_key))
+	var riser_material := String(options.get("riser_material", material_key))
+	var stringer_material := String(options.get("stringer_material", "dark_steel"))
+	var nosing_material := String(options.get("nosing_material", ""))
+	var tread_thickness := clampf(float(options.get("tread_thickness", 0.065)), 0.025, riser * 0.72)
+	var riser_thickness := clampf(float(options.get("riser_thickness", 0.028)), 0.016, tread * 0.2)
+	var nosing_overhang := clampf(float(options.get("nosing_overhang", 0.025)), 0.0, tread * 0.25)
+	var open_riser := bool(options.get("open_riser", false))
+	var show_stringers := bool(options.get("stringers", true))
+	var stringer_width := clampf(float(options.get("stringer_width", 0.16)), 0.04, width * 0.3)
+	var stringer_depth := clampf(float(options.get("stringer_depth", 0.34)), 0.12, 0.8)
+	var stringer_inset := clampf(float(options.get("stringer_inset", 0.05)), 0.0, width * 0.2)
+	var center_stringer := bool(options.get("center_stringer", false))
+	var center_width := clampf(float(options.get("center_stringer_width", 0.11)), 0.04, width * 0.2)
+	var center_depth := clampf(float(options.get("center_stringer_depth", 0.24)), 0.1, 0.6)
+
 	for index in range(steps):
 		var step_height := riser * float(index + 1)
-		var center := Vector3(0.0, step_height * 0.5, -(tread * (float(index) + 0.5)))
-		box(group, "step", center, Vector3(width, step_height, tread), material_key, false)
-		# 20 mm dark anti-slip nosing on the tread front edge: proud by 3 mm so
-		# it is visible and self-shadowing, overhanging the riser by 4 mm.
-		detail_box(group, "step_nosing",
-			Vector3(0.0, step_height - 0.003, -(tread * float(index)) + 0.012),
-			Vector3(width + 0.004, 0.012, 0.032), "dark_steel", Vector3.ZERO, false)
+		var z_front := -(tread * float(index))
+		var tread_center_z := z_front - tread * 0.5 + nosing_overhang * 0.5
+		# The slab overhangs the riser by `nosing_overhang`; it is a real
+		# cantilevered tread, not the exposed top face of a solid block.
+		box(group, "tread", Vector3(0.0, step_height - tread_thickness * 0.5, tread_center_z),
+			Vector3(width, tread_thickness, tread + nosing_overhang), tread_material, false)
+		if not open_riser:
+			var riser_height := maxf(0.02, riser - tread_thickness)
+			box(group, "riser",
+				Vector3(0.0, step_height - tread_thickness - riser_height * 0.5, z_front - riser_thickness * 0.5),
+				Vector3(width, riser_height, riser_thickness), riser_material, false)
+		if not nosing_material.is_empty():
+			# The strip is flush with the top of the tread so it reads as a fine
+			# metal inlay rather than a second stair edge.
+			detail_box(group, "tread_nosing",
+				Vector3(0.0, step_height + 0.002, z_front + nosing_overhang - 0.018),
+				Vector3(width + 0.004, 0.006, 0.026), nosing_material, Vector3.ZERO, false)
+
+	if show_stringers:
+		# The top edge of each stringer sits just below the tread slabs. Its
+		# centreline is dropped by (depth / 2 + tread thickness), so the beam
+		# depth hangs below the flight and leaves the steps visibly floating on
+		# a pair of beams instead of growing out of a solid wedge.
+		var drop := stringer_depth * 0.5 + tread_thickness - 0.012
+		var profile_start := Vector3(0.0, 0.0, 0.02)
+		var profile_end := Vector3(0.0, rise, -run - 0.02)
+		for side: float in [-1.0, 1.0]:
+			var x: float = side * (width * 0.5 - stringer_inset - stringer_width * 0.5)
+			var from := profile_start + Vector3(x, -drop, 0.0)
+			var to := profile_end + Vector3(x, -drop, 0.0)
+			chamfer_beam_between(group, "stair_stringer", from, to,
+				stringer_width, stringer_depth, stringer_material, 0.012, true)
+		if center_stringer:
+			var from_c := profile_start + Vector3(0.0, -(center_depth * 0.5 + tread_thickness - 0.012), 0.0)
+			var to_c := profile_end + Vector3(0.0, -(center_depth * 0.5 + tread_thickness - 0.012), 0.0)
+			chamfer_beam_between(group, "stair_spine", from_c, to_c,
+				center_width, center_depth, stringer_material, 0.01, true)
+
 	if collision:
 		var slope := atan2(rise, run)
 		var ramp_length := sqrt(run * run + rise * rise)
@@ -425,9 +498,11 @@ func stair(
 		var basis: Basis = Basis(Vector3.UP, group.rotation.y) * Basis(Vector3.RIGHT, slope)
 		add_collision_transform(surface_mid - basis * Vector3.UP * 0.18, basis, Vector3(width, 0.36, ramp_length), node_name + "_ramp")
 	if not handrail_material.is_empty():
-		for side_value: float in [-0.5, 0.5]:
-			var rail_start: Vector3 = start + Vector3(horizontal.z, 0.0, -horizontal.x) * (width * side_value) + Vector3(0.0, 0.95, 0.0)
-			var rail_end: Vector3 = start + horizontal * run + Vector3(horizontal.z, 0.0, -horizontal.x) * (width * side_value) + Vector3(0.0, rise + 0.95, 0.0)
+		var rail_sides: Array = options.get("handrail_sides", [-0.5, 0.5])
+		var rail_height := clampf(float(options.get("handrail_height", 0.95)), 0.85, 1.1)
+		for side_value: float in rail_sides:
+			var rail_start: Vector3 = start + Vector3(horizontal.z, 0.0, -horizontal.x) * (width * side_value) + Vector3(0.0, rail_height, 0.0)
+			var rail_end: Vector3 = start + horizontal * run + Vector3(horizontal.z, 0.0, -horizontal.x) * (width * side_value) + Vector3(0.0, rise + rail_height, 0.0)
 			# Flat under-rail plus a wider chamfered top cap: the handrail now
 			# has a profile instead of being one square bar.
 			chamfer_beam_between(architecture_root, "stair_handrail_core", rail_start, rail_end,

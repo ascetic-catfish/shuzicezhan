@@ -217,7 +217,12 @@ var _chamfer_cache: Dictionary = {}
 func detail_material(material_key: String) -> Material:
 	var candidate: Variant = materials.get(material_key)
 	if candidate is Material:
-		return candidate as Material
+		var material := candidate as Material
+		# 惰性把键名写进 resource_name：共面/z-fighting 审计报告里能直接
+		# 看到材质名，而不是空的。venue 库不与 asset_library 共享实例，安全。
+		if material.resource_name.is_empty():
+			material.resource_name = material_key
+		return material
 	var fallback_key: String = String(DETAIL_MATERIAL_FALLBACKS.get(material_key, "plaster"))
 	candidate = materials.get(fallback_key)
 	if candidate is Material:
@@ -346,18 +351,20 @@ func _add_chamfer_triangles(st: SurfaceTool, size: Vector3, c: float) -> void:
 
 
 func _add_quad_vertices(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normal: Vector3) -> void:
-	# Godot treats counter-clockwise winding as the front face; flip when the
-	# given cyclic order faces the other way so every chamfer is outward.
-	if (b - a).cross(c - a).dot(normal) >= 0.0:
-		_add_tri_vertices(st, a, b, c, normal)
-		_add_tri_vertices(st, a, c, d, normal)
-	else:
-		_add_tri_vertices(st, a, c, b, normal)
-		_add_tri_vertices(st, a, d, c, normal)
+	# 四边形按传入顺序拆成两个三角；绕序统一交给 _add_tri_vertices 校正。
+	_add_tri_vertices(st, a, b, c, normal)
+	_add_tri_vertices(st, a, c, d, normal)
 
 
 func _add_tri_vertices(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, normal: Vector3) -> void:
-	if (b - a).cross(c - a).dot(normal) < 0.0:
+	# Godot 以【顺时针】为正面（与 BoxMesh 一致：从法线一侧看，(b-a)×(c-a)
+	# 指向法线反向）。这里若算出逆时针（叉积与法线同向）就交换 b/c。
+	# 2026-12-20 修正：此前写反成"逆时针为正面"，导致所有用 _add_quad_vertices /
+	# _add_tri_vertices 生成的网格（chamfer_box、踢脚线、檐口线脚等）整批被背面
+	# 剔除：近侧面看不见，只能看到盒体背面的内表面，深度整体后退一个盒厚，
+	# 与后方墙面/地面共面或相交 → 行走时一条条 z-fighting 闪带（gallery 门廊
+	# 柱墩与南立面在 z=12.25 共面即典型）。
+	if (b - a).cross(c - a).dot(normal) > 0.0:
 		var swap := b
 		b = c
 		c = swap

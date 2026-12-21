@@ -149,22 +149,22 @@ near = 0.02
 far = 40.0
 
 [node name="PreviewKey" type="DirectionalLight3D" parent="Center/Card/HBox/MediaPanel/VBox/MediaStack/ModelPreview/ModelViewport"]
-rotation = Vector3(-0.75, -0.5, 0)
+rotation = Vector3(-0.55, -0.35, 0)
 light_color = Color(1, 0.93, 0.82, 1)
-light_energy = 1.65
-shadow_enabled = true
+light_energy = 2.3
+shadow_enabled = false
 
 [node name="PreviewFill" type="OmniLight3D" parent="Center/Card/HBox/MediaPanel/VBox/MediaStack/ModelPreview/ModelViewport"]
-position = Vector3(-1.4, 1.8, 1.8)
+position = Vector3(-1.2, 1.5, 2.4)
 light_color = Color(1, 0.86, 0.68, 1)
-light_energy = 1.15
-omni_range = 5.5
+light_energy = 1.5
+omni_range = 6.0
 
 [node name="PreviewRim" type="OmniLight3D" parent="Center/Card/HBox/MediaPanel/VBox/MediaStack/ModelPreview/ModelViewport"]
-position = Vector3(1.6, 1.4, -1.2)
+position = Vector3(1.6, 1.8, -1.6)
 light_color = Color(0.66, 0.78, 0.95, 1)
-light_energy = 0.75
-omni_range = 5.0
+light_energy = 1.0
+omni_range = 5.5
 
 [node name="ModelPivot" type="Node3D" parent="Center/Card/HBox/MediaPanel/VBox/MediaStack/ModelPreview/ModelViewport"]
 unique_name_in_owner = true

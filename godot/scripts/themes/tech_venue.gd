@@ -214,12 +214,26 @@ func _build_approach() -> void:
 			kit.chamfer_box(architecture, "plaza_wall_panel", Vector3(side * 8.185, 0.98, panel_z), Vector3(0.026, 0.78, 1.32), MICRO, 0.004, false, Vector3.ZERO, false)
 		kit.chamfer_box(architecture, "plaza_wall_cove_tray", Vector3(side * 8.19, 1.48, 29.4), Vector3(0.10, 0.09, 6.1), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
 		kit.box(theme_props, "plaza_wall_cove_light", Vector3(side * 8.19, 1.425, 29.4), Vector3(0.03, 0.026, 5.95), DIFF, false, Vector3.ZERO, false)
-	kit.wall_x("plaza_wall_south", 32.6, -8.4, 8.4, 0.35, 1.3, 0.4, WALL, true)
-	for index in range(4):
-		var panel_x: float = -6.3 + float(index) * 4.2
-		kit.chamfer_box(architecture, "plaza_wall_panel", Vector3(panel_x, 0.98, 32.385), Vector3(4.06, 0.78, 0.026), MICRO, 0.004, false, Vector3.ZERO, false)
-	kit.chamfer_box(architecture, "plaza_wall_cove_tray", Vector3(0.0, 1.48, 32.39), Vector3(16.1, 0.09, 0.10), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
-	kit.box(theme_props, "plaza_wall_cove_light", Vector3(0.0, 1.425, 32.39), Vector3(15.95, 0.026, 0.03), DIFF, false, Vector3.ZERO, false)
+	kit.wall_x("plaza_wall_south_w", 32.6, -8.4, -2.7, 0.35, 1.3, 0.4, WALL, true)
+	kit.wall_x("plaza_wall_south_e", 32.6, 2.7, 8.4, 0.35, 1.3, 0.4, WALL, true)
+	# 2026-12-20：南墙中央改常开门楼（5.4 m 洞口，与立面隧道门同款钢语言），
+	# 配合"走出南门楼=离馆"动线；门内两侧 panel 只保留不被洞口截断的两块。
+	for keep_x: float in [-6.3, 6.3]:
+		kit.chamfer_box(architecture, "plaza_wall_panel", Vector3(keep_x, 0.98, 32.385), Vector3(4.06, 0.78, 0.026), MICRO, 0.004, false, Vector3.ZERO, false)
+	for side: float in [-1.0, 1.0]:
+		kit.chamfer_box(architecture, "plaza_wall_cove_tray", Vector3(side * 5.6, 1.48, 32.39), Vector3(5.5, 0.09, 0.10), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
+		kit.box(theme_props, "plaza_wall_cove_light", Vector3(side * 5.6, 1.425, 32.39), Vector3(5.35, 0.026, 0.03), DIFF, false, Vector3.ZERO, false)
+	# 南门楼：钢柱 + 横楣 + 楣下光带，洞内全高通透。
+	for side: float in [-1.0, 1.0]:
+		kit.chamfer_box(architecture, "south_gate_jamb", Vector3(side * 2.896, 1.3, 32.6), Vector3(0.4, 2.6, 0.52), METAL, 0.012, true, Vector3.ZERO, false)
+		kit.chamfer_box(architecture, "south_gate_jamb_face", Vector3(side * 2.9, 1.3, 32.66), Vector3(0.48, 2.7, 0.06), DARKSTEEL, 0.01, false, Vector3.ZERO, false)
+		kit.box(theme_props, "south_gate_jamb_light", Vector3(side * 2.655, 1.3, 32.68), Vector3(0.03, 2.3, 0.02), DIFF, false, Vector3.ZERO, false)
+	kit.chamfer_box(architecture, "south_gate_lintel", Vector3(0.0, 2.85, 32.6), Vector3(6.2, 0.35, 0.55), METAL, 0.012, false, Vector3.ZERO, false)
+	kit.chamfer_box(architecture, "south_gate_lintel_soffit", Vector3(0.0, 2.62, 32.6), Vector3(5.8, 0.08, 0.42), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
+	kit.box(theme_props, "south_gate_lintel_light", Vector3(0.0, 2.575, 32.6), Vector3(5.4, 0.012, 0.28), LENS, false, Vector3.ZERO, false)
+	# 门外石板过渡：踏出门楼仍有 3 m 地面，随后交给 HDRI 远景。
+	kit.floor_rect("plaza_south_apron", Rect2(-5.5, 32.6, 11.0, 3.0), 0.35, 0.4, TERRAZZO)
+	kit.chamfer_box(architecture, "plaza_south_apron_edge", Vector3(0.0, 0.335, 35.62), Vector3(11.0, 0.06, 0.24), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
 	# Entry ramp: surface flush with plaza and tunnel floor, dark concrete with a
 	# recessed threshold light in a steel tray.
 	_flat_ramp("entry_ramp", Vector3(0.0, 0.35, TUN_Z1), Vector3(0.0, 0.0, 24.2), 5.2, DARK_CONCRETE)
@@ -329,7 +343,7 @@ func _build_tunnel() -> void:
 		kit.chamfer_box(architecture, "tunnel_floor_band", Vector3(side * 2.02, 0.004, 22.7), Vector3(0.66, 0.012, 6.2), DARKSTEEL, 0.003, false, Vector3.ZERO, false)
 	kit.floor_inset(architecture, "tunnel_floor_inset", Rect2(-1.55, TUN_Z0 + 0.4, 3.1, 5.6), 0.0, 0.06, 0.01, DARKSTEEL)
 	kit.chamfer_box(architecture, "tunnel_ceiling", Vector3(0.0, TUN_H + 0.15, 22.8), Vector3(5.6, 0.3, TUN_Z1 - TUN_Z0 + 0.2), WALL, 0.0, false, Vector3.ZERO, false)
-	kit.ceiling_rect("tunnel_ceiling_pan", Rect2(-2.8, TUN_Z0, 5.6, TUN_Z1 - TUN_Z0 + 0.2), TUN_H - 0.06, 0.06, TECH)
+	kit.ceiling_rect("tunnel_ceiling_pan", Rect2(-2.77, TUN_Z0, 5.54, TUN_Z1 - TUN_Z0 + 0.2), TUN_H - 0.06, 0.05, TECH)
 	# Wall base band + fin screen + shaded light coves.
 	for side: float in [-1.0, 1.0]:
 		kit.wall_z("tunnel_wall", side * TUN_HW, TUN_Z0, TUN_Z1, 0.0, TUN_H, 0.4, WALL, true)
@@ -520,9 +534,9 @@ func _build_foyer() -> void:
 func _build_connector() -> void:
 	kit.floor_rect("connector_floor", Rect2(-1.8, BRIDGE_Z0, 3.6, BRIDGE_Z1 - BRIDGE_Z0), 0.0, 0.3, DARK_CONCRETE)
 	kit.floor_inset(architecture, "connector_inlay", Rect2(-1.35, BRIDGE_Z0 + 0.12, 2.7, BRIDGE_Z1 - BRIDGE_Z0 - 0.24), 0.0, 0.06, 0.01, DARKSTEEL)
-	kit.ceiling_rect("connector_ceiling", Rect2(-1.95, 1.7, 3.9, 2.2), 6.4, 0.2, TECH)
+	kit.ceiling_rect("connector_ceiling", Rect2(-1.95, 1.72, 3.9, 2.18), 6.4, 0.2, TECH)
 	for side: float in [-1.0, 1.0]:
-		kit.wall_z("connector_wall", side * 1.8, 1.7, 4.15, 0.0, 6.6, 0.32, WALL, true)
+		kit.wall_z("connector_wall", side * 1.8, 1.7, 4.15, 0.0, 6.56, 0.32, WALL, true)
 		kit.slat_panel(architecture, "connector_fins", Vector3(side * 1.62, 3.6, 2.85), Vector3(2.2, 2.4, 0.07), 0.05, 0.11, SLAT, 90.0, true, false)
 		kit.chamfer_box(architecture, "connector_panel_base", Vector3(side * 1.62, 0.42, 2.85), Vector3(0.06, 0.84, 2.2), TECH, 0.006, false, Vector3.ZERO, false)
 		kit.chamfer_box(architecture, "connector_panel_cap", Vector3(side * 1.62, 4.94, 2.85), Vector3(0.06, 0.12, 2.2), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
@@ -757,7 +771,8 @@ func _equipment_rack(base: Vector3, yaw_degrees: float) -> void:
 func _build_annex() -> void:
 	kit.floor_rect("annex_floor", Rect2(ANNEX_X0, ANNEX_Z0, ANNEX_X1 - ANNEX_X0, ANNEX_Z1 - ANNEX_Z0), 0.0, 0.3, DARK_CONCRETE)
 	kit.floor_inset(architecture, "annex_floor_inlay", Rect2(8.6, 9.8, 9.2, 4.8), 0.0, 0.10, 0.012, DARKSTEEL)
-	kit.ceiling_rect("annex_ceiling", Rect2(7.5, ANNEX_Z0, 10.9, ANNEX_Z1 - ANNEX_Z0), ANNEX_H - 0.2, 0.2, TECH)
+	kit.ceiling_rect("annex_ceiling", Rect2(7.53, ANNEX_Z0 + 0.03, 10.84, ANNEX_Z1 - ANNEX_Z0 - 0.06),
+		ANNEX_H - 0.2, 0.19, TECH)
 	kit.wall_x("annex_wall_north", ANNEX_Z0 + 0.2, 7.5, ANNEX_X1, 0.0, ANNEX_H, 0.4, WALL, true)
 	kit.wall_x("annex_wall_south", ANNEX_Z1 - 0.2, 7.5, ANNEX_X1, 0.0, ANNEX_H, 0.4, WALL, true)
 	kit.wall_z("annex_wall_east", 18.2, ANNEX_Z0, ANNEX_Z1, 0.0, ANNEX_H, 0.4, WALL, true)
@@ -781,7 +796,7 @@ func _build_annex() -> void:
 		kit.chamfer_box(architecture, "landing_column_collar", Vector3(8.7, 3.82, z), Vector3(0.4, 0.16, 0.4), DARKSTEEL, 0.008, false, Vector3.ZERO, false)
 	_railing_segment("annex_landing_rail_n", Vector3(STAIR_TOP_X, UPPER_Y, ANNEX_IN_Z0), Vector3(STAIR_TOP_X, UPPER_Y, STAIR_Z - STAIR_W * 0.5 - 0.05), 1.1, METAL, true)
 	_railing_segment("annex_landing_rail_s", Vector3(STAIR_TOP_X, UPPER_Y, STAIR_Z + STAIR_W * 0.5 + 0.05), Vector3(STAIR_TOP_X, UPPER_Y, ANNEX_IN_Z1), 1.1, METAL, true)
-	kit.chamfer_box(architecture, "landing_edge_trim", Vector3(STAIR_TOP_X + 0.02, UPPER_Y - 0.06, 12.0), Vector3(0.16, 0.12, 4.6), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
+	kit.chamfer_box(architecture, "landing_edge_trim", Vector3(STAIR_TOP_X + 0.02, UPPER_Y - 0.057, 12.0), Vector3(0.16, 0.12, 4.6), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
 	kit.box(theme_props, "landing_edge_light", Vector3(STAIR_TOP_X + 0.10, UPPER_Y - 0.13, 12.0), Vector3(0.012, 0.03, 4.4), DIFF, false, Vector3.ZERO, false)
 	# A short floating bridge meets the upper landing; the elevator carries visitors
 	# across the remaining vertical distance.
@@ -899,8 +914,11 @@ func _build_suspended_elevator() -> void:
 			for relay: float in [0.8, 2.2, 3.6, 5.0, 6.4, 7.6]:
 				kit.chamfer_box(architecture, "lift_guide_relay", Vector3(rx, relay, rz), Vector3(0.28, 0.12, 0.28), STEEL, 0.015, false)
 				kit.box(theme_props, "lift_relay_lens", Vector3(rx - sx * 0.15, relay, rz - sz * 0.15), Vector3(0.022, 0.045, 0.022), DIFF, false, Vector3.ZERO, false)
+	# 端梁加长到 0.16：外端比 anchor_header 端面凸出 2cm 形成可见端帽。
+	# 原先 0.12 厚的端梁整根被 header 吞掉，只剩外端面与 header 端面
+	# 0.00mm 同向共面（METAL vs DARKSTEEL）来回闪。
 	for end_x: float in [11.50, 14.10]:
-		kit.chamfer_box(architecture, "lift_anchor_crossbeam", Vector3(end_x, 8.00, STAIR_Z), Vector3(0.12, 0.12, 2.20), METAL, 0.01, false)
+		kit.chamfer_box(architecture, "lift_anchor_crossbeam", Vector3(end_x, 8.00, STAIR_Z), Vector3(0.16, 0.12, 2.20), METAL, 0.01, false)
 	kit.chamfer_box(architecture, "lift_anchor_header", Vector3(12.80, 8.00, STAIR_Z), Vector3(2.72, 0.18, 2.32), DARKSTEEL, 0.025, false)
 	kit.box(theme_props, "lift_anchor_light", Vector3(12.80, 7.89, STAIR_Z), Vector3(2.35, 0.018, 1.95), DIFF, false, Vector3.ZERO, false)
 	for floor_y: float in [0.02, UPPER_Y + 0.02]:
@@ -1088,18 +1106,25 @@ func _build_lighting() -> void:
 # 细节道具：导览台# ---------------------------------------------------------------------------
 
 func _build_props() -> void:
-	# 发光字：Label3D 正面朝本地 +Z；共享 Signage 的固定字号偏小且字面朝 -Z，
-	# 因此这里为每个墙面/门脸补一组朝向正确的大字号发光字。
-	# Gate 8 S2: the letters used to float 15 cm in front of the crown with no
-	# backing. Title + subtitle now form one identity unit on a dark steel plate
-	# that touches the facade (the only in-world text kept besides exhibit labels).
-	kit.chamfer_box(architecture, "facade_identity_plate", Vector3(0.0, 6.25, 26.37), Vector3(5.4, 2.1, 0.05), DARKSTEEL, 0.006, false, Vector3.ZERO, false)
-	kit.label(theme_props, "facade_title", "科技沉浸馆", FONT, Vector3(0.0, 6.9, 26.405), 0.0, 128, 0.0052, Color(0.92, 0.96, 1.0), Color(0.0, 0.03, 0.07, 0.92), 18)
-	kit.label(theme_props, "facade_subtitle", "IMMERSIVE TECH PAVILION", FONT, Vector3(0.0, 5.6, 26.405), 0.0, 52, 0.0038, Color(0.78, 0.88, 1.0), Color(0.0, 0.03, 0.07, 0.92), 10)
+	# 2026-12-20：正门立面上的馆名招牌（facade_identity_plate + facade_title
+	# "科技沉浸馆" + facade_subtitle）已按要求整组删除，正门只保留建筑本体与灯光，
+	# 不再放馆名文字/牌子。
 	# 科技导览台。2026-12-19：环形门厅近媒体隧道口那台 (-2.4, 17.2) 按用户
 	# 要求删除（立式圆柱+斜屏，正好挡在门厅入口动线上）；另两台保留。
 	_kiosk(Vector3(2.6, 0.0, -0.9), -25.0)
 	_kiosk(Vector3(9.6, 0.0, 13.7), 90.0)
+	# 2026-12-20 资产优化：环形门厅补真实扫描点睛件——角落一台咖啡车
+	# （Poly Haven CoffeeCart_01 扫描）、媒体隧道口两侧盆栽、西北角一组
+	# 复古科技藏品（老电视/摄影机/万用表）。全部登记 floor_obstacles。
+	var cart := add_hero_asset("coffee_cart_01", Vector3(-6.05, 0.0, 9.85), 34.0, {"name": "hero_foyer_coffee_cart"})
+	if cart != null:
+		cart.scale = Vector3.ONE * 1.0
+	for plant_spec: Array in [[Vector3(-2.75, 0.0, 17.6), 8.0, "potted_plant_a_01"], [Vector3(2.75, 0.0, 17.6), -8.0, "potted_plant_b_01"]]:
+		add_hero_asset(String(plant_spec[2]), plant_spec[0], float(plant_spec[1]), {"name": "hero_foyer_plant"})
+	var retro_origin := Vector3(-5.3, 0.0, 16.3)
+	add_hero_asset("tv_vintage_01", retro_origin, 64.0, {"name": "hero_foyer_retro_tv"})
+	add_hero_asset("video_cam_vintage_01", retro_origin + Vector3(0.62, 0.0, 0.18), 96.0, {"name": "hero_foyer_retro_cam"})
+	add_hero_asset("multimeter_retro_01", retro_origin + Vector3(0.30, 0.0, -0.44), 140.0, {"name": "hero_foyer_retro_meter"})
 
 
 func _kiosk(position: Vector3, yaw_degrees: float) -> void:
