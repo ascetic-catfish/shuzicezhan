@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from itertools import combinations, permutations
 from pathlib import Path
+import sys
 from typing import Any
 
 from sqlalchemy.orm.attributes import flag_modified
@@ -27,6 +28,11 @@ from sqlalchemy.orm.attributes import flag_modified
 from ..core.config import settings
 from ..models import Exhibit, Exhibition
 from .ai.registry import get_llm
+
+_SCRIPTS_DIR = Path(__file__).resolve().parents[3] / "scripts"
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from venue_layout import VenueLayout  # noqa: E402
 
 TOTAL_LIMIT = 70
 WALL_SPACING = 1.7
@@ -40,6 +46,7 @@ FLOOR_INSET = 1.35
 # 台座实际占位：模型台 0.90 m 方台 + 展签，图片台 1.18×0.60 m。统一按外接
 # 圆 0.78 m 做碰撞预算，墙中心线到台座中心至少 WALL_PAD（含墙半厚与 10 cm 余量）。
 PEDESTAL_RADIUS = 0.78
+LAYOUT_RADIUS = 0.82
 WALL_PAD = 1.15
 WALL_PAD_OPEN = 0.85
 MIN_PED_GAP = 0.15
@@ -106,6 +113,9 @@ class Room:
     # 厅牌/前言墙前的净空区：台座不能挡在牌面正前方，也不能压住牌下墙脚。
     # 大房间按 2 m 进深留观展视线，窄回廊只留物理间隙（靠排位线自身断开让位）。
     signage_zones: list[dict[str, float]] = field(default_factory=list)
+    raw: dict[str, Any] = field(default_factory=dict)
+    layout: dict[str, Any] = field(default_factory=dict)
+    layout_ctx: Any = None
 
     @property
     def is_circle(self) -> bool:
@@ -174,10 +184,11 @@ def venue_path(room_style: str) -> Path:
 def _signage_zones(raw: dict[str, Any], room: Room) -> list[dict[str, Any]]:
     """把厅牌/前言墙的固定挂点转成台座净空区（有朝向的长方形）。
 
-    数据集约定：门厅前言墙用 ``signage_anchor``（宽 2.9 m，只有 role=foyer
-    才生效），每厅章节牌用 ``chapter_anchor``（宽 1.9 m）。净空区在牌面正前方
-    展开：大房间（≥60 m² 且短边≥6 m）进深 2.0 m 留观展视线，窄回廊只留
-    0.55 m 物理间隙。坐标按挂点 yaw 旋转，圆形厅任意角度的弧墙挂点同样成立。
+    数据集约定：门厅前言墙用 ``signage_anchor``（默认宽 2.9 m，可由 anchor.width
+    覆盖；只有 role=foyer 才生效），每厅章节牌用 ``chapter_anchor``（默认宽
+    1.9 m，同可由 anchor.width 覆盖）。净空区在牌面正前方展开：大房间
+    （≥60 m² 且短边≥6 m）进深 2.0 m 留观展视线，窄回廊只留 0.55 m 物理间隙。
+    坐标按挂点 yaw 旋转，圆形厅任意角度的弧墙挂点同样成立。
     """
     zones: list[dict[str, Any]] = []
     for key in ("signage_anchor", "chapter_anchor"):
@@ -190,7 +201,9 @@ def _signage_zones(raw: dict[str, Any], room: Room) -> list[dict[str, Any]]:
         if "x" not in anchor or "z" not in anchor:
             continue
         yaw = math.radians(_as_float(anchor.get("yaw"), 0.0))
-        half_width = 1.45 if is_foyer else 0.95
+        default_width = 2.9 if is_foyer else 1.9
+        width = max(0.5, _as_float(anchor.get("width"), default_width))
+        half_width = width * 0.5
         depth = 2.0 if (room.area >= 60.0 and min(room.width, room.depth) >= 6.0) else 0.55
         zones.append({
             "x": _as_float(anchor.get("x")),
@@ -215,6 +228,7 @@ def load_venue(room_style: str = "museum") -> tuple[dict[str, Any], list[Room]]:
     floor_obstacles = [item for item in payload.get("floor_obstacles", []) or [] if isinstance(item, dict)]
     entries: dict[str, list[float]] = {}
     rooms: list[Room] = []
+    layout_ctx = VenueLayout(payload)
     for raw in payload.get("rooms", []) or []:
         if not isinstance(raw, dict):
             continue
@@ -268,6 +282,9 @@ def load_venue(room_style: str = "museum") -> tuple[dict[str, Any], list[Room]]:
             placement_lines=[
                 item for item in (raw.get("placement_lines") or []) if isinstance(item, dict)
             ],
+            raw=dict(raw),
+            layout=dict(raw.get("layout") or {}) if isinstance(raw.get("layout"), dict) else {},
+            layout_ctx=layout_ctx,
         )
         room.signage_zones = _signage_zones(raw, room)
         rooms.append(room)
@@ -486,6 +503,9 @@ def room_capacity(room: Room) -> int:
         # 家具极复杂的厅（观众席、书架、环幕环廊）几何估不准，由场馆数据
         # 按真实家具坐标给出准确上限。
         return room.capacity_hint
+    if room.layout_ctx is not None and (room.layout or room.is_circle or room.placement_lines):
+        # 每厅独立 layout（排位线 / 圆厅环带）：容量 = 真实可落位的等距槽数。
+        return int(room.layout_ctx.capacity(room.id, radius=LAYOUT_RADIUS))
     spacing = room.placement_spacing or FLOOR_SPACING
     inset = room.placement_inset or FLOOR_INSET
     ring = len(_floor_candidates(room, inset, spacing))
@@ -1362,58 +1382,51 @@ def _line_shift(
 
 
 def _settle_room(room: Room, placements: list[dict[str, Any]], warnings: list[str]) -> None:
-    """逐件消除台座与装饰/墙体/相邻台座的冲突（台座占位按外接圆）。"""
-    settled: list[tuple[float, float, float]] = []
-    for placement in placements:
-        position: list[float] = placement["position"]
-        x, z = float(position[0]), float(position[2])
-        radius = _pedestal_radius(str(placement.get("display") or ""))
-        if not _spot_free(room, x, z, radius, settled):
-            found = _line_shift(room, x, z, radius, settled)
-            if found is None:
-                found = _find_free_spot(room, x, z, radius, settled)
-            if found is None:
-                warnings.append(
-                    f"「{room.name}」已无空位，仍有一件台座可能与装饰重叠。"
-                )
-            else:
-                old_x, old_z = x, z
-                x, z = found
-                placement["position"] = [round(x, 3), round(room.floor_y, 3), round(z, 3)]
-                warnings.append(
-                    f"「{room.name}」一件台座压到装饰/墙体，"
-                    f"已从 ({old_x:.2f}, {old_z:.2f}) 移到 ({x:.2f}, {z:.2f})。"
-                )
-        settled.append((x, z, radius))
+    """校验引擎给出的落位；引擎已把墙体/家具/门洞/厅牌净空算进排位段。
+
+    这里只做最终复核，不再静默挪动台座——落位一旦被挪，整排等距就散了。
+    """
+    if room.layout_ctx is None or not placements:
+        return
+    issues = room.layout_ctx.validate(room.id, placements, radius=LAYOUT_RADIUS)
+    for issue in issues[:6]:
+        warnings.append(f"「{room.name}」{issue}")
 
 
 def _layout_room(
     room: Room, items: list[dict[str, Any]], warnings: list[str] | None = None
 ) -> list[dict[str, Any]]:
-    """厅内落位：图片与模型一样，都是地面上的独立台座（画框摆在台面上）。
+    """厅内落位：由每厅独立的排位段等距排布，朝向随排位线/圆心。
 
-    墙面自 2026-11-29 起不再挂任何展品，留给章节导言牌与前言墙。
+    同一排台座共用同一朝向、等距（间距 ≤ 厅的 spacing），件数少时居中成组，
+    件数多时按配额铺开到各排，始终不压墙、不压装饰、不堵门、不挡厅牌。
     """
+    target_warnings = warnings if warnings is not None else []
     placements: list[dict[str, Any]] = []
-    points = _floor_points(room, len(items))
     anchor_id = _pick_anchor(room, "plinth")
     anchor_kind = _anchor_kind(room, anchor_id)
-    center_x = room.cx if room.is_circle else (room.x1 + room.x2) / 2.0
-    center_z = room.cz if room.is_circle else (room.z1 + room.z2) / 2.0
-    total = max(1, len(points))
-    overflow = max(0, len(items) - total)
+    points: list[dict[str, float]] = []
+    if room.layout_ctx is not None:
+        points = room.layout_ctx.place(room.id, len(items), radius=LAYOUT_RADIUS)
+        for message in room.layout_ctx.last_warnings:
+            if message not in target_warnings:
+                target_warnings.append(message)
+    if len(points) < len(items):
+        # 兜底（只有场馆数据错误才会走到）：厅心按 1.9 m 横排，仍避免重叠。
+        center_x = room.cx if room.is_circle else (room.x1 + room.x2) / 2.0
+        center_z = room.cz if room.is_circle else (room.z1 + room.z2) / 2.0
+        missing = len(items) - len(points)
+        for index in range(missing):
+            points.append({
+                "x": center_x + (index - (missing - 1) / 2.0) * 1.9,
+                "y": room.floor_y,
+                "z": center_z,
+                "yaw": 0.0,
+            })
     for index, item in enumerate(items):
-        if index < total:
-            point = points[index]
-            x, z = point.position[0], point.position[2]
-            yaw = point.rotation_y_deg
-        else:
-            # 件数超过这台厅内圈能排出的台座位（常见于压缩段小厅）：剩余件
-            # 收进厅心做中央岛台，沿 x 轴排开，别垫在内圈某一件身上穿模。
-            k = index - total
-            x = center_x + (k - (overflow - 1) / 2.0) * 1.7
-            z = center_z
-            yaw = 0.0
+        if index >= len(points):
+            break
+        point = points[index]
         placements.append(
             {
                 "exhibit_id": item["id"],
@@ -1422,12 +1435,12 @@ def _layout_room(
                 "anchor_id": anchor_id,
                 "anchor_kind": anchor_kind,
                 "display": item["display"],
-                "position": [round(x, 3), round(room.floor_y, 3), round(z, 3)],
-                "rotation_y_deg": yaw,
+                "position": [round(float(point["x"]), 3), round(float(room.floor_y), 3), round(float(point["z"]), 3)],
+                "rotation_y_deg": round(float(point["yaw"]), 2),
                 "order": index,
             }
         )
-    _settle_room(room, placements, warnings if warnings is not None else [])
+    _settle_room(room, placements, target_warnings)
     return placements
 
 

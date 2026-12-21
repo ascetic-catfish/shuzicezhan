@@ -272,6 +272,51 @@ def test_model_pool_upload_is_capped_by_exhibit_count_and_manually_assignable(cl
     client.delete(f"/api/exhibitions/{exhibition_id}")
 
 
+def test_model_pool_auto_assign_matches_by_name(client):
+    """AI 一键关联：文件名与展品标题对应的模型自动配对，把握不足的留空。"""
+    exhibition = create_exhibition(client, title="模型库一键关联", target_exhibit_count=1)
+    exhibition_id = exhibition["id"]
+    client.post(
+        f"/api/exhibitions/{exhibition_id}/uploads",
+        files=[("files", ("蓝莓熊.jpg", make_image(), "image/jpeg"))],
+    )
+    curate(client, exhibition_id)
+    added = client.post(
+        f"/api/exhibitions/{exhibition_id}/exhibits",
+        json={"title": "青花缠枝莲纹瓶"},
+    )
+    assert added.status_code == 201, added.text
+
+    obj = b"v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 2 3\nf 1 3 4\nf 1 2 4\nf 2 3 4\n"
+    upload = client.post(
+        f"/api/exhibitions/{exhibition_id}/uploads",
+        files=[
+            ("files", ("青花缠枝莲纹瓶.obj", obj, "text/plain")),
+            ("files", ("mystery_thing.obj", obj, "text/plain")),
+        ],
+        data={"model_pool": "true"},
+    )
+    assert upload.status_code == 200, upload.text
+    names = {item["original_name"]: item for item in upload.json()["assets"]}
+    assert len(names) == 2
+
+    result = client.post(f"/api/exhibitions/{exhibition_id}/models/auto-assign")
+    assert result.status_code == 200, result.text
+    data = result.json()
+    matched = [item for item in data["assigned"] if item["exhibit_title"] == "青花缠枝莲纹瓶"]
+    assert len(matched) == 1
+    assert matched[0]["model_name"] == "青花缠枝莲纹瓶.obj"
+    # 名字对不上的模型不强行配对
+    assert any("mystery" in item for item in data["unmatched_models"])
+
+    detail = client.get(f"/api/exhibitions/{exhibition_id}").json()
+    refreshed = next(
+        item for item in detail["exhibits"] if item["title"] == "青花缠枝莲纹瓶"
+    )
+    assert refreshed["model_asset_id"] == matched[0]["model_id"]
+    client.delete(f"/api/exhibitions/{exhibition_id}")
+
+
 def test_inactive_model_in_exhibit_set_can_be_reassociated(client):
     """展品素材集里的非当前模型（历史遗留 exhibit_id）应视为未关联，可被其他展品关联。
 

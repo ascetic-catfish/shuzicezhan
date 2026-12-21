@@ -227,6 +227,18 @@ export const api = {
   deleteAsset: (id: string) => request<{ deleted: string }>(`/api/assets/${id}`, { method: "DELETE" }),
   unassignExhibitModel: (id: string) =>
     request<Exhibit>(`/api/exhibits/${id}/model`, { method: "DELETE" }),
+  autoAssignModels: (id: string) =>
+    request<{
+      assigned: Array<{
+        model_id: string;
+        model_name: string;
+        exhibit_id: string;
+        exhibit_title: string;
+      }>;
+      unmatched_models: string[];
+      unmatched_exhibits: string[];
+      messages: string[];
+    }>(`/api/exhibitions/${id}/models/auto-assign`, { method: "POST" }),
   exportExhibition: (id: string) =>
     request<Record<string, unknown>>(`/api/exhibitions/${id}/export?include_files=true`),
   importExhibition: (payload: Record<string, unknown>) =>

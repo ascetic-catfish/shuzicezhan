@@ -52,6 +52,12 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+try:
+    from venue_layout import VenueLayout
+except Exception:  # pragma: no cover - layout engine is bundled with the repo
+    VenueLayout = None  # type: ignore
 DEFAULT_DB = PROJECT_ROOT / "data" / "curation.db"
 DEFAULT_UPLOADS = PROJECT_ROOT / "data" / "uploads"
 DEFAULT_OUT = PROJECT_ROOT / "data" / "exports"
@@ -871,6 +877,7 @@ def _ordered_anchors(anchors: list[dict[str, Any]], venue: Venue) -> list[dict[s
 # chapter signage.
 
 FLOOR_INSET = 1.35
+LAYOUT_RADIUS = 0.82
 FLOOR_SPACING = 2.2
 FLOOR_DOOR_CLEAR = 1.8
 # 台座落地后的真实占位半径：模型台 0.90 m 方台 + 展签，图片台 1.18×0.60 m，
@@ -1044,8 +1051,9 @@ def _floor_obstacles_of(venue: Venue, room: dict[str, Any]):
 def _signage_zones_of(room: dict[str, Any]) -> list[dict[str, float]]:
     """与后端 curation_plan._signage_zones 同口径：牌面固定挂点前的台座净空区。
 
-    门厅前言墙读 signage_anchor（仅 role=foyer 生效，半宽 1.45 m），每厅章节牌
-    读 chapter_anchor（半宽 0.95 m）；净空区带挂点朝向，圆形厅弧墙同样适用。
+    门厅前言墙读 signage_anchor（仅 role=foyer 生效，默认宽 2.9 m，可由
+    anchor.width 覆盖），每厅章节牌读 chapter_anchor（默认宽 1.9 m，同可由
+    anchor.width 覆盖）；净空区带挂点朝向，圆形厅弧墙同样适用。
     """
     zones: list[dict[str, float]] = []
     role = str(room.get("role") or "")
@@ -1066,12 +1074,14 @@ def _signage_zones_of(room: dict[str, Any]) -> list[dict[str, float]]:
             continue
         try:
             yaw = math.radians(float(anchor.get("yaw") or 0.0))
+            default_width = 2.9 if is_foyer else 1.9
+            zone_width = max(0.5, float(anchor.get("width") or default_width))
             zones.append({
                 "x": float(anchor.get("x") or 0.0),
                 "z": float(anchor.get("z") or 0.0),
                 "sin": math.sin(yaw),
                 "cos": math.cos(yaw),
-                "half_width": 1.45 if is_foyer else 0.95,
+                "half_width": zone_width * 0.5,
                 "depth": 2.0 if (area >= 60.0 and min_side >= 6.0) else 0.55,
             })
         except (TypeError, ValueError):
@@ -1162,6 +1172,14 @@ def _room_floor_points(
         floor_y = float(room.get("floor_y") or 0.0)
     except (TypeError, ValueError):
         floor_y = 0.0
+    ctx = _layout_ctx_for(venue)
+    if ctx is not None and (isinstance(room.get("layout"), dict) or isinstance(room.get("circle"), dict)):
+        placed = ctx.place(str(room.get("id") or ""), count, radius=LAYOUT_RADIUS)
+        if placed:
+            return [
+                (round(item["x"], 3), round(floor_y, 3), round(item["z"], 3), round(item["yaw"], 2))
+                for item in placed
+            ]
     if isinstance(room.get("circle"), dict):
         return _even_pick_points(_circle_floor_points(venue, room, count, floor_y), count)
     rect = _room_rect(room)
@@ -1363,38 +1381,29 @@ def _find_free_spot(
     return best
 
 
+def _layout_ctx_for(venue: Venue):
+    if VenueLayout is None:
+        return None
+    return VenueLayout({
+        "rooms": list(venue.rooms),
+        "floor_obstacles": list(venue.floor_obstacles),
+    })
+
+
 def _settle_room(
     venue: Venue, room: dict[str, Any], group: list[dict[str, Any]], warnings: list[str]
 ) -> None:
-    """逐件消除台座与装饰/墙/其他台座的冲突。
+    """复核规划器给出的落位（墙体/装饰/门洞/厅牌净空/台座间距）。
 
-    规划器已经把位置算好，这里做最后一道保险：旧方案（排位线贴墙、台座比
-    现在大）用同一套 0.78 m 占位半径复核，冲突件就近找空位，宁可偏离排位线
-    也不许压住花池/长凳/树池，更不许穿墙。
+    位置由共享排位引擎算好；这里只报告不挪动，避免把等距的一排打散。
     """
-    settled: list[tuple[float, float, float]] = []
-    for placement in group:
-        position = placement.get("position")
-        if not (isinstance(position, list) and len(position) == 3):
-            continue
-        x, z = float(position[0]), float(position[2])
-        radius = _pedestal_radius(placement)
-        if not _spot_free(venue, room, x, z, radius, settled):
-            found = _find_free_spot(venue, room, x, z, radius, settled)
-            if found is None:
-                warnings.append(
-                    f"「{room.get('name') or room.get('id')}」已无空位，"
-                    f"《{placement.get('exhibit_id')}》仍可能与装饰重叠。"
-                )
-            else:
-                old_x, old_z = x, z
-                placement["position"] = [round(found[0], 3), position[1], round(found[1], 3)]
-                x, z = found
-                warnings.append(
-                    f"「{room.get('name') or room.get('id')}」有一件台座压到装饰/墙体，"
-                    f"已从 ({old_x:.2f}, {old_z:.2f}) 移到 ({x:.2f}, {z:.2f})。"
-                )
-        settled.append((x, z, radius))
+    ctx = _layout_ctx_for(venue)
+    if ctx is None or not group:
+        return
+    room_id = str(room.get("id") or "")
+    issues = ctx.validate(room_id, group, radius=LAYOUT_RADIUS)
+    for issue in issues[:6]:
+        warnings.append(f"「{room.get('name') or room_id}」{issue}")
 
 
 def _plan_placements(
@@ -1458,7 +1467,8 @@ def _plan_placements(
         # 排位线房间（广场/庭院/礼堂/回廊/后园）的台座本来就贴墙成列，
         # 用"离墙不足 0.8 m 就是旧版挂画"的老判据会把整排判成失效、
         # 再按内圈重排，结果是展台互相叠在一起。这类房间以方案坐标为准。
-        if not room.get("placement_lines"):
+        layout_block = room.get("layout") if isinstance(room.get("layout"), dict) else {}
+        if not room.get("placement_lines") and not isinstance(layout_block.get("presets"), list):
             stale = [item for item in group if not _floor_point_usable(room, item.get("position"))]
             if stale:
                 stale_ids = {id(item) for item in stale}

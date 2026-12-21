@@ -81,6 +81,7 @@ from ..services.godot_bridge import (
     exhibition_godot_status,
 )
 from ..services.model_generation import generate_model_for_exhibit, usable_model_source
+from ..services.model_auto_assign import auto_assign_models
 from ..services.narrator import narrator_reply
 from ..services.regenerate import regenerate_exhibit
 from ..services.staged_curation import _image_queries, publish_exhibition
@@ -841,6 +842,16 @@ def unassign_exhibit_model(exhibit_id: str, db: Session = Depends(get_db)):
     exhibit.exhibition.updated_at = utcnow()
     db.commit()
     return exhibit_dict(exhibit)
+
+
+@router.post("/exhibitions/{exhibition_id}/models/auto-assign")
+async def auto_assign_exhibition_models(exhibition_id: str, db: Session = Depends(get_db)):
+    """模型库 AI 一键关联：把未关联的 3D 模型与缺模型的展品按名字/简介/封面图配对。
+
+    只动「未关联模型 × 无模型展品」，一对一；把握不足的留给用户手动处理。
+    """
+    exhibition = _get_exhibition(db, exhibition_id)
+    return await auto_assign_models(db, exhibition)
 
 
 @router.post("/exhibitions/{exhibition_id}/exhibits", status_code=201)

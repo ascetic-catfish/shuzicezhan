@@ -12,7 +12,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { api } from "@/lib/api";
-import { HALLS } from "@/lib/halls";
+import { HALLS, hallInfo } from "@/lib/halls";
 import type { ExhibitionSummary } from "@/lib/types";
 import ExhibitionCard from "@/components/ExhibitionCard";
 import Footer from "@/components/Footer";
@@ -83,7 +83,7 @@ export default function HomePage() {
               <div className="absolute left-[4%] top-[2%] h-[70%] w-[64%] -rotate-[3deg] overflow-hidden rounded-[22px] border border-black/10 bg-porcelain shadow-soft">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={HALLS[0].hero}
+                  src={hallInfo("museum").hero}
                   alt="博物馆纪实场馆"
                   className="h-full w-full object-cover"
                   onError={(event) => { event.currentTarget.style.opacity = "0"; }}
@@ -93,7 +93,7 @@ export default function HomePage() {
               <div className="absolute right-0 top-[16%] h-[56%] w-[50%] rotate-[4deg] overflow-hidden rounded-[22px] border border-white/20 bg-ink shadow-soft">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={HALLS[3].hero}
+                  src={hallInfo("tech").hero}
                   alt="科技沉浸场馆"
                   className="h-full w-full object-cover opacity-95"
                   onError={(event) => { event.currentTarget.style.opacity = "0"; }}

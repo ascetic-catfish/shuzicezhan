@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Loader2, LogIn, UserPlus } from "lucide-react";
 import clsx from "clsx";
 import { useAuth } from "@/lib/AuthProvider";
-import { HALLS } from "@/lib/halls";
+import { hallInfo } from "@/lib/halls";
 import { LogoMark } from "@/components/Logo";
 
 function LoginCard() {
@@ -41,7 +41,7 @@ function LoginCard() {
     }
   }
 
-  const hall = HALLS[4];
+  const hall = hallInfo("gallery");
 
   return (
     <div className="w-full max-w-[900px] overflow-hidden rounded-[26px] border border-black/[0.07] bg-white/65 shadow-soft backdrop-blur-sm">

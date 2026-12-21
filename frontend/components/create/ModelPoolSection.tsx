@@ -2,7 +2,8 @@
 
 /**
  * 第二步校对页的 3D 模型库：批量上传（总数不超过展品总数，前端预检 + 后端强校验）、
- * 点击模型卡片弹出 3D 预览、可取消关联/删除。
+ * 点击模型卡片弹出 3D 预览、可取消关联/删除、AI 一键关联（按展品/模型名字与
+ * 封面图自动配对，只动未关联的模型与缺模型的展品）。
  * 关联入口在每件展品的抽屉「3D 模型」页：点展品卡片 → 模型清单 → 预览并勾选关联。
  * 展品抽屉内的单件上传、Tripo 图生 3D、第一步的素材上传等功能保持不变。
  */
@@ -11,6 +12,7 @@ import { useMemo, useRef, useState } from "react";
 import {
   Box,
   Loader2,
+  Sparkles,
   Trash2,
   Unlink,
   UploadCloud,
@@ -35,6 +37,7 @@ export default function ModelPoolSection({
   const [uploadProgress, setUploadProgress] = useState(0);
   const [previewAsset, setPreviewAsset] = useState<Asset | null>(null);
   const [saving, setSaving] = useState(false);
+  const [autoAssigning, setAutoAssigning] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const exhibits = exhibition.exhibits;
@@ -108,6 +111,28 @@ export default function ModelPoolSection({
     }
   }
 
+  async function autoAssignModels() {
+    setAutoAssigning(true);
+    try {
+      const result = await api.autoAssignModels(exhibition.id);
+      await onRefresh();
+      if (result.assigned.length) {
+        const leftover = result.unmatched_models.length
+          ? `，另有 ${result.unmatched_models.length} 个模型未匹配，请手动关联`
+          : "";
+        const notes = result.messages.length ? `（${result.messages.join("；")}）` : "";
+        onToast(`AI 已关联 ${result.assigned.length} 对模型${leftover}${notes}`);
+      } else {
+        const note = result.messages.length ? `：${result.messages.join("；")}` : "";
+        onToast(`没有可以自动关联的模型${note}`, "error");
+      }
+    } catch (error) {
+      onToast(error instanceof Error ? error.message : "AI 一键关联失败", "error");
+    } finally {
+      setAutoAssigning(false);
+    }
+  }
+
   async function unassignExhibit(exhibitId: string) {
     setSaving(true);
     try {
@@ -132,6 +157,11 @@ export default function ModelPoolSection({
     }
   }
 
+  const freeModelCount = poolModels.filter((asset) => !boundExhibitOf(asset)).length;
+  const freeExhibitCount = exhibits.filter((exhibit) => !exhibit.model_asset_id).length;
+  const autoAssignDisabled =
+    autoAssigning || uploading || !freeModelCount || !freeExhibitCount;
+
   return (
     <>
       <section className="mt-6 rounded-[20px] border border-black/[0.07] bg-white/55 p-5">
@@ -141,16 +171,32 @@ export default function ModelPoolSection({
             <h2 className="display text-[22px]">3D 模型库</h2>
             <span className="text-[12px] text-ink/40">{poolModels.length} / {exhibits.length}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => inputRef.current?.click()}
-            disabled={uploading}
-            title="支持 GLB / glTF / OBJ，.bin、.mtl 请与主模型同批上传"
-            className="btn-secondary !px-3.5 !py-2 !text-[12px]"
-          >
-            {uploading ? <Loader2 size={13} className="animate-spin" /> : <UploadCloud size={13} />}
-            {uploading ? `上传中 ${uploadProgress}%` : "上传模型"}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={autoAssignModels}
+              disabled={autoAssignDisabled}
+              title={
+                freeModelCount && freeExhibitCount
+                  ? `AI 按展品名/简介/封面图与模型文件名配对（当前 ${freeModelCount} 个未关联模型 × ${freeExhibitCount} 件缺模型展品）`
+                  : "需要同时存在未关联的模型和缺模型的展品"
+              }
+              className="btn-secondary !px-3.5 !py-2 !text-[12px]"
+            >
+              {autoAssigning ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} />}
+              {autoAssigning ? "AI 匹配中…" : "AI 一键关联"}
+            </button>
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={uploading}
+              title="支持 GLB / glTF / OBJ，.bin、.mtl 请与主模型同批上传"
+              className="btn-secondary !px-3.5 !py-2 !text-[12px]"
+            >
+              {uploading ? <Loader2 size={13} className="animate-spin" /> : <UploadCloud size={13} />}
+              {uploading ? `上传中 ${uploadProgress}%` : "上传模型"}
+            </button>
+          </div>
         </div>
 
         {poolModels.length ? (

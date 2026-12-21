@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import {
   AlertTriangle,
@@ -59,7 +59,6 @@ export default function HallPage() {
   const [planning, setPlanning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState("");
-  const started = useRef(false);
 
   const runPlan = useCallback(
     async (target: RoomStyle) => {
@@ -108,12 +107,9 @@ export default function HallPage() {
           // 已有方案时以方案所在场馆为准，避免"卡片选中 X、方案其实在 Y"。
           setStyle((planned.plan.venue || data.room_style || data.visual_style || "museum") as RoomStyle);
         } else {
+          // 先选馆、后规划：进入本页不自动跑方案，等用户选定展厅后手动生成。
           const initial = (data.room_style || data.visual_style || "museum") as RoomStyle;
           setStyle(initial);
-          if (data.exhibits.length > 0 && !started.current) {
-            started.current = true;
-            void runPlan(initial);
-          }
         }
       } catch (err) {
         if (!alive) return;
@@ -312,7 +308,7 @@ export default function HallPage() {
                 <p className="mt-2.5 text-[13px] leading-6 text-ink/50">
                   {plan
                     ? `当前方案位于「${plan.venue_name}」，需按「${selectedHall.name}」重新生成。`
-                    : "为所选展厅生成主题分区与展品落位。"}
+                    : "先在左侧选定展厅，再点击下方按钮生成主题分区与展品落位。"}
                 </p>
               )}
 

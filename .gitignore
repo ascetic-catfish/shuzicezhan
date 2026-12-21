@@ -52,3 +52,11 @@ frontend/.next.bak-*/
 *.miora
 docs/showcase/
 docs/logo/
+
+# --- 本地测试/捕获/恢复/素材产物（2026-12-21 新增）---
+.captures/
+.webtest/
+.acl-recovery/
+experiments/
+素材下载/
+frontend/_webtest_*.mjs
