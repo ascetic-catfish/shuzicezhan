@@ -66,6 +66,7 @@ from ..serializers import (
 )
 from ..services.ai.registry import provider_status
 from ..services.ai.tripo import TripoClient, TripoUnavailableError
+from ..services.ai.triposr import TripoSRClient
 from ..services.curation_plan import plan_summary
 from ..services.curation_shared import infer_category
 from ..services.exhibit_media import (
@@ -110,6 +111,94 @@ def _get_exhibition(db: Session, exhibition_id: str) -> Exhibition:
     if not exhibition:
         raise HTTPException(status_code=404, detail="展览不存在")
     return exhibition
+
+
+def _model_quota_state(db: Session, exhibition: Exhibition) -> tuple[int, int]:
+    """Return (existing model assets, exhibit total) for one exhibition.
+
+    Counts every model asset regardless of whether it is bound to an exhibit
+    (uploaded in the pool, uploaded in the exhibit drawer, or AI-generated).
+    """
+    exhibit_total = (
+        db.query(Exhibit).filter(Exhibit.exhibition_id == exhibition.id).count()
+    )
+    if exhibit_total <= 0:
+        # 创建第一步尚未策展生成展品，用目标展品数作为上限，避免把上传拦死。
+        exhibit_total = max(0, int(getattr(exhibition, "target_exhibit_count", 0) or 0))
+    model_total = (
+        db.query(Asset)
+        .filter(Asset.exhibition_id == exhibition.id, Asset.asset_type == "model")
+        .count()
+    )
+    return model_total, exhibit_total
+
+
+def _check_model_upload_quota(
+    db: Session, exhibition: Exhibition, incoming_models: int
+) -> None:
+    if incoming_models <= 0:
+        return
+    current, total = _model_quota_state(db, exhibition)
+    if total <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="展览还没有展品，无法上传模型；请先创建展品。",
+        )
+    if current > total:
+        need = current - total + incoming_models
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"上传模型总数不得多于展品总数：当前模型总数已超过展品总数"
+                f"（{current}/{total}），请先到「模型库」删除至少 {need} 个多余模型后再上传。"
+            ),
+        )
+    if current + incoming_models > total:
+        remaining = max(0, total - current)
+        if remaining <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"上传模型总数不得多于展品总数：模型总数已达展品总数（{current}/{total}），"
+                    "请先到「模型库」删除多余模型后再上传新的模型。"
+                ),
+            )
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"上传模型总数不得多于展品总数：展览共 {total} 件展品，当前已有 "
+                f"{current} 个模型，本次上传 {incoming_models} 个将超出上限"
+                f"（最多还能上传 {remaining} 个）。请先到「模型库」删除多余模型后再上传。"
+            ),
+        )
+
+
+def _check_model_generate_quota(
+    db: Session, exhibition: Exhibition, replaces_ai_model: bool
+) -> None:
+    current, total = _model_quota_state(db, exhibition)
+    if total <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="展览还没有展品，无法生成 3D 模型；请先创建展品。",
+        )
+    if current > total:
+        need = current - total + (0 if replaces_ai_model else 1)
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"模型总数已超过展品总数（当前 {current}/{total}），请先到「模型库」"
+                f"删除至少 {max(1, need)} 个多余模型后再生成新的 3D 模型。"
+            ),
+        )
+    if current >= total and not replaces_ai_model:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"模型总数已达展品总数（{current}/{total}），请先到「模型库」"
+                "删除多余模型后再生成新的 3D 模型。"
+            ),
+        )
 
 
 def _get_exhibit(db: Session, exhibit_id: str) -> Exhibit:
@@ -292,7 +381,8 @@ def app_config():
             "generation_limit": settings.staged_image_limit,
         },
         "models": {
-            "tripo_ready": settings.tripo_ready,
+            "tripo_ready": settings.image_to_3d_ready,
+            "image_to_3d_provider": settings.image_to_3d_provider_normalized,
             "max_model_upload_mb": settings.max_model_upload_mb,
         },
     }
@@ -443,28 +533,13 @@ async def upload_assets(
             ),
         )
 
-    if model_pool:
-        # 模型库批量上传：模型总数不得多于展品总数（人工逐件关联的前提）。
-        exhibit_total = len(exhibition.exhibits)
-        existing_models = (
-            db.query(Asset)
-            .filter(Asset.exhibition_id == exhibition.id, Asset.asset_type == "model")
-            .count()
-        )
-        incoming_models = sum(
-            1
-            for file in files
-            if safe_extension(clean_filename(file.filename or "")) in MODEL_EXTENSIONS
-        )
-        if exhibit_total and existing_models + incoming_models > exhibit_total:
-            remaining = max(0, exhibit_total - existing_models)
-            raise HTTPException(
-                status_code=400,
-                detail=(
-                    f"上传模型总数不得多于展品总数：展览共 {exhibit_total} 件展品，"
-                    f"素材库已有 {existing_models} 个模型，本次最多还能上传 {remaining} 个。"
-                ),
-            )
+    # 上传模型总数（模型库批量 + 展品抽屉单件）都不得超过展品总数。
+    incoming_models = sum(
+        1
+        for file in files
+        if safe_extension(clean_filename(file.filename or "")) in MODEL_EXTENSIONS
+    )
+    _check_model_upload_quota(db, exhibition, incoming_models)
 
     staging_dir = Path(settings.upload_dir) / f".upload_{uuid.uuid4().hex}"
     staging_dir.mkdir(parents=True, exist_ok=False)
@@ -989,30 +1064,45 @@ async def generate_exhibit_model_route(
         source = db.get(Asset, exhibit.cover_asset_id)
     if not source or source.exhibition_id != exhibition.id or source.exhibit_id not in {None, exhibit.id}:
         raise HTTPException(status_code=400, detail="请选择当前展品图片集中的一张图片")
+    previous = db.get(Asset, exhibit.model_asset_id) if exhibit.model_asset_id else None
+    # 生成新模型同样占用模型总数配额；仅当替换同一展品已有的 AI 推断模型
+    # （生成成功后旧模型会删除，净增为 0）时允许在恰好满额时重新生成。
+    replaces_ai = bool(previous and previous.source_type == "ai_reconstruction")
+    _check_model_generate_quota(db, exhibition, replaces_ai)
     if not usable_model_source(source):
         raise HTTPException(
             status_code=400,
             detail="这张图片不适合进行 3D 推断；请选择用户上传或 AI 生成的实物图片，而不是概念占位图。",
         )
-    if not settings.tripo_ready:
+    if not settings.image_to_3d_ready:
         raise HTTPException(
             status_code=503,
-            detail="尚未接入 Tripo API（.env 缺少 TRIPO_API_KEY）；图生 3D 按钮保持禁用，展品继续使用图片展示。",
+            detail="尚未接入图生 3D 服务（.env 配置 IMAGE_TO_3D_PROVIDER 与 TRIPO_API_KEY / TRIPOSR_ENDPOINT）；按钮保持禁用，展品继续使用图片展示。",
         )
-    client = TripoClient.from_settings()
+    is_triposr = settings.image_to_3d_provider_normalized == "triposr"
+    if is_triposr:
+        client = TripoSRClient.from_settings()
+    else:
+        client = TripoClient.from_settings()
     try:
-        await client.probe()
+        probe = await client.probe()
+        if is_triposr and not probe.get("ready"):
+            raise HTTPException(
+                status_code=503,
+                detail="TripoSR 服务已连通但模型尚未加载完成，请稍候半分钟再试。",
+            )
+    except HTTPException:
+        raise
     except TripoUnavailableError as exc:
         raise HTTPException(
             status_code=503,
-            detail=f"Tripo API 当前不可用（{exc}），请稍后重试或继续使用图片展示。",
+            detail=f"图生 3D 服务当前不可用（{exc}），请稍后重试或继续使用图片展示。",
         ) from exc
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(
             status_code=503,
-            detail=f"Tripo API 当前不可用（{type(exc).__name__}），请稍后重试或继续使用图片展示。",
+            detail=f"图生 3D 服务当前不可用（{type(exc).__name__}），请稍后重试或继续使用图片展示。",
         ) from exc
-    previous = db.get(Asset, exhibit.model_asset_id) if exhibit.model_asset_id else None
     try:
         asset = await generate_model_for_exhibit(
             db,
@@ -1037,8 +1127,8 @@ async def generate_exhibit_model_route(
             exhibition_id=exhibition.id,
             exhibit_id=exhibit.id,
             kind="model_reconstruction",
-            provider="tripo_api",
-            model=settings.tripo_model_version,
+            provider="triposr_local" if is_triposr else "tripo_api",
+            model="TripoSR" if is_triposr else settings.tripo_model_version,
             prompt=f"source={source.original_name}",
             result_json={
                 "asset_id": asset.id,

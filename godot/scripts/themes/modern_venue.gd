@@ -1694,14 +1694,11 @@ func _build_details() -> void:
 
 func _build_props() -> void:
 	# 2026-12-20 资产优化：旧家具整体退场后，按极简馆主题补一组真实扫描陈设
-	# （Poly Haven CC0），不恢复旧的长凳群。中庭休闲角登记 floor_obstacles。
+	# （Poly Haven CC0），不恢复旧的长凳群。
 	# 入口前庭：门廊两侧真实盆栽（service 厅不参与布展，无需禁区）。
 	add_hero_asset("potted_plant_b_01", Vector3(-4.9, 0.0, 12.6), -14.0, {"name": "hero_entry_plant"})
 	add_hero_asset("potted_plant_a_01", Vector3(4.9, 0.0, 12.6), 14.0, {"name": "hero_entry_plant_b"})
-	# 中庭东北角：两把中世纪休闲椅 + 现代茶几 + 竹芋（极简会客角）。
-	add_hero_asset("lounge_chair_midcentury_01", Vector3(-4.9, 0.0, 6.4), 36.0, {"name": "hero_atrium_lounge_a"})
-	add_hero_asset("lounge_chair_midcentury_01", Vector3(-4.4, 0.0, 4.9), 96.0, {"name": "hero_atrium_lounge_b"})
-	add_hero_asset("coffee_table_modern_01", Vector3(-3.4, 0.0, 5.9), 18.0, {"name": "hero_atrium_coffee_table"})
+	# 2026-12-22：中庭东北角休闲椅/茶几按用户要求删除，仅留一盆竹芋。
 	var atrium_plant := add_hero_asset("potted_calathea_01", Vector3(-5.5, 0.0, 3.6), 0.0, {"name": "hero_atrium_plant"})
 	if atrium_plant != null:
 		# calathea 原生 2.49 m 宽，×0.55 → 1.37 m 盆栽尺度。

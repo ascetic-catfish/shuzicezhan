@@ -25,6 +25,27 @@ const PITCH_LIMIT := 0.9
 const ZOOM_MIN := 0.6
 const ZOOM_MAX := 1.5
 
+
+class LoadingSpinner extends Control:
+	## 圆形旋转加载圈：按钮旁显示，透明底，只画一段圆弧并持续旋转。
+	var _angle := 0.0
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(16, 16)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+	func _process(delta: float) -> void:
+		if not visible:
+			return
+		_angle = fmod(_angle + delta * 5.6, TAU)
+		queue_redraw()
+
+	func _draw() -> void:
+		var center := size * 0.5
+		var radius := minf(size.x, size.y) * 0.5 - 1.8
+		draw_arc(center, radius, _angle, _angle + PI * 1.45, 20, Color(0.96, 0.80, 0.48, 1.0), 2.2, true)
+
 @onready var _dim: ColorRect = $Dim
 @onready var _center: CenterContainer = $Center
 @onready var _card: PanelContainer = %Card
@@ -70,6 +91,10 @@ var _model_meta: Dictionary = {}
 var _model_ready := false
 ## Web：模型字节按需重取的进行标记（展签「3D」页第一次打开时）。
 var _model_fetching := false
+## 异步加载 3D 预览：按钮显示“正在加载中…”+旋转圈，避免点击后主线程卡住。
+var _model_loading := false
+var _model_load_token := 0
+var _model_spinner: Control = null
 var _model_adjust: Node3D = null
 var _model_orientation_deg := 0.0
 var _model_yaw := 0.0
@@ -94,6 +119,11 @@ func _ready() -> void:
 	_next_button.pressed.connect(_step_image.bind(1))
 	_image_tab.pressed.connect(_on_image_tab_pressed)
 	_model_tab.pressed.connect(_on_model_tab_pressed)
+	_model_spinner = LoadingSpinner.new()
+	_model_spinner.visible = false
+	var footer_row: HBoxContainer = _model_tab.get_parent()
+	footer_row.add_child(_model_spinner)
+	footer_row.move_child(_model_spinner, _model_tab.get_index())
 	_reset_button.pressed.connect(reset_model_view)
 	_drag_catcher.gui_input.connect(_on_drag_input)
 	_subviewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -432,6 +462,8 @@ func _update_media_state() -> void:
 			_media_caption.text = "图片预览 · 第 %d / %d 张 · ← → 翻页" % [_image_index + 1, _image_paths.size()]
 	elif model_mode:
 		_media_caption.text = "静止展示 · 按住左键拖动旋转 · 滚轮缩放"
+	elif _model_loading:
+		_media_caption.text = "正在加载 3D 模型…"
 	elif _media_kind == "placeholder":
 		_media_caption.text = "素材缺失"
 	else:
@@ -450,34 +482,41 @@ func _update_mode_buttons() -> void:
 	_image_tab.visible = both
 	_model_tab.visible = both
 	_style_mode_tab(_image_tab, _media_kind == "image")
-	_style_mode_tab(_model_tab, _media_kind == "model")
+	_style_mode_tab(_model_tab, _media_kind == "model" or _model_loading)
+	if _model_spinner != null:
+		_model_spinner.visible = _model_loading
+		_model_spinner.queue_redraw()
+	_model_tab.text = "正在加载中…" if _model_loading else "3D 模型"
+	_model_tab.custom_minimum_size.x = 128.0 if _model_loading else 96.0
 
 
 func _style_mode_tab(button: Button, active: bool) -> void:
 	## 选中页签 = 金色实底，未选中页签 = 金边空心。两者都一眼可点；
 	## 旧做法（整体压暗 modulate）会被用户误当成不可用的灰色按钮。
 	button.modulate = Color(1, 1, 1, 1)
+	# 实心明亮按钮：选中=亮金实底，未选中=明亮米金实底深色字。
+	# 旧的深色半透明页签被用户当成不可点/禁用，两个页签都必须一眼可点。
 	if _tab_idle_style == null:
-		_tab_idle_style = _make_tab_style(Color(0.10, 0.088, 0.072, 0.92), Color(0.72, 0.57, 0.37, 0.85))
-		_tab_hover_style = _make_tab_style(Color(0.17, 0.145, 0.112, 0.95), Color(0.88, 0.71, 0.47, 0.95))
-		_tab_active_style = _make_tab_style(Color(0.741, 0.561, 0.322, 1.0), Color(0.929, 0.835, 0.686, 0.55))
-		_tab_active_hover_style = _make_tab_style(Color(0.831, 0.651, 0.396, 1.0), Color(1.0, 0.925, 0.808, 0.8))
+		_tab_idle_style = _make_tab_style(Color(0.86, 0.78, 0.64, 1.0), Color(1.0, 0.93, 0.80, 0.9))
+		_tab_hover_style = _make_tab_style(Color(0.96, 0.89, 0.75, 1.0), Color(1.0, 0.97, 0.88, 1.0))
+		_tab_active_style = _make_tab_style(Color(0.96, 0.76, 0.38, 1.0), Color(1.0, 0.94, 0.78, 0.95))
+		_tab_active_hover_style = _make_tab_style(Color(1.0, 0.83, 0.46, 1.0), Color(1.0, 0.97, 0.86, 1.0))
 	if active:
 		button.add_theme_stylebox_override("normal", _tab_active_style)
 		button.add_theme_stylebox_override("hover", _tab_active_hover_style)
 		button.add_theme_stylebox_override("pressed", _tab_active_hover_style)
 		button.add_theme_stylebox_override("focus", _tab_active_style)
-		button.add_theme_color_override("font_color", Color(0.094, 0.071, 0.047, 1))
-		button.add_theme_color_override("font_hover_color", Color(0.055, 0.043, 0.031, 1))
-		button.add_theme_color_override("font_pressed_color", Color(0.055, 0.043, 0.031, 1))
+		button.add_theme_color_override("font_color", Color(0.11, 0.075, 0.035, 1))
+		button.add_theme_color_override("font_hover_color", Color(0.055, 0.04, 0.02, 1))
+		button.add_theme_color_override("font_pressed_color", Color(0.055, 0.04, 0.02, 1))
 	else:
 		button.add_theme_stylebox_override("normal", _tab_idle_style)
 		button.add_theme_stylebox_override("hover", _tab_hover_style)
 		button.add_theme_stylebox_override("pressed", _tab_hover_style)
 		button.add_theme_stylebox_override("focus", _tab_idle_style)
-		button.add_theme_color_override("font_color", Color(0.87, 0.78, 0.62, 1))
-		button.add_theme_color_override("font_hover_color", Color(0.95, 0.88, 0.74, 1))
-		button.add_theme_color_override("font_pressed_color", Color(0.95, 0.88, 0.74, 1))
+		button.add_theme_color_override("font_color", Color(0.16, 0.11, 0.06, 1))
+		button.add_theme_color_override("font_hover_color", Color(0.08, 0.05, 0.03, 1))
+		button.add_theme_color_override("font_pressed_color", Color(0.08, 0.05, 0.03, 1))
 
 
 func _make_tab_style(bg: Color, border: Color) -> StyleBoxFlat:
@@ -512,7 +551,7 @@ func _update_badges() -> void:
 			second = "用户上传"
 		elif not source.is_empty():
 			second = source
-	elif _media_kind == "model":
+	elif _media_kind == "model" or _model_loading:
 		first = "3D 模型 · GLB"
 		if bool(_model_meta.get("is_ai_reconstruction", false)):
 			second = "AI 3D 推断"
@@ -523,11 +562,85 @@ func _update_badges() -> void:
 
 
 func _on_image_tab_pressed() -> void:
+	_cancel_model_loading()
 	set_media_mode("image")
 
 
 func _on_model_tab_pressed() -> void:
-	set_media_mode("model")
+	_start_model_mode_async()
+
+
+func _cancel_model_loading() -> void:
+	if not _model_loading and not _model_fetching:
+		return
+	_model_load_token += 1
+	_model_loading = false
+	_model_fetching = false
+
+
+func _show_model_loading_view() -> void:
+	_media_kind = "loading"
+	_image_preview.hide()
+	_model_preview.hide()
+	_media_placeholder.show()
+	var message := _media_placeholder.get_node_or_null("Box/Message") as Label
+	if message != null:
+		message.text = "正在加载 3D 模型…"
+	_update_media_state()
+
+
+func _start_model_mode_async() -> void:
+	if _model_loading:
+		return
+	if not _can_show_model():
+		return
+	if _model_ready or _media_kind == "model":
+		_show_model_mode()
+		return
+	_model_loading = true
+	_model_load_token += 1
+	var token := _model_load_token
+	_show_model_loading_view()
+	_update_mode_buttons()
+	var ok := await _load_model_preview_async(token)
+	if not is_inside_tree() or token != _model_load_token:
+		return
+	_model_loading = false
+	if ok:
+		_show_model_mode()
+		return
+	_update_mode_buttons()
+	if not _image_paths.is_empty() and _show_image(_image_index):
+		return
+	_show_placeholder("3D 模型无法读取。\n展签文字仍然可用。")
+
+
+func _load_model_preview_async(token: int) -> bool:
+	if _model_path.is_empty():
+		return false
+	if RemoteBundle.is_remote(_model_path) and not RemoteBundle.has_bytes(_model_path):
+		var fetched := await RemoteBundle.ensure_bytes(_model_path)
+		if not is_inside_tree() or token != _model_load_token:
+			return false
+		if not fetched:
+			_model_load_error_cleanup("模型下载失败")
+			return false
+	# Parse the GLB on the worker pool, then generate the scene on the main
+	# thread after yielding one frame so the spinner is already on screen.
+	Assets.request_glb(_model_path)
+	await Assets.await_glb_ready(_model_path)
+	if not is_inside_tree() or token != _model_load_token:
+		return false
+	await get_tree().process_frame
+	if not is_inside_tree() or token != _model_load_token:
+		return false
+	var loaded: Dictionary = Assets.load_glb(_model_path)
+	var scene: Node3D = loaded.get("scene", null)
+	var error := String(loaded.get("error", ""))
+	if scene == null:
+		_model_load_error_cleanup(error if not error.is_empty() else "GLB 加载失败")
+		return false
+	return _build_model_preview(scene)
 
 
 func _step_image(delta: int) -> void:
@@ -577,9 +690,8 @@ func _ensure_model_loaded() -> bool:
 	if _model_path.is_empty():
 		return false
 	if RemoteBundle.is_remote(_model_path) and not RemoteBundle.has_bytes(_model_path):
-		# Web：进馆时模型字节解析完就释放了（见 MuseumExhibitAssets / RemoteBundle.drop），
-		# 展签里再要模型就按需重下一次，不为此常驻几十 MB 内存。
-		_fetch_model_bytes()
+		# Web：进馆时模型字节解析完就释放了，展签里再要模型得先异步重取；
+		# 按钮点击走 _start_model_mode_async()，这里只报告“尚未就绪”。
 		return false
 	var loaded: Dictionary = Assets.load_glb(_model_path)
 	var scene: Node3D = loaded.get("scene", null)
@@ -587,6 +699,10 @@ func _ensure_model_loaded() -> bool:
 	if scene == null:
 		_model_load_error_cleanup(error if not error.is_empty() else "GLB 加载失败")
 		return false
+	return _build_model_preview(scene)
+
+
+func _build_model_preview(scene: Node3D) -> bool:
 	_model_adjust = Node3D.new()
 	_model_adjust.name = "ModelAdjust"
 	_model_pivot.add_child(_model_adjust)
@@ -602,22 +718,6 @@ func _ensure_model_loaded() -> bool:
 	_model_zoom = 1.0
 	_apply_model_transform()
 	return true
-
-
-func _fetch_model_bytes() -> void:
-	## 按需重取一个模型的文件字节（只在展签的「3D」页触发）。
-	if _model_fetching:
-		return
-	_model_fetching = true
-	_show_placeholder("正在载入 3D 模型…")
-	var ok := await RemoteBundle.ensure_bytes(_model_path)
-	_model_fetching = false
-	if not is_inside_tree() or _model_path.is_empty():
-		return
-	if not ok:
-		_model_load_error_cleanup("模型下载失败")
-		return
-	_show_model_mode()
 
 
 func _model_load_error_cleanup(reason: String) -> void:
@@ -678,6 +778,13 @@ func _clear_media() -> void:
 	_model_asset_id = ""
 	_model_meta = {}
 	_model_ready = false
+	_model_loading = false
+	_model_fetching = false
+	_model_load_token += 1
+	if _model_spinner != null:
+		_model_spinner.visible = false
+	_model_tab.text = "3D 模型"
+	_model_tab.custom_minimum_size.x = 96.0
 	_model_load_error = ""
 	_media_load_error = ""
 	_model_orientation_deg = 0.0

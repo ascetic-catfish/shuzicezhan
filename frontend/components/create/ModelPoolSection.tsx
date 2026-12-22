@@ -9,6 +9,7 @@
  */
 
 import { useMemo, useRef, useState } from "react";
+import clsx from "clsx";
 import {
   Box,
   Loader2,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { api, getAppConfig, uploadInBatches, uploadLimitMbFor } from "@/lib/api";
 import { formatBytes } from "@/lib/format";
+import { modelQuotaMessage } from "@/lib/quota";
 import ModelPreviewModal from "@/components/model/ModelPreviewModal";
 import type { Asset, Exhibition } from "@/lib/types";
 
@@ -67,12 +69,10 @@ export default function ModelPoolSection({
       );
       return;
     }
-    const remaining = exhibits.length - poolModels.length;
-    if (main.length > remaining) {
-      onToast(
-        `模型总数不能超过展品总数：展览共 ${exhibits.length} 件展品，素材库已有 ${poolModels.length} 个模型，本次最多还能上传 ${Math.max(0, remaining)} 个`,
-        "error",
-      );
+    const incoming = main.filter((file) => /\.(glb|gltf|obj)$/i.test(file.name)).length;
+    const quotaError = modelQuotaMessage(poolModels.length, exhibits.length, incoming);
+    if (quotaError) {
+      onToast(quotaError, "error");
       return;
     }
     const config = await getAppConfig();
@@ -169,7 +169,9 @@ export default function ModelPoolSection({
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white/70 text-ink/65"><Box size={15} /></span>
             <h2 className="display text-[22px]">3D 模型库</h2>
-            <span className="text-[12px] text-ink/40">{poolModels.length} / {exhibits.length}</span>
+            <span className={clsx("text-[12px]", poolModels.length >= exhibits.length ? "font-medium text-red-700" : "text-ink/40")}>
+              {poolModels.length} / {exhibits.length}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <button

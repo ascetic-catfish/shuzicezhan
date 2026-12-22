@@ -136,7 +136,13 @@ def curate(client, exhibition_id: str, *, publish: bool = True) -> dict:
     return task
 
 
-def test_health_and_provider_status_without_keys(client):
+def test_health_and_provider_status_without_keys(client, monkeypatch):
+    # The developer's .env may point the provider at the self-hosted TripoSR
+    # service; this test asserts the "nothing configured" degradation, so pin
+    # an unconfigured Tripo-API provider explicitly.
+    monkeypatch.setattr(settings, "image_to_3d_provider", "tripo")
+    monkeypatch.setattr(settings, "tripo_api_key", "")
+
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["status"] == "ok"
@@ -913,3 +919,42 @@ def test_unhandled_error_handler_keeps_cors_headers():
     assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:3000"
     assert response.headers["access-control-allow-credentials"] == "true"
     assert "失败" in response.body.decode("utf-8") or "出错" in response.body.decode("utf-8")
+
+
+def test_exhibit_upload_and_generation_share_model_quota(client):
+    exhibition = create_exhibition(client, title="模型总数配额", target_exhibit_count=1)
+    exhibition_id = exhibition["id"]
+    client.post(
+        f"/api/exhibitions/{exhibition_id}/uploads",
+        files=[("files", ("蓝莓熊.jpg", make_image(), "image/jpeg"))],
+    )
+    curate(client, exhibition_id)
+    detail = client.get(f"/api/exhibitions/{exhibition_id}").json()
+    exhibit = detail["exhibits"][0]
+    obj = b"v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 2 3\nf 1 3 4\nf 1 2 4\nf 2 3 4\n"
+
+    first = client.post(
+        f"/api/exhibitions/{exhibition_id}/uploads",
+        files=[("files", ("single.obj", obj, "text/plain"))],
+        data={"exhibit_id": exhibit["id"]},
+    )
+    assert first.status_code == 200, first.text
+    assert first.json()["count"] == 1
+
+    # 展品抽屉单件上传同样受模型总数上限约束。
+    denied_upload = client.post(
+        f"/api/exhibitions/{exhibition_id}/uploads",
+        files=[("files", ("extra.obj", obj, "text/plain"))],
+        data={"exhibit_id": exhibit["id"]},
+    )
+    assert denied_upload.status_code == 400, denied_upload.text
+    assert "删除多余模型" in denied_upload.json()["detail"]
+
+    # 满额时生成新模型（当前不是 AI 推断模型，会净增 1 个）同样被拦截。
+    denied_generate = client.post(
+        f"/api/exhibits/{exhibit['id']}/model/generate",
+        json={"asset_id": exhibit["cover"]["id"]},
+    )
+    assert denied_generate.status_code == 400, denied_generate.text
+    assert "删除多余模型" in denied_generate.json()["detail"]
+    client.delete(f"/api/exhibitions/{exhibition_id}")

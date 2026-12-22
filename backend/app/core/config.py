@@ -113,6 +113,13 @@ class Settings(BaseSettings):
     tripo_poll_interval_seconds: float = 3.0
     tripo_max_models_per_exhibition: int = 6
 
+    # 图生 3D 供应商切换："tripo" = 官方付费 OpenAPI；"triposr" = 自部署 TripoSR
+    # HTTP 服务（本机 GPU 或经 SSH 反向隧道接入的家庭电脑，见 scripts/triposr_service）。
+    image_to_3d_provider: str = "tripo"
+    triposr_endpoint: str = "http://127.0.0.1:7861"
+    triposr_auth_token: str = ""
+    triposr_timeout_seconds: float = 600.0
+
     model_config = SettingsConfigDict(
         env_file=str(ROOT_DIR / ".env"),
         env_file_encoding="utf-8",
@@ -135,6 +142,17 @@ class Settings(BaseSettings):
     @property
     def tripo_ready(self) -> bool:
         return bool(self.tripo_api_key.strip())
+
+    @property
+    def image_to_3d_provider_normalized(self) -> str:
+        return "triposr" if self.image_to_3d_provider.strip().lower() == "triposr" else "tripo"
+
+    @property
+    def image_to_3d_ready(self) -> bool:
+        """按钮启用的配置开关：tripo 需要 API Key；triposr 需要服务端点。"""
+        if self.image_to_3d_provider_normalized == "triposr":
+            return bool(self.triposr_endpoint.strip())
+        return self.tripo_ready
 
     @property
     def max_upload_bytes(self) -> int:

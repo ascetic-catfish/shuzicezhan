@@ -194,6 +194,9 @@ def test_staged_exhibit_model_generation_is_explicit_and_reusable(client, monkey
         return asset
 
     monkeypatch.setattr(model_generation_service.settings, "tripo_api_key", "test-key")
+    # The developer's .env may switch the provider to the self-hosted TripoSR;
+    # this test exercises the Tripo API path, so pin the provider explicitly.
+    monkeypatch.setattr(model_generation_service.settings, "image_to_3d_provider", "tripo")
     monkeypatch.setattr(
         api_routes.TripoClient,
         "from_settings",

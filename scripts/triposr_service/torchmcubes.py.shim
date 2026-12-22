@@ -1,0 +1,27 @@
+"""torchmcubes 免编译垫片（Windows 环境，无 MSVC 时替代官方 C++ 扩展）。
+
+TripoSR 的 tsr/models/isosurface.py 只用到:
+    marching_cubes(volume, isolevel) -> (verts[N,3] float, faces[M,3] int64)
+
+语义对齐说明：
+- torchmcubes 返回的顶点坐标是 (z,y,x) 顺序（isosurface.py 随后做 [..., [2,1,0]]
+  交换还原成 (x,y,z)），因此本垫片把 skimage 的 (x,y,z) 输出反序成 (z,y,x) 再返回。
+- skimage 输出顶点为体素索引坐标（0..R-1），与 torchmcubes 一致。
+- 等值面无交叠时 skimage 抛 ValueError，返回空网格兜底。
+"""
+
+import numpy as np
+import torch
+
+
+def marching_cubes(volume, isolevel: float = 0.0):
+    from skimage import measure
+
+    vol = np.ascontiguousarray(volume.detach().cpu().numpy(), dtype=np.float32)
+    try:
+        verts, faces, _normals, _values = measure.marching_cubes(vol, level=float(isolevel))
+    except (ValueError, RuntimeError):
+        return torch.zeros((0, 3), dtype=torch.float32), torch.zeros((0, 3), dtype=torch.long)
+    verts_zyx = np.ascontiguousarray(verts[:, [2, 1, 0]].astype(np.float32))
+    faces_i64 = np.ascontiguousarray(faces.astype(np.int64))
+    return torch.from_numpy(verts_zyx), torch.from_numpy(faces_i64)

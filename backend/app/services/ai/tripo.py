@@ -247,6 +247,8 @@ class TripoClient:
                 "texture_quality": self.texture_quality,
                 "image_autofix": self.image_autofix,
                 "inferred": True,
+                "license": "生成物使用权以 Tripo 平台服务条款为准；发布与再分发前请复核",
+                "attribution": "Tripo 官方 API 单图推断生成；非实物扫描，比例和不可见结构可能存在误差",
             }
         )
         original_name = f"{exhibit_title[:72] or '展品'}_Tripo.glb"

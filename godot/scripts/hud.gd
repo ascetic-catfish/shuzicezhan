@@ -60,9 +60,26 @@ func _ready() -> void:
 	release_hint.visible = false
 	perf_panel.visible = false
 	anchor_active.visible = false
+	# 右上角的小字状态行（展品数/锚点数/画质/动画提示）不再展示，只留编辑按钮。
+	for line in [meta_line1, meta_line2, meta_line3]:
+		if line != null:
+			line.visible = false
 	enter_button.grab_focus()
 	_build_edit_controls()
 	_build_story_overlay()
+
+
+func _edit_button_style(bg_alpha: float, border_alpha: float) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.741, 0.561, 0.322, bg_alpha)
+	style.border_color = Color(1.0, 0.925, 0.808, border_alpha)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 12.0
+	style.content_margin_right = 12.0
+	style.content_margin_top = 5.0
+	style.content_margin_bottom = 5.0
+	return style
 
 
 func _build_edit_controls() -> void:
@@ -74,7 +91,17 @@ func _build_edit_controls() -> void:
 	edit_button.name = "EditStandsButton"
 	edit_button.text = "编辑展台"
 	edit_button.tooltip_text = "进入展台编辑模式（F）"
-	edit_button.add_theme_font_size_override("font_size", 14)
+	edit_button.focus_mode = Control.FOCUS_NONE
+	edit_button.custom_minimum_size = Vector2(0.0, 28.0)
+	edit_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	edit_button.add_theme_font_size_override("font_size", 12)
+	edit_button.add_theme_stylebox_override("normal", _edit_button_style(0.46, 0.30))
+	edit_button.add_theme_stylebox_override("hover", _edit_button_style(0.72, 0.65))
+	edit_button.add_theme_stylebox_override("pressed", _edit_button_style(0.88, 0.80))
+	edit_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	edit_button.add_theme_color_override("font_color", Color(0.98, 0.94, 0.86, 0.86))
+	edit_button.add_theme_color_override("font_hover_color", Color(1.0, 0.97, 0.90, 0.96))
+	edit_button.add_theme_color_override("font_pressed_color", Color(1.0, 0.97, 0.90, 0.96))
 	edit_button.pressed.connect(func() -> void: edit_requested.emit())
 	_edit_button = edit_button
 	top_row.add_child(edit_button)
@@ -371,12 +398,14 @@ func begin_visit() -> void:
 	if started:
 		return
 	started = true
-	crosshair.visible = true
+	# Hide the overlay immediately: while it is fading it still swallows mouse
+	# events, which made the first moments after entering feel like a dead mouse.
 	if _overlay_tween != null and _overlay_tween.is_valid():
 		_overlay_tween.kill()
-	_overlay_tween = create_tween()
-	_overlay_tween.tween_property(start_overlay, "modulate:a", 0.0, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_overlay_tween.tween_callback(start_overlay.hide)
+	start_overlay.modulate.a = 0.0
+	start_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	start_overlay.hide()
+	crosshair.visible = false
 	_set_room_text("入口门厅", "ENTRANCE FOYER", true)
 	story_begin_visit()
 
@@ -437,11 +466,14 @@ func set_gate3_mode(quality_label: String, audio_muted: bool, lightmap: bool) ->
 	]
 
 
-func set_pointer_state(captured: bool, fallback: bool, panel_open: bool) -> void:
+func set_pointer_state(captured: bool, fallback: bool, panel_open: bool, pending: bool = false) -> void:
 	if not started:
 		return
-	crosshair.visible = not panel_open
-	release_hint.visible = started and not captured and not fallback and not panel_open
+	# Only show the centre crosshair while the pointer is really captured.
+	# In fallback mode the system cursor is visible instead; showing both at once
+	# made the visitor think the crosshair and mouse were "split" and dead.
+	crosshair.visible = captured and not panel_open
+	release_hint.visible = started and not captured and not fallback and not pending and not panel_open
 	interact_prompt.visible = false
 	if panel_open:
 		interaction_hint.text = ""

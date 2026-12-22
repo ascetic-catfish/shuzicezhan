@@ -208,7 +208,7 @@ def test_staged_media_endpoints_degrade_honestly(client):
 
     blocked = client.post(f"/api/exhibits/{exhibit['id']}/model/generate", json={})
     assert blocked.status_code == 503
-    assert "Tripo API" in blocked.json()["detail"]
+    assert "图生 3D 服务" in blocked.json()["detail"] or "Tripo API" in blocked.json()["detail"]
 
 
 def test_staged_model_upload_auto_assigns_to_exhibit(client):

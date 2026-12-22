@@ -5,7 +5,7 @@ from .ark import ArkSeedreamAdapter
 from .base import ImageAdapter, LLMAdapter
 from .deepseek import DeepSeekAdapter
 from .mock import MockImageAdapter, MockLLMAdapter
-from ..model_generation import tripo_status
+from ..model_generation import image_to_3d_status
 from ..image_search import image_search_status
 from ..web_research import web_search_status
 
@@ -25,7 +25,7 @@ def get_image_adapter() -> ImageAdapter:
 async def provider_status() -> dict:
     llm = get_llm().status()
     image = get_image_adapter().status()
-    image_to_3d = await tripo_status()
+    image_to_3d = await image_to_3d_status()
     return {
         "ai_mode": settings.ai_mode,
         "effective_mode": settings.effective_mode,

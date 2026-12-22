@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, Lightformer, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
@@ -11,10 +11,19 @@ function ModelLoading() {
   return (
     <Html center>
       <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-[12px] text-white/75 backdrop-blur">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-bronze" /> 正在载入 3D 模型
+        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/25 border-t-white/80" /> 正在加载 3D 模型…
       </div>
     </Html>
   );
+}
+
+function SceneReady({ onLoaded }: { onLoaded?: () => void }) {
+  const callback = useRef(onLoaded);
+  callback.current = onLoaded;
+  useEffect(() => {
+    callback.current?.();
+  }, []);
+  return null;
 }
 
 function ModelMissing() {
@@ -35,10 +44,12 @@ export default function ModelViewerCanvas({
   url,
   resetKey,
   normalizeInferredMaterial = false,
+  onLoaded,
 }: {
   url: string;
   resetKey: number;
   normalizeInferredMaterial?: boolean;
+  onLoaded?: () => void;
 }) {
   return (
     <Canvas
@@ -77,10 +88,18 @@ export default function ModelViewerCanvas({
       </Environment>
 
       <Suspense fallback={<ModelLoading />}>
-        <ErrorBoundary fallback={<ModelMissing />}>
+        <ErrorBoundary
+          fallback={
+            <>
+              <ModelMissing />
+              <SceneReady onLoaded={onLoaded} />
+            </>
+          }
+        >
           <group position={[0, 0, 0]}>
             <ModelOnPedestal url={url} scaleTo={1.5} normalizeInferredMaterial={normalizeInferredMaterial} />
           </group>
+          <SceneReady onLoaded={onLoaded} />
         </ErrorBoundary>
       </Suspense>
 

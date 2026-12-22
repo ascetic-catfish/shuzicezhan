@@ -12,6 +12,7 @@ from ..models import Asset, Exhibit, GenerationRecord, Source
 from .ai.prompts import REWRITE_SYSTEM_PROMPT, build_rewrite_user_prompt
 from .ai.registry import get_image_adapter, get_llm
 from .ai.tripo import TripoClient, TripoUnavailableError
+from .ai.triposr import TripoSRClient
 from .curation_shared import (
     _attach_research_sources,
     _mock_text,
@@ -197,14 +198,18 @@ async def regenerate_exhibit(db: Session, exhibit: Exhibit, scope: str) -> dict:
 
     if scope in {"model", "all"}:
         source = db.get(Asset, exhibit.cover_asset_id) if exhibit.cover_asset_id else None
-        if not settings.tripo_ready:
-            messages.append("尚未接入 Tripo API；展品继续以图片模式展示，不会伪造 3D 扫描结果。")
+        is_triposr = settings.image_to_3d_provider_normalized == "triposr"
+        if not settings.image_to_3d_ready:
+            messages.append("尚未接入图生 3D 服务；展品继续以图片模式展示，不会伪造 3D 扫描结果。")
         elif not usable_model_source(source):
-            messages.append("当前封面不是可推断的实物或馆藏图片，未调用 Tripo API；可先替换为有效图片。")
+            messages.append("当前封面不是可推断的实物或馆藏图片，未调用图生 3D 服务；可先替换为有效图片。")
         else:
             previous_model = next((asset for asset in exhibit.assets if asset.id == exhibit.model_asset_id), None)
             try:
-                client = TripoClient.from_settings()
+                if is_triposr:
+                    client = TripoSRClient.from_settings()
+                else:
+                    client = TripoClient.from_settings()
                 generated = await generate_model_for_exhibit(
                     db,
                     exhibit,
@@ -216,17 +221,24 @@ async def regenerate_exhibit(db: Session, exhibit: Exhibit, scope: str) -> dict:
                     cleanup_paths.append(UPLOAD_DIR / Path(previous_model.relative_path).name)
                     db.delete(previous_model)
                 changed.append("model")
-                messages.append("已用当前封面图通过 Tripo API 完成推断，并关联新的 GLB 模型。")
+                if is_triposr:
+                    messages.append("已用当前封面图通过本机 TripoSR 完成推断，并关联新的 GLB 模型。")
+                else:
+                    messages.append("已用当前封面图通过 Tripo API 完成推断，并关联新的 GLB 模型。")
             except TripoUnavailableError as exc:
-                messages.append(f"Tripo API 不可用（{exc}），展品继续使用图片展示。")
+                messages.append(f"图生 3D 服务不可用（{exc}），展品继续使用图片展示。")
             except Exception as exc:  # noqa: BLE001
                 messages.append(f"3D 重建失败（{type(exc).__name__}），展品继续使用图片展示。")
 
     provider = "local_mock"
     model_name = "deterministic-mock"
     if "model" in changed:
-        provider = "tripo_api"
-        model_name = settings.tripo_model_version
+        if settings.image_to_3d_provider_normalized == "triposr":
+            provider = "triposr_local"
+            model_name = "TripoSR"
+        else:
+            provider = "tripo_api"
+            model_name = settings.tripo_model_version
     elif text_status == "live":
         provider = "live"
         model_name = settings.deepseek_text_model

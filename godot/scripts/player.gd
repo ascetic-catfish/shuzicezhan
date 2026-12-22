@@ -29,7 +29,7 @@ const FALL_GUARD_Y := -3.0
 var safe_bounds := Rect2(-44.0, -34.0, 88.0, 72.0)
 ## 越过正门线多少米算"走出大门"（约一步出门口即触发）。
 const EXIT_GATE_DEPTH := 1.2
-const CAPTURE_TIMEOUT_MS := 350
+const CAPTURE_TIMEOUT_MS := 1200
 const DRAG_CLICK_THRESHOLD := 7.0
 
 @onready var head: Node3D = $Head
@@ -47,6 +47,13 @@ var _ui_locked := false
 var _edit_walk := false
 var _capture_pending := false
 var _capture_started_ms := 0
+## Web 指针锁定桥：真实锁定状态由浏览器 pointerlockchange/error 事件驱动，
+## 不再用固定超时武断判定（超时只作为事件丢失时的兜底）。
+var _web_bridge := false
+var _web_pointer_state := ""
+var _web_pointer_cb = null
+var _web_lock_error := false
+var _capture_deferred := false
 var _pitch := 0.0
 var _head_bob_phase := 0.0
 var _drag_active := false
@@ -85,9 +92,84 @@ func _ready() -> void:
 	if automation:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		_fall_guard_armed = true
+	if OS.has_feature("web"):
+		_install_web_pointer_bridge()
+
+
+func _install_web_pointer_bridge() -> void:
+	## Track the real DOM pointer-lock state. Godot's Input.mouse_mode setter is
+	## asynchronous on the Web and a rejected request leaves the game thinking it
+	## is captured while the OS cursor is still visible (crosshair + cursor split).
+	if not OS.has_feature("web"):
+		return
+	_web_pointer_cb = JavaScriptBridge.create_callback(Callable(self, "_on_web_pointer_event"))
+	var window = JavaScriptBridge.get_interface("window")
+	if window == null:
+		return
+	var initial: Variant = JavaScriptBridge.eval(
+		"(function(){var st={state:(document.pointerLockElement?'locked':'unlocked'),errors:0};"
+		+ "window.__museumPointerState=st;"
+		+ "window.__museumInstallPointerBridge=function(cb){window.__museumPointerLockCb=cb;"
+		+ "if(window.__museumPointerInstalled)return;window.__museumPointerInstalled=true;"
+		+ "document.addEventListener('pointerlockchange',function(){var s=document.pointerLockElement?'locked':'unlocked';"
+		+ "window.__museumPointerState.state=s;if(window.__museumPointerLockCb)window.__museumPointerLockCb(s);});"
+		+ "document.addEventListener('pointerlockerror',function(){window.__museumPointerState.errors++;"
+		+ "if(window.__museumPointerLockCb)window.__museumPointerLockCb('error');});};"
+		+ "return st.state;})()",
+		true
+	)
+	window.__museumInstallPointerBridge(_web_pointer_cb)
+	_web_pointer_state = String(initial) if initial != null else "unlocked"
+	_web_bridge = true
+
+
+func _on_web_pointer_event(args: Array) -> void:
+	if args.is_empty():
+		return
+	var event_name := String(args[0])
+	if event_name == "error":
+		_web_pointer_state = "error"
+		_web_lock_error = true
+	else:
+		_web_pointer_state = event_name
+
+
+func _sync_web_pointer_state() -> void:
+	if automation:
+		return
+	if _web_pointer_state == "locked":
+		_web_lock_error = false
+		if not _captured:
+			_capture_pending = false
+			_capture_deferred = false
+			_drag_active = false
+			_mark_captured()
+		return
+	if _captured:
+		# Browser released pointer lock without our release_mouse() (focus
+		# loss, browser-level Esc, tab switch). Show the click-to-continue hint
+		# and let the visitor recapture with a real click.
+		_captured = false
+		_drag_active = false
+		mouse_capture_changed.emit(false)
+	if _capture_deferred and _capture_pending and started and not _ui_locked:
+		_capture_deferred = false
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
+	if _capture_pending:
+		if _web_lock_error:
+			_web_lock_error = false
+			_capture_pending = false
+			_activate_fallback()
+		elif Time.get_ticks_msec() - _capture_started_ms > CAPTURE_TIMEOUT_MS:
+			_capture_pending = false
+			_activate_fallback()
 
 
 func _process(_delta: float) -> void:
+	if _web_bridge:
+		_sync_web_pointer_state()
+		return
 	if _capture_pending:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			_capture_pending = false
@@ -204,6 +286,22 @@ func capture_mouse() -> void:
 	if _force_fallback:
 		_activate_fallback()
 		return
+	if _web_bridge:
+		if _web_pointer_state == "locked":
+			_capture_pending = false
+			_mark_captured()
+			return
+		_web_lock_error = false
+		_capture_pending = true
+		_capture_started_ms = Time.get_ticks_msec()
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			# Godot thinks it is captured although the browser is not: toggle
+			# visible first, then request the lock on the next frame.
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			_capture_deferred = true
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_capture_pending = false
@@ -218,6 +316,8 @@ func release_mouse() -> void:
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_capture_pending = false
+	_capture_deferred = false
+	_web_lock_error = false
 	if _captured:
 		_captured = false
 		mouse_capture_changed.emit(false)
@@ -231,6 +331,7 @@ func set_ui_locked(locked: bool) -> void:
 	if locked:
 		_slow_horizontal(999.0, 1.0)
 		_capture_pending = false
+		_capture_deferred = false
 		if _captured:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_captured = false
@@ -262,6 +363,10 @@ func is_pointer_fallback_active() -> bool:
 	return _fallback_active
 
 
+func is_pointer_pending() -> bool:
+	return _capture_pending or _capture_deferred
+
+
 func is_pointer_active() -> bool:
 	return started and not _ui_locked and (_captured or _fallback_active)
 
@@ -271,6 +376,7 @@ func set_force_pointer_fallback(enabled: bool) -> void:
 	if not enabled:
 		return
 	_capture_pending = false
+	_capture_deferred = false
 	_activate_fallback()
 
 
@@ -327,6 +433,7 @@ func _activate_fallback() -> void:
 	if _fallback_active:
 		return
 	_captured = false
+	_capture_deferred = false
 	_fallback_active = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	mouse_capture_changed.emit(false)

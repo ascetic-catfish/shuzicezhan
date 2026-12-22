@@ -10,6 +10,7 @@ import {
   Check,
   ExternalLink,
   Globe2,
+  Info,
   Link2,
   Loader2,
   RefreshCw,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 import { api, assetUrl, getAppConfig, uploadInBatches, uploadLimitMbFor } from "@/lib/api";
 import { formatBytes } from "@/lib/format";
+import { modelQuotaMessage } from "@/lib/quota";
 import { MISSING_PLACEHOLDER } from "@/lib/media";
 import ModelPreviewModal from "@/components/model/ModelPreviewModal";
 import type { Asset, Exhibition, Exhibit, ImageSearchBatch, ImageSearchCandidate } from "@/lib/types";
@@ -113,6 +115,7 @@ export default function ExhibitEditor({
   const [attachingId, setAttachingId] = useState("");
   const [attachedCandidates, setAttachedCandidates] = useState<Record<string, string>>({});
   const [generatingModel, setGeneratingModel] = useState(false);
+  const [modelViewerLoading, setModelViewerLoading] = useState(false);
   const [selectedImageId, setSelectedImageId] = useState<string>("");
   const [selectedAssetId, setSelectedAssetId] = useState<string>("");
   const [busyMessage, setBusyMessage] = useState("");
@@ -174,6 +177,7 @@ export default function ExhibitEditor({
     setAttachedCandidates({});
     setAttachingId("");
     setRewriteMessages([]);
+    setModelViewerLoading(false);
     // Reset only when a different exhibit opens the editor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exhibit.id]);
@@ -257,6 +261,12 @@ export default function ExhibitEditor({
     }
     if (!modelFiles.some((file) => /\.(glb|gltf|obj)$/i.test(file.name))) {
       onToast("请同时选择 .gltf/.obj 主模型与配套文件", "error");
+      return;
+    }
+    const incoming = modelFiles.filter((file) => /\.(glb|gltf|obj)$/i.test(file.name)).length;
+    const quotaError = modelQuotaMessage(poolModels.length, exhibition.exhibits.length, incoming);
+    if (quotaError) {
+      onToast(quotaError, "error");
       return;
     }
     const config = await getAppConfig();
@@ -364,6 +374,16 @@ export default function ExhibitEditor({
       onToast("请先选择一张展品图片", "error");
       return;
     }
+    const quotaError = modelQuotaMessage(
+      poolModels.length,
+      exhibition.exhibits.length,
+      1,
+      Boolean(currentModel?.is_ai_reconstruction),
+    );
+    if (quotaError) {
+      onToast(quotaError, "error");
+      return;
+    }
     setGeneratingModel(true);
     setBusyMessage("正在从图片推断 3D 模型，可能需要 1–3 分钟…");
     try {
@@ -423,6 +443,10 @@ export default function ExhibitEditor({
     }
   }
 
+  useEffect(() => {
+    if (tab === "model" && currentModel) setModelViewerLoading(true);
+  }, [tab, currentModel?.id]);
+
   const tabs: Array<{ key: ExhibitEditorTab; label: string; count?: number }> = [
     { key: "images", label: "图片素材", count: images.length },
     { key: "text", label: "概览与介绍" },
@@ -441,7 +465,13 @@ export default function ExhibitEditor({
             tab === item.key ? "border-ink font-medium text-ink" : "border-transparent text-ink/45 hover:text-ink/75",
           )}
         >
-          {item.label}
+          {item.key === "model" && modelViewerLoading ? (
+            <>
+              <Loader2 size={12} className="animate-spin" /> 正在加载中…
+            </>
+          ) : (
+            item.label
+          )}
           {typeof item.count === "number" && <span className="rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[11px] text-ink/50">{item.count}</span>}
         </button>
       ))}
@@ -757,7 +787,7 @@ export default function ExhibitEditor({
               </div>
               <div className="flex flex-wrap gap-2">
                 {currentModel && (
-                  <button type="button" onClick={() => setResetKey((value) => value + 1)} className="btn-secondary !px-3 !py-2 !text-[12px]">
+                  <button type="button" onClick={() => { setModelViewerLoading(true); setResetKey((value) => value + 1); }} className="btn-secondary !px-3 !py-2 !text-[12px]">
                     复位视角
                   </button>
                 )}
@@ -777,12 +807,18 @@ export default function ExhibitEditor({
               </div>
             </div>
             {currentModel ? (
-              <div className="mt-3 h-[300px] overflow-hidden rounded-2xl bg-[#16130f]">
+              <div className="relative mt-3 h-[300px] overflow-hidden rounded-2xl bg-[#16130f]">
                 <ModelViewer
                   url={currentModel.file_url}
                   resetKey={resetKey}
                   normalizeInferredMaterial={currentModel.is_ai_reconstruction}
+                  onLoaded={() => setModelViewerLoading(false)}
                 />
+                {modelViewerLoading && (
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-[#16130f]/60 text-[12px] font-medium text-white/90 backdrop-blur-[2px]">
+                    <Loader2 size={16} className="animate-spin" /> 正在加载 3D 模型…
+                  </div>
+                )}
               </div>
             ) : (
               <div className="mt-3 flex h-[180px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-black/10 bg-white/45 text-ink/35">
@@ -806,7 +842,9 @@ export default function ExhibitEditor({
           <div className="rounded-[18px] border border-black/[0.07] bg-white/60 p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="flex items-center gap-1.5 text-[13px] font-medium"><Boxes size={13} /> 模型库</p>
-              <span className="text-[12px] text-ink/40">{poolModels.length} / {exhibition.exhibits.length}</span>
+              <span className={clsx("text-[12px]", poolModels.length >= exhibition.exhibits.length ? "font-medium text-red-700" : "text-ink/40")}>
+                {poolModels.length} / {exhibition.exhibits.length}
+              </span>
             </div>
             {poolModels.length ? (
               <div className="mt-3 space-y-1.5">
@@ -915,6 +953,10 @@ export default function ExhibitEditor({
                     {generatingModel ? "正在生成…" : "生成模型"}
                   </button>
                 </div>
+                <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-4 text-ink/45">
+                  <Info size={12} className="mt-0.5 shrink-0" />
+                  <span>提示：尽量选择主体明确、背景简洁的展品图片；生成物为 AI 推断，仅供参考。</span>
+                </p>
                 {busyMessage && <p className="mt-2 rounded-xl bg-bronze/[0.08] px-3 py-2 text-[12px] leading-5 text-bronzeDark">{busyMessage}</p>}
               </>
             ) : (

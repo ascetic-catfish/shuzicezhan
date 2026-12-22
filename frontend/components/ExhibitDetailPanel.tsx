@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { api, assetUrl } from "@/lib/api";
+import { modelQuotaMessage } from "@/lib/quota";
 import type { Exhibition, Exhibit, SourceItem } from "@/lib/types";
 import { hallInfo } from "@/lib/halls";
 
@@ -58,6 +59,7 @@ export default function ExhibitDetailPanel({
   const [resetKey, setResetKey] = useState(0);
   const [generateOpen, setGenerateOpen] = useState(false);
   const [generateImageId, setGenerateImageId] = useState("");
+  const [modelViewLoading, setModelViewLoading] = useState(false);
   const [generatingModel, setGeneratingModel] = useState(false);
   const [modelError, setModelError] = useState("");
   const [tripoReady, setTripoReady] = useState(false);
@@ -104,6 +106,7 @@ export default function ExhibitDetailPanel({
     setGenerateOpen(false);
     setModelError("");
     setSourcesOpen(false);
+    setModelViewLoading(false);
     setGenerateImageId(images[0]?.id || "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exhibit.id]);
@@ -114,12 +117,24 @@ export default function ExhibitDetailPanel({
 
   async function generateModel() {
     if (!generateImageId) return;
+    const currentModels = exhibition.assets.filter((item) => item.asset_type === "model").length;
+    const quotaError = modelQuotaMessage(
+      currentModels,
+      exhibition.exhibits.length,
+      1,
+      Boolean(exhibit.model?.is_ai_reconstruction),
+    );
+    if (quotaError) {
+      setModelError(quotaError);
+      return;
+    }
     setGeneratingModel(true);
     setModelError("");
     try {
       await api.generateExhibitModel(exhibit.id, generateImageId);
       await onRefresh?.();
       setGenerateOpen(false);
+      setModelViewLoading(true);
       setViewMode("model");
       setResetKey((value) => value + 1);
     } catch (error) {
@@ -163,11 +178,19 @@ export default function ExhibitDetailPanel({
           )}
           <div className="absolute inset-0 z-[1]">
             {viewMode === "model" && modelAvailable && exhibit.model ? (
-              <ModelViewerCanvas
-                url={exhibit.model.file_url}
-                resetKey={resetKey}
-                normalizeInferredMaterial={exhibit.model.is_ai_reconstruction}
-              />
+              <>
+                <ModelViewerCanvas
+                  url={exhibit.model.file_url}
+                  resetKey={resetKey}
+                  normalizeInferredMaterial={exhibit.model.is_ai_reconstruction}
+                  onLoaded={() => setModelViewLoading(false)}
+                />
+                {modelViewLoading && (
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-[#14110e]/55 text-[12px] font-medium text-white/90 backdrop-blur-[2px]">
+                    <Loader2 size={16} className="animate-spin" /> 正在加载 3D 模型…
+                  </div>
+                )}
+              </>
             ) : currentImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={assetUrl(currentImage.file_url)} alt={exhibit.title} className="h-full w-full object-contain" />
@@ -240,7 +263,7 @@ export default function ExhibitDetailPanel({
           <div className="absolute bottom-4 right-4 z-20 flex flex-wrap items-center justify-end gap-1.5">
             {viewMode === "model" && (
               <button
-                onClick={() => setResetKey((value) => value + 1)}
+                onClick={() => { setModelViewLoading(true); setResetKey((value) => value + 1); }}
                 className="flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 text-[11px] text-white/75 backdrop-blur transition-colors hover:bg-black/60"
               >
                 <RotateCcw size={11} /> 复位
@@ -261,6 +284,7 @@ export default function ExhibitDetailPanel({
               disabled={!modelAvailable && !images.length}
               onClick={() => {
                 if (modelAvailable) {
+                  setModelViewLoading(true);
                   setViewMode("model");
                 } else {
                   setGenerateOpen((value) => !value);
@@ -270,7 +294,11 @@ export default function ExhibitDetailPanel({
               className={clsx("flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] backdrop-blur transition-colors disabled:cursor-not-allowed disabled:opacity-40", viewMode === "model" ? "bg-white text-ink" : modelAvailable ? "bg-black/40 text-white/70 hover:bg-black/60" : "bg-bronze/85 text-white hover:bg-bronze")}
               title={modelAvailable ? "查看 3D 模型" : tripoReady ? "从这件展品的图片生成推断性 3D 模型" : "接入 Tripo API 后才能使用图生 3D"}
             >
-              {modelAvailable ? <Box size={11} /> : <Wand2 size={11} />} {modelAvailable ? "3D" : "生成 3D"}
+              {viewMode === "model" && modelViewLoading ? (
+                <><Loader2 size={11} className="animate-spin" /> 正在加载中…</>
+              ) : (
+                <>{modelAvailable ? <Box size={11} /> : <Wand2 size={11} />} {modelAvailable ? "3D" : "生成 3D"}</>
+              )}
             </button>
           </div>
 
@@ -306,6 +334,10 @@ export default function ExhibitDetailPanel({
                 {generatingModel ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
                 {generatingModel ? "正在生成，约 1–3 分钟" : tripoReady ? "生成 3D 模型" : "接入 API 后可用"}
               </button>
+              <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-4 text-white/45">
+                <Info size={12} className="mt-0.5 shrink-0" />
+                <span>提示：尽量选择主体明确、背景简洁的展品图片；生成物为 AI 推断，仅供参考。</span>
+              </p>
             </div>
           )}
         </section>

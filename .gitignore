@@ -60,3 +60,6 @@ docs/logo/
 experiments/
 素材下载/
 frontend/_webtest_*.mjs
+
+# --- TripoSR 本地服务私有配置（含 AUTH_TOKEN/SSH 主机，勿提交；模板见 config.example.bat）---
+scripts/triposr_service/config.bat

@@ -1261,7 +1261,7 @@ func _sync_pointer_state() -> void:
 		hud.set_pointer_state(player.is_mouse_captured(), false, false)
 		return
 	var blocked: bool = _panel_open or narrator.is_open()
-	hud.set_pointer_state(player.is_mouse_captured(), player.is_pointer_fallback_active(), blocked)
+	hud.set_pointer_state(player.is_mouse_captured(), player.is_pointer_fallback_active(), blocked, player.is_pointer_pending())
 
 
 func sync_pointer_state() -> void:
